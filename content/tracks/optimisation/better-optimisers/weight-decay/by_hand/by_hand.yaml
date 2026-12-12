@@ -1,0 +1,6 @@
+title: Loss with a penalty
+instructions: "Take X as the 2 × 2 identity, y = (1, 1), w = (1, 2) and λ = 0.5. The errors Xw − y are (0, 1)."
+grids:
+  - {"label": "mean squared error", "caption": "(0² + 1²) / 2", "rows": [[0.5]], "blank": true}
+  - {"label": "penalty", "caption": "0.5 × (1² + 2²)", "rows": [[2.5]], "blank": true}
+  - {"label": "total loss", "rows": [[3]], "blank": true}

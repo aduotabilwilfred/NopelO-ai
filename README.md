@@ -170,3 +170,11 @@ The Optimisation track is live with its first module, six concepts: gradient des
 - Exercises are deterministic: shuffling uses `np.random.default_rng(seed)`, and the line fit is checked against `np.polyfit`.
 - The saddle-point exercise returns a count (downhill-curving directions) because the test helper compares numbers only.
 - Next: module 2 (momentum, RMSProp, Adam, learning-rate schedules, gradient clipping, weight decay).
+
+## Optimisation: better optimisers
+
+The second Optimisation module has six concepts: momentum, RMSProp, Adam, learning-rate schedules (warm-up and cosine decay), gradient clipping, and weight decay (a ridge loss and its gradient). This finishes the planned v1 Optimisation track (12 concepts).
+
+- **New figure** `{type: "optimisers", lr, beta}`: gradient descent, momentum and Adam race down the same narrow valley f(x, y) = ½(x² + 10y²) from the same start, with sliders for the learning rate and β and a loss readout for each. The default rate is small (0.03) because at 0.1 plain descent is already near-optimal on this valley. The maths is in `lib/optimMath.ts`.
+- Exercises that return several arrays (RMSProp, Adam, ridge) return tuples, and the tests unpack them.
+- Next: the Transformers and LLMs track.

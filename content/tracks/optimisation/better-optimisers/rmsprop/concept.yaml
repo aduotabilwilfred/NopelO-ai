@@ -1,0 +1,17 @@
+id: rmsprop
+title: "RMSProp"
+track: optimisation
+module: better-optimisers
+summary: "RMSProp divides each step by a running average of recent gradient sizes, so every parameter gets its own sensible step size."
+prerequisites: ["momentum"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: rmsprop_step
+    difficulty: medium
+  - type: quiz
+    path: quiz

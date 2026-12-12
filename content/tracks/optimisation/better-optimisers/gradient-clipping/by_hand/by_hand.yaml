@@ -1,0 +1,6 @@
+title: Clip a gradient
+instructions: "The gradient is (6, 8) and the limit is a max norm of 5."
+grids:
+  - {"label": "norm", "caption": "√(36 + 64)", "rows": [[10]], "blank": true}
+  - {"label": "scale factor", "caption": "5 / 10", "rows": [[0.5]], "blank": true}
+  - {"label": "clipped gradient", "rows": [[3, 4]], "blank": true}
