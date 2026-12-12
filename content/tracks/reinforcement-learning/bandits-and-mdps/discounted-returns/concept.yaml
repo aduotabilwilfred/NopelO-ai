@@ -1,0 +1,17 @@
+id: discounted-returns
+title: "Discounted return"
+track: reinforcement-learning
+module: bandits-and-mdps
+summary: "Add up future rewards, counting later ones for less, so the agent prefers rewards sooner and the total stays finite."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: discounted_returns
+    difficulty: easy
+  - type: quiz
+    path: quiz

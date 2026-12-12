@@ -1,0 +1,6 @@
+title: UCB quiz
+questions:
+  - {"type": "numeric", "prompt": "An arm has been pulled 4 times out of t = 100 total, c = 2. With ln t = 4.6, what is its bonus? Round to one decimal.", "answer": 2.1, "tolerance": 0.05, "explain_right": "2 · √(4.6/4) = 2 · 1.072 = 2.1.", "explain_wrong": "The bonus is 2·√(4.6/4) ≈ 2.1."}
+  - {"type": "mc", "prompt": "What happens to the bonus of an arm as it gets pulled more often?", "options": ["It shrinks", "It grows", "It stays the same", "It becomes negative"], "answer": 0, "explain_right": "nₐ is in the denominator.", "explain_wrong": "Larger nₐ means a smaller bonus."}
+  - {"type": "mc", "prompt": "Why does UCB pull every arm once before using the formula?", "options": ["An arm with n = 0 would divide by zero, so its bonus is treated as infinite", "It is a random rule", "To warm up the log", "To set c"], "answer": 0, "explain_right": "An arm that was never tried is maximally uncertain.", "explain_wrong": "n = 0 means an infinite bonus."}
+  - {"type": "bug", "prompt": "Spot the bug: the bonus has no square root. Click the faulty line.", "lines": ["scores = q + c * (np.log(t) / n)", "return int(np.argmax(scores))", "n[a] += 1"], "answer": 0, "explain_right": "The bonus is c * sqrt(ln t / n).", "explain_wrong": "That line is fine. Look at how the bonus is computed."}

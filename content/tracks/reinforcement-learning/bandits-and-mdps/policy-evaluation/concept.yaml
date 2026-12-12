@@ -1,0 +1,17 @@
+id: policy-evaluation
+title: "Evaluating a policy (the Bellman equation)"
+track: reinforcement-learning
+module: bandits-and-mdps
+summary: "How good is it to be in each state if you follow a fixed policy? The value of a state is its reward plus the discounted value of where you go next."
+prerequisites: ["discounted-returns"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: evaluate_policy
+    difficulty: medium
+  - type: quiz
+    path: quiz

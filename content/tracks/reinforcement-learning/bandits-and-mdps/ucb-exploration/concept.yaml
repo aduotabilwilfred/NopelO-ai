@@ -1,0 +1,17 @@
+id: ucb-exploration
+title: "Upper confidence bound (UCB)"
+track: reinforcement-learning
+module: bandits-and-mdps
+summary: "Explore where you are most uncertain: add a bonus to each arm's estimate that shrinks as the arm is pulled more."
+prerequisites: ["epsilon-greedy-bandit"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: ucb_action
+    difficulty: medium
+  - type: quiz
+    path: quiz

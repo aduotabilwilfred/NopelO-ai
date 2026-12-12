@@ -1,0 +1,6 @@
+title: A two-state chain
+instructions: "State 0 always moves to state 1 and earns 0. State 1 stays in state 1 and earns 1 each step. γ = 0.5."
+grids:
+  - {"label": "V(1)", "caption": "V(1) = 1 + 0.5·V(1), so V(1) = 1 / (1 − 0.5)", "rows": [[2]], "blank": true}
+  - {"label": "V(0)", "caption": "V(0) = 0 + 0.5·V(1)", "rows": [[1]], "blank": true}
+  - {"label": "V(1) when γ = 0.9", "rows": [[10]], "blank": true}

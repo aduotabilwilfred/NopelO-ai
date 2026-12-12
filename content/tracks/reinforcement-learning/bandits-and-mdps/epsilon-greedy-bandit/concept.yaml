@@ -1,0 +1,17 @@
+id: epsilon-greedy-bandit
+title: "The multi-armed bandit and ε-greedy"
+track: reinforcement-learning
+module: bandits-and-mdps
+summary: "Choose between slot machines with unknown payouts: mostly pull the best-looking arm, sometimes try another, and keep a running average of what each pays."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: epsilon_greedy
+    difficulty: easy
+  - type: quiz
+    path: quiz

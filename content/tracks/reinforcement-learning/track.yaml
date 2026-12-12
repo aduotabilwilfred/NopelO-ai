@@ -1,0 +1,8 @@
+id: reinforcement-learning
+title: "Reinforcement learning"
+summary: "Learning by trial and reward: bandits, returns, value functions and Q-learning."
+order: 9
+modules:
+  - id: bandits-and-mdps
+    title: Bandits and Markov decision processes
+    concepts: [epsilon-greedy-bandit, ucb-exploration, discounted-returns, policy-evaluation, value-iteration, q-learning-update]

@@ -1,0 +1,6 @@
+title: Running averages
+instructions: "Arm 1 pays 5 on its first pull and 1 on its second. Find the estimate after each."
+grids:
+  - {"label": "estimate after the first pull", "caption": "0 + (5 − 0)/1", "rows": [[5]], "blank": true}
+  - {"label": "estimate after the second pull", "caption": "5 + (1 − 5)/2, the same as the average of 5 and 1", "rows": [[3]], "blank": true}
+  - {"label": "with ε = 0.1 and u = 0.05, the algorithm", "caption": "0 for exploit, 1 for explore", "rows": [[1]], "blank": true}
