@@ -76,7 +76,9 @@ Change the schema in `apps/web/src/db/schema.ts`, then run `pnpm --filter @nopel
 
 On Render, set `DATABASE_URL` (the Internal Database URL), `AUTH_SECRET` and `AUTH_URL` (the public site address) on the web service, and run `pnpm --filter @nopelo/web db:migrate` as the pre-deploy command.
 
-Not built yet: email verification, password reset, rate limiting on sign-in, Google sign-in.
+Password reset: `/forgot-password` emails a one-hour, single-use link (only a hash of the token is stored; at most 3 requests per hour per account). A reset signs out every older session. Email goes through Resend: set `RESEND_API_KEY` and `EMAIL_FROM` (a sender on a domain you have verified with Resend). In development the email is printed to the server log.
+
+Not built yet: email verification, rate limiting on sign-in, Google sign-in.
 
 ## Submit and the grader
 

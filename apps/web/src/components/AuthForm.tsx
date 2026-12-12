@@ -6,13 +6,14 @@ import type { FormState } from "@/auth/actions";
 
 type Props = {
   mode: "sign-in" | "sign-up";
+  notice?: string;
   action: (prev: FormState, formData: FormData) => Promise<FormState>;
 };
 
 const field =
   "w-full rounded-xl border-2 border-outline bg-sunk px-4 py-3 text-ink placeholder:text-muted";
 
-export function AuthForm({ mode, action }: Props) {
+export function AuthForm({ mode, action, notice }: Props) {
   const [state, formAction, pending] = useActionState<FormState, FormData>(action, {});
   const isUp = mode === "sign-up";
   const fe = state.fieldErrors ?? {};
@@ -27,6 +28,11 @@ export function AuthForm({ mode, action }: Props) {
       </p>
 
       <form action={formAction} className="mt-8 space-y-5" noValidate>
+        {notice && (
+          <p role="status" className="rounded-xl border-2 border-success bg-success-soft px-4 py-3">
+            {notice}
+          </p>
+        )}
         {state.error && (
           <p role="alert" className="rounded-xl border-2 border-danger bg-danger-soft px-4 py-3 text-danger">
             {state.error}
@@ -68,6 +74,11 @@ export function AuthForm({ mode, action }: Props) {
           />
           {isUp && !fe.password && <span className="mt-1 block text-sm text-muted">At least 8 characters.</span>}
           {fe.password && <span className="mt-1 block text-sm text-danger">{fe.password}</span>}
+          {!isUp && (
+            <Link href="/forgot-password" className="mt-2 inline-block text-sm">
+              Forgot your password?
+            </Link>
+          )}
         </label>
 
         <button

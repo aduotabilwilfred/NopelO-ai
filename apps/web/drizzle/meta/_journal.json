@@ -15,6 +15,13 @@
       "when": 1797086473850,
       "tag": "0001_tense_tag",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797086639199,
+      "tag": "0002_elite_aaron_stack",
+      "breakpoints": true
     }
   ]
 }
