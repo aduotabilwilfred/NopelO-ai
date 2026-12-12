@@ -8,6 +8,7 @@ import { CodeEditor } from "@/components/CodeEditor";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { StepTabs, type Step } from "@/components/StepTabs";
+import { hintLevelsOpen } from "@/lib/progressMath";
 import { PythonRunner, type RunnerStatus } from "@/lib/pythonRunner";
 
 type SubmitStatus =
@@ -57,9 +58,11 @@ type Props = {
   statement: string;
   starter: string;
   sampleTests: string;
+  constraints: string[];
+  pitfalls: string[];
 };
 
-export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, signedIn, solved, history, title, summary, statement, starter, sampleTests }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, signedIn, solved, history, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
   const router = useRouter();
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
@@ -70,6 +73,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
   const [submitting, setSubmitting] = useState(false);
   const [outcome, setOutcome] = useState<SubmitOutcome | null>(null);
   const [submitError, setSubmitError] = useState("");
+  const [runFails, setRunFails] = useState(0);
   const runner = useRef<PythonRunner | null>(null);
 
   useEffect(() => {
@@ -117,7 +121,9 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
     setRunning(true);
     setError("");
     try {
-      setResults(await runner.current.run(code, sampleTests));
+      const next = await runner.current.run(code, sampleTests);
+      setResults(next);
+      if (next.some((r) => !r.passed)) setRunFails((n) => n + 1);
     } catch (err) {
       setResults(null);
       setError(err instanceof Error ? err.message : String(err));
@@ -150,7 +156,11 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
 
   const passed = results?.filter((r) => r.passed).length ?? 0;
 
-  const [tab, setTab] = useState<"task" | "attempts">("task");
+  const [tab, setTab] = useState<"task" | "hints" | "attempts">("task");
+  const failedAttempts = history.filter((h) => h.status !== "accepted").length + runFails;
+  const levels = hintLevelsOpen(failedAttempts);
+  const lessonLinks = steps.filter((st) => st === "explainer" || st === "by_hand");
+  const LESSON = { explainer: { label: "the explainer", path: "/explain" }, by_hand: { label: "the by-hand step", path: "/by-hand" } } as const;
   const diffFill = { easy: "f-mint", medium: "f-sun", hard: "f-peach" } as const;
 
   return (
@@ -209,6 +219,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
         <section aria-label="Problem" className="flex min-h-[320px] min-w-0 flex-col overflow-hidden" style={{ background: "var(--panel)", border: "1px solid var(--line)", borderRadius: 16 }}>
           <div role="tablist" aria-label="Problem panels" className="tabs" style={{ padding: "0 8px" }}>
             <button type="button" role="tab" aria-selected={tab === "task"} onClick={() => setTab("task")} className="tab">Task</button>
+            <button type="button" role="tab" aria-selected={tab === "hints"} onClick={() => setTab("hints")} className="tab" data-testid="tab-hints">Hints</button>
             {signedIn && (
               <button type="button" role="tab" aria-selected={tab === "attempts"} onClick={() => setTab("attempts")} className="tab">
                 Attempts{history.length > 0 ? ` (${history.length})` : ""}
@@ -229,6 +240,54 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
                 <p className="muted" style={{ margin: 0, fontSize: 15, lineHeight: "24px" }}>{summary}</p>
                 <pre className="code box" style={{ margin: 0, padding: "14px 16px", fontSize: 13, lineHeight: "22px", whiteSpace: "pre-wrap" }}>{statement}</pre>
               </article>
+            ) : tab === "hints" ? (
+              <div data-testid="hints" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                <p className="muted" style={{ margin: 0, fontSize: 14, lineHeight: "22px" }}>
+                  Hints open up as you try. Run your code or Submit, and the next level unlocks if it does not pass yet. Nothing here shows the answer.
+                </p>
+                <section className="box" data-testid="hint-1" style={{ padding: "14px 16px" }}>
+                  <h2 style={{ margin: 0, fontSize: 15 }}>Level 1 · Re-read the rules</h2>
+                  {constraints.length > 0 ? (
+                    <ul style={{ margin: "8px 0 0", paddingLeft: 20, fontSize: 14, lineHeight: "22px" }}>
+                      {constraints.map((c) => <li key={c}>{c}</li>)}
+                    </ul>
+                  ) : (
+                    <p style={{ margin: "8px 0 0", fontSize: 14 }}>Run the sample tests and compare the Expected and Got lines for the first one that fails.</p>
+                  )}
+                </section>
+                {levels >= 2 ? (
+                  <section className="box" data-testid="hint-2" style={{ padding: "14px 16px" }}>
+                    <h2 style={{ margin: 0, fontSize: 15 }}>Level 2 · Mistakes the tests are built to catch</h2>
+                    {pitfalls.length > 0 ? (
+                      <ul style={{ margin: "8px 0 0", paddingLeft: 20, fontSize: 14, lineHeight: "22px" }}>
+                        {pitfalls.map((p) => <li key={p}>{p}</li>)}
+                      </ul>
+                    ) : (
+                      <p style={{ margin: "8px 0 0", fontSize: 14 }}>Check the edge cases first: empty or single-element input, and values at the limits.</p>
+                    )}
+                  </section>
+                ) : (
+                  <p className="well muted" data-testid="hint-2-locked" style={{ margin: 0, padding: "12px 14px", fontSize: 14 }}>Level 2 opens after your first attempt that does not pass.</p>
+                )}
+                {levels >= 3 ? (
+                  <section className="box" data-testid="hint-3" style={{ padding: "14px 16px" }}>
+                    <h2 style={{ margin: 0, fontSize: 15 }}>Level 3 · Go back to the lesson</h2>
+                    <p style={{ margin: "8px 0 0", fontSize: 14, lineHeight: "22px" }}>
+                      Work one small case by hand, then make your code give the same number.
+                      {lessonLinks.length > 0 && " Revisit "}
+                      {lessonLinks.map((st, i) => (
+                        <span key={st}>
+                          {i > 0 && " or "}
+                          <Link href={`/learn/${track}/${concept}${LESSON[st as "explainer" | "by_hand"].path}`}>{LESSON[st as "explainer" | "by_hand"].label}</Link>
+                        </span>
+                      ))}
+                      {lessonLinks.length > 0 && "."}
+                    </p>
+                  </section>
+                ) : (
+                  <p className="well muted" data-testid="hint-3-locked" style={{ margin: 0, padding: "12px 14px", fontSize: 14 }}>Level 3 opens after your second attempt that does not pass.</p>
+                )}
+              </div>
             ) : (
               <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
                 {history.map((attempt) => (

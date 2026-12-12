@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Ring } from "@/components/Ring";
 import { conceptCount, loadCatalog, STEP_PATH } from "@/lib/content";
-import { conceptKey, getProgress, totalXp } from "@/lib/progress";
+import { conceptKey, getMastery, getProgress, totalXp } from "@/lib/progress";
 
 const STATUS_LABEL: Record<string, string> = {
   accepted: "Accepted",
@@ -31,7 +31,8 @@ export default async function DashboardPage() {
   const session = await auth();
   if (!session) redirect("/sign-in");
 
-  const [catalog, progress] = await Promise.all([loadCatalog(), getProgress(session.user.id)]);
+  const catalog = await loadCatalog();
+  const [progress, mastery] = await Promise.all([getProgress(session.user.id), getMastery(session.user.id, catalog)]);
   const all = catalog.flatMap((t) => t.modules.flatMap((m) => m.concepts.map((c) => ({ track: t, concept: c }))));
   const next = all.find(({ track, concept }) => !progress.solved.has(conceptKey(track.id, concept.id)));
   const titleOf = new Map(all.map(({ track, concept }) => [conceptKey(track.id, concept.id), concept.title]));
@@ -84,17 +85,17 @@ export default async function DashboardPage() {
 
       <section aria-labelledby="mast-h" className="box" style={{ padding: 22 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 16 }}>
-          <h2 id="mast-h" style={{ margin: 0, fontSize: 18 }}>Progress by track</h2>
+          <h2 id="mast-h" style={{ margin: 0, fontSize: 18 }}>Mastery by track</h2>
           <Link href="/learn" style={{ fontSize: 14 }}>Open roadmap</Link>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 14 }}>
           {catalog.map((t) => {
             const total = conceptCount(t);
             const done = t.modules.flatMap((m) => m.concepts).filter((c) => progress.solved.has(conceptKey(t.id, c.id))).length;
-            const pct = total ? (done / total) * 100 : 0;
+            const pct = total ? (mastery.tracks.get(t.id) ?? 0) : 0;
             return (
               <Link key={t.id} href={total ? `/learn/${t.id}` : "/learn"} className="lift well" style={{ padding: 14, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", textAlign: "center" }}>
-                <Ring percent={pct} label={`${t.title}: ${Math.round(pct)}% solved`} />
+                <Ring percent={pct} label={`${t.title}: ${Math.round(pct)}% mastered`} />
                 <span style={{ fontWeight: 700, fontSize: 14 }}>{t.title}</span>
                 <span className="muted" style={{ fontSize: 12 }}>{total ? `${done} of ${total}` : "Coming soon"}</span>
               </Link>

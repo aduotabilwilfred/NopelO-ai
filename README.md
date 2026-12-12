@@ -195,4 +195,11 @@ The second Transformers module has six concepts: multi-head attention (with a sh
 - **New figure** `{type: "sampler", temperature, topK, topP}`: next-token probabilities for a fixed 8-word vocabulary. Sliders for temperature, top-k and top-p, and a Draw button that uses a seeded generator, so the same settings give the same draws. Logic lives in `apps/web/src/lib/samplerMath.ts` with unit tests.
 - The block exercise is checked against a reference written in the tests, plus properties: zero weights return the input, the future cannot change the past, shape in equals shape out.
 - Exercises returning several things (`split_heads` / `merge_heads`, `gelu` / `feed_forward`) expose both functions from one file.
-- Next: not planned. Candidates are hints and the tutor, mastery percentages, and a small trainable transformer.
+- Next: hints and mastery (below), then a small trainable transformer.
+
+## Hints and mastery
+
+- **Mastery %** per concept, module and track. A concept's mastery is the weight of its finished steps over the weight of the steps it has: explainer 10, by hand 20, shape 10, code 40, quiz 20. A concept with no shape puzzle is not marked down for it. Module and track mastery are plain averages. `getMastery` computes everything for the catalog from two queries. Shown as bars on the track page and concept rows, and in the roadmap and dashboard rings. "Solved" counts are unchanged.
+- **Hint ladder** on the code page (a new Hints tab). Level 1 (always open) is the Constraints list from the problem. Level 2 opens after one attempt that does not pass (a failed Submit in history, or a failed Run this visit) and lists the mistakes the hidden tests are built to catch, taken from the names of the `wrong/` files. Level 3 opens after two and points back to the explainer and by-hand step. Only file names are read, never the wrong or reference code, and no hint shows the answer. No timers.
+- Pure logic (`conceptMastery`, `averageMastery`, `hintLevelsOpen`, `constraintsOf`, `humaniseMistake`) is in `progressMath.ts` with unit tests.
+- Next: a small trainable transformer capstone.

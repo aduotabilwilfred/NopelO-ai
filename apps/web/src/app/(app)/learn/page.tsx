@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { Ring } from "@/components/Ring";
 import { conceptCount, loadCatalog } from "@/lib/content";
-import { conceptKey, getProgress } from "@/lib/progress";
+import { conceptKey, getMastery, getProgress } from "@/lib/progress";
 import { pluralise } from "@/lib/progressMath";
 
 export const metadata: Metadata = { title: "Roadmap | NopelO" };
@@ -12,7 +12,9 @@ const TILES = ["f-mint", "f-sky", "f-sun", "f-pink", "f-peach", "f-grape"];
 
 export default async function LearnPage() {
   const [catalog, session] = await Promise.all([loadCatalog(), auth()]);
-  const solved = session ? (await getProgress(session.user.id)).solved : null;
+  const [solved, mastery] = session
+    ? await Promise.all([getProgress(session.user.id).then((p) => p.solved), getMastery(session.user.id, catalog)])
+    : [null, null];
 
   return (
     <main style={{ maxWidth: 1180, margin: "0 auto", padding: "32px 28px 64px" }}>
@@ -30,7 +32,7 @@ export default async function LearnPage() {
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <span className={`tile ${TILES[i % TILES.length]}`} style={{ width: 44, height: 44, fontSize: 18 }}>{track.order}</span>
                 <span className="muted" style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>Track {track.order}</span>
-                {open && solved && <Ring size={56} percent={(done / total) * 100} label={`${done} of ${total} solved`} />}
+                {open && solved && <Ring size={56} percent={mastery?.tracks.get(track.id) ?? 0} label={`${track.title}: ${mastery?.tracks.get(track.id) ?? 0}% mastered`} />}
               </div>
               <span style={{ fontSize: 22, fontWeight: 800 }}>{track.title}</span>
               <span className="muted" style={{ fontSize: 15, lineHeight: "22px", flex: 1 }}>{track.summary}</span>
