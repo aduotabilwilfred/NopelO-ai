@@ -29,6 +29,13 @@
       "when": 1797091023210,
       "tag": "0003_little_rictor",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797094198263,
+      "tag": "0004_first_naoko",
+      "breakpoints": true
     }
   ]
 }

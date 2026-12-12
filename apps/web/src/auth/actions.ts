@@ -60,6 +60,9 @@ export async function signInAction(_prev: FormState, formData: FormData): Promis
     await signIn("credentials", { ...parsed.data, redirectTo: "/dashboard" });
   } catch (e) {
     if (e instanceof AuthError) {
+      if ((e as { code?: string }).code === "too_many_attempts") {
+        return { error: "Too many wrong passwords. Wait 15 minutes, or reset your password with the link below.", values: echo(formData) };
+      }
       return { error: "That email and password do not match. Check them and try again.", values: echo(formData) };
     }
     throw e; // includes the redirect

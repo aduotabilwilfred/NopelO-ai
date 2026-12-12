@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Ring } from "@/components/Ring";
-import { conceptCount, loadCatalog } from "@/lib/content";
+import { conceptCount, loadCatalog, STEP_PATH } from "@/lib/content";
 import { conceptKey, getProgress, totalXp } from "@/lib/progress";
 
 const STATUS_LABEL: Record<string, string> = {
@@ -69,7 +69,7 @@ export default async function DashboardPage() {
               <strong style={{ fontSize: 24 }}>{next.concept.title}</strong>
               <span className="muted" style={{ fontSize: 14 }}>{next.track.title} · {next.concept.summary}</span>
             </div>
-            <Link href={`/learn/${next.track.id}/${next.concept.id}`} className="btn btn-primary btn-lg">
+            <Link href={`/learn/${next.track.id}/${next.concept.id}${STEP_PATH[next.concept.firstStep]}`} className="btn btn-primary btn-lg">
               {progress.solved.size === 0 ? "Start" : "Continue"}
               {arrow}
             </Link>

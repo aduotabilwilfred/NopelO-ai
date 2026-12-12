@@ -122,3 +122,10 @@ The explainer has a second figure, `matrix`: drag the two columns of a 2 by 2 ma
 Linear algebra now has a first module, "Matrices and products", with nine concepts: matrix shapes and indexing, transpose, building an identity matrix, trace, the matrix-vector product, matrix multiplication, determinant, inverse and orthogonality. Each has an explainer, a by-hand step, a code exercise and a quiz; transpose, the matrix-vector product and matrix multiplication also have shape puzzles. The determinant and inverse stop at 3 by 3 and 2 by 2, and orthogonality covers orthogonal matrices; 
 
 A second module, "Spaces and decompositions", adds rank (Gaussian elimination), projection, eigenvalues of a 2 by 2 (from the trace and determinant), checking an eigenvector, and singular values of a 2 by 2. The matrix figure has an eigenvector mode (`dragX: true`): the matrix is fixed and the learner drags x until Ax lines up with it. Everything stops at 2 by 2; there is no general eigen-solver, no SVD vectors and no Gram-Schmidt yet. Prerequisites must sit earlier in the same track, so the matrix-vector product lists matrix shapes and transpose, not the dot product from track 1.
+
+## Sign-in lockout, 404 and error screens
+
+- **Lockout.** Failed sign-ins are recorded in `login_attempts` (migration `0004`). 8 wrong passwords for one email, or 40 from one IP, inside 15 minutes blocks further attempts, even with the right password, with a message pointing to password reset. A successful sign-in clears that email's failures. The IP comes from `x-forwarded-for`, so the host must set it (Render does).
+- **Track and dashboard links** open a concept at its first step (Explain where it exists) instead of the code step.
+- **`not-found.tsx` / `error.tsx`** are the 404 and "Something went wrong" screens from the design canvas. The 404 concept search box is not built yet.
+- Not done: email verification.

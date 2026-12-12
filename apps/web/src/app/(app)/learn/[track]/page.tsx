@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { ConceptRow } from "@/components/ConceptRow";
-import { conceptCount, loadCatalog } from "@/lib/content";
+import { conceptCount, loadCatalog, STEP_PATH } from "@/lib/content";
 import { conceptKey, getProgress } from "@/lib/progress";
 
 type Params = Promise<{ track: string }>;
@@ -37,7 +37,7 @@ export default async function TrackPage({ params }: { params: Params }) {
             {mod.concepts.map((concept) => (
               <ConceptRow
                 key={concept.id}
-                href={`/learn/${track.id}/${concept.id}`}
+                href={`/learn/${track.id}/${concept.id}${STEP_PATH[concept.firstStep]}`}
                 title={concept.title}
                 summary={concept.summary}
                 difficulty={concept.difficulty}
