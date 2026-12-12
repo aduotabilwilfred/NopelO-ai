@@ -1,0 +1,7 @@
+title: Four cases
+instructions: "ε = 0.2. Compute min(r·A, clip(r)·A) for each case."
+grids:
+  - {"label": "r = 1.5, A = 2", "caption": "min(3, 1.2 × 2)", "rows": [[2.4]], "blank": true}
+  - {"label": "r = 1.5, A = −2", "caption": "min(−3, 1.2 × −2)", "rows": [[-3]], "blank": true}
+  - {"label": "r = 0.5, A = 2", "caption": "min(1, 0.8 × 2)", "rows": [[1]], "blank": true}
+  - {"label": "r = 0.5, A = −2", "caption": "min(−1, 0.8 × −2)", "rows": [[-1.6]], "blank": true}

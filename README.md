@@ -262,3 +262,7 @@ New track `natural-language-processing` (module `text-as-numbers`): bag of words
 ## Sprint 31: computer vision
 
 New track `computer-vision` (module `images-as-arrays`): normalising an image, convolution output size, im2col, intersection over union, non-max suppression and flip-and-crop augmentation. 118 concepts across eleven tracks.
+
+## Sprint 32: reinforcement learning, module 2
+
+New module `policy-gradients` in the reinforcement-learning track: TD(0) update, SARSA update, the REINFORCE gradient, baselines and advantages, generalised advantage estimation and the PPO clipped objective. 124 concepts across eleven tracks.

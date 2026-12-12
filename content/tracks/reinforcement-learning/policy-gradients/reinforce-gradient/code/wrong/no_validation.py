@@ -1,0 +1,19 @@
+import numpy as np
+
+
+import numpy as np
+
+
+def reinforce_gradient(theta, actions, returns):
+    theta = np.asarray(theta, dtype=float)
+    actions = np.asarray(actions)
+    returns = np.asarray(returns, dtype=float)
+    if theta.ndim != 1 or theta.size < 1 or actions.ndim != 1 or actions.size < 1 or returns.shape != actions.shape:
+        raise ValueError("theta must be 1-D; actions and returns 1-D of the same non-zero length")
+    z = theta - theta.max()
+    p = np.exp(z)
+    p = p / p.sum()
+    T = actions.size
+    onehot = np.zeros((T, theta.size))
+    onehot[np.arange(T), actions] = 1.0
+    return (returns[:, None] * (onehot - p)).mean(axis=0)

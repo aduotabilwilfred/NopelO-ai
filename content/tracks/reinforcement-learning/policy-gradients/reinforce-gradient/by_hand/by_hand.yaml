@@ -1,0 +1,6 @@
+title: One action, one return
+instructions: "Two actions with θ = (0, 0), so π = (0.5, 0.5). The agent chose action 0 and got return 2."
+grids:
+  - {"label": "e − π for the chosen action", "rows": [[0.5, -0.5]], "blank": true}
+  - {"label": "the gradient estimate", "caption": "return × (e − π)", "rows": [[1, -1]], "blank": true}
+  - {"label": "the gradient if the return had been −2", "rows": [[-1, 1]], "blank": true}

@@ -1,0 +1,6 @@
+title: On-policy, as it really behaves
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "On-policy, as it really behaves", "paragraphs": ["SARSA is named after the quintuple it uses: state, action, reward, next state, next action (s, a, r, s′, a′). It updates the action-value table like Q-learning, but its target is r + γ·Q(s′, a′), where a′ is the action the agent really chose in s′ (for example by ε-greedy), not the maximum. Q-learning is off-policy: it learns the value of the greedy policy while behaving differently. SARSA is on-policy: it learns the value of the policy it is following, exploration included. That makes it more cautious near risky states, because the random exploratory steps count in its estimates. As in TD(0), the future term is dropped at the end of an episode."], "formula": "Q(s, a) ← Q(s, a) + α ( r + γ Q(s′, a′) − Q(s, a) )"}
+  - {"type": "facts", "heading": "Details", "intro": "Compare:", "items": [{"title": "SARSA", "detail": "target uses Q(s′, a′) for the action actually taken next"}, {"title": "Q-learning", "detail": "target uses max over a′ of Q(s′, a′)"}, {"title": "Terminal", "detail": "no next action: the target is just r"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nQ = np.array([[0.5, 0.0], [1.0, 3.0]])\ntarget = 0.0 + 1.0 * Q[1, 0]      # a' = 0 was taken: 1.0, not the max 3.0"}

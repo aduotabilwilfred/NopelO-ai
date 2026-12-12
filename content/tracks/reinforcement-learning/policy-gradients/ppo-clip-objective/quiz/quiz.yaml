@@ -1,0 +1,5 @@
+title: PPO quiz
+questions:
+  - {"type": "numeric", "prompt": "The ratio is 1.5, the advantage is 4 and ε = 0.2. What does the clipped objective give for this step?", "answer": 4.8, "tolerance": 0.01, "explain_right": "min(6, 1.2 × 4) = 4.8.", "explain_wrong": "The clipped term 1.2 × 4 = 4.8 is smaller than 6."}
+  - {"type": "mc", "prompt": "Why take the minimum of the clipped and unclipped terms?", "options": ["So moves in the wrong direction stay fully penalised", "To make the objective larger", "To remove the advantage", "So the ratio always equals 1"], "answer": 0, "explain_right": "Clipping only removes the incentive to move further in a good direction.", "explain_wrong": "The minimum is a pessimistic bound."}
+  - {"type": "bug", "prompt": "Spot the bug: only the clipped term is used, so a bad move can escape its penalty. Click the faulty line.", "lines": ["ratio = np.exp(new - old)", "clipped = np.clip(ratio, 1 - eps, 1 + eps) * adv", "return float(clipped.mean())"], "answer": 2, "explain_right": "Take np.minimum(ratio * adv, clipped) first.", "explain_wrong": "That line is fine. Look at what is returned."}

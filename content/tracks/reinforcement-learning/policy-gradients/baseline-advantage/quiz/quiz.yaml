@@ -1,0 +1,5 @@
+title: Baseline quiz
+questions:
+  - {"type": "numeric", "prompt": "Returns are 10, 12 and 14 and the baseline is their mean. What is the advantage of the last step?", "answer": 2, "tolerance": 0.005, "explain_right": "14 − 12 = 2.", "explain_wrong": "The mean is 12, so the advantage is 2."}
+  - {"type": "mc", "prompt": "Why does subtracting a baseline not bias the gradient?", "options": ["The baseline does not depend on the chosen action", "The baseline is always zero", "It changes the policy", "It only works for tiny policies"], "answer": 0, "explain_right": "Its expected contribution is b times the expectation of ∇ log π, which is 0.", "explain_wrong": "An action-independent b adds zero in expectation."}
+  - {"type": "bug", "prompt": "Spot the bug: the baseline is subtracted from the finished gradient instead of from the returns. Click the faulty line.", "lines": ["adv = returns", "grad = (adv[:, None] * (onehot - p) - baseline).mean(axis=0)"], "answer": 1, "explain_right": "Subtract it from the return first: adv = returns - baseline.", "explain_wrong": "That line is fine. Look at where the baseline is subtracted."}

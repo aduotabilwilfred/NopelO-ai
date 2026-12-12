@@ -1,0 +1,17 @@
+id: baseline-advantage
+title: "Baselines and advantages"
+track: reinforcement-learning
+module: policy-gradients
+summary: "Subtract a baseline from the return, so the gradient depends on how much better than usual an action was, with less noise."
+prerequisites: ["reinforce-gradient"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: baseline_gradient
+    difficulty: medium
+  - type: quiz
+    path: quiz

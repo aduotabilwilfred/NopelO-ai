@@ -1,0 +1,5 @@
+title: TD(0) quiz
+questions:
+  - {"type": "numeric", "prompt": "V(0) = 0, V(1) = 4, reward 1, γ = 0.5. What is the TD error for the step 0 → 1?", "answer": 3, "tolerance": 0.005, "explain_right": "1 + 0.5 × 4 − 0 = 3.", "explain_wrong": "δ = 1 + 2 − 0 = 3."}
+  - {"type": "mc", "prompt": "What does 'bootstrapping' mean in TD learning?", "options": ["Updating an estimate using another estimate", "Restarting episodes at random", "Waiting until the episode ends", "Using a bigger learning rate"], "answer": 0, "explain_right": "The target contains the current guess V(s′).", "explain_wrong": "The target uses V(s′), which is itself an estimate."}
+  - {"type": "bug", "prompt": "Spot the bug: the future value is added even when the episode has ended. Click the faulty line.", "lines": ["target = r + gamma * V[s_next]", "V[s] += alpha * (target - V[s])"], "answer": 0, "explain_right": "Drop the future term when done: target = r.", "explain_wrong": "That line is fine. Look at the target."}

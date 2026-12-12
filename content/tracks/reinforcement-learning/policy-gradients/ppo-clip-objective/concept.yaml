@@ -1,0 +1,17 @@
+id: ppo-clip-objective
+title: "PPO clipped objective"
+track: reinforcement-learning
+module: policy-gradients
+summary: "Improve the policy using old data, but stop rewarding changes that move the action probabilities too far from the old policy."
+prerequisites: ["baseline-advantage"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: ppo_clip_objective
+    difficulty: hard
+  - type: quiz
+    path: quiz

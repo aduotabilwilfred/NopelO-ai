@@ -1,0 +1,5 @@
+title: GAE quiz
+questions:
+  - {"type": "numeric", "prompt": "Rewards (1, 2), values (0, 0), last_value 0, γ = 1, λ = 1. What is the advantage of step 0?", "answer": 3, "tolerance": 0.005, "explain_right": "With λ = 1 it is the return minus the value: 1 + 2 − 0 = 3.", "explain_wrong": "The return from step 0 is 3 and V = 0."}
+  - {"type": "mc", "prompt": "What does λ = 0 give?", "options": ["Just the one-step TD error", "The full Monte Carlo return", "Zero advantage", "The value function"], "answer": 0, "explain_right": "A_t = δ_t.", "explain_wrong": "All the longer terms are multiplied by 0."}
+  - {"type": "bug", "prompt": "Spot the bug: the accumulation loop runs forwards, so each step uses an A that is not yet computed. Click the faulty line.", "lines": ["for t in range(T):", "    running = deltas[t] + gamma * lam * running", "    advantages[t] = running"], "answer": 0, "explain_right": "Go backwards: for t in reversed(range(T)).", "explain_wrong": "That line is fine. Look at the loop direction."}
