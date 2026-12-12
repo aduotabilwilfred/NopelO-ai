@@ -1,0 +1,6 @@
+title: Check the columns
+instructions: "Q is a quarter turn. Write its transpose, then multiply Qᵀ by Q. An orthogonal matrix gives the identity."
+grids:
+  - {"label": "Q", "rows": [[0, -1], [1, 0]]}
+  - {"label": "Qᵀ", "rows": [[0, 1], [-1, 0]], "blank": true}
+  - {"label": "QᵀQ", "caption": "the identity?", "rows": [[1, 0], [0, 1]], "blank": true}

@@ -1,0 +1,6 @@
+title: Use the recipe
+instructions: "First find the determinant of A. Then fill in the inverse: swap 4 and 6, flip the signs of 7 and 2, and divide by the determinant."
+grids:
+  - {"label": "A", "rows": [[4, 7], [2, 6]]}
+  - {"label": "det A", "rows": [[10]], "blank": true}
+  - {"label": "A⁻¹", "caption": "decimals are fine", "rows": [[0.6, -0.7], [-0.2, 0.4]], "blank": true}

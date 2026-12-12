@@ -1,0 +1,6 @@
+title: Row times column
+instructions: "Fill in AB. Each entry is one row of A dotted with one column of B."
+grids:
+  - {"label": "A", "rows": [[1, 2], [3, 4]]}
+  - {"label": "B", "rows": [[0, 1], [1, 0]]}
+  - {"label": "AB", "caption": "2 by 2", "rows": [[2, 1], [4, 3]], "blank": true}

@@ -1,0 +1,7 @@
+title: Right angles, kept
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Right angles, kept", "paragraphs": ["Two vectors are orthogonal when they meet at a right angle, which means their dot product is 0. An orthogonal matrix is built from columns that are orthogonal to each other and each have length 1. Multiply the transpose by the matrix and every dot product between columns appears: 1s on the diagonal, 0s elsewhere."], "formula": "QᵀQ = I"}
+  - {"type": "matrix", "matrix": [[0, -1], [1, 0]], "x": [1, 1], "caption": "Drag the columns. When they are perpendicular and each has length 1, the matrix is orthogonal: the square stays a square of area 1 (det 1 or −1)."}
+  - {"type": "facts", "heading": "Why orthogonal matrices matter", "intro": "They move things without distorting them:", "items": [{"title": "Lengths kept", "detail": "|Qx| = |x|"}, {"title": "Angles kept", "detail": "dot products do not change"}, {"title": "Easy to undo", "detail": "Q⁻¹ = Qᵀ"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nQ = np.array([[0.0, -1.0],\n              [1.0,  0.0]])   # a quarter turn\nQ.T @ Q    # the identity"}

@@ -1,0 +1,12 @@
+title: Follow the shape through matrix products
+instructions: "A has shape (2, 3) and B has shape (3, 4). Type the shape after each step, one box per dimension."
+rules:
+  - {"op": "matmul", "color": "sky", "rule": "(m, n) @ (n, p) gives (m, p)"}
+  - {"op": "transpose", "color": "sun", "rule": "(m, n) becomes (n, m)"}
+steps:
+  - {"code": "A", "comment": "a (2, 3) matrix", "op": "input", "shape": [2, 3], "given": true}
+  - {"code": "B", "comment": "a (3, 4) matrix", "op": "input", "shape": [3, 4], "given": true}
+  - {"code": "C = A @ B", "op": "matmul", "shape": [2, 4], "explain": "(2, 3) @ (3, 4): the 3s match and disappear, leaving (2, 4)."}
+  - {"code": "B.T", "op": "transpose", "shape": [4, 3], "explain": "Transpose swaps rows and columns: (3, 4) becomes (4, 3)."}
+  - {"code": "D = B.T @ A.T", "comment": "A.T has shape (3, 2)", "op": "matmul", "shape": [4, 2], "explain": "(4, 3) @ (3, 2): the 3s match, leaving (4, 2)."}
+  - {"code": "E = A.T @ A", "op": "matmul", "shape": [3, 3], "explain": "A.T is (3, 2) and A is (2, 3): the 2s match, leaving (3, 3)."}

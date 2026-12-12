@@ -1,0 +1,17 @@
+id: orthogonality
+title: "Orthogonality"
+track: linear-algebra
+module: matrices-and-products
+summary: "Two vectors are orthogonal when their dot product is 0. A matrix is orthogonal when its columns are orthogonal and have length 1, so QᵀQ = I."
+prerequisites: ["transpose", "identity-matrix", "matrix-multiplication"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: is_orthogonal
+    difficulty: hard
+  - type: quiz
+    path: quiz

@@ -5,4 +5,4 @@ order: 2
 modules:
   - id: matrices-and-products
     title: Matrices and products
-    concepts: [matrix-shapes, transpose, identity-matrix, trace, matrix-vector-product]
+    concepts: [matrix-shapes, transpose, identity-matrix, trace, matrix-vector-product, matrix-multiplication, determinant, inverse, orthogonality]

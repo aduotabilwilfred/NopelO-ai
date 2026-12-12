@@ -1,0 +1,17 @@
+id: inverse
+title: "Inverse"
+track: linear-algebra
+module: matrices-and-products
+summary: "The inverse of A undoes A: A times its inverse is the identity. It exists only when the determinant is not zero."
+prerequisites: ["determinant", "identity-matrix"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: inverse_2x2
+    difficulty: medium
+  - type: quiz
+    path: quiz
