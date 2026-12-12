@@ -1,0 +1,17 @@
+id: softmax-cross-entropy
+title: "Softmax and cross-entropy loss"
+track: deep-learning
+module: training-tricks-and-cnns
+summary: "Turn a network's raw scores into probabilities, score them against the right class, and get a beautifully simple gradient."
+prerequisites: ["dense-backward"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: softmax_cross_entropy
+    difficulty: medium
+  - type: quiz
+    path: quiz

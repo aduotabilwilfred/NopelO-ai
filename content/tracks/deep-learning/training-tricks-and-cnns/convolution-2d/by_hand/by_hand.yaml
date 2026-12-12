@@ -1,0 +1,5 @@
+title: A 2×2 kernel on a 3×3 image
+instructions: "The image is [[1, 2, 3], [4, 5, 6], [7, 8, 9]] and the kernel is [[1, 2], [0, 0]]. Stride 1, no padding."
+grids:
+  - {"label": "the output", "caption": "each value is a + 2b: the pixel under the kernel's top-left plus twice the one to its right", "rows": [[5, 8], [14, 17]], "blank": true}
+  - {"label": "output height for H = 7, k = 3, stride 2", "caption": "(7 − 3) // 2 + 1", "rows": [[3]], "blank": true}

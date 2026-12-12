@@ -1,8 +1,11 @@
 id: deep-learning
 title: "Deep learning"
-summary: "Neural networks built from scratch: layers, backpropagation, an autograd engine and training."
+summary: "Neural networks built from scratch: layers, backpropagation, an autograd engine, training, and convolutions."
 order: 7
 modules:
   - id: neural-networks-from-scratch
     title: Neural networks from scratch
     concepts: [dense-layer-and-activations, mlp-forward, dense-backward, autograd-engine, training-a-network, batch-norm]
+  - id: training-tricks-and-cnns
+    title: Training tricks and convolutions
+    concepts: [weight-initialisation, dropout, adam-optimiser, convolution-2d, max-pooling, softmax-cross-entropy]

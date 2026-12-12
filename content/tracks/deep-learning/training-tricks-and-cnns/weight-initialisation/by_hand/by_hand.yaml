@@ -1,0 +1,7 @@
+title: Scale factors
+instructions: "Work out the standard deviation each scheme multiplies the standard-normal draws by."
+grids:
+  - {"label": "He with fan_in = 2", "caption": "√(2 / 2)", "rows": [[1]], "blank": true}
+  - {"label": "Xavier with fan_in = 3 and fan_out = 5", "caption": "√(2 / 8)", "rows": [[0.5]], "blank": true}
+  - {"label": "LeCun with fan_in = 4", "caption": "√(1 / 4)", "rows": [[0.5]], "blank": true}
+  - {"label": "a draw of z = 2 under He with fan_in = 8", "caption": "2 · √(2 / 8)", "rows": [[1]], "blank": true}

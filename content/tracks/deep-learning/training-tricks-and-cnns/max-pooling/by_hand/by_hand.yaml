@@ -1,0 +1,6 @@
+title: Pool a 4×4 map
+instructions: "The map is [[1, 3, 2, 0], [4, 2, 1, 1], [0, 0, 5, 6], [1, 2, 7, 8]] and the block size is 2."
+grids:
+  - {"label": "the pooled map", "caption": "the maximum of each 2×2 block", "rows": [[4, 2], [2, 8]], "blank": true}
+  - {"label": "gradient at the position of the 4, when dout = [[1, 2], [3, 4]]", "caption": "the top-left block's winner is the 4 at row 2, column 1", "rows": [[1]], "blank": true}
+  - {"label": "number of positions in the 4×4 map that receive a gradient", "rows": [[4]], "blank": true}

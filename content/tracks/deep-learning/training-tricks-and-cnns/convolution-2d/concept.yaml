@@ -1,0 +1,17 @@
+id: convolution-2d
+title: "2-D convolution"
+track: deep-learning
+module: training-tricks-and-cnns
+summary: "Slide a small kernel across an image, taking a weighted sum at every position: the building block of a convolutional network."
+prerequisites: ["dense-layer-and-activations"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: conv2d
+    difficulty: medium
+  - type: quiz
+    path: quiz

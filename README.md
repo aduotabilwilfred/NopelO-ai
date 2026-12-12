@@ -242,3 +242,7 @@ Module `clustering-and-trees` (Neighbours, clusters and trees) adds six concepts
 ## Sprint 26: Deep learning track, module 1
 
 A new track, `deep-learning` (track 7; Transformers moves to 8). Module `neural-networks-from-scratch` has six concepts: a dense layer and its activations, the multi-layer perceptron forward pass, backpropagation through a layer (and ReLU), a tiny scalar autograd engine (a `Value` class with `backward()`), a full training loop for a one-hidden-layer network, and batch normalisation. The curriculum is now 88 concepts across eight tracks. More deep-learning concepts (convolutions, optimisers in a network, regularisation) are planned for a second module.
+
+## Sprint 27: Deep learning track, module 2
+
+Module `training-tricks-and-cnns` adds six concepts: weight initialisation (He, Xavier, LeCun), dropout (forward and backward), the Adam optimiser, 2-D convolution (with stride), max pooling (forward and backward), and softmax with cross-entropy loss. The curriculum is now 94 concepts across eight tracks.

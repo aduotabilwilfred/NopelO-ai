@@ -1,0 +1,17 @@
+id: weight-initialisation
+title: "Weight initialisation"
+track: deep-learning
+module: training-tricks-and-cnns
+summary: "Start the weights at the right scale, so signals neither shrink to nothing nor blow up as they pass through many layers."
+prerequisites: ["mlp-forward"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: init_weights
+    difficulty: easy
+  - type: quiz
+    path: quiz

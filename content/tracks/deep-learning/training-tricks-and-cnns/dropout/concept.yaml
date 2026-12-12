@@ -1,0 +1,17 @@
+id: dropout
+title: "Dropout"
+track: deep-learning
+module: training-tricks-and-cnns
+summary: "Randomly switch off units while training, so the network cannot lean on any single one, and rescale so the average output stays the same."
+prerequisites: ["mlp-forward"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: dropout_forward
+    difficulty: easy
+  - type: quiz
+    path: quiz
