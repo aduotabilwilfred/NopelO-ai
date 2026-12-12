@@ -1,0 +1,17 @@
+id: self-attention
+title: "Self-attention"
+track: transformers-and-llms
+module: attention-from-scratch
+summary: "In self-attention every token builds a new vector as a weighted mix of all tokens' value vectors, with weights from how well its query matches their keys."
+prerequisites: ["scaled-dot-product-scores"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: self_attention
+    difficulty: hard
+  - type: quiz
+    path: quiz

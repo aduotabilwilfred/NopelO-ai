@@ -5,6 +5,8 @@ import { CURVES, clampX, secantSlope, type CurveName } from "@/lib/curveMath";
 
 const W = 560, H = 380, L = 44, R = 20, T = 20, B = 30;
 const STEPS = [1, 0.5, 0.1, 0.01];
+/** Round chart coordinates so the server and the browser print identical numbers. */
+const r2 = (v: number) => Math.round(v * 100) / 100;
 const num = (v: number) => (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(3));
 
 /** Drag a point along a curve. A secant through the point and its neighbour at distance h turns into the tangent as h shrinks. */
@@ -14,8 +16,8 @@ export function Curve2D({ fn, x: x0, h: h0, caption }: { fn: CurveName; x: numbe
   const [h, setH] = useState(h0);
   const ref = useRef<SVGSVGElement>(null);
   const [xlo, xhi] = c.xr, [ylo, yhi] = c.yr;
-  const sx = (v: number) => L + ((v - xlo) / (xhi - xlo)) * (W - L - R);
-  const sy = (v: number) => H - B - ((v - ylo) / (yhi - ylo)) * (H - T - B);
+  const sx = (v: number) => r2(L + ((v - xlo) / (xhi - xlo)) * (W - L - R));
+  const sy = (v: number) => r2(H - B - ((v - ylo) / (yhi - ylo)) * (H - T - B));
   const fx = c.f(x), slope = secantSlope(c.f, x, h), exact = c.df(x);
   const inside = (v: number) => Number.isFinite(v) && v >= ylo - 50 && v <= yhi + 50;
 

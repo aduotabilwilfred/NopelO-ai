@@ -1,0 +1,6 @@
+title: Scores into probabilities
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Scores into probabilities", "paragraphs": ["A model produces raw scores, called logits, which can be any number. To use them as probabilities they must be positive and add up to 1. Softmax does that: raise e to each score, then divide by the total. Bigger scores get bigger shares, and a gap of 1 in score always means the same ratio. Dividing the scores by a temperature first changes the sharpness. A low temperature makes the biggest score dominate. A high one flattens everything toward uniform."], "formula": "softmax(x)ᵢ = e^(xᵢ / T) / Σⱼ e^(xⱼ / T)"}
+  - {"type": "facts", "heading": "Doing it safely", "intro": "Two practical points:", "items": [{"title": "Subtract the max", "detail": "e^1000 overflows, but softmax gives the same answer if you subtract the largest score first, so the largest exponent is e⁰ = 1"}, {"title": "−∞ means impossible", "detail": "a score of −∞ becomes probability exactly 0. Attention masks use this"}, {"title": "axis", "detail": "for a matrix of scores, softmax runs along one axis at a time, usually each row"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nx = np.array([1000.0, 1001.0])\ne = np.exp(x - x.max())      # no overflow\ne / e.sum()                  # [0.2689, 0.7311]"}

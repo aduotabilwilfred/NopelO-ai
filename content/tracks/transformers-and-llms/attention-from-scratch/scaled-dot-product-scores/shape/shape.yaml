@@ -1,0 +1,14 @@
+title: Follow the shapes through attention
+instructions: "A sentence has 6 tokens and each query, key and value has 64 numbers. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "transpose", "color": "sky", "rule": "swaps the axes: (a, b) becomes (b, a)"}
+  - {"op": "matmul", "color": "sun", "rule": "(a, b) @ (b, c) gives (a, c)"}
+  - {"op": "scale", "color": "mint", "rule": "dividing by a number keeps the shape"}
+  - {"op": "softmax", "color": "grape", "rule": "softmax keeps the shape"}
+steps:
+  - {"code": "Q", "comment": "6 queries of 64 numbers", "op": "matmul", "shape": [6, 64], "given": true}
+  - {"code": "K.T", "comment": "keys transposed", "op": "transpose", "shape": [64, 6], "explain": "K is (6, 64), so its transpose is (64, 6)."}
+  - {"code": "S = Q @ K.T", "comment": "every query against every key", "op": "matmul", "shape": [6, 6], "explain": "(6, 64) @ (64, 6): the 64s match and the result is (6, 6), one score per query-key pair."}
+  - {"code": "S / np.sqrt(64)", "comment": "scale", "op": "scale", "shape": [6, 6], "explain": "Dividing by a number does not change the shape: (6, 6)."}
+  - {"code": "softmax(S / 8, axis=-1)", "comment": "each row becomes weights", "op": "softmax", "shape": [6, 6], "explain": "Softmax keeps the shape. Each of the 6 rows now adds up to 1: (6, 6)."}
+  - {"code": "W @ V", "comment": "V is (6, 64): mix the values", "op": "matmul", "shape": [6, 64], "explain": "(6, 6) @ (6, 64) gives (6, 64): one mixed value vector per token."}

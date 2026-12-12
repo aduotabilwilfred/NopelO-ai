@@ -4,6 +4,8 @@ import { useState } from "react";
 import { descend, diverged, FUNS, type DescentFn } from "@/lib/descentMath";
 
 const W = 560, H = 320, L = 44, R = 16, T = 16, B = 30;
+/** Round chart coordinates so the server and the browser print identical numbers. */
+const r2 = (v: number) => Math.round(v * 100) / 100;
 const f3 = (v: number) => (Math.abs(v) < 0.0005 ? 0 : v).toFixed(3);
 
 type Props = { fn: DescentFn; x: number; lr: number; caption?: string };
@@ -17,8 +19,8 @@ export function Descent({ fn, x: x0, lr: lr0, caption }: Props) {
   const path = descend(fn, start, lr, steps);
   const x = path[path.length - 1];
   const blown = diverged(fn, x);
-  const sx = (v: number) => L + ((v - lo) / (hi - lo)) * (W - L - R);
-  const sy = (v: number) => H - B - (Math.min(Math.max(v, 0), top * 1.05) / (top * 1.05)) * (H - T - B);
+  const sx = (v: number) => r2(L + ((v - lo) / (hi - lo)) * (W - L - R));
+  const sy = (v: number) => r2(H - B - (Math.min(Math.max(v, 0), top * 1.05) / (top * 1.05)) * (H - T - B));
   const xs = Array.from({ length: 241 }, (_, i) => lo + (i * (hi - lo)) / 240);
   const curve = xs.map((v, i) => `${i ? "L" : "M"}${sx(v)},${sy(f(v) - (fn === "bumpy" ? -1.8 : 0))}`).join(" ");
   const yOf = (v: number) => sy(f(v) - (fn === "bumpy" ? -1.8 : 0));

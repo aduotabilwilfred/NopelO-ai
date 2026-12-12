@@ -1,0 +1,17 @@
+id: tokens-and-bpe
+title: "Tokens and byte-pair encoding"
+track: transformers-and-llms
+module: attention-from-scratch
+summary: "Language models do not read letters or words. They read tokens, chunks of text found by repeatedly merging the most common neighbouring pair."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: bpe_merge
+    difficulty: easy
+  - type: quiz
+    path: quiz

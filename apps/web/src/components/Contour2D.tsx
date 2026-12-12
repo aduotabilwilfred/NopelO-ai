@@ -4,8 +4,10 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { LIMIT, SURFACES, bandParity, clampPoint, stepDownhill, type SurfaceName } from "@/lib/surfaceMath";
 
 const S = 440, CELLS = 72;
-const sx = (v: number) => ((v + LIMIT) / (2 * LIMIT)) * S;
-const sy = (v: number) => S - ((v + LIMIT) / (2 * LIMIT)) * S;
+/** Round chart coordinates so the server and the browser print identical numbers. */
+const r2 = (v: number) => Math.round(v * 100) / 100;
+const sx = (v: number) => r2(((v + LIMIT) / (2 * LIMIT)) * S);
+const sy = (v: number) => r2(S - ((v + LIMIT) / (2 * LIMIT)) * S);
 const n3 = (v: number) => (Math.abs(v) < 0.0005 ? 0 : v).toFixed(2);
 
 function arrow(x: number, y: number, dx: number, dy: number, color: string, label: string) {

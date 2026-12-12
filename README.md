@@ -178,3 +178,12 @@ The second Optimisation module has six concepts: momentum, RMSProp, Adam, learni
 - **New figure** `{type: "optimisers", lr, beta}`: gradient descent, momentum and Adam race down the same narrow valley f(x, y) = ½(x² + 10y²) from the same start, with sliders for the learning rate and β and a loss readout for each. The default rate is small (0.03) because at 0.1 plain descent is already near-optimal on this valley. The maths is in `lib/optimMath.ts`.
 - Exercises that return several arrays (RMSProp, Adam, ridge) return tuples, and the tests unpack them.
 - Next: the Transformers and LLMs track.
+
+## Transformers and LLMs: attention from scratch
+
+The Transformers and LLMs track is live with its first module, six concepts: tokens and byte-pair encoding, embeddings, softmax and temperature, scaled dot-product scores, self-attention, and causal masking. Scaled dot-product scores has a shape puzzle that follows a sentence through Kᵀ, Q Kᵀ, the scale and the softmax. All six tracks are now live.
+
+- **New figure** `{type: "attention", tokens, seed, causal}`: a heatmap of a small fixed self-attention layer over up to 8 tokens. Click a word to inspect its row, and toggle the causal mask. The weights come from seeded random query and key maps (`lib/attnMath.ts`), so they show the mechanism, not real language.
+- Exercises that return more than one thing (`self_attention` returns `(out, weights)`) return tuples, and the tests unpack them. The BPE exercise works on plain integer lists.
+- **Hydration fix.** Chart coordinates in the figures are now rounded (`r2`), because Node and Chrome print the last digit of some `exp`/`pow` results differently, which made React log a hydration mismatch (the dev "1 Issue" badge) on seven figure pages. A scan of all 60 explain pages is clean.
+- Next: module 2 (multi-head attention, positional encodings, LayerNorm and residuals, feed-forward and GELU, the transformer block, sampling).

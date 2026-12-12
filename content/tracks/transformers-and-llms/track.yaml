@@ -2,4 +2,7 @@ id: transformers-and-llms
 title: "Transformers and LLMs"
 summary: "Tokens, embeddings and attention, up to a small GPT."
 order: 6
-modules: []
+modules:
+  - id: attention-from-scratch
+    title: Attention from scratch
+    concepts: [tokens-and-bpe, embeddings, softmax-and-temperature, scaled-dot-product-scores, self-attention, causal-masking]

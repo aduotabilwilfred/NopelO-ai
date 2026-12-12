@@ -1,0 +1,6 @@
+title: Merge a pair
+instructions: "The token ids are 1 2 3 1 2 4 1 2. Merge the pair (1, 2) into a new token 9."
+grids:
+  - {"label": "times (1, 2) appears", "rows": [[3]], "blank": true}
+  - {"label": "length after the merge", "caption": "8 − 3", "rows": [[5]], "blank": true}
+  - {"label": "length of 2 2 2 2 2 after merging (2, 2)", "caption": "merges are left to right and do not overlap: (2 2) (2 2) 2", "rows": [[3]], "blank": true}

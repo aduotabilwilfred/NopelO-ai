@@ -1,0 +1,17 @@
+id: causal-masking
+title: "Causal masking"
+track: transformers-and-llms
+module: attention-from-scratch
+summary: "A language model predicts the next token, so token i must not see tokens after it. A mask sets those scores to −∞ before softmax."
+prerequisites: ["self-attention"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: causal_attention
+    difficulty: hard
+  - type: quiz
+    path: quiz
