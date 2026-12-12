@@ -179,6 +179,14 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     caption: z.string().optional(),
   }),
   z.object({
+    type: z.literal("contour"),
+    /** A surface seen from above. The learner drags a point and takes downhill steps. */
+    fn: z.enum(["bowl", "valley", "saddle"]),
+    x: z.number().default(2),
+    y: z.number().default(1),
+    caption: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("facts"),
     heading: z.string().min(1),
     intro: z.string().optional(),

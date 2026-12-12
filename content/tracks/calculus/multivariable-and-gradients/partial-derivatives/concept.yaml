@@ -1,0 +1,17 @@
+id: partial-derivatives
+title: "Partial derivatives"
+track: calculus
+module: multivariable-and-gradients
+summary: "A partial derivative is the slope of a function along one input, with all the other inputs held still."
+prerequisites: ["derivative"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: partial
+    difficulty: medium
+  - type: quiz
+    path: quiz

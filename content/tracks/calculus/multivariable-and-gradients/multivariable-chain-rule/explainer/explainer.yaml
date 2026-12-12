@@ -1,0 +1,6 @@
+title: Gradients flow backwards
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Gradients flow backwards", "paragraphs": ["Suppose the output of one step feeds the next: x → y → loss. If you know how the loss reacts to y (the gradient g), and how y reacts to x (the Jacobian J), then the loss reacts to x by adding up every path: ∂L/∂xⱼ = Σᵢ gᵢ Jᵢⱼ. In matrix form that is just g @ J."], "formula": "∂L/∂x = (∂L/∂y) · J"}
+  - {"type": "facts", "heading": "Why it is backpropagation", "intro": "Apply it once per layer, from the last to the first:", "items": [{"title": "Start", "detail": "the gradient of the loss with respect to the final output"}, {"title": "Each layer", "detail": "multiply by that layer's Jacobian to get the gradient one step earlier"}, {"title": "Cost", "detail": "one vector times a matrix per layer, never a full matrix times a matrix"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\ng = np.array([1.0, 2.0])         # dL/dy\nJ = np.array([[1.0, 2.0, 3.0],\n              [4.0, 5.0, 6.0]])   # dy/dx\ng @ J                             # [9., 12., 15.] = dL/dx"}

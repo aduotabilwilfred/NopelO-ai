@@ -6,3 +6,6 @@ modules:
   - id: limits-and-derivatives
     title: Limits and derivatives
     concepts: [average-rate-of-change, limits, derivative, derivative-rules, exp-log-sigmoid, second-derivative]
+  - id: multivariable-and-gradients
+    title: Multivariable and gradients
+    concepts: [partial-derivatives, gradient, jacobian, multivariable-chain-rule, hessian, gradient-checking]

@@ -1,0 +1,17 @@
+id: gradient-checking
+title: "Gradient checking"
+track: calculus
+module: multivariable-and-gradients
+summary: "Gradient checking compares a hand-derived gradient against a numerical one. It is the standard way to catch a wrong backward pass."
+prerequisites: ["gradient"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: gradient_error
+    difficulty: hard
+  - type: quiz
+    path: quiz

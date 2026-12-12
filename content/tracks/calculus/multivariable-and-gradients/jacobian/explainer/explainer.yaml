@@ -1,0 +1,7 @@
+title: A derivative with many outputs
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "A derivative with many outputs", "paragraphs": ["A layer of a network maps a vector of inputs to a vector of outputs. Each output has its own gradient, a row of partial derivatives. Stack those rows and you get the Jacobian J, where J[i, j] says how output i responds to input j. It is the best straight-line approximation of the whole function near a point."], "formula": "J[i, j] = ∂fᵢ / ∂xⱼ     shape (outputs, inputs)"}
+  - {"type": "matrix", "matrix": [[2, 1], [0, 3]], "x": [1, 1], "caption": "For a straight-line map, f(x) = Ax, the Jacobian is just the matrix A, at every point. Drag the columns to change it."}
+  - {"type": "facts", "heading": "Reading the shape", "intro": "For f from n inputs to m outputs:", "items": [{"title": "Rows", "detail": "one per output: each row is that output's gradient"}, {"title": "Columns", "detail": "one per input: each column says what that input does to every output"}, {"title": "One output", "detail": "a single row: the Jacobian is just the gradient, laid flat"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nf = lambda v: np.array([v[0] * v[1], v[0] + v[1] ** 2])\n# at (2, 3):  J = [[3, 2],\n#                  [1, 6]]"}

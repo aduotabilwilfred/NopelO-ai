@@ -1,0 +1,7 @@
+title: One input at a time
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "One input at a time", "paragraphs": ["A model has many inputs, so one slope is not enough. A partial derivative asks about a single input: nudge x a little, keep y fixed, and see how f responds. The result is the slope you would feel walking along the x direction only."], "formula": "∂f/∂x = lim (h → 0) (f(x + h, y) − f(x, y)) / h"}
+  - {"type": "contour", "fn": "bowl", "x": 2, "y": 1, "caption": "At the orange point the readout shows ∂f/∂x and ∂f/∂y separately. Move the point and watch each slope change on its own."}
+  - {"type": "facts", "heading": "Computing one", "intro": "Treat the other inputs as constants:", "items": [{"title": "f = x²y", "detail": "∂f/∂x = 2xy, since y is just a number"}, {"title": "Same f", "detail": "∂f/∂y = x², since x² is just a number"}, {"title": "In code", "detail": "nudge one coordinate with a central difference, leave the rest alone"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nf = lambda v: v[0] ** 2 * v[1]\nx = np.array([2.0, 3.0])\nh = 1e-5\nup, down = x.copy(), x.copy()\nup[0] += h; down[0] -= h\n(f(up) - f(down)) / (2 * h)   # 12.0"}

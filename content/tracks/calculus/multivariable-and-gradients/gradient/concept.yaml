@@ -1,0 +1,17 @@
+id: gradient
+title: "The gradient"
+track: calculus
+module: multivariable-and-gradients
+summary: "The gradient collects all the partial derivatives into one vector. It points in the direction where f rises fastest."
+prerequisites: ["partial-derivatives"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: gradient
+    difficulty: medium
+  - type: quiz
+    path: quiz

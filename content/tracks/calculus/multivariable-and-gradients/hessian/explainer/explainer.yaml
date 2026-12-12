@@ -1,0 +1,7 @@
+title: Curvature in every direction
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Curvature in every direction", "paragraphs": ["The second derivative measured how the slope of a curve changes. With many inputs, the slope changes along every direction, and in every pairing of directions. The Hessian H collects it all: H[i, j] = ∂²f / ∂xᵢ ∂xⱼ. It is symmetric, so H[i, j] = H[j, i]."], "formula": "H[i, j] = ∂² f / ∂xᵢ ∂xⱼ"}
+  - {"type": "contour", "fn": "saddle", "x": 1, "y": 1, "caption": "The saddle curves up along x and down along y. Its Hessian is diag(2, −2): one bowl direction and one cap direction. Step downhill and watch where the point goes."}
+  - {"type": "facts", "heading": "What the Hessian tells you", "intro": "Look at its eigenvalues:", "items": [{"title": "All positive", "detail": "a bowl: a flat point is a minimum"}, {"title": "All negative", "detail": "a cap: a flat point is a maximum"}, {"title": "Mixed signs", "detail": "a saddle: up in some directions, down in others"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\n# f = x^2 + 3xy + 2y^2\nH = np.array([[2.0, 3.0],\n              [3.0, 4.0]])\nnp.linalg.eigvalsh(H)   # mixed signs: a saddle"}

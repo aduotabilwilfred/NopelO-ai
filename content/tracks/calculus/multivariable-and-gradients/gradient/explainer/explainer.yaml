@@ -1,0 +1,7 @@
+title: The direction of steepest ascent
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The direction of steepest ascent", "paragraphs": ["Stack the partial derivatives into a vector and you get the gradient. It points straight uphill, and its length says how steep the hill is. To make a loss smaller you walk the other way, against the gradient. That one idea is gradient descent, which trains almost every model."], "formula": "∇f = (∂f/∂x, ∂f/∂y)"}
+  - {"type": "contour", "fn": "valley", "x": 2, "y": 1, "caption": "Press Step downhill a few times. Each step moves against the gradient, and the point slides toward the lowest ground. In a valley it dives across first, then creeps along."}
+  - {"type": "facts", "heading": "What the gradient tells you", "intro": "At any point:", "items": [{"title": "Direction", "detail": "∇f points uphill, perpendicular to the level curves"}, {"title": "Length", "detail": "|∇f| is the steepness. It is 0 at a flat point"}, {"title": "To minimise", "detail": "step by −η ∇f, where η is a small learning rate"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nx = np.array([1.0, 2.0])\ngrad = np.array([2 * x[0], 2 * x[1]])   # f = x^2 + y^2\nx - 0.1 * grad                           # [0.8, 1.6]: one step downhill"}
