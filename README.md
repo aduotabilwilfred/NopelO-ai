@@ -61,3 +61,19 @@ Sample and hidden tests are separate files so that a build step can never leak h
 Monaco editor, the server grader (Submit), database, sign-in, and every screen except the dot product code view. See the implementation plan for the order.
 
 The browser runner loads Pyodide from a CDN (`apps/web/public/runner/worker.js`). It has not been run in a browser yet.
+
+## Database and sign-in
+
+Accounts use Auth.js (email and password) on a Postgres database. Production uses Render Postgres.
+
+```bash
+cp apps/web/.env.example apps/web/.env.local   # then fill in DATABASE_URL and AUTH_SECRET
+pnpm --filter @nopelo/web db:migrate           # creates the tables
+pnpm dev
+```
+
+Change the schema in `apps/web/src/db/schema.ts`, then run `pnpm --filter @nopelo/web db:generate` and commit the new file in `apps/web/drizzle/`.
+
+On Render, set `DATABASE_URL` (the Internal Database URL), `AUTH_SECRET` and `AUTH_URL` (the public site address) on the web service, and run `pnpm --filter @nopelo/web db:migrate` as the pre-deploy command.
+
+Not built yet: email verification, password reset, rate limiting on sign-in, Google sign-in.
