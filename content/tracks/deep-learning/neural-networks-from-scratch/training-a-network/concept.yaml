@@ -1,0 +1,17 @@
+id: training-a-network
+title: "Training a network"
+track: deep-learning
+module: neural-networks-from-scratch
+summary: "Put it together: forward pass, loss, backward pass, and a gradient-descent step, repeated until the loss falls."
+prerequisites: ["dense-backward"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: train_mlp
+    difficulty: hard
+  - type: quiz
+    path: quiz

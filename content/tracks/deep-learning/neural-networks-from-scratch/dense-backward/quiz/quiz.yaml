@@ -1,0 +1,6 @@
+title: Backprop quiz
+questions:
+  - {"type": "numeric", "prompt": "A bias is shared by 5 examples, each sending back a gradient of 0.5. What is the bias gradient?", "answer": 2.5, "tolerance": 0.01, "explain_right": "The bias gradient is the sum: 5 × 0.5.", "explain_wrong": "Sum over the batch: 5 · 0.5 = 2.5."}
+  - {"type": "mc", "prompt": "What is the gradient that a ReLU passes back for an input of −2?", "options": ["The incoming gradient", "0", "−2", "1"], "answer": 1, "explain_right": "A ReLU is flat for negative inputs, so nothing flows back.", "explain_wrong": "The slope is 0 there, so the gradient is blocked."}
+  - {"type": "mc", "prompt": "Which expression gives the gradient of the loss with respect to the weights of out = XW + b?", "options": ["dout·Wᵀ", "Xᵀ·dout", "dout summed", "X·dout"], "answer": 1, "explain_right": "Each weight gets the incoming gradient multiplied by the input it scaled.", "explain_wrong": "dW = Xᵀ·dout. dout·Wᵀ is the gradient to the layer's input."}
+  - {"type": "bug", "prompt": "Spot the bug: this gradient for the input uses W instead of its transpose. Click the faulty line.", "lines": ["dW = X.T @ dout", "dX = dout @ W", "db = dout.sum(axis=0)"], "answer": 1, "explain_right": "It should be dX = dout @ W.T.", "explain_wrong": "That line is fine. Check the shapes of the line that gives dX."}

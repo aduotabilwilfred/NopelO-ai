@@ -238,3 +238,7 @@ Planned after Classical ML, in this order: deep learning with an autograd engine
 ## Sprint 25: Classical ML, module 2
 
 Module `clustering-and-trees` (Neighbours, clusters and trees) adds six concepts: k-nearest neighbours, k-means (with an interactive clustering figure: step, run, and a k slider), PCA (eigenvectors of the covariance, with a fixed sign convention), Gini impurity and the best decision-tree split, Gaussian naive Bayes (log probabilities), and the bias and variance split of squared error. The curriculum is now 82 concepts across seven tracks. All six graded exercises were checked in the browser Run as well as by the validator.
+
+## Sprint 26: Deep learning track, module 1
+
+A new track, `deep-learning` (track 7; Transformers moves to 8). Module `neural-networks-from-scratch` has six concepts: a dense layer and its activations, the multi-layer perceptron forward pass, backpropagation through a layer (and ReLU), a tiny scalar autograd engine (a `Value` class with `backward()`), a full training loop for a one-hidden-layer network, and batch normalisation. The curriculum is now 88 concepts across eight tracks. More deep-learning concepts (convolutions, optimisers in a network, regularisation) are planned for a second module.

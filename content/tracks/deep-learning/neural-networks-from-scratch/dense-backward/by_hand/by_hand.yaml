@@ -1,0 +1,6 @@
+title: Gradients of a linear layer
+instructions: "X = [[1, 2], [3, 4]], W = [[3], [4]] and the gradient arriving at the output is dout = [[1], [2]]."
+grids:
+  - {"label": "dX = dout·Wᵀ", "rows": [[3, 4], [6, 8]], "blank": true}
+  - {"label": "dW = Xᵀ·dout", "caption": "first weight: 1·1 + 3·2. Second: 2·1 + 4·2", "rows": [[7], [10]], "blank": true}
+  - {"label": "db", "caption": "the sum of dout down the batch", "rows": [[3]], "blank": true}

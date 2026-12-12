@@ -1,0 +1,17 @@
+id: dense-backward
+title: "Backpropagation through a layer"
+track: deep-learning
+module: neural-networks-from-scratch
+summary: "Run the chain rule backwards: given the gradient of the loss at a layer's output, find the gradient at its weights, bias and input."
+prerequisites: ["mlp-forward"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: dense_backward
+    difficulty: medium
+  - type: quiz
+    path: quiz

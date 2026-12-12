@@ -1,0 +1,17 @@
+id: mlp-forward
+title: "A multi-layer perceptron"
+track: deep-learning
+module: neural-networks-from-scratch
+summary: "Stack dense layers so each one feeds the next: ReLU between them, and a plain linear layer at the end."
+prerequisites: ["dense-layer-and-activations"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: mlp_forward
+    difficulty: easy
+  - type: quiz
+    path: quiz

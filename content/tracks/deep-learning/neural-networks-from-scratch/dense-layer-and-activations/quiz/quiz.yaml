@@ -1,0 +1,6 @@
+title: Dense layer quiz
+questions:
+  - {"type": "numeric", "prompt": "A layer has weights W with shape (4, 3). How many outputs does it produce per example?", "answer": 3, "tolerance": 0.01, "explain_right": "The output width is the number of columns of W.", "explain_wrong": "XW has as many columns as W: 3."}
+  - {"type": "mc", "prompt": "Why does a network need non-linear activations between its layers?", "options": ["Without them, many layers collapse into a single linear map", "To make the numbers smaller", "To avoid using a bias", "Because matrix products are slow"], "answer": 0, "explain_right": "A product of matrices is a matrix, so depth adds nothing without a non-linearity in between.", "explain_wrong": "Without a non-linearity, W₂(W₁x) is just one matrix applied to x."}
+  - {"type": "mc", "prompt": "What does ReLU(−3) equal?", "options": ["−3", "3", "0", "0.05"], "answer": 2, "explain_right": "ReLU keeps positive numbers and sets negative ones to 0.", "explain_wrong": "max(0, −3) = 0."}
+  - {"type": "bug", "prompt": "Spot the bug: the bias is left out of the pre-activation. Click the faulty line.", "lines": ["z = X @ W", "out = np.maximum(z, 0)", "return out"], "answer": 0, "explain_right": "It should be z = X @ W + b.", "explain_wrong": "That line is fine. Look at how z is computed."}

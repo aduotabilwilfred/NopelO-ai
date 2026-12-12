@@ -1,0 +1,6 @@
+title: One expression, backwards
+instructions: "With a = 2 and b = −3, evaluate c = a·b + a and find the gradients."
+grids:
+  - {"label": "the value of c", "caption": "2·(−3) + 2", "rows": [[-4]], "blank": true}
+  - {"label": "∂c/∂a", "caption": "a appears twice: through the product (gives b) and directly (gives 1)", "rows": [[-2]], "blank": true}
+  - {"label": "∂c/∂b", "caption": "only the product uses b, and it contributes a", "rows": [[2]], "blank": true}
