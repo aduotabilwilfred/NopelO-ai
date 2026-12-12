@@ -1,0 +1,17 @@
+id: exp-log-sigmoid
+title: "Derivatives of exp, log and sigmoid"
+track: calculus
+module: limits-and-derivatives
+summary: "The three functions that appear everywhere in machine learning have tidy derivatives: eˣ is its own slope, ln x has slope 1/x, and the sigmoid has slope σ(1 − σ)."
+prerequisites: ["derivative-rules"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: sigmoid_grad
+    difficulty: medium
+  - type: quiz
+    path: quiz

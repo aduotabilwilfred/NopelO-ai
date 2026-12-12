@@ -1,0 +1,17 @@
+id: limits
+title: "Limits"
+track: calculus
+module: limits-and-derivatives
+summary: "A limit is the value a function gets closer and closer to as x approaches a point, whether or not it ever reaches it."
+prerequisites: ["average-rate-of-change"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: limit_at
+    difficulty: medium
+  - type: quiz
+    path: quiz

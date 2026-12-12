@@ -170,6 +170,15 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     caption: z.string().optional(),
   }),
   z.object({
+    type: z.literal("curve"),
+    /** Which curve to draw. The learner drags a point along it and shrinks the step h. */
+    fn: z.enum(["square", "cube", "sin", "exp", "sigmoid", "log"]),
+    x: z.number().default(1),
+    /** The starting step between the two points of the secant line. */
+    h: z.number().positive().default(1),
+    caption: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("facts"),
     heading: z.string().min(1),
     intro: z.string().optional(),

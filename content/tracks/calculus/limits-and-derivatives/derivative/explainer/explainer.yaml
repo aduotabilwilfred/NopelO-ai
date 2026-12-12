@@ -1,0 +1,7 @@
+title: The slope at a single point
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The slope at a single point", "paragraphs": ["Take the average rate of change between x and x + h, then let h shrink toward zero. The limit is the derivative: the slope of the curve at one point, or how fast f is changing right now. Its sign says whether f is rising or falling there."], "formula": "f′(x) = lim (h → 0) (f(x + h) − f(x)) / h"}
+  - {"type": "curve", "fn": "square", "x": 1.5, "h": 1, "caption": "Drag the point and shrink h. The purple secant lands on the dashed green tangent, and the gap reading drops toward 0."}
+  - {"type": "facts", "heading": "Three ways to read f′(x)", "intro": "They all mean the same number:", "items": [{"title": "Tangent slope", "detail": "how steep the curve is at x"}, {"title": "Rate of change", "detail": "how fast the output changes per unit of input"}, {"title": "Direction to move", "detail": "positive: f rises as x increases. Negative: it falls"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "f = lambda x: x ** 2\nh = 1e-5\n(f(3 + h) - f(3 - h)) / (2 * h)   # about 6.0"}

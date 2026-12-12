@@ -1,0 +1,6 @@
+title: Use σ′ = σ(1 − σ)
+instructions: "Each row gives the output σ of a sigmoid. Work out its slope, using σ(1 − σ)."
+grids:
+  - {"label": "σ = 0.5", "caption": "slope", "rows": [[0.25]], "blank": true}
+  - {"label": "σ = 0.8", "caption": "slope", "rows": [[0.16]], "blank": true}
+  - {"label": "σ = 0.9", "caption": "slope", "rows": [[0.09]], "blank": true}

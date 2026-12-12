@@ -129,3 +129,11 @@ A second module, "Spaces and decompositions", adds rank (Gaussian elimination), 
 - **Track and dashboard links** open a concept at its first step (Explain where it exists) instead of the code step.
 - **`not-found.tsx` / `error.tsx`** are the 404 and "Something went wrong" screens from the design canvas. The 404 concept search box is not built yet.
 - Not done: email verification.
+
+## Calculus: limits and derivatives
+
+The Calculus track is live with its first module, six concepts: average rate of change, limits, the derivative, derivative rules, exp/log/sigmoid derivatives, and higher-order derivatives. Each has an explainer, a by-hand grid, a graded code exercise with hidden tests and wrong solutions, and a quiz.
+
+- **New explainer figure** `{type: "curve", fn, x, h}`: drag a point along `square`, `cube`, `sin`, `exp`, `sigmoid` or `log`, and shrink the step `h` to watch the secant line turn into the tangent. The maths lives in `lib/curveMath.ts`.
+- **Numerical, not symbolic.** Exercises differentiate by finite differences, or polynomials by coefficient lists. There is no symbolic algebra.
+- Next: module 2 (partial derivatives, gradient, chain rule in several variables, Jacobian, Hessian, gradient checking).

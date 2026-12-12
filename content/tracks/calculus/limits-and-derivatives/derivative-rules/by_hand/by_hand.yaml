@@ -1,0 +1,6 @@
+title: Differentiate a polynomial
+instructions: "f(x) = 5 + 2x + 3x². Its coefficients, lowest power first, are 5, 2, 3. Apply the power rule term by term, then evaluate at x = 2."
+grids:
+  - {"label": "coeffs of f", "rows": [[5, 2, 3]]}
+  - {"label": "coeffs of f′", "caption": "lowest power first", "rows": [[2, 6]], "blank": true}
+  - {"label": "f′(2)", "rows": [[14]], "blank": true}

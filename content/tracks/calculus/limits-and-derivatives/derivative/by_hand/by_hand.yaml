@@ -1,0 +1,7 @@
+title: Watch the slope settle
+instructions: "The function is f(x) = x² at x = 2. Work out the average rate of change from 2 to 2 + h for smaller and smaller h. Then read off the derivative."
+grids:
+  - {"label": "h = 1", "caption": "(f(3) − f(2)) / 1", "rows": [[5]], "blank": true}
+  - {"label": "h = 0.1", "caption": "(f(2.1) − f(2)) / 0.1", "rows": [[4.1]], "blank": true}
+  - {"label": "h = 0.01", "caption": "(f(2.01) − f(2)) / 0.01", "rows": [[4.01]], "blank": true}
+  - {"label": "f′(2)", "rows": [[4]], "blank": true}

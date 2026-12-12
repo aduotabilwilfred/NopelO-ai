@@ -2,4 +2,7 @@ id: calculus
 title: "Calculus"
 summary: "Slopes, gradients and the chain rule: how models learn."
 order: 3
-modules: []
+modules:
+  - id: limits-and-derivatives
+    title: Limits and derivatives
+    concepts: [average-rate-of-change, limits, derivative, derivative-rules, exp-log-sigmoid, second-derivative]

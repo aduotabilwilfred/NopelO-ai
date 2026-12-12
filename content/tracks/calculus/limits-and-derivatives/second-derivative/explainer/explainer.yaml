@@ -1,0 +1,7 @@
+title: The slope of the slope
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The slope of the slope", "paragraphs": ["Take a derivative, then take the derivative of that. The result f″(x) measures how fast the slope itself is changing. A positive value means the slope is growing, so the curve bends upward like a bowl. A negative value means it bends downward like a cap."], "formula": "f″(x) = d/dx f′(x)"}
+  - {"type": "curve", "fn": "sin", "x": 1, "h": 0.5, "caption": "Follow the sine curve. Where it bends like a cap (near the top) the true slope is dropping, so f″ is negative."}
+  - {"type": "facts", "heading": "What f″ tells you", "intro": "Combine it with f′ to understand a point:", "items": [{"title": "f″ > 0", "detail": "bends up: a flat point here is a valley, a minimum"}, {"title": "f″ < 0", "detail": "bends down: a flat point here is a hill, a maximum"}, {"title": "f″ = 0", "detail": "no bend: a straight stretch, or a change of bend"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "f = lambda x: x ** 3\nh = 1e-3\n(f(2 + h) - 2 * f(2) + f(2 - h)) / h ** 2   # about 12.0"}
