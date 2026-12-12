@@ -135,11 +135,16 @@ def _result(
     message: str | None = None,
     expected: str | None = None,
     actual: str | None = None,
+    kind: str = "check",
 ) -> dict[str, Any]:
+    # kind: "check" = message written by this harness (safe to show);
+    #       "error" = the learner's code raised (text is learner-controlled);
+    #       "load"  = the learner's code failed to load.
     return {
         "name": name,
         "passed": passed,
         "check_type": check_type,
+        "kind": kind,
         "message": message,
         "expected": expected,
         "actual": actual,
@@ -163,6 +168,7 @@ def run(solution_code: str, tests_source: str) -> list[dict[str, Any]]:
                 "load",
                 False,
                 f"Your code raised {type(exc).__name__} when it loaded: {exc}",
+                kind="load",
             )
         ]
     solution = types.SimpleNamespace(
@@ -187,9 +193,9 @@ def run(solution_code: str, tests_source: str) -> list[dict[str, Any]]:
                     _result(name, check_type, False, f"Your code does not define `{missing}`")
                 )
             else:
-                results.append(_result(name, check_type, False, f"AttributeError: {exc}"))
+                results.append(_result(name, check_type, False, f"AttributeError: {exc}", kind="error"))
         except Exception as exc:
-            results.append(_result(name, check_type, False, f"{type(exc).__name__}: {exc}"))
+            results.append(_result(name, check_type, False, f"{type(exc).__name__}: {exc}", kind="error"))
         else:
             results.append(_result(name, check_type, True))
     return results

@@ -5,5 +5,8 @@ description = "Content validation and grader tooling for NopelO"
 requires-python = ">=3.11"
 dependencies = ["numpy>=2"]
 
+[dependency-groups]
+dev = ["pytest>=8"]
+
 [tool.uv]
 package = false
