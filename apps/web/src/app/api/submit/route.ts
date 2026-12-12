@@ -1,0 +1,66 @@
+import { and, eq, gt, sql } from "drizzle-orm";
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { slugSchema } from "@nopelo/content-schema";
+import { auth } from "@/auth";
+import { getDb } from "@/db";
+import { submissions } from "@/db/schema";
+import { GraderUnavailableError, gradeSubmission } from "@/lib/grader";
+import { loadGradingTests } from "@/lib/gradingContent";
+
+const bodySchema = z.object({
+  track: slugSchema,
+  concept: slugSchema,
+  code: z.string().min(1).max(20_000),
+});
+
+const MAX_SUBMISSIONS_PER_MINUTE = 10;
+
+export async function POST(request: Request) {
+  const session = await auth();
+  if (!session) return NextResponse.json({ error: "sign_in_required" }, { status: 401 });
+
+  const parsed = bodySchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) return NextResponse.json({ error: "invalid_request" }, { status: 400 });
+  const { track, concept, code } = parsed.data;
+
+  const db = getDb();
+  const [{ recent }] = await db
+    .select({ recent: sql<number>`count(*)::int` })
+    .from(submissions)
+    .where(and(eq(submissions.userId, session.user.id), gt(submissions.createdAt, new Date(Date.now() - 60_000))));
+  if (recent >= MAX_SUBMISSIONS_PER_MINUTE) {
+    return NextResponse.json({ error: "too_many_submissions" }, { status: 429 });
+  }
+
+  const tests = await loadGradingTests(track, concept);
+  if (!tests) return NextResponse.json({ error: "not_found" }, { status: 404 });
+
+  let graded;
+  try {
+    graded = await gradeSubmission(code, tests);
+  } catch (error) {
+    if (error instanceof GraderUnavailableError) {
+      console.error("grader unavailable:", error.message);
+      return NextResponse.json({ error: "grader_unavailable" }, { status: 503 });
+    }
+    throw error;
+  }
+
+  const passed = graded.results.filter((r) => r.passed).length;
+  const [row] = await db
+    .insert(submissions)
+    .values({
+      userId: session.user.id,
+      track,
+      concept,
+      code,
+      status: graded.status,
+      passed,
+      total: graded.results.length,
+      runtimeMs: graded.runtime_ms,
+    })
+    .returning({ id: submissions.id });
+
+  return NextResponse.json({ id: row.id, ...graded, passed, total: graded.results.length });
+}

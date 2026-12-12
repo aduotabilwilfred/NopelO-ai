@@ -1,10 +1,39 @@
 "use client";
 
 import type { TestResult } from "@nopelo/content-schema";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PythonRunner, type RunnerStatus } from "@/lib/pythonRunner";
 
+type SubmitStatus =
+  | "accepted"
+  | "wrong_answer"
+  | "runtime_error"
+  | "time_limit_exceeded"
+  | "memory_limit_exceeded"
+  | "rejected";
+
+type SubmitOutcome = {
+  status: SubmitStatus;
+  passed: number;
+  total: number;
+  runtime_ms: number;
+  results: { name: string; passed: boolean; check_type: string; message: string | null }[];
+};
+
+const STATUS_TEXT: Record<SubmitStatus, string> = {
+  accepted: "Accepted",
+  wrong_answer: "Not quite yet",
+  runtime_error: "Your code raised an error",
+  time_limit_exceeded: "Took too long",
+  memory_limit_exceeded: "Used too much memory",
+  rejected: "Code was rejected",
+};
+
 type Props = {
+  track: string;
+  concept: string;
+  signedIn: boolean;
   title: string;
   summary: string;
   statement: string;
@@ -12,13 +41,16 @@ type Props = {
   sampleTests: string;
 };
 
-export function CodeWorkspace({ title, summary, statement, starter, sampleTests }: Props) {
+export function CodeWorkspace({ track, concept, signedIn, title, summary, statement, starter, sampleTests }: Props) {
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
   const [statusDetail, setStatusDetail] = useState("");
   const [running, setRunning] = useState(false);
   const [results, setResults] = useState<TestResult[] | null>(null);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [outcome, setOutcome] = useState<SubmitOutcome | null>(null);
+  const [submitError, setSubmitError] = useState("");
   const runner = useRef<PythonRunner | null>(null);
 
   useEffect(() => {
@@ -46,6 +78,27 @@ export function CodeWorkspace({ title, summary, statement, starter, sampleTests 
       setRunning(false);
     }
   }, [code, sampleTests]);
+
+  const submit = useCallback(async () => {
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const response = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ track, concept, code }),
+      });
+      if (response.status === 401) throw new Error("Sign in to submit your answer.");
+      if (response.status === 429) throw new Error("Slow down a little. Try again in a minute.");
+      if (!response.ok) throw new Error("We could not grade that just now. Please try again.");
+      setOutcome((await response.json()) as SubmitOutcome);
+    } catch (err) {
+      setOutcome(null);
+      setSubmitError(err instanceof Error ? err.message : "Something went wrong.");
+    } finally {
+      setSubmitting(false);
+    }
+  }, [track, concept, code]);
 
   const passed = results?.filter((r) => r.passed).length ?? 0;
 
@@ -82,12 +135,59 @@ export function CodeWorkspace({ title, summary, statement, starter, sampleTests 
           >
             {running ? "Running…" : "Run"}
           </button>
+          <button
+            type="button"
+            onClick={submit}
+            disabled={submitting || !signedIn}
+            title={signedIn ? undefined : "Sign in to submit"}
+            className="rounded-xl border-2 border-outline bg-accent px-5 py-2 font-bold text-on shadow-hard disabled:opacity-50"
+          >
+            {submitting ? "Grading…" : "Submit"}
+          </button>
           <p role="status" className="text-sm text-muted">
             {status === "loading" && "Starting Python in your browser…"}
             {status === "ready" && "Python is ready."}
             {status === "error" && `Python could not start. ${statusDetail}`}
           </p>
         </div>
+
+        {!signedIn && (
+          <p className="mt-3 text-sm text-muted">
+            <Link href="/sign-in">Sign in</Link> or <Link href="/sign-up">create an account</Link> to submit your
+            answer and keep your progress.
+          </p>
+        )}
+
+        {submitError && (
+          <p role="alert" className="mt-4 rounded-xl border border-danger bg-danger-soft p-3 text-sm">
+            {submitError}
+          </p>
+        )}
+
+        {outcome && (
+          <div
+            aria-live="polite"
+            data-testid="submit-outcome"
+            className={`mt-4 rounded-xl border-2 p-4 ${
+              outcome.status === "accepted" ? "border-success bg-success-soft" : "border-danger bg-danger-soft"
+            }`}
+          >
+            <h2 className="text-lg font-extrabold">{STATUS_TEXT[outcome.status]}</h2>
+            <p className="text-sm">
+              {outcome.passed} of {outcome.total} tests pass
+              {outcome.status === "accepted" && ` · ${outcome.runtime_ms} ms`}
+            </p>
+            <ul className="mt-2 space-y-1 text-sm">
+              {outcome.results.map((r) => (
+                <li key={r.name} className="font-mono">
+                  {r.passed ? "Pass" : "Fail"}: {r.name}
+                  {!r.passed && r.message && <span className="font-sans"> — {r.message}</span>}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-muted">Some tests are hidden, so you cannot code to them.</p>
+          </div>
+        )}
 
         {error && (
           <p role="alert" className="mt-4 rounded-xl border border-danger bg-danger-soft p-3 text-sm">

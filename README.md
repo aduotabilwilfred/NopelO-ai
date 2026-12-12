@@ -77,3 +77,13 @@ Change the schema in `apps/web/src/db/schema.ts`, then run `pnpm --filter @nopel
 On Render, set `DATABASE_URL` (the Internal Database URL), `AUTH_SECRET` and `AUTH_URL` (the public site address) on the web service, and run `pnpm --filter @nopelo/web db:migrate` as the pre-deploy command.
 
 Not built yet: email verification, password reset, rate limiting on sign-in, Google sign-in.
+
+## Submit and the grader
+
+Run (in the browser) uses sample tests only. Submit sends the code to the server, which grades it against sample and hidden tests and returns pass/fail per test. Hidden tests live in `tests_hidden.py` and are read only by `apps/web/src/lib/gradingContent.ts`.
+
+- `services/grader/` runs one submission in a subprocess with time, memory and file-size limits and returns a redacted summary (no learner-written text, no expected values). Tests: `uv run pytest services/grader`.
+- **Local development:** Submit calls the grader directly through `uv run`. This has no network isolation, so only run code you trust.
+- **Production:** the web app never runs learner code. Set `GRADER_URL` and `GRADER_TOKEN`; without them Submit returns "grader unavailable". Deploy the grader with `modal deploy services/grader/modal_app.py` (see the file header). The Modal wrapper has not been deployed or tested yet.
+
+Known limit: learner code and tests run in the same Python process, so a determined learner can tamper with their own grade. That matters once there are leaderboards; the fix is to run the tests in a second process.

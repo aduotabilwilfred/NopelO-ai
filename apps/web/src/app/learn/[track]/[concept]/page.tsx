@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { auth } from "@/auth";
 import { CodeWorkspace } from "@/components/CodeWorkspace";
 import { loadCodeItem } from "@/lib/content";
 
@@ -14,9 +15,13 @@ export default async function ConceptPage({ params }: { params: Params }) {
   const { track, concept } = await params;
   const item = await loadCodeItem(track, concept);
   if (!item) notFound();
+  const signedIn = Boolean(await auth());
 
   return (
     <CodeWorkspace
+      track={track}
+      concept={concept}
+      signedIn={signedIn}
       title={item.concept.title}
       summary={item.concept.summary}
       statement={item.statement}

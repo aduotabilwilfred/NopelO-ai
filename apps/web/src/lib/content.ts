@@ -5,7 +5,7 @@ import { parse } from "yaml";
 import { conceptSchema, slugSchema, type Concept } from "@nopelo/content-schema";
 
 // apps/web is the working directory for `next dev` and `next build`.
-const CONTENT_ROOT = path.resolve(process.cwd(), "../../content/tracks");
+export const CONTENT_ROOT = path.resolve(process.cwd(), "../../content/tracks");
 
 export type CodeItem = {
   concept: Concept;
@@ -16,7 +16,7 @@ export type CodeItem = {
   sampleTests: string;
 };
 
-async function findConceptDir(track: string, conceptId: string): Promise<string | null> {
+export async function findConceptDir(track: string, conceptId: string): Promise<string | null> {
   // Route params become file paths, so only accept plain slugs.
   if (!slugSchema.safeParse(track).success || !slugSchema.safeParse(conceptId).success) return null;
   const trackDir = path.join(CONTENT_ROOT, track);
