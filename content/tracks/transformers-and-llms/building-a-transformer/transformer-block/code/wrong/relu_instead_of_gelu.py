@@ -1,0 +1,36 @@
+import numpy as np
+
+
+import numpy as np
+
+
+def _ln(z, g, b):
+    m = z.mean(axis=-1, keepdims=True)
+    v = z.var(axis=-1, keepdims=True)
+    return (z - m) / np.sqrt(v + 1e-5) * g + b
+
+
+def _gelu(z):
+    return 0.5 * z * (1.0 + np.tanh(np.sqrt(2.0 / np.pi) * (z + 0.044715 * z ** 3)))
+
+
+def transformer_block(x, p):
+    x = np.asarray(x, dtype=float)
+    T, d = x.shape
+    H = int(p["n_heads"])
+    if H < 1 or d % H != 0:
+        raise ValueError("d must be divisible by n_heads")
+    dh = d // H
+    h = _ln(x, p["ln1_g"], p["ln1_b"])
+    Q, K, V = h @ p["Wq"], h @ p["Wk"], h @ p["Wv"]
+    mask = np.triu(np.ones((T, T), dtype=bool), k=1)
+    outs = []
+    for i in range(H):
+        s = slice(i * dh, (i + 1) * dh)
+        S = Q[:, s] @ K[:, s].T / np.sqrt(dh)
+        S = np.where(mask, -np.inf, S)
+        E = np.exp(S - S.max(axis=1, keepdims=True))
+        outs.append((E / E.sum(axis=1, keepdims=True)) @ V[:, s])
+    x = x + np.concatenate(outs, axis=1) @ p["Wo"]
+    h = _ln(x, p["ln2_g"], p["ln2_b"])
+    return x + np.maximum(h @ p["W1"] + p["b1"], 0.0) @ p["W2"] + p["b2"]

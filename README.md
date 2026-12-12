@@ -186,4 +186,13 @@ The Transformers and LLMs track is live with its first module, six concepts: tok
 - **New figure** `{type: "attention", tokens, seed, causal}`: a heatmap of a small fixed self-attention layer over up to 8 tokens. Click a word to inspect its row, and toggle the causal mask. The weights come from seeded random query and key maps (`lib/attnMath.ts`), so they show the mechanism, not real language.
 - Exercises that return more than one thing (`self_attention` returns `(out, weights)`) return tuples, and the tests unpack them. The BPE exercise works on plain integer lists.
 - **Hydration fix.** Chart coordinates in the figures are now rounded (`r2`), because Node and Chrome print the last digit of some `exp`/`pow` results differently, which made React log a hydration mismatch (the dev "1 Issue" badge) on seven figure pages. A scan of all 60 explain pages is clean.
-- Next: module 2 (multi-head attention, positional encodings, LayerNorm and residuals, feed-forward and GELU, the transformer block, sampling).
+- Next: module 2, building a transformer (below).
+
+## Transformers and LLMs: building a transformer
+
+The second Transformers module has six concepts: multi-head attention (with a shape puzzle), sinusoidal positional encodings, LayerNorm and residual connections, feed-forward layers and GELU, the full pre-norm transformer block, and sampling from a language model (temperature, top-k, top-p). This completes the v1 curriculum: six tracks, 120 concepts.
+
+- **New figure** `{type: "sampler", temperature, topK, topP}`: next-token probabilities for a fixed 8-word vocabulary. Sliders for temperature, top-k and top-p, and a Draw button that uses a seeded generator, so the same settings give the same draws. Logic lives in `apps/web/src/lib/samplerMath.ts` with unit tests.
+- The block exercise is checked against a reference written in the tests, plus properties: zero weights return the input, the future cannot change the past, shape in equals shape out.
+- Exercises returning several things (`split_heads` / `merge_heads`, `gelu` / `feed_forward`) expose both functions from one file.
+- Next: not planned. Candidates are hints and the tutor, mastery percentages, and a small trainable transformer.

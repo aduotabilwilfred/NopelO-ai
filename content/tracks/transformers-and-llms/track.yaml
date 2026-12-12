@@ -6,3 +6,6 @@ modules:
   - id: attention-from-scratch
     title: Attention from scratch
     concepts: [tokens-and-bpe, embeddings, softmax-and-temperature, scaled-dot-product-scores, self-attention, causal-masking]
+  - id: building-a-transformer
+    title: Building a transformer
+    concepts: [multi-head-attention, positional-encodings, layer-norm-and-residuals, feed-forward-and-gelu, transformer-block, sampling-from-an-llm]

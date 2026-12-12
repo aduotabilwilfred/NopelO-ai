@@ -1,0 +1,17 @@
+id: sampling-from-an-llm
+title: "Sampling from a language model"
+track: transformers-and-llms
+module: building-a-transformer
+summary: "A language model outputs a probability for every possible next token. Temperature, top-k and top-p control how adventurous the choice is."
+prerequisites: ["softmax-and-temperature", "transformer-block"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: sample_next
+    difficulty: hard
+  - type: quiz
+    path: quiz
