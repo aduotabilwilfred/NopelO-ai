@@ -1,0 +1,17 @@
+id: rank
+title: "Rank"
+track: linear-algebra
+module: spaces-and-decompositions
+summary: "The rank of a matrix is the number of independent directions in its columns. It says how much of space the matrix can reach."
+prerequisites: ["determinant"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: rank
+    difficulty: medium
+  - type: quiz
+    path: quiz

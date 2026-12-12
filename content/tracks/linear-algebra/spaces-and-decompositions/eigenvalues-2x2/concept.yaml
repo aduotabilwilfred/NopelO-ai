@@ -1,0 +1,17 @@
+id: eigenvalues-2x2
+title: "Eigenvalues of a 2×2"
+track: linear-algebra
+module: spaces-and-decompositions
+summary: "An eigenvector keeps its direction when a matrix acts on it, and only gets stretched. The stretch factor is the eigenvalue."
+prerequisites: ["trace", "determinant"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: eigenvalues_2x2
+    difficulty: hard
+  - type: quiz
+    path: quiz

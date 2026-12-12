@@ -1,0 +1,7 @@
+title: Multiply and compare
+instructions: "Work out Av. If it is a multiple of v, that multiple is the eigenvalue."
+grids:
+  - {"label": "A", "rows": [[2, 1], [1, 2]]}
+  - {"label": "v", "rows": [[1], [1]]}
+  - {"label": "Av", "rows": [[3], [3]], "blank": true}
+  - {"label": "λ", "caption": "Av = λv", "rows": [[3]], "blank": true}

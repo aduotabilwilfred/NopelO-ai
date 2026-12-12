@@ -1,0 +1,7 @@
+title: The shadow of a vector
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The shadow of a vector", "paragraphs": ["Shine a light straight down onto the line through a, and the shadow of b is its projection. It is a copy of a, stretched or shrunk by the number k = (a · b) / (a · a). The dot product does the work: it measures how much b agrees with a."], "formula": "proj_a(b) = ((a · b) / (a · a)) a"}
+  - {"type": "vectors", "variant": "dot", "a": [4, 1], "b": [2, 3], "caption": "The mint segment is the projection of b onto a. Drag b past the perpendicular and the shadow flips to the other side."}
+  - {"type": "facts", "heading": "Things to notice", "intro": "Three checks that catch mistakes:", "items": [{"title": "Perpendicular", "detail": "a · b = 0 gives a zero shadow"}, {"title": "Same direction", "detail": "b along a gives b itself"}, {"title": "The leftover", "detail": "b − proj is perpendicular to a"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\na = np.array([4.0, 0.0])\nb = np.array([2.0, 3.0])\nk = (a @ b) / (a @ a)   # 0.5\nk * a                   # [2., 0.]"}

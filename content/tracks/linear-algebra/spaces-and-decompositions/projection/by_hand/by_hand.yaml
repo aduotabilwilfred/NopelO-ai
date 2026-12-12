@@ -1,0 +1,8 @@
+title: Find the shadow
+instructions: "Work out the three numbers. The projection is k times a, where k is the dot product divided by a · a."
+grids:
+  - {"label": "a", "rows": [[4, 0]]}
+  - {"label": "b", "rows": [[2, 3]]}
+  - {"label": "a · b", "rows": [[8]], "blank": true}
+  - {"label": "a · a", "rows": [[16]], "blank": true}
+  - {"label": "proj", "caption": "k times a", "rows": [[2, 0]], "blank": true}

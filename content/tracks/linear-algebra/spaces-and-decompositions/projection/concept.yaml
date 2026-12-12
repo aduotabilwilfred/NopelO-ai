@@ -1,0 +1,17 @@
+id: projection
+title: "Projection"
+track: linear-algebra
+module: spaces-and-decompositions
+summary: "The projection of b onto a is the shadow of b on the line through a: the part of b that points along a."
+prerequisites: ["matrix-vector-product"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: project
+    difficulty: medium
+  - type: quiz
+    path: quiz

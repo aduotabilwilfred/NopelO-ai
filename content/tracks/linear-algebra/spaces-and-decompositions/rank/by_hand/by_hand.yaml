@@ -1,0 +1,7 @@
+title: Count the independent rows
+instructions: "Every row of A is a multiple of the first. B has two different directions. Type the rank of each."
+grids:
+  - {"label": "A", "rows": [[1, 2], [2, 4], [3, 6]]}
+  - {"label": "rank A", "rows": [[1]], "blank": true}
+  - {"label": "B", "rows": [[1, 0], [0, 1], [1, 1]]}
+  - {"label": "rank B", "rows": [[2]], "blank": true}

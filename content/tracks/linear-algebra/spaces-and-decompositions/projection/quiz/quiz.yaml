@@ -1,0 +1,6 @@
+title: Projection quiz
+questions:
+  - {"type": "mc", "prompt": "What is the projection of [0, 5] onto [3, 0]?", "options": ["[0, 5]", "[3, 0]", "[0, 0]", "[3, 5]"], "answer": 2, "explain_right": "They are perpendicular, so the shadow is the zero vector.", "explain_wrong": "The vectors are at right angles (dot product 0), so the shadow has no length."}
+  - {"type": "numeric", "prompt": "a = [2, 0], b = [6, 4]. What is k = (a · b) / (a · a)?", "answer": 3, "tolerance": 0.01, "explain_right": "a · b = 12 and a · a = 4, so k = 3.", "explain_wrong": "a · b = 12 and a · a = 4, so k = 12 / 4 = 3."}
+  - {"type": "mc", "prompt": "b already points along a. What is the projection of b onto a?", "options": ["The zero vector", "a", "b", "−b"], "answer": 2, "explain_right": "The shadow of a vector that already lies on the line is itself.", "explain_wrong": "If b is already on the line through a, nothing is lost: the projection is b."}
+  - {"type": "bug", "prompt": "Spot the bug: this should return the projection of b onto a. Click the faulty line.", "lines": ["def project(b, a):", "    k = np.dot(a, b) / np.dot(b, b)", "    return k * a"], "answer": 1, "explain_right": "It divides by b · b, but the shadow is measured against a. It should be a · a.", "explain_wrong": "That line is fine. Look at what k is divided by."}

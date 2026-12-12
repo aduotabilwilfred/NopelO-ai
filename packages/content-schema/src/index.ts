@@ -165,6 +165,8 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     matrix: z.tuple([pair, pair]),
     /** The vector the matrix is applied to. */
     x: pair.default([1, 1]),
+    /** When true the matrix is fixed and the learner drags x instead, to hunt for eigenvectors. */
+    dragX: z.boolean().default(false),
     caption: z.string().optional(),
   }),
   z.object({

@@ -1,0 +1,17 @@
+id: eigenvector-check
+title: "Is it an eigenvector?"
+track: linear-algebra
+module: spaces-and-decompositions
+summary: "To check that v is an eigenvector of A with eigenvalue λ, compute Av and see whether it equals λ times v."
+prerequisites: ["eigenvalues-2x2", "matrix-vector-product"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: is_eigenvector
+    difficulty: medium
+  - type: quiz
+    path: quiz
