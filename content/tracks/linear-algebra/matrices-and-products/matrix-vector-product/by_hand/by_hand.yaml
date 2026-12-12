@@ -1,0 +1,6 @@
+title: Dot each row
+instructions: "Each entry of Ax is a row of A dotted with x. Work them out one at a time."
+grids:
+  - {"label": "A", "rows": [[1, 2], [3, 0], [-1, 4]]}
+  - {"label": "x", "rows": [[5], [2]]}
+  - {"label": "Ax", "caption": "3 entries", "rows": [[9], [15], [3]], "blank": true}

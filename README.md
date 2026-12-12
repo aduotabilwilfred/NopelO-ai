@@ -107,8 +107,16 @@ Left out because the feature behind them is not built yet: Google and GitHub sig
 
 Each concept can carry a `by_hand` item (`by_hand/by_hand.yaml`) and a `quiz` item (`quiz/quiz.yaml`) next to its code item; the formats are in `packages/content-schema`. Answers and explanations are read only on the server and graded by `POST /api/exercise`, so the browser never receives them. Signed-out visitors can try both and get the same feedback, but nothing is saved. Signed-in results go to `exercise_attempts`. A by-hand step is done when every blank is right; a quiz step is done at three quarters correct. The step tabs show a tick on each finished step.
 
-XP still comes from accepted code submissions only. Not built yet: the shape puzzle and derivation types, hints, and mastery percentages.
+XP still comes from accepted code submissions only. Not built yet: the derivation type, hints, and mastery percentages.
 
 ## Explainers: the "See it" step
 
 A concept can carry an `explainer` item (`explainer/explainer.yaml`): an ordered list of blocks, each `text` (heading, paragraphs, optional formula), `vectors` (an interactive 2-D figure), `facts` (two to four short cards) or `code` (a NumPy snippet). The `vectors` figure has four variants: `dot`, `cosine`, `length` and `unit`. The learner drags the round tips, or focuses one and uses the arrow keys, and the readouts follow. The maths is in `apps/web/src/lib/vectorMath.ts` and has unit tests. Explainers contain no answers, so they are sent to the browser as they are, and the page is `/learn/[track]/[concept]/explain`. Opening it as a signed-in learner records the step once (`kind = explainer`) and puts a tick on the Explain tab; there is no score. All four concepts in Vectors and norms have one. Only the vectors figure exists so far; other tracks will need their own figures.
+
+## Shape puzzles and the matrices module
+
+A concept can carry a `shape` item (`shape/shape.yaml`): follow a value through a few NumPy steps and type the shape after each one. The first step is `given`, and a step to solve has an `explain` line that is sent back only after a wrong check. Shapes are hidden from the browser (it receives the number of boxes per step), graded by `POST /api/exercise` with `kind: "shape"`, and a step is done when every step is right. The tab is called "Shapes", and typing a comma jumps to the next box.
+
+The explainer has a second figure, `matrix`: drag the two columns of a 2 by 2 matrix and watch the unit square, `Ax` and the determinant change. The maths is in `lib/vectorMath.ts`.
+
+Linear algebra now has a first module, "Matrices and products", with five concepts: matrix shapes and indexing, transpose, building an identity matrix, trace, and the matrix-vector product. Each has an explainer, a by-hand step, a code exercise and a quiz; transpose and the matrix-vector product also have shape puzzles. Planned next: matrix multiplication, determinant, inverse and orthogonality. Prerequisites must sit earlier in the same track, so the matrix-vector product lists matrix shapes and transpose, not the dot product from track 1.

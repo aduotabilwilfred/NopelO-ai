@@ -1,6 +1,6 @@
-import { byHandSchema, quizQuestionSchema } from "@nopelo/content-schema";
+import { byHandSchema, quizQuestionSchema, shapeSchema } from "@nopelo/content-schema";
 import { describe, expect, it } from "vitest";
-import { cellKey, gradeByHand, isCorrect, parseNumber, quizPassed } from "./exerciseGrading";
+import { cellKey, gradeByHand, gradeShapes, isCorrect, parseNumber, quizPassed } from "./exerciseGrading";
 
 const spec = byHandSchema.parse({
   title: "t",
@@ -63,5 +63,34 @@ describe("quizPassed", () => {
     expect(quizPassed(3, 4)).toBe(true);
     expect(quizPassed(2, 4)).toBe(false);
     expect(quizPassed(0, 0)).toBe(false);
+  });
+});
+
+describe("gradeShapes", () => {
+  const puzzle = shapeSchema.parse({
+    title: "t",
+    instructions: "i",
+    steps: [
+      { code: "x", op: "input", shape: [2, 3], given: true },
+      { code: "x @ w", op: "matmul", shape: [2, 4], explain: "(2,3) @ (3,4) gives (2,4)" },
+      { code: "y.T", op: "transpose", shape: [4, 2], explain: "swap the axes" },
+    ],
+  });
+  it("skips the given step and grades the rest on their own", () => {
+    const v = gradeShapes(puzzle, { "1_0": "2", "1_1": "4", "2_0": "4", "2_1": "3" });
+    expect(Object.keys(v.steps)).toEqual(["1", "2"]);
+    expect(v.steps["1"].correct).toBe(true);
+    expect(v.steps["2"]).toMatchObject({ filled: true, correct: false, cells: [true, false], explain: "swap the axes" });
+    expect([v.correct, v.total, v.solved]).toEqual([1, 2, false]);
+  });
+  it("never sends an explanation for a step that is right or not filled in yet", () => {
+    const v = gradeShapes(puzzle, { "1_0": "2", "1_1": "4", "2_0": "4" });
+    expect(v.steps["1"].explain).toBeUndefined();
+    expect(v.steps["2"]).toMatchObject({ filled: false, correct: false });
+    expect(v.steps["2"].explain).toBeUndefined();
+  });
+  it("accepts whole numbers only and solves when every step is right", () => {
+    expect(gradeShapes(puzzle, { "1_0": "2.5", "1_1": "4", "2_0": "4", "2_1": "2" }).steps["1"].correct).toBe(false);
+    expect(gradeShapes(puzzle, { "1_0": "2.0", "1_1": " 4 ", "2_0": "4", "2_1": "2" }).solved).toBe(true);
   });
 });

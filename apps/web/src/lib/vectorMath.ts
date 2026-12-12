@@ -33,3 +33,12 @@ export function place(p: Vec, snap: boolean): Vec {
   const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.max(lo, Math.min(hi, Math.round(v * q) / q));
   return { x: clamp(p.x, X_RANGE), y: clamp(p.y, Y_RANGE) };
 }
+
+/** The matrix [[a, b], [c, d]] has columns (a, c) and (b, d). Applying it to x gives x1 * column1 + x2 * column2. */
+export function applyMatrix(c1: Vec, c2: Vec, x: Vec): Vec {
+  return { x: x.x * c1.x + x.y * c2.x, y: x.x * c1.y + x.y * c2.y };
+}
+
+/** Signed area of the image of the unit square, which is the determinant. */
+export const determinant = (c1: Vec, c2: Vec) => c1.x * c2.y - c2.x * c1.y;
+

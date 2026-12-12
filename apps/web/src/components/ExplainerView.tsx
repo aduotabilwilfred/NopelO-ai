@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { Explainer } from "@nopelo/content-schema";
+import { Matrix2D } from "./Matrix2D";
 import { Vectors2D } from "./Vectors2D";
 
 /** The "See it" step: text blocks around an interactive figure, then a nudge to the next step. */
@@ -56,6 +57,8 @@ export function ExplainerView({
             );
           case "vectors":
             return <Vectors2D key={i} variant={b.variant} a0={b.a} b0={b.b} caption={b.caption} />;
+          case "matrix":
+            return <Matrix2D key={i} matrix={b.matrix} x={b.x} caption={b.caption} />;
           case "facts":
             return (
               <section key={i} style={{ display: "grid", gap: 12 }}>

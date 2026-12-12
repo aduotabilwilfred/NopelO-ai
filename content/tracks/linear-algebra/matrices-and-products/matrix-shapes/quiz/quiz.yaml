@@ -1,0 +1,6 @@
+title: Shapes quiz
+questions:
+  - {"type": "mc", "prompt": "A matrix has 4 rows and 3 columns. What is its shape?", "options": ["(3, 4)", "(4, 3)", "(12, 1)", "(4, 4)"], "answer": 1, "explain_right": "Rows come first: (4, 3).", "explain_wrong": "Rows come first, then columns, so 4 rows and 3 columns is (4, 3)."}
+  - {"type": "numeric", "prompt": "A = [[2, 4, 6], [8, 10, 12]]. What is A[1, 0]?", "answer": 8, "tolerance": 0.01, "explain_right": "Row 1 is [8, 10, 12], and column 0 is its first entry: 8.", "explain_wrong": "Row 1 is the second row, [8, 10, 12]. Column 0 is its first entry, which is 8."}
+  - {"type": "mc", "prompt": "How many entries does a matrix of shape (5, 2) have?", "options": ["7", "10", "25", "52"], "answer": 1, "explain_right": "5 rows of 2 entries each is 10.", "explain_wrong": "Multiply the rows by the columns: 5 × 2 = 10."}
+  - {"type": "bug", "prompt": "Spot the bug: this should return the shape (rows, columns). Click the faulty line.", "lines": ["def matrix_shape(A):", "    rows = len(A)", "    cols = len(A)", "    return (rows, cols)"], "answer": 2, "explain_right": "The number of columns is the length of a row, len(A[0]), not len(A) again.", "explain_wrong": "That line is fine. Look at how the number of columns is found."}

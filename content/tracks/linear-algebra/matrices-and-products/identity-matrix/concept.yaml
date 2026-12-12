@@ -1,0 +1,17 @@
+id: identity-matrix
+title: "Building an identity matrix"
+track: linear-algebra
+module: matrices-and-products
+summary: "The identity matrix has 1s down the diagonal and 0s everywhere else. Multiplying by it changes nothing."
+prerequisites: ["matrix-shapes"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: identity
+    difficulty: easy
+  - type: quiz
+    path: quiz

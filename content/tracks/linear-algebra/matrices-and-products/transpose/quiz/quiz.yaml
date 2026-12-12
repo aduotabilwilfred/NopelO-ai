@@ -1,0 +1,6 @@
+title: Transpose quiz
+questions:
+  - {"type": "mc", "prompt": "A has shape (2, 5). What is the shape of its transpose?", "options": ["(2, 5)", "(5, 2)", "(10, 1)", "(1, 10)"], "answer": 1, "explain_right": "Rows and columns swap: (5, 2).", "explain_wrong": "The transpose swaps the two sizes, so (2, 5) becomes (5, 2)."}
+  - {"type": "numeric", "prompt": "A = [[1, 2], [3, 4]]. What is the entry in row 0, column 1 of Aᵀ?", "answer": 3, "tolerance": 0.01, "explain_right": "Aᵀ[0, 1] = A[1, 0] = 3.", "explain_wrong": "Entry (0, 1) of the transpose is entry (1, 0) of A, which is 3."}
+  - {"type": "mc", "prompt": "What is (Aᵀ)ᵀ?", "options": ["Aᵀ", "A", "-A", "The zero matrix"], "answer": 1, "explain_right": "Flipping twice puts every entry back where it started.", "explain_wrong": "Each flip swaps rows and columns, so two flips return A."}
+  - {"type": "bug", "prompt": "Spot the bug: this should transpose A. Click the faulty line.", "lines": ["def transpose(A):", "    m, n = A.shape", "    out = np.empty((n, m))", "    for i in range(m):", "        for j in range(n):", "            out[i, j] = A[i, j]", "    return out"], "answer": 5, "explain_right": "It should be out[j, i] = A[i, j]. As written, the code fails when the matrix is not square.", "explain_wrong": "That line is fine. Look at which index of out gets the entry."}

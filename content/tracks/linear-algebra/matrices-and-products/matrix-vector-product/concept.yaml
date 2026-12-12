@@ -1,0 +1,19 @@
+id: matrix-vector-product
+title: "Matrix-vector product"
+track: linear-algebra
+module: matrices-and-products
+summary: "Multiply a matrix by a vector: each output entry is one row of the matrix dotted with the vector."
+prerequisites: ["matrix-shapes", "transpose"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: shape
+    path: shape
+  - type: code
+    path: code
+    entry: matvec
+    difficulty: medium
+  - type: quiz
+    path: quiz

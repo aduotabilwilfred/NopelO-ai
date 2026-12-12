@@ -1,0 +1,6 @@
+title: Read the shape, find an entry
+instructions: "The matrix A is given. Type its shape (rows, then columns) and the entry A[2, 1]. Rows and columns are counted from 0."
+grids:
+  - {"label": "A", "rows": [[1, 4], [2, 5], [3, 6]]}
+  - {"label": "shape", "caption": "rows, columns", "rows": [[3, 2]], "blank": true}
+  - {"label": "A[2, 1]", "caption": "row 2, column 1", "rows": [[6]], "blank": true}
