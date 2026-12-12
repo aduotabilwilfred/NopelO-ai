@@ -202,6 +202,18 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     caption: z.string().optional(),
   }),
   z.object({
+    type: z.literal("distribution"),
+    /** binomial: drag n and p. normal: drag the mean, spread and a probe point. likelihood: find the best coin bias for the data. */
+    kind: z.enum(["binomial", "normal", "likelihood"]),
+    n: z.number().int().min(1).max(40).default(10),
+    p: z.number().min(0).max(1).default(0.5),
+    mu: z.number().default(0),
+    sigma: z.number().positive().default(1),
+    /** For the likelihood figure: how many heads were seen in n flips. */
+    heads: z.number().int().min(0).default(7),
+    caption: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("facts"),
     heading: z.string().min(1),
     intro: z.string().optional(),

@@ -1,0 +1,17 @@
+id: normal-distribution
+title: "The normal distribution"
+track: probability-and-statistics
+module: distributions-and-statistics
+summary: "The normal distribution is the bell curve. A mean sets its centre, a standard deviation sets its width, and z-scores say how many standard deviations a value sits from the centre."
+prerequisites: ["expectation-and-variance"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: normal_pdf
+    difficulty: medium
+  - type: quiz
+    path: quiz

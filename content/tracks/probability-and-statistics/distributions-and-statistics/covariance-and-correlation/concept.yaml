@@ -1,0 +1,19 @@
+id: covariance-and-correlation
+title: "Covariance and correlation"
+track: probability-and-statistics
+module: distributions-and-statistics
+summary: "Covariance measures whether two features rise and fall together. Correlation rescales it to the range −1 to 1."
+prerequisites: ["standardising-data"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: shape
+    path: shape
+  - type: code
+    path: code
+    entry: correlation_matrix
+    difficulty: hard
+  - type: quiz
+    path: quiz

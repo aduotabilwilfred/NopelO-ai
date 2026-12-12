@@ -1,0 +1,8 @@
+title: Correlate two columns
+instructions: "The columns are x = 1, 2, 3, 4 and y = 2, 1, 4, 3. Both have mean 2.5. Centre each, multiply the centred values and add them up."
+grids:
+  - {"label": "centred x", "rows": [[-1.5, -0.5, 0.5, 1.5]]}
+  - {"label": "centred y", "rows": [[-0.5, -1.5, 1.5, 0.5]]}
+  - {"label": "Σ dx · dy", "rows": [[3]], "blank": true}
+  - {"label": "Σ dx²", "rows": [[5]], "blank": true}
+  - {"label": "correlation", "caption": "Σ dx·dy / (√Σ dx² · √Σ dy²), and Σ dy² is also 5", "rows": [[0.6]], "blank": true}

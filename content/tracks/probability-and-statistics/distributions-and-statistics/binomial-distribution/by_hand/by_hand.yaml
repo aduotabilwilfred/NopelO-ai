@@ -1,0 +1,6 @@
+title: Four fair flips
+instructions: "A fair coin is flipped 4 times. Find the probability of exactly 2 heads."
+grids:
+  - {"label": "C(4, 2)", "caption": "sequences with 2 heads", "rows": [[6]], "blank": true}
+  - {"label": "P(X = 2)", "caption": "6 × 0.5² × 0.5²", "rows": [[0.375]], "blank": true}
+  - {"label": "E[X]", "caption": "n p", "rows": [[2]], "blank": true}

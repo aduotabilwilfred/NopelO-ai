@@ -153,3 +153,11 @@ The Probability and statistics track is live with its first module, six concepts
 - **New figures.** `{type: "bayes", prior, sensitivity, falsePositive}` shows 1000 people as dots, coloured by health and test result, with three sliders and the live P(sick | positive). `{type: "sampling", kind: "coin"|"die", seed}` rolls with a seeded generator (`lib/probMath.ts`) so the same seed always gives the same run.
 - Exercises that involve randomness use a fixed seed, so grading is deterministic.
 - Next: module 2 (binomial, normal, standardising data, covariance and correlation, maximum likelihood, entropy and cross-entropy).
+
+## Probability and statistics: distributions and statistics
+
+The second Probability module has six concepts: the binomial distribution, the normal distribution, standardising data, covariance and correlation, maximum likelihood, and entropy and cross-entropy. Standardising and correlation also have shape puzzles (axis and broadcasting, then centre, transpose and matmul).
+
+- **New figure** `{type: "distribution", kind: "binomial"|"normal"|"likelihood", n, p, mu, sigma, heads}`: binomial bars with sliders for n and p; a bell curve with sliders for the mean, spread and a probe point (z-score, density, cumulative probability); and the likelihood of a fixed coin data set as p slides. The maths is in `lib/distMath.ts`.
+- Exercises use the population standard deviation (divide by n) throughout, which is the maximum likelihood choice. The binomial exercise works in logs so large n does not overflow.
+- Next: the Optimisation track.

@@ -1,0 +1,17 @@
+id: maximum-likelihood
+title: "Maximum likelihood"
+track: probability-and-statistics
+module: distributions-and-statistics
+summary: "Maximum likelihood picks the parameters that make the data you actually saw as probable as possible."
+prerequisites: ["normal-distribution", "law-of-large-numbers"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: gaussian_mle
+    difficulty: hard
+  - type: quiz
+    path: quiz

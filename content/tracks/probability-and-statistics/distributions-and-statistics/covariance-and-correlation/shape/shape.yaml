@@ -1,0 +1,13 @@
+title: Follow the shape to a covariance matrix
+instructions: "X has 200 samples and 3 features. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "center", "color": "sky", "rule": "X − mean keeps the shape of X"}
+  - {"op": "transpose", "color": "sun", "rule": "(n, d) becomes (d, n)"}
+  - {"op": "matmul", "color": "mint", "rule": "(a, b) @ (b, c) gives (a, c)"}
+  - {"op": "diag", "color": "grape", "rule": "the diagonal of a (d, d) matrix has d entries"}
+steps:
+  - {"code": "X", "comment": "200 samples, 3 features", "op": "input", "shape": [200, 3], "given": true}
+  - {"code": "Xc = X - X.mean(axis=0)", "op": "center", "shape": [200, 3], "explain": "Subtracting a (3,) vector of column means from every row keeps the shape (200, 3)."}
+  - {"code": "Xc.T", "op": "transpose", "shape": [3, 200], "explain": "Transpose swaps the axes: (200, 3) becomes (3, 200)."}
+  - {"code": "C = Xc.T @ Xc", "comment": "divide by n − 1 for covariance", "op": "matmul", "shape": [3, 3], "explain": "(3, 200) @ (200, 3): the 200s match and the result is (3, 3), one entry per pair of features."}
+  - {"code": "np.diag(C)", "comment": "the variance of each feature", "op": "diag", "shape": [3], "explain": "The diagonal of a 3 by 3 matrix has 3 entries: one variance per feature."}

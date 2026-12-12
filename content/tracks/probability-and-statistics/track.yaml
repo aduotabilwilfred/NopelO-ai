@@ -6,3 +6,6 @@ modules:
   - id: probability-basics
     title: Probability basics
     concepts: [events-and-counting, conditional-probability, bayes-theorem, independence, expectation-and-variance, law-of-large-numbers]
+  - id: distributions-and-statistics
+    title: Distributions and statistics
+    concepts: [binomial-distribution, normal-distribution, standardising-data, covariance-and-correlation, maximum-likelihood, entropy-and-cross-entropy]

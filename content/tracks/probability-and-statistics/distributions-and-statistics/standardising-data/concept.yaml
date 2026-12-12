@@ -1,0 +1,19 @@
+id: standardising-data
+title: "Mean, variance and standardising"
+track: probability-and-statistics
+module: distributions-and-statistics
+summary: "Standardising rescales each column of a data table to mean 0 and standard deviation 1, so features measured in different units become comparable."
+prerequisites: ["normal-distribution"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: shape
+    path: shape
+  - type: code
+    path: code
+    entry: standardise
+    difficulty: medium
+  - type: quiz
+    path: quiz
