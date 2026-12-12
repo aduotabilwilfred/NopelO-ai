@@ -1,0 +1,5 @@
+title: Text naive Bayes quiz
+questions:
+  - {"type": "numeric", "prompt": "A class has total word counts [3, 0] and V = 2, α = 1. What is P(word 1 | class)?", "answer": 0.2, "tolerance": 0.005, "explain_right": "(0 + 1) / (3 + 2) = 0.2.", "explain_wrong": "With smoothing it is 1/5 = 0.2."}
+  - {"type": "mc", "prompt": "Why does smoothing matter for text?", "options": ["A word unseen in a class would make that class impossible for any document containing it", "It makes the vocabulary smaller", "It removes stop words", "It makes the priors equal"], "answer": 0, "explain_right": "One zero probability would zero the whole product.", "explain_wrong": "Without it, an unseen word rules the class out."}
+  - {"type": "bug", "prompt": "Spot the bug: the class prior is left out of the score. Click the faulty line.", "lines": ["log_like = X_test @ np.log(p_word)", "score = log_like", "pred = classes[np.argmax(score)]"], "answer": 1, "explain_right": "Add the log prior: score = np.log(prior) + log_like.", "explain_wrong": "That line is fine. Look at the class score."}

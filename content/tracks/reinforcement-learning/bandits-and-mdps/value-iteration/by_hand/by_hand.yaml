@@ -1,0 +1,7 @@
+title: One state, two actions
+instructions: "One state. Action 0 pays 1 and action 1 pays 2, and both leave the agent in the same state. γ = 0.5 and V starts at 0."
+grids:
+  - {"label": "V after sweep 1", "caption": "max(1, 2) + 0.5·0", "rows": [[2]], "blank": true}
+  - {"label": "V after sweep 2", "caption": "2 + 0.5·2", "rows": [[3]], "blank": true}
+  - {"label": "V after sweep 3", "caption": "2 + 0.5·3", "rows": [[3.5]], "blank": true}
+  - {"label": "the value it converges to", "caption": "2 / (1 − 0.5)", "rows": [[4]], "blank": true}

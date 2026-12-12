@@ -1,0 +1,6 @@
+title: Rotate in a plane
+instructions: "Use d = 2, so there is one pair, with frequency 1. Take the position to be 1.5708 (a quarter turn, π/2)."
+grids:
+  - {"label": "(1, 0) after rotation", "rows": [[0, 1]], "blank": true}
+  - {"label": "(0, 1) after rotation", "caption": "a quarter turn takes the second axis to the negative first", "rows": [[-1, 0]], "blank": true}
+  - {"label": "the length of (3, 4) after any rotation", "caption": "rotations do not change length", "rows": [[5]], "blank": true}

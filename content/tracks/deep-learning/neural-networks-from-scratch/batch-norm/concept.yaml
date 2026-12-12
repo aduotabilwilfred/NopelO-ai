@@ -1,0 +1,17 @@
+id: batch-norm
+title: "Batch normalisation"
+track: deep-learning
+module: neural-networks-from-scratch
+summary: "Rescale each feature across the batch to zero mean and unit variance, then let the network learn its own scale and shift."
+prerequisites: ["mlp-forward"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: batch_norm
+    difficulty: medium
+  - type: quiz
+    path: quiz

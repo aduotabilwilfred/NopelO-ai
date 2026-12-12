@@ -1,0 +1,17 @@
+id: value-iteration
+title: "Value iteration"
+track: reinforcement-learning
+module: bandits-and-mdps
+summary: "Find the best policy by repeating one update: the value of a state is the best action's reward plus the discounted value of where it leads."
+prerequisites: ["policy-evaluation"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: value_iteration
+    difficulty: hard
+  - type: quiz
+    path: quiz

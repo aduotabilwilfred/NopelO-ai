@@ -1,0 +1,6 @@
+title: LayerNorm without the mean
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "LayerNorm without the mean", "paragraphs": ["LayerNorm subtracts the mean of each vector and divides by its standard deviation. RMSNorm drops the mean subtraction and divides by the root mean square of the values, √(mean(x²)). That is cheaper, and in practice the re-centring turns out to matter little. Most recent LLMs (Llama and others) use it. The result is rescaled by a learned gain vector, one number per feature. A small ε inside the square root stops division by zero for an all-zero vector. Each row of x, which is one token, is normalised on its own."], "formula": "RMSNorm(x) = x / √(mean(x²) + ε) · g       (mean over the features of one row)"}
+  - {"type": "facts", "heading": "Compared with LayerNorm", "intro": "The differences:", "items": [{"title": "No centring", "detail": "the mean is not subtracted, so the output can have a non-zero mean"}, {"title": "One statistic", "detail": "it needs only mean(x²), not the mean and the variance"}, {"title": "Per row", "detail": "the average is over the features (axis 1), never over the batch"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nx = np.array([[3.0, 4.0]])\nms = np.mean(x ** 2, axis=1, keepdims=True)   # [[12.5]]\nx / np.sqrt(ms + 1e-6)                        # [[0.849, 1.131]]"}

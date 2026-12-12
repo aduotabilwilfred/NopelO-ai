@@ -1,0 +1,6 @@
+title: Two arms, one rarely tried
+instructions: "Both arms have the estimate 1. Arm 0 has been pulled 4 times and arm 1 once, so t = 5. Use c = 1 and take ln 5 ≈ 1.609."
+grids:
+  - {"label": "the bonus of arm 0, √(1.609/4)", "rows": [[0.634]], "blank": true}
+  - {"label": "the bonus of arm 1, √(1.609/1)", "rows": [[1.269]], "blank": true}
+  - {"label": "the arm UCB pulls next", "rows": [[1]], "blank": true}

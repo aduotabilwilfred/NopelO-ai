@@ -238,6 +238,14 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     caption: z.string().optional(),
   }),
   z.object({
+    type: z.literal("kmeans"),
+    /** Number of clusters to start with (1 to 6). The learner can change it. */
+    k: z.number().int().min(1).max(6).default(3),
+    /** Seed for the 60 sample points. */
+    seed: z.number().int().min(1).max(99).default(1),
+    caption: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("sampler"),
     /** Next-token probabilities after "the cat sat on the", with sliders for temperature, top-k and top-p. */
     temperature: z.number().min(0.1).max(2.5).default(1),

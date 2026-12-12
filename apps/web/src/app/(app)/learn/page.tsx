@@ -19,7 +19,7 @@ export default async function LearnPage() {
   return (
     <main style={{ maxWidth: 1180, margin: "0 auto", padding: "32px 28px 64px" }}>
       <h1 style={{ margin: 0, fontSize: 32, lineHeight: "38px", fontWeight: 800 }}>Roadmap</h1>
-      <p className="muted" style={{ margin: "6px 0 0", fontSize: 16 }}>Seven tracks, from vectors to a small GPT. Start at the top and work down.</p>
+      <p className="muted" style={{ margin: "6px 0 0", fontSize: 16 }}>Ten tracks, from vectors to a small GPT, reinforcement learning and NLP. Start at the top and work down.</p>
       <ol style={{ listStyle: "none", margin: "28px 0 0", padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: 20 }}>
         {catalog.map((track, i) => {
           const total = conceptCount(track);

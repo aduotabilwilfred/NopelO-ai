@@ -1,7 +1,7 @@
 id: transformers-and-llms
 title: "Transformers and LLMs"
 summary: "Tokens, embeddings and attention, up to a small GPT."
-order: 7
+order: 8
 modules:
   - id: attention-from-scratch
     title: Attention from scratch
@@ -12,3 +12,6 @@ modules:
   - id: training-a-language-model
     title: Training a language model
     concepts: [lm-loss-and-perplexity, training-a-bigram-model, generating-text, tiny-gpt-forward]
+  - id: modern-llm-techniques
+    title: Modern LLM techniques
+    concepts: [rotary-embeddings, rms-norm, swiglu, kv-cache, grouped-query-attention, lora]

@@ -1,0 +1,5 @@
+title: TF-IDF quiz
+questions:
+  - {"type": "numeric", "prompt": "A document has 10 words and 'cat' appears 2 times. What is the term frequency of 'cat'?", "answer": 0.2, "tolerance": 0.005, "explain_right": "2 / 10 = 0.2.", "explain_wrong": "tf = 2/10 = 0.2."}
+  - {"type": "mc", "prompt": "Why is idf large for a word that appears in only a few documents?", "options": ["Rare words identify what a document is about", "Because it is shorter", "It is a smoothing trick", "Because df is large"], "answer": 0, "explain_right": "A word in every document says little about any particular one.", "explain_wrong": "Rare words are more informative."}
+  - {"type": "bug", "prompt": "Spot the bug: df counts occurrences instead of documents. Click the faulty line.", "lines": ["tf = X / X.sum(axis=1, keepdims=True)", "df = X.sum(axis=0)", "idf = np.log((1 + N) / (1 + df)) + 1"], "answer": 1, "explain_right": "Count documents: df = (X > 0).sum(axis=0).", "explain_wrong": "That line is fine. Look at how df is computed."}

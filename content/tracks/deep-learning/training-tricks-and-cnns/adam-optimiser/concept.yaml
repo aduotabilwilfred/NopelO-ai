@@ -1,0 +1,17 @@
+id: adam-optimiser
+title: "The Adam optimiser"
+track: deep-learning
+module: training-tricks-and-cnns
+summary: "Gradient descent with memory: a running average of the gradient (momentum) and of its square (per-parameter step size), both corrected for their cold start."
+prerequisites: ["training-a-network"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: adam_step
+    difficulty: hard
+  - type: quiz
+    path: quiz

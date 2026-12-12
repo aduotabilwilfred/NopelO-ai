@@ -1,0 +1,17 @@
+id: max-pooling
+title: "Max pooling"
+track: deep-learning
+module: training-tricks-and-cnns
+summary: "Shrink a feature map by keeping only the strongest response in each small block, and send the gradient back to the winner."
+prerequisites: ["convolution-2d"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: max_pool2d
+    difficulty: medium
+  - type: quiz
+    path: quiz

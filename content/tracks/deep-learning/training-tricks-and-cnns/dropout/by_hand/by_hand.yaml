@@ -1,0 +1,6 @@
+title: One dropout pass
+instructions: "Inputs x = (2, 4, 6, 8), uniform draws u = (0.9, 0.1, 0.6, 0.3) and p = 0.5. A unit is kept when u ≥ p."
+grids:
+  - {"label": "mask", "rows": [[1, 0, 1, 0]], "blank": true}
+  - {"label": "output", "caption": "survivors are divided by 1 − p = 0.5", "rows": [[4, 0, 12, 0]], "blank": true}
+  - {"label": "gradient for dout = (1, 1, 1, 1)", "rows": [[2, 0, 2, 0]], "blank": true}

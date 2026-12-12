@@ -1,0 +1,6 @@
+title: One update
+instructions: "A single example has prediction 3 and target 1, so the error is 2. The hidden unit that feeds the output has value h = 1, and the learning rate is 0.1."
+grids:
+  - {"label": "the loss for this example", "caption": "(3 − 1)²", "rows": [[4]], "blank": true}
+  - {"label": "gradient of the loss with respect to the prediction", "caption": "2 · (3 − 1) / 1", "rows": [[4]], "blank": true}
+  - {"label": "how far the output weight moves", "caption": "lr · (dpred · h) = 0.1 · 4 · 1, in the downhill direction", "rows": [[0.4]], "blank": true}

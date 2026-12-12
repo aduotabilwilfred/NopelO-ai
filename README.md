@@ -234,3 +234,27 @@ A new track between Optimisation and Transformers (Transformers is now track 7).
 ## Plan toward the PRD target (about 120 concepts)
 
 Planned after Classical ML, in this order: deep learning with an autograd engine, more LLM concepts (RoPE, RMSNorm, SwiGLU, KV cache, grouped-query attention, LoRA, DPO, mixture of experts), then NLP, reinforcement learning and computer vision, then more vectors and geometry. Pandas, NumPy and SQL sheets, untimed mock assessments and system-design problems are optional, pending a decision. PyTorch, JAX and GPU kernels are out of scope for v1.
+
+## Sprint 25: Classical ML, module 2
+
+Module `clustering-and-trees` (Neighbours, clusters and trees) adds six concepts: k-nearest neighbours, k-means (with an interactive clustering figure: step, run, and a k slider), PCA (eigenvectors of the covariance, with a fixed sign convention), Gini impurity and the best decision-tree split, Gaussian naive Bayes (log probabilities), and the bias and variance split of squared error. The curriculum is now 82 concepts across seven tracks. All six graded exercises were checked in the browser Run as well as by the validator.
+
+## Sprint 26: Deep learning track, module 1
+
+A new track, `deep-learning` (track 7; Transformers moves to 8). Module `neural-networks-from-scratch` has six concepts: a dense layer and its activations, the multi-layer perceptron forward pass, backpropagation through a layer (and ReLU), a tiny scalar autograd engine (a `Value` class with `backward()`), a full training loop for a one-hidden-layer network, and batch normalisation. The curriculum is now 88 concepts across eight tracks. More deep-learning concepts (convolutions, optimisers in a network, regularisation) are planned for a second module.
+
+## Sprint 27: Deep learning track, module 2
+
+Module `training-tricks-and-cnns` adds six concepts: weight initialisation (He, Xavier, LeCun), dropout (forward and backward), the Adam optimiser, 2-D convolution (with stride), max pooling (forward and backward), and softmax with cross-entropy loss. The curriculum is now 94 concepts across eight tracks.
+
+## Sprint 28: Transformers, module 4 (modern LLM techniques)
+
+Module `modern-llm-techniques` adds six concepts to the Transformers track: rotary position embeddings (RoPE), RMSNorm, the SwiGLU feed-forward block, the KV cache (checked against full causal attention), grouped-query attention, and LoRA (with parameter counts). The curriculum is now 100 concepts across eight tracks. DPO and mixture-of-experts are planned for a later module.
+
+## Sprint 29: Reinforcement learning track, module 1
+
+A new track, `reinforcement-learning` (track 9). Module `bandits-and-mdps` has six concepts: ε-greedy bandits with incremental averages, UCB exploration, discounted returns, policy evaluation (the Bellman equation as a linear system), value iteration, and the tabular Q-learning update. The curriculum is now 106 concepts across nine tracks. Policy gradients, actor-critic and a small gridworld figure are planned for module 2.
+
+## Sprint 30: natural language processing
+
+New track `natural-language-processing` (module `text-as-numbers`): bag of words, TF-IDF, cosine similarity of documents, a bigram language model, edit distance and naive Bayes for text. 112 concepts across ten tracks.

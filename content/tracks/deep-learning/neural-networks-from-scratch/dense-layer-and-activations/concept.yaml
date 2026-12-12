@@ -1,0 +1,17 @@
+id: dense-layer-and-activations
+title: "A dense layer and activations"
+track: deep-learning
+module: neural-networks-from-scratch
+summary: "One layer of a neural network: a weighted sum of the inputs, a bias, and a non-linear activation function."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: dense_forward
+    difficulty: easy
+  - type: quiz
+    path: quiz

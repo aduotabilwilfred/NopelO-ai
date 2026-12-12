@@ -1,0 +1,14 @@
+import numpy as np
+
+
+import numpy as np
+
+
+def discounted_returns(rewards, gamma):
+    rewards = np.asarray(rewards, dtype=float)
+    out = np.zeros_like(rewards)
+    running = 0.0
+    for t in range(len(rewards) - 1, -1, -1):
+        running = rewards[t] + gamma * running
+        out[t] = running
+    return out

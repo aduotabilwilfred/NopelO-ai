@@ -1,0 +1,7 @@
+title: One update
+instructions: "The table is Q[0] = (0, 0) and Q[1] = (0, 4). The agent takes action 1 in state 0, gets reward 1 and lands in state 1 (not finished). α = 0.5 and γ = 0.9."
+grids:
+  - {"label": "the target r + γ·max Q[1]", "caption": "1 + 0.9 · 4", "rows": [[4.6]], "blank": true}
+  - {"label": "the TD error", "caption": "target minus the old Q[0, 1] = 0", "rows": [[4.6]], "blank": true}
+  - {"label": "the new Q[0, 1]", "caption": "0 + 0.5 · 4.6", "rows": [[2.3]], "blank": true}
+  - {"label": "the target if state 1 had ended the episode", "rows": [[1]], "blank": true}

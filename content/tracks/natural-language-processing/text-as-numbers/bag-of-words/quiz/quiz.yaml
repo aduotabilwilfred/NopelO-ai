@@ -1,0 +1,5 @@
+title: Bag of words quiz
+questions:
+  - {"type": "numeric", "prompt": "How many times does 'the' appear in 'The dog and the cat and THE bird'?", "answer": 3, "tolerance": 0.01, "explain_right": "The, the and THE all count after lowercasing.", "explain_wrong": "Three times, once the case is ignored."}
+  - {"type": "mc", "prompt": "What information does a bag-of-words vector discard?", "options": ["The order of the words", "Which words appear", "How often each word appears", "The vocabulary"], "answer": 0, "explain_right": "It only records counts.", "explain_wrong": "Word order is lost."}
+  - {"type": "bug", "prompt": "Spot the bug: this does not lowercase the text, so 'Cat' and 'cat' differ. Click the faulty line.", "lines": ["tokens = re.findall(r\"[a-z0-9']+\", text)", "for t in tokens:", "    if t in index: counts[index[t]] += 1"], "answer": 0, "explain_right": "Lowercase first: text.lower().", "explain_wrong": "That line is fine. Look at what is searched."}

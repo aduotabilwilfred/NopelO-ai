@@ -1,0 +1,17 @@
+id: swiglu
+title: "SwiGLU feed-forward"
+track: transformers-and-llms
+module: modern-llm-techniques
+summary: "The gated feed-forward block used in modern LLMs: one projection decides how much of another gets through."
+prerequisites: ["feed-forward-and-gelu"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: swiglu_ffn
+    difficulty: medium
+  - type: quiz
+    path: quiz

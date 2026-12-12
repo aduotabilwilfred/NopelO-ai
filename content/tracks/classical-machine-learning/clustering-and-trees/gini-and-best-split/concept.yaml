@@ -1,0 +1,17 @@
+id: gini-and-best-split
+title: "Decision trees: Gini impurity and the best split"
+track: classical-machine-learning
+module: clustering-and-trees
+summary: "A decision tree asks yes-or-no questions about one feature at a time. To choose each question, it picks the threshold that makes the two groups as pure as possible."
+prerequisites: ["classification-metrics"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: best_split
+    difficulty: medium
+  - type: quiz
+    path: quiz

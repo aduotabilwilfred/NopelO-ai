@@ -1,0 +1,6 @@
+title: kitten to sitting
+instructions: "Count the edits: kitten → sitten (substitute k→s) → sittin (substitute e→i) → sitting (insert g)."
+grids:
+  - {"label": "edit_distance('kitten', 'sitting')", "rows": [[3]], "blank": true}
+  - {"label": "edit_distance('', 'abc')", "caption": "three insertions", "rows": [[3]], "blank": true}
+  - {"label": "edit_distance('flaw', 'lawn')", "caption": "delete f, insert n", "rows": [[2]], "blank": true}

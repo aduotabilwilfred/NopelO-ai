@@ -1,0 +1,17 @@
+id: k-means
+title: "k-means clustering"
+track: classical-machine-learning
+module: clustering-and-trees
+summary: "With no labels at all, k-means finds groups by repeating two steps: assign each point to its nearest centre, then move each centre to the middle of its points."
+prerequisites: ["k-nearest-neighbours"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: kmeans
+    difficulty: medium
+  - type: quiz
+    path: quiz

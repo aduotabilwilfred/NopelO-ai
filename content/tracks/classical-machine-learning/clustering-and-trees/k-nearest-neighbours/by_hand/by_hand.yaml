@@ -1,0 +1,6 @@
+title: Vote with three neighbours
+instructions: "Training points at x = 1, 2, 6, 7, 8 with labels 0, 0, 1, 1, 1. Classify the point x = 4 with k = 3."
+grids:
+  - {"label": "distance to each training point", "rows": [[3, 2, 2, 3, 4]], "blank": true}
+  - {"label": "votes for class 0 among the 3 nearest", "caption": "nearest are x = 2 and x = 6 (distance 2), then x = 1 (distance 3, ahead of x = 7 because it came first)", "rows": [[2]], "blank": true}
+  - {"label": "the label of the single nearest neighbour (k = 1)", "caption": "x = 2 comes first of the two at distance 2", "rows": [[0]], "blank": true}

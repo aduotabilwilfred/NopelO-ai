@@ -1,0 +1,17 @@
+id: lora
+title: "LoRA: low-rank adaptation"
+track: transformers-and-llms
+module: modern-llm-techniques
+summary: "Fine-tune a huge model by training two thin matrices whose product is added to a frozen weight matrix."
+prerequisites: ["feed-forward-and-gelu"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: lora_forward
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -1,0 +1,17 @@
+id: q-learning-update
+title: "Q-learning"
+track: reinforcement-learning
+module: bandits-and-mdps
+summary: "Learn the value of every action from experience alone, with no model of the world: nudge Q toward the reward plus the best value of the next state."
+prerequisites: ["value-iteration"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: q_learning_update
+    difficulty: medium
+  - type: quiz
+    path: quiz

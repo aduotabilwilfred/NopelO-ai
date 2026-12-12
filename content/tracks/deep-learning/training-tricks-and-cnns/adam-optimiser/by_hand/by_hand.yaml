@@ -1,0 +1,7 @@
+title: The first Adam step
+instructions: "A parameter is 1, its gradient is 2, m = v = 0, t = 1, lr = 0.1, β₁ = 0.9, β₂ = 0.999 (ignore ε)."
+grids:
+  - {"label": "m after the update", "caption": "0.9·0 + 0.1·2", "rows": [[0.2]], "blank": true}
+  - {"label": "bias-corrected m̂", "caption": "0.2 / (1 − 0.9)", "rows": [[2]], "blank": true}
+  - {"label": "bias-corrected v̂", "caption": "v = 0.001·4 = 0.004, divided by 1 − 0.999", "rows": [[4]], "blank": true}
+  - {"label": "the new parameter", "caption": "1 − 0.1 · 2 / √4", "rows": [[0.9]], "blank": true}

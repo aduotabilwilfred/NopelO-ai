@@ -1,0 +1,6 @@
+title: SwiGLU quiz
+questions:
+  - {"type": "numeric", "prompt": "silu(0) = 0 · σ(0). What is silu(0)?", "answer": 0, "tolerance": 0.01, "explain_right": "0 times anything is 0.", "explain_wrong": "silu(0) = 0."}
+  - {"type": "mc", "prompt": "What does the gate do in SwiGLU?", "options": ["It scales each hidden feature before the down projection", "It normalises the input", "It removes the bias", "It applies the softmax"], "answer": 0, "explain_right": "The gate's output multiplies the up path element by element.", "explain_wrong": "It decides how much of each up feature passes through."}
+  - {"type": "mc", "prompt": "Compared with a plain two-matrix feed-forward block, SwiGLU has…", "options": ["three weight matrices", "one weight matrix", "no weights", "four weight matrices"], "answer": 0, "explain_right": "Gate, up and down.", "explain_wrong": "W_gate, W_up and W_down."}
+  - {"type": "bug", "prompt": "Spot the bug: the two paths are added instead of multiplied. Click the faulty line.", "lines": ["gate = silu(x @ W_gate)", "hidden = gate + (x @ W_up)", "return hidden @ W_down"], "answer": 1, "explain_right": "Multiply element-wise: hidden = gate * (x @ W_up).", "explain_wrong": "That line is fine. Look at how the paths are combined."}

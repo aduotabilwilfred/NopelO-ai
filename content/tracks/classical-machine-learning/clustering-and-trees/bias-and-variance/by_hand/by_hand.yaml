@@ -1,0 +1,7 @@
+title: Split the error
+instructions: "Two models are trained on different samples. For one test point the truth is 4, and the models predict 1 and 3."
+grids:
+  - {"label": "average prediction", "rows": [[2]], "blank": true}
+  - {"label": "bias²", "caption": "(2 − 4)²", "rows": [[4]], "blank": true}
+  - {"label": "variance", "caption": "((1 − 2)² + (3 − 2)²) / 2", "rows": [[1]], "blank": true}
+  - {"label": "mean squared error", "caption": "((1 − 4)² + (3 − 4)²) / 2, which is bias² + variance", "rows": [[5]], "blank": true}

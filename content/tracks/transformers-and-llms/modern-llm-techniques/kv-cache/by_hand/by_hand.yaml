@@ -1,0 +1,6 @@
+title: One more token
+instructions: "The cache holds one token with key 1 and value 2. A new token arrives with key 1 and value 4. The new query is 0, so both scores are 0."
+grids:
+  - {"label": "attention weights over the two tokens", "rows": [[0.5, 0.5]], "blank": true}
+  - {"label": "the output", "caption": "0.5·2 + 0.5·4", "rows": [[3]], "blank": true}
+  - {"label": "number of entries in the cache after this step", "rows": [[2]], "blank": true}

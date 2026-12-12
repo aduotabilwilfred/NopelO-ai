@@ -1,0 +1,5 @@
+title: Cosine similarity quiz
+questions:
+  - {"type": "numeric", "prompt": "What is the cosine similarity of (1, 0) and (0, 5)?", "answer": 0, "tolerance": 0.01, "explain_right": "They are perpendicular.", "explain_wrong": "The dot product is 0, so the similarity is 0."}
+  - {"type": "mc", "prompt": "Why use cosine similarity rather than the raw dot product for documents?", "options": ["It ignores how long the documents are", "It is always larger", "It needs no vectors", "It only works for tf-idf"], "answer": 0, "explain_right": "Dividing by the lengths compares directions.", "explain_wrong": "A long and a short document on one topic still point the same way."}
+  - {"type": "bug", "prompt": "Spot the bug: the rows are not normalised, so this is a plain dot product. Click the faulty line.", "lines": ["unit = X", "return unit @ unit.T"], "answer": 0, "explain_right": "Divide each row by its norm first.", "explain_wrong": "That line is fine. Look at what is multiplied."}

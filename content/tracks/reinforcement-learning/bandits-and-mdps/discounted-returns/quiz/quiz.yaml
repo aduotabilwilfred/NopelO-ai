@@ -1,0 +1,6 @@
+title: Discounted return quiz
+questions:
+  - {"type": "numeric", "prompt": "The rewards are (2, 2, 2) and γ = 0.5. What is the return from the first step?", "answer": 3.5, "tolerance": 0.01, "explain_right": "2 + 0.5·2 + 0.25·2 = 3.5.", "explain_wrong": "2 + 1 + 0.5 = 3.5."}
+  - {"type": "mc", "prompt": "What does γ = 0 mean for the agent?", "options": ["It only cares about the immediate reward", "It cares about the far future equally", "It never acts", "The return is infinite"], "answer": 0, "explain_right": "All future rewards are multiplied by 0.", "explain_wrong": "Only r_t counts."}
+  - {"type": "mc", "prompt": "Why compute returns by working backwards?", "options": ["G_t = r_t + γ G_{t+1} reuses the already computed later return", "It is the only possible order", "It avoids the discount", "The rewards arrive in reverse"], "answer": 0, "explain_right": "One pass is enough, instead of a new sum for every step.", "explain_wrong": "Each return is built from the next one."}
+  - {"type": "bug", "prompt": "Spot the bug: the loop runs forwards, but each return needs the later return. Click the faulty line.", "lines": ["for t in range(len(r)):", "    run = r[t] + gamma * run", "    G[t] = run"], "answer": 0, "explain_right": "Loop backwards: for t in range(len(r) - 1, -1, -1).", "explain_wrong": "That line is fine. Look at the loop's direction."}

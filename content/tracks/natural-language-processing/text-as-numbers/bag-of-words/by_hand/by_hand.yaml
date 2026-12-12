@@ -1,0 +1,5 @@
+title: Count a sentence
+instructions: "The text is 'The cat sat on the mat.' and the vocabulary is [the, cat, dog, mat]."
+grids:
+  - {"label": "the count vector", "caption": "'the' appears twice, 'cat' once, 'dog' never, 'mat' once", "rows": [[2, 1, 0, 1]], "blank": true}
+  - {"label": "the number of tokens in the text", "rows": [[6]], "blank": true}

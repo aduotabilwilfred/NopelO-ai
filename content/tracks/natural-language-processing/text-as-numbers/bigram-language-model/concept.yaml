@@ -1,0 +1,17 @@
+id: bigram-language-model
+title: "A bigram language model"
+track: natural-language-processing
+module: text-as-numbers
+summary: "Predict the next word from the previous one, by counting which words follow which, with smoothing for pairs never seen."
+prerequisites: ["bag-of-words"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: bigram_probs
+    difficulty: medium
+  - type: quiz
+    path: quiz

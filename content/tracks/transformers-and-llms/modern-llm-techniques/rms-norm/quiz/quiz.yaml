@@ -1,0 +1,6 @@
+title: RMSNorm quiz
+questions:
+  - {"type": "numeric", "prompt": "A token has features (1, −1, 1, −1). What is its root mean square?", "answer": 1, "tolerance": 0.01, "explain_right": "Every square is 1, so the mean is 1 and its root is 1.", "explain_wrong": "mean(x²) = 1, so the RMS is 1."}
+  - {"type": "mc", "prompt": "What is the main difference between RMSNorm and LayerNorm?", "options": ["RMSNorm does not subtract the mean", "RMSNorm normalises over the batch", "RMSNorm has no gain", "RMSNorm uses the median"], "answer": 0, "explain_right": "RMSNorm only rescales; it does not re-centre.", "explain_wrong": "It skips the mean subtraction."}
+  - {"type": "mc", "prompt": "Over which axis is the mean of squares taken for a (tokens, features) matrix?", "options": ["Over the features of each token", "Over the tokens", "Over everything", "It does not matter"], "answer": 0, "explain_right": "Each token is normalised on its own.", "explain_wrong": "Axis 1, the features of each row."}
+  - {"type": "bug", "prompt": "Spot the bug: this normalises each feature across the batch instead of each token across its features. Click the faulty line.", "lines": ["ms = np.mean(x ** 2, axis=0, keepdims=True)", "rms = np.sqrt(ms + eps)", "return x / rms * gain"], "answer": 0, "explain_right": "Use axis=1.", "explain_wrong": "That line is fine. Look at the axis of the mean."}

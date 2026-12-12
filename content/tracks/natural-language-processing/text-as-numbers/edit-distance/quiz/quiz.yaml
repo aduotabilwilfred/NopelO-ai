@@ -1,0 +1,5 @@
+title: Edit distance quiz
+questions:
+  - {"type": "numeric", "prompt": "What is the edit distance between 'dog' and 'dig'?", "answer": 1, "tolerance": 0.01, "explain_right": "One substitution: o → i.", "explain_wrong": "A single substitution turns one into the other."}
+  - {"type": "mc", "prompt": "What are D[i][0] and D[0][j]?", "options": ["i and j, one insertion or deletion per character", "0 and 0", "The lengths of the words", "Infinity"], "answer": 0, "explain_right": "Turning a prefix into the empty string takes one deletion per character, and the reverse takes one insertion each.", "explain_wrong": "D[i][0] = i and D[0][j] = j."}
+  - {"type": "bug", "prompt": "Spot the bug: the first row starts at zero, as if building a prefix from nothing were free. Click the faulty line.", "lines": ["prev = [0] * (len(b) + 1)", "for i in range(1, len(a) + 1):", "    cur = [i] + [0] * len(b)"], "answer": 0, "explain_right": "It should be list(range(len(b) + 1)).", "explain_wrong": "That line is fine. Look at the initial row."}

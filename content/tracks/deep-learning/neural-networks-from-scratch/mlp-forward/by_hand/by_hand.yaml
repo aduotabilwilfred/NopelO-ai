@@ -1,0 +1,6 @@
+title: A tiny two-layer network
+instructions: "The input is (1, 2). Layer 1 has W₁ = [[1, −1], [1, 1]] and b₁ = (0, 0). Layer 2 has W₂ = [[1], [−2]] and b₂ = 0.5."
+grids:
+  - {"label": "hidden values after ReLU", "caption": "before ReLU: (1·1 + 2·1, 1·(−1) + 2·1) = (3, 1)", "rows": [[3, 1]], "blank": true}
+  - {"label": "the network's output", "caption": "3·1 + 1·(−2) + 0.5", "rows": [[1.5]], "blank": true}
+  - {"label": "total number of parameters", "caption": "2·2 + 2 + 2·1 + 1", "rows": [[9]], "blank": true}
