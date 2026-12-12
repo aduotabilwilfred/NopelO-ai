@@ -1,0 +1,17 @@
+id: pca
+title: "Principal component analysis"
+track: classical-machine-learning
+module: clustering-and-trees
+summary: "Find the directions along which the data varies most, and keep only the few that matter."
+prerequisites: ["linear-regression"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: pca
+    difficulty: hard
+  - type: quiz
+    path: quiz

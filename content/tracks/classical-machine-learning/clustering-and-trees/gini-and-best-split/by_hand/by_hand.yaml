@@ -1,0 +1,7 @@
+title: Score a split
+instructions: "Four samples with x = 1, 2, 3, 4 and labels 0, 0, 1, 1."
+grids:
+  - {"label": "Gini of the labels [0, 0, 1, 1]", "caption": "1 − (0.5² + 0.5²)", "rows": [[0.5]], "blank": true}
+  - {"label": "Gini of the labels [0, 0, 0, 1]", "caption": "1 − (0.75² + 0.25²)", "rows": [[0.375]], "blank": true}
+  - {"label": "weighted Gini after splitting at x = 2.5", "caption": "left side [0, 0] and right side [1, 1] are both pure", "rows": [[0]], "blank": true}
+  - {"label": "number of candidate thresholds for 4 distinct x values", "caption": "midpoints between neighbours", "rows": [[3]], "blank": true}

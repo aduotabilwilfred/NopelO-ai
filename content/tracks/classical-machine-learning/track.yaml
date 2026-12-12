@@ -6,3 +6,6 @@ modules:
   - id: regression-and-classification
     title: Regression and classification
     concepts: [linear-regression, regression-metrics, logistic-regression, classification-metrics, ridge-regression, cross-validation]
+  - id: clustering-and-trees
+    title: Neighbours, clusters and trees
+    concepts: [k-nearest-neighbours, k-means, pca, gini-and-best-split, naive-bayes, bias-and-variance]

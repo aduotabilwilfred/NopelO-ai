@@ -1,0 +1,17 @@
+id: naive-bayes
+title: "Naive Bayes"
+track: classical-machine-learning
+module: clustering-and-trees
+summary: "Bayes' theorem as a classifier: score each class by its prior and by how well the features fit that class's bell curves, treating the features as independent."
+prerequisites: ["classification-metrics"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: gaussian_nb_predict
+    difficulty: medium
+  - type: quiz
+    path: quiz

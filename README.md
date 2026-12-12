@@ -234,3 +234,7 @@ A new track between Optimisation and Transformers (Transformers is now track 7).
 ## Plan toward the PRD target (about 120 concepts)
 
 Planned after Classical ML, in this order: deep learning with an autograd engine, more LLM concepts (RoPE, RMSNorm, SwiGLU, KV cache, grouped-query attention, LoRA, DPO, mixture of experts), then NLP, reinforcement learning and computer vision, then more vectors and geometry. Pandas, NumPy and SQL sheets, untimed mock assessments and system-design problems are optional, pending a decision. PyTorch, JAX and GPU kernels are out of scope for v1.
+
+## Sprint 25: Classical ML, module 2
+
+Module `clustering-and-trees` (Neighbours, clusters and trees) adds six concepts: k-nearest neighbours, k-means (with an interactive clustering figure: step, run, and a k slider), PCA (eigenvectors of the covariance, with a fixed sign convention), Gini impurity and the best decision-tree split, Gaussian naive Bayes (log probabilities), and the bias and variance split of squared error. The curriculum is now 82 concepts across seven tracks. All six graded exercises were checked in the browser Run as well as by the validator.

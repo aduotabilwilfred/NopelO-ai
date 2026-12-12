@@ -1,0 +1,17 @@
+id: k-nearest-neighbours
+title: "k-nearest neighbours"
+track: classical-machine-learning
+module: clustering-and-trees
+summary: "The simplest classifier there is: to label a new point, find the k training points closest to it and let them vote."
+prerequisites: ["classification-metrics"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: knn_predict
+    difficulty: easy
+  - type: quiz
+    path: quiz

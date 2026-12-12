@@ -1,0 +1,6 @@
+title: Three points on a line
+instructions: "The points are (1, 2), (3, 4) and (5, 6). They lie exactly on a straight line."
+grids:
+  - {"label": "covariance matrix of the centred data (n − 1 = 2)", "caption": "centred points are (−2, −2), (0, 0), (2, 2)", "rows": [[4, 4], [4, 4]], "blank": true}
+  - {"label": "eigenvalues, largest first", "caption": "the variance along the line, and the variance across it", "rows": [[8, 0]], "blank": true}
+  - {"label": "share of variance kept by the first component", "caption": "8 / (8 + 0)", "rows": [[1]], "blank": true}

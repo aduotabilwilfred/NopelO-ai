@@ -1,0 +1,17 @@
+id: bias-and-variance
+title: "Bias and variance"
+track: classical-machine-learning
+module: clustering-and-trees
+summary: "A model's error splits into two parts: being systematically wrong (bias) and being unstable across different training sets (variance)."
+prerequisites: ["ridge-regression", "cross-validation"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: bias_variance
+    difficulty: medium
+  - type: quiz
+    path: quiz
