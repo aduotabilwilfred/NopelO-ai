@@ -1,0 +1,6 @@
+title: How good is the fit?
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "How good is the fit?", "paragraphs": ["Once a model predicts numbers you need a score. Mean squared error (MSE) averages the squared mistakes, so large errors count a lot. Mean absolute error (MAE) averages the sizes of the mistakes, so it reads in the same units as the target and is less swayed by outliers. R² compares your model with the laziest possible model, always guessing the mean: R² = 1 − SS_res / SS_tot. A score of 1 means perfect, 0 means no better than the mean, and a negative score means worse than the mean."], "formula": "MSE = mean((ŷ − y)²),   MAE = mean(|ŷ − y|),   R² = 1 − Σ(ŷ − y)² / Σ(y − ȳ)²"}
+  - {"type": "facts", "heading": "Reading the numbers", "intro": "What each one tells you:", "items": [{"title": "MSE", "detail": "in squared units of y, so take its square root (RMSE) to get back to y's units"}, {"title": "MAE", "detail": "the typical miss, in the units of y"}, {"title": "R²", "detail": "a score without units: 1 is perfect and 0 is as good as always guessing the mean"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\ny = np.array([3.0, 5.0, 7.0]); p = np.array([2.0, 5.0, 9.0])\nerr = p - y\nmse = (err ** 2).mean()                              # 1.667\nr2 = 1 - (err ** 2).sum() / ((y - y.mean()) ** 2).sum()   # 0.375"}

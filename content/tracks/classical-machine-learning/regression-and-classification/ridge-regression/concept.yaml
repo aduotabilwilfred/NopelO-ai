@@ -1,0 +1,17 @@
+id: ridge-regression
+title: "Ridge regression"
+track: classical-machine-learning
+module: regression-and-classification
+summary: "Add a penalty on the size of the weights to keep a model from chasing noise. The cost is a little bias, the gain is far less variance."
+prerequisites: ["linear-regression"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: ridge_fit
+    difficulty: medium
+  - type: quiz
+    path: quiz

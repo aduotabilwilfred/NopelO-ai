@@ -1,0 +1,7 @@
+title: Shrink one weight
+instructions: "The data are x = −1, 0, 1 and y = −2, 0, 2. Then Σx² = 2 and Σxy = 4, and the intercept is 0."
+grids:
+  - {"label": "slope with α = 0", "caption": "4 / 2", "rows": [[2]], "blank": true}
+  - {"label": "slope with α = 2", "caption": "4 / (2 + 2)", "rows": [[1]], "blank": true}
+  - {"label": "slope with α = 6", "caption": "4 / (2 + 6)", "rows": [[0.5]], "blank": true}
+  - {"label": "intercept with any α", "caption": "the intercept is not penalised, and the mean of y is 0", "rows": [[0]], "blank": true}

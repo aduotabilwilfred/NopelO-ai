@@ -1,0 +1,17 @@
+id: logistic-regression
+title: "Logistic regression"
+track: classical-machine-learning
+module: regression-and-classification
+summary: "Turn a weighted sum into a probability with the sigmoid, and train it by gradient descent on the cross-entropy loss."
+prerequisites: ["linear-regression"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: train_logistic
+    difficulty: medium
+  - type: quiz
+    path: quiz

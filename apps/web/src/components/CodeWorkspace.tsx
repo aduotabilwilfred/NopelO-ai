@@ -322,7 +322,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
             <p role="status" className="muted" style={{ margin: 0, fontSize: 13 }}>
               {status === "loading" && "Starting Python in your browser…"}
               {status === "ready" && "Python is ready."}
-              {status === "error" && `Python could not start. ${statusDetail}`}
+              {status === "error" && `Python could not start in this browser, so Run is unavailable. You can still Submit. ${statusDetail}`}
             </p>
 
             {!signedIn && (

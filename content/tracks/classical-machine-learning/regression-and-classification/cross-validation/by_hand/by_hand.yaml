@@ -1,0 +1,7 @@
+title: Deal into folds
+instructions: "Ten samples are dealt into 3 folds."
+grids:
+  - {"label": "size of the largest fold", "caption": "10 = 4 + 3 + 3", "rows": [[4]], "blank": true}
+  - {"label": "size of the smallest fold", "rows": [[3]], "blank": true}
+  - {"label": "training samples when fold 1 is held out (n = 12, k = 4)", "caption": "12 − 12/4", "rows": [[9]], "blank": true}
+  - {"label": "times each sample is used for validation across all k rounds", "rows": [[1]], "blank": true}

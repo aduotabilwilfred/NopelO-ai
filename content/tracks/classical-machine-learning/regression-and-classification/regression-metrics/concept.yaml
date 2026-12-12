@@ -1,0 +1,17 @@
+id: regression-metrics
+title: "Measuring a regression: MSE, MAE and R²"
+track: classical-machine-learning
+module: regression-and-classification
+summary: "How wrong is a prediction? Three numbers answer it: the typical squared error, the typical absolute error, and the share of the variation you explained."
+prerequisites: ["linear-regression"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: regression_metrics
+    difficulty: easy
+  - type: quiz
+    path: quiz

@@ -1,0 +1,7 @@
+title: Score three predictions
+instructions: "The truth is 3, 5, 7 and the model predicted 2, 5, 9."
+grids:
+  - {"label": "errors (prediction − truth)", "rows": [[-1, 0, 2]], "blank": true}
+  - {"label": "MSE", "caption": "(1 + 0 + 4) / 3", "rows": [[1.667]], "blank": true}
+  - {"label": "MAE", "caption": "(1 + 0 + 2) / 3", "rows": [[1]], "blank": true}
+  - {"label": "R²", "caption": "1 − 5 / 8, since the mean is 5 and Σ(y − ȳ)² = 8", "rows": [[0.375]], "blank": true}
