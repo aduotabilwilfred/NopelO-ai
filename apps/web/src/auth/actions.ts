@@ -2,7 +2,7 @@
 
 import { AuthError } from "next-auth";
 import { signIn, signOut } from "@/auth";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { users } from "@/db/schema";
 import { hashPassword } from "./password";
 import { signInSchema, signUpSchema } from "./validation";
@@ -33,7 +33,7 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
   const { name, email, password } = parsed.data;
 
   try {
-    await db.insert(users).values({ name, email, passwordHash: await hashPassword(password) });
+    await getDb().insert(users).values({ name, email, passwordHash: await hashPassword(password) });
   } catch (e) {
     // 23505 = unique_violation (email already registered)
     // Drizzle wraps driver errors, so the Postgres code can sit on `cause`.

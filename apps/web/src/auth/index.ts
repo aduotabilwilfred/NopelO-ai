@@ -1,7 +1,7 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { eq } from "drizzle-orm";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { users } from "@/db/schema";
 import { verifyPassword } from "./password";
 import { signInSchema } from "./validation";
@@ -21,7 +21,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const parsed = signInSchema.safeParse(raw);
         if (!parsed.success) return null;
         const { email, password } = parsed.data;
-        const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
+        const [user] = await getDb().select().from(users).where(eq(users.email, email)).limit(1);
         const ok = await verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
         if (!user || !ok) return null;
         return { id: user.id, email: user.email, name: user.name };

@@ -1,19 +1,20 @@
 import "server-only";
-import { drizzle } from "drizzle-orm/node-postgres";
+import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
 
-// One pool per server process. In dev, hot reload re-runs this file, so the pool is kept on globalThis.
-const globalForDb = globalThis as unknown as { __nopeloPool?: Pool };
+type Db = NodePgDatabase<typeof schema>;
 
-function createPool(): Pool {
+// One pool per server process. In dev, hot reload re-runs this file, so it is kept on globalThis.
+// The connection is created on first use, so `next build` works without a database.
+const globalForDb = globalThis as unknown as { __nopeloDb?: Db };
+
+export function getDb(): Db {
+  if (globalForDb.__nopeloDb) return globalForDb.__nopeloDb;
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not set");
   // Render's internal URL needs no TLS; its external URL does. Use ?sslmode=require in the URL when needed.
-  return new Pool({ connectionString: url, max: 10 });
+  const db = drizzle(new Pool({ connectionString: url, max: 10 }), { schema });
+  globalForDb.__nopeloDb = db;
+  return db;
 }
-
-const pool = globalForDb.__nopeloPool ?? createPool();
-if (process.env.NODE_ENV !== "production") globalForDb.__nopeloPool = pool;
-
-export const db = drizzle(pool, { schema });
