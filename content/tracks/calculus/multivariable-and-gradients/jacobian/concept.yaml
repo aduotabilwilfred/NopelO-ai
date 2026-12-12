@@ -1,0 +1,19 @@
+id: jacobian
+title: "The Jacobian"
+track: calculus
+module: multivariable-and-gradients
+summary: "When a function has many outputs as well as many inputs, its derivative is a matrix: the Jacobian, with one row per output and one column per input."
+prerequisites: ["gradient"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: shape
+    path: shape
+  - type: code
+    path: code
+    entry: jacobian
+    difficulty: hard
+  - type: quiz
+    path: quiz

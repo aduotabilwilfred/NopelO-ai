@@ -1,0 +1,6 @@
+title: Do two features move together?
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Do two features move together?", "paragraphs": ["Take two columns of data. Subtract each one's mean. Multiply the centred values row by row and average. If the two tend to be above their means at the same time, the products are mostly positive and the covariance is positive. If one is high when the other is low, it is negative. Covariance depends on the units, so divide by both standard deviations to get correlation, always between −1 and 1."], "formula": "corr(x, y) = cov(x, y) / (std(x) · std(y))"}
+  - {"type": "facts", "heading": "Reading a correlation", "intro": "The sign and size both carry information:", "items": [{"title": "Near +1", "detail": "the two rise together almost in a line"}, {"title": "Near 0", "detail": "no straight-line relationship. They can still be related in a curve"}, {"title": "Near −1", "detail": "one rises as the other falls"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nX = np.array([[1.0, 2.0], [2.0, 1.0], [3.0, 4.0], [4.0, 3.0]])\nXc = X - X.mean(axis=0)\ncov = Xc.T @ Xc / (len(X) - 1)           # 2 x 2 covariance matrix\ncov[0, 1] / np.sqrt(cov[0, 0] * cov[1, 1])   # 0.6"}

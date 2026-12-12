@@ -1,0 +1,7 @@
+title: Standardise one column
+instructions: "The column is 2, 4, 4, 4, 5, 5, 7, 9. Its mean is 5. Work out its standard deviation (the square root of the average squared distance from the mean), then a couple of z-scores."
+grids:
+  - {"label": "column", "rows": [[2, 4, 4, 4, 5, 5, 7, 9]]}
+  - {"label": "std", "caption": "square root of the average squared distance", "rows": [[2]], "blank": true}
+  - {"label": "z for 9", "caption": "(9 − 5) / 2", "rows": [[2]], "blank": true}
+  - {"label": "z for 2", "caption": "(2 − 5) / 2", "rows": [[-1.5]], "blank": true}

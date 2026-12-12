@@ -1,0 +1,7 @@
+title: Trust, but verify
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Trust, but verify", "paragraphs": ["Deriving a gradient by hand is easy to get wrong, and a wrong gradient does not crash. The model just trains badly. The fix is to check it: compute the gradient numerically with central differences and compare it with the formula. One tidy number summarises the gap."], "formula": "error = |a − n| / (|a| + |n|)"}
+  - {"type": "contour", "fn": "bowl", "x": 2, "y": 1, "caption": "Step downhill and the gradient shrinks. A correct formula keeps matching the numerical slopes at every point; a wrong one drifts. This is what a check measures."}
+  - {"type": "facts", "heading": "Reading the error", "intro": "With a the formula's gradient and n the numerical one:", "items": [{"title": "About 1e-8 or less", "detail": "the two agree: the formula is right"}, {"title": "Around 1e-3", "detail": "suspicious: look for a missing term or a slightly wrong factor"}, {"title": "About 1 or more", "detail": "badly wrong: a sign flip gives exactly 1"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\na = np.array([2.0, 2.0])   # formula\nn = np.array([2.0, 4.0])   # numerical\nnp.linalg.norm(a - n) / (np.linalg.norm(a) + np.linalg.norm(n))   # 0.274"}

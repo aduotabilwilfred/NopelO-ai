@@ -1,0 +1,17 @@
+id: law-of-large-numbers
+title: "The law of large numbers"
+track: probability-and-statistics
+module: probability-basics
+summary: "As you collect more independent samples, their average settles on the true expected value."
+prerequisites: ["expectation-and-variance"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: running_mean
+    difficulty: easy
+  - type: quiz
+    path: quiz

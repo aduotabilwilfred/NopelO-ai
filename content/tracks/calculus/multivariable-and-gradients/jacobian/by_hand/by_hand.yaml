@@ -1,0 +1,5 @@
+title: Fill in a Jacobian
+instructions: "The function maps (x, y) to (xy, x + y). Rows are outputs, columns are inputs. Write the Jacobian at (2, 3)."
+grids:
+  - {"label": "J", "caption": "row 1: ∂(xy), row 2: ∂(x + y)", "rows": [[3, 2], [1, 1]], "blank": true}
+  - {"label": "shape of J", "caption": "f has 3 inputs and 2 outputs", "rows": [[2, 3]], "blank": true}

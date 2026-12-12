@@ -1,0 +1,7 @@
+title: The most believable parameters
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The most believable parameters", "paragraphs": ["Suppose you flip a coin 10 times and see 7 heads. Which coin bias p makes that outcome most likely? Write the probability of the data as a function of p, the likelihood, and find where it peaks. Here it peaks at p = 0.7, the share of heads you saw. The same idea fits a normal curve to data: the best μ is the sample mean and the best σ is the standard deviation of the sample."], "formula": "θ̂ = argmax over θ of  Π p(xᵢ | θ)"}
+  - {"type": "distribution", "kind": "likelihood", "n": 10, "heads": 7, "p": 0.5, "caption": "Slide p and watch the likelihood of 7 heads in 10 flips. It peaks at p = 0.7. Training a model with cross-entropy loss is maximum likelihood in disguise."}
+  - {"type": "facts", "heading": "Practical tricks", "intro": "In real work:", "items": [{"title": "Use logs", "detail": "products of tiny numbers underflow, so maximise the sum of log-probabilities instead"}, {"title": "Same peak", "detail": "taking the log does not move the maximum, because log is increasing"}, {"title": "Divide by n", "detail": "the maximum likelihood variance divides by n, not n − 1"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nx = np.array([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])\nx.mean(), x.std()   # (5.0, 2.0): the maximum likelihood fit of a normal"}

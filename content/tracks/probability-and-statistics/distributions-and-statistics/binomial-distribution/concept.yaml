@@ -1,0 +1,17 @@
+id: binomial-distribution
+title: "The binomial distribution"
+track: probability-and-statistics
+module: distributions-and-statistics
+summary: "The binomial distribution gives the probability of exactly k successes in n independent tries that each succeed with probability p."
+prerequisites: ["expectation-and-variance"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: binomial_pmf
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -1,0 +1,6 @@
+title: Slope along each axis
+instructions: "The function is f(x, y) = x²y at the point (2, 3). Treat the other variable as a constant each time."
+grids:
+  - {"label": "f(2, 3)", "rows": [[12]], "blank": true}
+  - {"label": "∂f/∂x", "caption": "2xy at (2, 3)", "rows": [[12]], "blank": true}
+  - {"label": "∂f/∂y", "caption": "x² at (2, 3)", "rows": [[4]], "blank": true}

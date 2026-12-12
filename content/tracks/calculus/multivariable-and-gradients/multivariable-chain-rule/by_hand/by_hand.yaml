@@ -1,0 +1,6 @@
+title: Push a gradient back one step
+instructions: "The gradient at the output is g = (1, 2). The Jacobian of the step is J. Work out g @ J: each entry is the dot product of g with one column of J."
+grids:
+  - {"label": "g", "rows": [[1, 2]]}
+  - {"label": "J", "rows": [[1, 2, 3], [4, 5, 6]]}
+  - {"label": "g @ J", "caption": "gradient at the input", "rows": [[9, 12, 15]], "blank": true}

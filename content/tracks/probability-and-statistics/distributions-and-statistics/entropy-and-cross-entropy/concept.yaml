@@ -1,0 +1,17 @@
+id: entropy-and-cross-entropy
+title: "Entropy and cross-entropy"
+track: probability-and-statistics
+module: distributions-and-statistics
+summary: "Entropy measures how surprising a distribution is. Cross-entropy measures how surprised you are when you believe q but reality follows p. It is the standard classification loss."
+prerequisites: ["expectation-and-variance"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: cross_entropy
+    difficulty: hard
+  - type: quiz
+    path: quiz

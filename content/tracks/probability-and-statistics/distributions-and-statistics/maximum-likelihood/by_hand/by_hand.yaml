@@ -1,0 +1,6 @@
+title: Fit by hand
+instructions: "Fit a normal distribution to the data 1, 3, 5, 7 by maximum likelihood. Then fit a coin to 7 heads in 10 flips."
+grids:
+  - {"label": "μ̂", "caption": "the sample mean", "rows": [[4]], "blank": true}
+  - {"label": "σ̂²", "caption": "average squared distance from μ̂", "rows": [[5]], "blank": true}
+  - {"label": "p̂", "caption": "heads / flips", "rows": [[0.7]], "blank": true}

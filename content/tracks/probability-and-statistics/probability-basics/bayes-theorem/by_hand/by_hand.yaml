@@ -1,0 +1,6 @@
+title: Use natural frequencies
+instructions: "Picture 1000 people. 10 are sick (1%). The test catches 90% of the sick and flags 10% of the healthy by mistake. Count the people."
+grids:
+  - {"label": "sick who test positive", "caption": "90% of 10", "rows": [[9]], "blank": true}
+  - {"label": "healthy who test positive", "caption": "10% of 990", "rows": [[99]], "blank": true}
+  - {"label": "all who test positive", "rows": [[108]], "blank": true}

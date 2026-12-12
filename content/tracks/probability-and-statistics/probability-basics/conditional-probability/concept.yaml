@@ -1,0 +1,17 @@
+id: conditional-probability
+title: "Conditional probability"
+track: probability-and-statistics
+module: probability-basics
+summary: "P(A | B) is the probability of A once you know B happened. It zooms in on the part of the world where B is true."
+prerequisites: ["events-and-counting"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: conditional_probability
+    difficulty: medium
+  - type: quiz
+    path: quiz

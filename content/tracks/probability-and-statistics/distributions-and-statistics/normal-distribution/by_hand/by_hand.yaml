@@ -1,0 +1,6 @@
+title: Z-scores
+instructions: "Scores are normally distributed with mean 100 and standard deviation 15. A z-score is (x − mean) / std."
+grids:
+  - {"label": "z for 130", "rows": [[2]], "blank": true}
+  - {"label": "z for 85", "rows": [[-1]], "blank": true}
+  - {"label": "% within 2σ", "caption": "the 68-95-99.7 rule", "rows": [[95]], "blank": true}

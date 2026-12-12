@@ -1,0 +1,5 @@
+title: Find the gradient, then step
+instructions: "The function is f(x, y) = x² + 3y at the point (1, 2). Write its gradient, then take one downhill step with learning rate 0.1: new point = old point − 0.1 × gradient."
+grids:
+  - {"label": "∇f", "caption": "(∂f/∂x, ∂f/∂y)", "rows": [[2, 3]], "blank": true}
+  - {"label": "new point", "caption": "(1, 2) − 0.1 ∇f", "rows": [[0.8, 1.7]], "blank": true}

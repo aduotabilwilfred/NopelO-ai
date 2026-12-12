@@ -1,0 +1,7 @@
+title: Updating a belief
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Updating a belief", "paragraphs": ["A test for a rare condition catches 95% of sick people but also flags 5% of healthy ones. You test positive. How worried should you be? Most people say 95%. The honest answer is far lower, because there are so many more healthy people than sick ones: their false alarms swamp the true positives."], "formula": "P(H | E) = P(E | H) P(H) / [P(E | H) P(H) + P(E | not H) P(not H)]"}
+  - {"type": "bayes", "prior": 0.01, "sensitivity": 0.95, "falsePositive": 0.05, "caption": "Each dot is one of 1000 people. Only the purple and yellow dots tested positive. Slide the share who are sick up and watch the purple share of positives grow."}
+  - {"type": "facts", "heading": "The three ingredients", "intro": "Every Bayes problem has these:", "items": [{"title": "Prior", "detail": "how common the condition is before the test"}, {"title": "Likelihood", "detail": "how often the sick test positive (sensitivity)"}, {"title": "False alarm rate", "detail": "how often the healthy test positive"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "prior, sens, fp = 0.01, 0.95, 0.05\nnum = prior * sens\nnum / (num + (1 - prior) * fp)   # 0.161: only 16% of positives are sick"}

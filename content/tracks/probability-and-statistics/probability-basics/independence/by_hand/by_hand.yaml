@@ -1,0 +1,7 @@
+title: Test a table for independence
+instructions: "The joint table gives P(A = a and B = b). Work out the marginal probabilities, multiply two of them, and compare with the table entry."
+grids:
+  - {"label": "joint", "rows": [[0.12, 0.18], [0.28, 0.42]]}
+  - {"label": "P(A = 0)", "caption": "top row total", "rows": [[0.3]], "blank": true}
+  - {"label": "P(B = 0)", "caption": "left column total", "rows": [[0.4]], "blank": true}
+  - {"label": "P(A = 0) · P(B = 0)", "caption": "equals the top-left entry, so independent", "rows": [[0.12]], "blank": true}

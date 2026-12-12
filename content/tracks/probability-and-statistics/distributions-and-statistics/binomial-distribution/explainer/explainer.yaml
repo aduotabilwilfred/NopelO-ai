@@ -1,0 +1,7 @@
+title: Counting successes
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Counting successes", "paragraphs": ["Flip a coin 10 times. How likely are exactly 3 heads? Each particular sequence with 3 heads has probability p³(1 − p)⁷, and there are C(10, 3) = 120 such sequences. Multiply the two. That is the binomial probability mass function, and it describes any count of successes in independent yes-or-no trials."], "formula": "P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ"}
+  - {"type": "distribution", "kind": "binomial", "n": 10, "p": 0.5, "caption": "Slide p to tilt the bars toward more or fewer successes, and n to widen them. The bars always add up to 1."}
+  - {"type": "facts", "heading": "Shortcuts worth knowing", "intro": "For X counting successes:", "items": [{"title": "Mean", "detail": "E[X] = n p"}, {"title": "Variance", "detail": "Var(X) = n p (1 − p), largest when p = 0.5"}, {"title": "Shape", "detail": "symmetric at p = 0.5, skewed otherwise, and bell-shaped for large n"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import math\nn, k, p = 4, 2, 0.5\nmath.comb(n, k) * p ** k * (1 - p) ** (n - k)   # 0.375"}

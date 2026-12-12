@@ -1,0 +1,19 @@
+id: multivariable-chain-rule
+title: "The chain rule for vectors"
+track: calculus
+module: multivariable-and-gradients
+summary: "To get the gradient through a chain of functions, multiply the gradient arriving from the end by the Jacobian of each step, working backwards. This is backpropagation."
+prerequisites: ["jacobian", "derivative-rules"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: shape
+    path: shape
+  - type: code
+    path: code
+    entry: vjp
+    difficulty: hard
+  - type: quiz
+    path: quiz

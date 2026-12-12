@@ -1,0 +1,12 @@
+title: Follow the shape back through two layers
+instructions: "The gradient g at the output has 2 entries. Layer 2 has Jacobian J2 of shape (2, 3) and layer 1 has J1 of shape (3, 4). Type the shape after each step."
+rules:
+  - {"op": "vjp", "color": "sky", "rule": "(m,) @ (m, n) gives (n,)"}
+  - {"op": "matmul", "color": "sun", "rule": "(a, b) @ (b, c) gives (a, c)"}
+steps:
+  - {"code": "g", "comment": "gradient at the output", "op": "input", "shape": [2], "given": true}
+  - {"code": "J2", "comment": "layer 2: 3 in, 2 out", "op": "input", "shape": [2, 3], "given": true}
+  - {"code": "J1", "comment": "layer 1: 4 in, 3 out", "op": "input", "shape": [3, 4], "given": true}
+  - {"code": "a = g @ J2", "comment": "gradient at layer 2's input", "op": "vjp", "shape": [3], "explain": "(2,) @ (2, 3): the 2s match and the 3 columns give 3 entries, so the shape is (3,)."}
+  - {"code": "b = a @ J1", "comment": "gradient at layer 1's input", "op": "vjp", "shape": [4], "explain": "(3,) @ (3, 4): the 3s match and the 4 columns give 4 entries, so the shape is (4,)."}
+  - {"code": "J2 @ J1", "comment": "the whole chain as one matrix", "op": "matmul", "shape": [2, 4], "explain": "(2, 3) @ (3, 4): the 3s match and the result is (2, 4). Then g @ (J2 @ J1) gives the same 4 entries as b."}

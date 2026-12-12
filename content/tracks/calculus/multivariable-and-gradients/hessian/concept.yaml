@@ -1,0 +1,17 @@
+id: hessian
+title: "The Hessian"
+track: calculus
+module: multivariable-and-gradients
+summary: "The Hessian is the matrix of all second partial derivatives. It describes how the surface curves in every direction."
+prerequisites: ["gradient", "second-derivative"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: hessian
+    difficulty: hard
+  - type: quiz
+    path: quiz

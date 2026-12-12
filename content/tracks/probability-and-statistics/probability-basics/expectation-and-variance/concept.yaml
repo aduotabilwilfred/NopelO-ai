@@ -1,0 +1,17 @@
+id: expectation-and-variance
+title: "Expected value and variance"
+track: probability-and-statistics
+module: probability-basics
+summary: "The expected value is the probability-weighted average of the outcomes. The variance measures how far outcomes typically fall from it."
+prerequisites: ["events-and-counting"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: expectation_variance
+    difficulty: medium
+  - type: quiz
+    path: quiz

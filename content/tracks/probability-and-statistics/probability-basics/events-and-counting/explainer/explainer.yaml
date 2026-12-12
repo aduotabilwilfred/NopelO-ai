@@ -1,0 +1,6 @@
+title: Count the outcomes that count
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Count the outcomes that count", "paragraphs": ["When every outcome is equally likely, probability is just counting. List every outcome, which is the sample space. Count the ones where your event happens. Divide. Roll two dice and there are 36 outcomes, and 6 of them add up to 7, so the chance of a 7 is 6 out of 36."], "formula": "P(A) = (outcomes in A) / (all outcomes)"}
+  - {"type": "facts", "heading": "Rules that always hold", "intro": "These follow from counting:", "items": [{"title": "Between 0 and 1", "detail": "an impossible event is 0, a certain one is 1"}, {"title": "The opposite", "detail": "P(not A) = 1 − P(A)"}, {"title": "Equally likely", "detail": "the count only works if every outcome has the same chance"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "outcomes = [(a, b) for a in range(1, 7) for b in range(1, 7)]\nsevens = [o for o in outcomes if sum(o) == 7]\nlen(sevens) / len(outcomes)   # 0.1667"}

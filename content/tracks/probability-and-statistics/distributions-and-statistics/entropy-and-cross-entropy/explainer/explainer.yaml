@@ -1,0 +1,6 @@
+title: Measuring surprise
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Measuring surprise", "paragraphs": ["An event with probability q is surprising by −log q: rare events are very surprising and certain ones not at all. Average that surprise over what really happens (probabilities p) and you get the cross-entropy H(p, q). When your beliefs q match reality p it is smallest, and it equals the entropy of p. Every other belief costs extra."], "formula": "H(p, q) = −Σ pᵢ log qᵢ"}
+  - {"type": "facts", "heading": "Why it is the loss for classification", "intro": "With a one-hot label p and predicted probabilities q:", "items": [{"title": "One term survives", "detail": "only the true class counts, so the loss is −log q(true class)"}, {"title": "Confident and right", "detail": "q near 1 gives a loss near 0"}, {"title": "Confident and wrong", "detail": "q near 0 gives a huge loss, which pushes the model hard"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\np = np.array([0.0, 0.0, 1.0])     # the true class is 2\nq = np.array([0.1, 0.2, 0.7])     # the model's prediction\n-(p[p > 0] * np.log(q[p > 0])).sum()   # 0.3567 = -ln(0.7)"}

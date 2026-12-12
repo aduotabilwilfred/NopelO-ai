@@ -1,0 +1,12 @@
+title: Follow the shape through a Jacobian
+instructions: "f takes 3 inputs and gives 2 outputs. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "apply", "color": "sky", "rule": "f turns n inputs into m outputs: (n,) becomes (m,)"}
+  - {"op": "jacobian", "color": "sun", "rule": "J is (outputs, inputs) = (m, n)"}
+  - {"op": "vjp", "color": "mint", "rule": "(m,) @ (m, n) gives (n,)"}
+steps:
+  - {"code": "x", "comment": "3 inputs", "op": "input", "shape": [3], "given": true}
+  - {"code": "y = f(x)", "comment": "f has 2 outputs", "op": "apply", "shape": [2], "explain": "f turns 3 inputs into 2 outputs, so y has shape (2,)."}
+  - {"code": "J = jacobian(f, x)", "op": "jacobian", "shape": [2, 3], "explain": "One row per output and one column per input: (2, 3)."}
+  - {"code": "g", "comment": "gradient of the loss with respect to y", "op": "input", "shape": [2], "given": true}
+  - {"code": "g @ J", "comment": "gradient of the loss with respect to x", "op": "vjp", "shape": [3], "explain": "(2,) @ (2, 3): the 2s match and the 3 columns give 3 entries, so the shape is (3,)."}

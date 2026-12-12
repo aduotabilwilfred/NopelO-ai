@@ -1,0 +1,17 @@
+id: independence
+title: "Independence"
+track: probability-and-statistics
+module: probability-basics
+summary: "Two events are independent when knowing one tells you nothing about the other, so P(A and B) = P(A) · P(B)."
+prerequisites: ["conditional-probability"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: is_independent
+    difficulty: medium
+  - type: quiz
+    path: quiz

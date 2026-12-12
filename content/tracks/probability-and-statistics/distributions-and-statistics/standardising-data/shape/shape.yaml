@@ -1,0 +1,13 @@
+title: Follow the shape through means and broadcasting
+instructions: "X has 100 samples and 3 features. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "reduce", "color": "sky", "rule": "mean over an axis removes that axis"}
+  - {"op": "keepdims", "color": "sun", "rule": "keepdims=True keeps the axis with size 1"}
+  - {"op": "broadcast", "color": "mint", "rule": "shapes line up from the right: size 1 or a missing axis stretches"}
+steps:
+  - {"code": "X", "comment": "100 samples, 3 features", "op": "input", "shape": [100, 3], "given": true}
+  - {"code": "m = X.mean(axis=0)", "comment": "one mean per column", "op": "reduce", "shape": [3], "explain": "Averaging down axis 0 removes it, leaving one mean per feature: shape (3,)."}
+  - {"code": "X - m", "comment": "centre each column", "op": "broadcast", "shape": [100, 3], "explain": "(100, 3) minus (3,): the 3 lines up with the last axis, so the vector is subtracted from every row. The shape is (100, 3)."}
+  - {"code": "r = X.mean(axis=1)", "comment": "one mean per sample", "op": "reduce", "shape": [100], "explain": "Averaging across axis 1 removes it, leaving one mean per sample: shape (100,)."}
+  - {"code": "X.mean(axis=1, keepdims=True)", "op": "keepdims", "shape": [100, 1], "explain": "keepdims=True keeps the averaged axis with size 1: shape (100, 1)."}
+  - {"code": "X - X.mean(axis=1, keepdims=True)", "comment": "centre each row", "op": "broadcast", "shape": [100, 3], "explain": "(100, 3) minus (100, 1): the size-1 axis stretches across the 3 columns. The shape is (100, 3)."}

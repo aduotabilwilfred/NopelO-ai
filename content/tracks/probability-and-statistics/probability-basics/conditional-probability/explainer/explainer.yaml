@@ -1,0 +1,6 @@
+title: Zoom in on what you know
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Zoom in on what you know", "paragraphs": ["Knowing something changes the odds. Out of everyone who owns an umbrella, the share who are wet is different from the share of everyone who is wet. Conditional probability shrinks the world to the cases where B is true, then asks how many of those also have A."], "formula": "P(A | B) = P(A and B) / P(B)"}
+  - {"type": "facts", "heading": "Using a table of counts", "intro": "Rows are values of A, columns are values of B:", "items": [{"title": "Pick the column", "detail": "the people where B is true"}, {"title": "Divide by its total", "detail": "that column's total is the whole new world"}, {"title": "Not symmetric", "detail": "P(A | B) and P(B | A) are usually different"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\n# rows: A = 0, 1   columns: B = 0, 1\ntable = np.array([[30, 10],\n                  [20, 40]])\ntable[0, 0] / table[:, 0].sum()   # P(A=0 | B=0) = 30 / 50 = 0.6"}

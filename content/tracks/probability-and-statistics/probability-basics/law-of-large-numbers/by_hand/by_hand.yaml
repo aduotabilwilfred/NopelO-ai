@@ -1,0 +1,5 @@
+title: Follow a running mean
+instructions: "The samples are 4, 2, 6, 0. After each one, write the average of everything seen so far."
+grids:
+  - {"label": "samples", "rows": [[4, 2, 6, 0]]}
+  - {"label": "running mean", "caption": "4/1, 6/2, 12/3, 12/4", "rows": [[4, 3, 4, 3]], "blank": true}

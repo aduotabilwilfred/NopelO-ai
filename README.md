@@ -137,3 +137,27 @@ The Calculus track is live with its first module, six concepts: average rate of 
 - **New explainer figure** `{type: "curve", fn, x, h}`: drag a point along `square`, `cube`, `sin`, `exp`, `sigmoid` or `log`, and shrink the step `h` to watch the secant line turn into the tangent. The maths lives in `lib/curveMath.ts`.
 - **Numerical, not symbolic.** Exercises differentiate by finite differences, or polynomials by coefficient lists. There is no symbolic algebra.
 - Next: module 2 (partial derivatives, gradient, chain rule in several variables, Jacobian, Hessian, gradient checking).
+
+## Calculus: multivariable and gradients
+
+The second Calculus module has six concepts: partial derivatives, the gradient, the Jacobian, the chain rule for vectors (a vector-Jacobian product, which is backpropagation), the Hessian, and gradient checking. The Jacobian and chain-rule concepts also have shape puzzles.
+
+- **New explainer figure** `{type: "contour", fn, x, y}`: a top-down view of `bowl`, `valley` or `saddle` with shaded level bands, a draggable point, the gradient and downhill arrows, and a "Step downhill" button for gradient descent. The maths is in `lib/surfaceMath.ts`.
+- Exercises take a function of a 1-D NumPy array and use central differences. The Hessian uses the four-point formula.
+- This finishes the planned v1 Calculus track (12 concepts).
+
+## Probability and statistics: probability basics
+
+The Probability and statistics track is live with its first module, six concepts: events and counting, conditional probability, Bayes' theorem, independence, expected value and variance, and the law of large numbers.
+
+- **New figures.** `{type: "bayes", prior, sensitivity, falsePositive}` shows 1000 people as dots, coloured by health and test result, with three sliders and the live P(sick | positive). `{type: "sampling", kind: "coin"|"die", seed}` rolls with a seeded generator (`lib/probMath.ts`) so the same seed always gives the same run.
+- Exercises that involve randomness use a fixed seed, so grading is deterministic.
+- Next: module 2 (binomial, normal, standardising data, covariance and correlation, maximum likelihood, entropy and cross-entropy).
+
+## Probability and statistics: distributions and statistics
+
+The second Probability module has six concepts: the binomial distribution, the normal distribution, standardising data, covariance and correlation, maximum likelihood, and entropy and cross-entropy. Standardising and correlation also have shape puzzles (axis and broadcasting, then centre, transpose and matmul).
+
+- **New figure** `{type: "distribution", kind: "binomial"|"normal"|"likelihood", n, p, mu, sigma, heads}`: binomial bars with sliders for n and p; a bell curve with sliders for the mean, spread and a probe point (z-score, density, cumulative probability); and the likelihood of a fixed coin data set as p slides. The maths is in `lib/distMath.ts`.
+- Exercises use the population standard deviation (divide by n) throughout, which is the maximum likelihood choice. The binomial exercise works in logs so large n does not overflow.
+- Next: the Optimisation track.

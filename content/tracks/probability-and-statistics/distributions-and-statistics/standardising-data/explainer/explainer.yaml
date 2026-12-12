@@ -1,0 +1,6 @@
+title: Putting every column on the same scale
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Putting every column on the same scale", "paragraphs": ["Imagine a table with age in years and income in dollars. Income is thousands of times larger, so it would swamp age in any distance or gradient calculation. Standardising fixes that: for each column, subtract its mean and divide by its standard deviation. Each value becomes a z-score, how many standard deviations it sits from its column average."], "formula": "z = (x − mean) / std,  computed down each column"}
+  - {"type": "facts", "heading": "Rows or columns?", "intro": "With a table of shape (samples, features):", "items": [{"title": "axis=0", "detail": "goes down the rows, giving one number per column. This is what you want"}, {"title": "axis=1", "detail": "goes across the columns, giving one number per sample"}, {"title": "Broadcasting", "detail": "a (d,) vector of column means subtracts cleanly from every row of an (n, d) table"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nX = np.array([[1.0, 10.0], [3.0, 20.0], [5.0, 30.0]])\nZ = (X - X.mean(axis=0)) / X.std(axis=0)\nZ[:, 0]   # [-1.2247, 0., 1.2247]"}

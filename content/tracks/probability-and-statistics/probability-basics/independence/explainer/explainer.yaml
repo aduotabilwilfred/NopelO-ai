@@ -1,0 +1,6 @@
+title: When one tells you nothing about the other
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "When one tells you nothing about the other", "paragraphs": ["Flip a coin and roll a die. The coin cannot affect the die, and the die cannot affect the coin. These events are independent. The test is a product: if P(A and B) = P(A) · P(B) for every pair of values, then learning B leaves the chance of A exactly where it was."], "formula": "P(A and B) = P(A) · P(B)"}
+  - {"type": "facts", "heading": "Ways to say the same thing", "intro": "All of these are equivalent:", "items": [{"title": "Product rule", "detail": "the joint probability equals the product of the marginals"}, {"title": "No update", "detail": "P(A | B) = P(A), for every value of B"}, {"title": "Not exclusive", "detail": "events that cannot both happen are dependent unless one is impossible"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\njoint = np.array([[0.12, 0.18],\n                  [0.28, 0.42]])\nrows, cols = joint.sum(axis=1), joint.sum(axis=0)\nnp.allclose(joint, np.outer(rows, cols))   # True: independent"}

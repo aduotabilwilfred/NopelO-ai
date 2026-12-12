@@ -1,0 +1,7 @@
+title: The bell curve
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The bell curve", "paragraphs": ["Add up many small independent effects and the total tends to look like a bell: tall in the middle, thin in the tails. The normal distribution has just two parameters. The mean μ is where the peak sits, and the standard deviation σ is how wide it is. Its height at x is the probability density, which is not a probability on its own but an area-per-width."], "formula": "f(x) = 1 / (σ √(2π)) · exp(−(x − μ)² / (2σ²))"}
+  - {"type": "distribution", "kind": "normal", "mu": 0, "sigma": 1, "caption": "The green band is within one σ of the mean. Slide σ wider and the curve flattens; slide the point x and the z-score says how many σ it is from μ."}
+  - {"type": "facts", "heading": "The 68-95-99.7 rule", "intro": "For any normal distribution:", "items": [{"title": "68%", "detail": "of values fall within 1 standard deviation of the mean"}, {"title": "95%", "detail": "fall within 2 standard deviations"}, {"title": "99.7%", "detail": "fall within 3, so beyond that is truly rare"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nx, mu, sigma = 130, 100, 15\nz = (x - mu) / sigma                                  # 2.0\nnp.exp(-0.5 * z * z) / (sigma * np.sqrt(2 * np.pi))   # density at 130"}
