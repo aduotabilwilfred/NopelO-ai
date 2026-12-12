@@ -1,0 +1,17 @@
+id: training-a-bigram-model
+title: "Training a bigram language model"
+track: transformers-and-llms
+module: training-a-language-model
+summary: "The smallest language model is a table: for each token, a row of scores for what comes next. Gradient descent on the cross-entropy fills it in."
+prerequisites: ["lm-loss-and-perplexity"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: train_bigram
+    difficulty: medium
+  - type: quiz
+    path: quiz

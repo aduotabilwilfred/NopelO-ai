@@ -1,0 +1,6 @@
+title: One draw
+instructions: "Row of scores [2, 0] for the current token."
+grids:
+  - {"label": "probability of token 0 at temperature 1", "caption": "e² / (e² + 1)", "rows": [[0.881]], "blank": true}
+  - {"label": "probability of token 0 at temperature 0.5", "caption": "scores become [4, 0]: e⁴ / (e⁴ + 1)", "rows": [[0.982]], "blank": true}
+  - {"label": "tokens in the output for n = 5", "rows": [[5]], "blank": true}

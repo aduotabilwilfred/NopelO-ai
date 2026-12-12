@@ -9,3 +9,6 @@ modules:
   - id: building-a-transformer
     title: Building a transformer
     concepts: [multi-head-attention, positional-encodings, layer-norm-and-residuals, feed-forward-and-gelu, transformer-block, sampling-from-an-llm]
+  - id: training-a-language-model
+    title: Training a language model
+    concepts: [lm-loss-and-perplexity, training-a-bigram-model, generating-text, tiny-gpt-forward]

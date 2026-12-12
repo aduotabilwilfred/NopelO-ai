@@ -1,0 +1,17 @@
+id: tiny-gpt-forward
+title: "A tiny GPT, end to end"
+track: transformers-and-llms
+module: training-a-language-model
+summary: "Every piece you built so far fits together in one short function: embed the tokens, add positions, run the blocks, normalise, and read out scores for the next token."
+prerequisites: ["transformer-block", "positional-encodings", "lm-loss-and-perplexity"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: tiny_gpt_logits
+    difficulty: hard
+  - type: quiz
+    path: quiz
