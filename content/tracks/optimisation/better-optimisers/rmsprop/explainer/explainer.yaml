@@ -1,0 +1,6 @@
+title: One step size per parameter
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "One step size per parameter", "paragraphs": ["In the valley, the steep direction has huge gradients and the flat direction has tiny ones, yet a single learning rate must serve both. RMSProp keeps a running average s of the squared gradient for each parameter and divides the step by its square root. A parameter with big gradients takes smaller steps, one with tiny gradients takes bigger ones. The result: every parameter moves at roughly the same pace, about lr per step."], "formula": "s ← β·s + (1 − β)·g²,   x ← x − lr · g / (√s + ε)"}
+  - {"type": "facts", "heading": "The pieces", "intro": "In the update:", "items": [{"title": "s", "detail": "a running mean of g². Large past gradients make s large and shrink the step"}, {"title": "ε", "detail": "a tiny constant (about 1e-8) that stops a division by zero when s is 0"}, {"title": "lr", "detail": "now means roughly the distance each parameter moves per step, regardless of the gradient's scale"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nx, g, s = np.array(1.0), np.array(2.0), np.array(0.0)\nlr, beta, eps = 0.01, 0.9, 1e-8\ns = beta * s + (1 - beta) * g**2         # 0.4\nx = x - lr * g / (np.sqrt(s) + eps)      # 0.9684"}

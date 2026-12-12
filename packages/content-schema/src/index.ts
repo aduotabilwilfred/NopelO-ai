@@ -222,6 +222,13 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     caption: z.string().optional(),
   }),
   z.object({
+    type: z.literal("optimisers"),
+    /** Gradient descent, momentum and Adam race down the same narrow valley. */
+    lr: z.number().positive().max(0.25).default(0.03),
+    beta: z.number().min(0).max(0.99).default(0.9),
+    caption: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("facts"),
     heading: z.string().min(1),
     intro: z.string().optional(),

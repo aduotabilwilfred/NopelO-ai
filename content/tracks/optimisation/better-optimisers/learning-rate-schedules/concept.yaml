@@ -1,0 +1,17 @@
+id: learning-rate-schedules
+title: "Learning-rate schedules"
+track: optimisation
+module: better-optimisers
+summary: "A schedule changes the learning rate during training: a gentle warm-up, then a slow decay to near zero."
+prerequisites: ["learning-rate"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: cosine_lr
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -1,0 +1,17 @@
+id: weight-decay
+title: "Weight decay and regularisation"
+track: optimisation
+module: better-optimisers
+summary: "Adding a penalty on the size of the weights pulls them toward zero, which keeps a model from fitting noise."
+prerequisites: ["fitting-a-line"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: ridge_loss_and_grad
+    difficulty: medium
+  - type: quiz
+    path: quiz

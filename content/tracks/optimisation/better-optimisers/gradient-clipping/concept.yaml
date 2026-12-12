@@ -1,0 +1,17 @@
+id: gradient-clipping
+title: "Gradient clipping"
+track: optimisation
+module: better-optimisers
+summary: "Gradient clipping caps the size of a gradient so one freak batch cannot throw the weights far away."
+prerequisites: ["gradient-descent"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: clip_by_norm
+    difficulty: easy
+  - type: quiz
+    path: quiz

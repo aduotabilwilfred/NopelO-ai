@@ -1,0 +1,17 @@
+id: adam
+title: "Adam"
+track: optimisation
+module: better-optimisers
+summary: "Adam combines momentum and RMSProp, plus a correction for the first few steps. It is the default optimiser for most deep learning."
+prerequisites: ["momentum", "rmsprop"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: adam_step
+    difficulty: hard
+  - type: quiz
+    path: quiz

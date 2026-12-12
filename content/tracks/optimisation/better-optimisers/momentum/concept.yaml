@@ -1,0 +1,17 @@
+id: momentum
+title: "Momentum"
+track: optimisation
+module: better-optimisers
+summary: "Momentum keeps a running velocity of past gradients, so steps build up speed along a consistent direction and cancel out across a zig-zag."
+prerequisites: ["gradient-descent", "learning-rate"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: momentum_descent
+    difficulty: medium
+  - type: quiz
+    path: quiz

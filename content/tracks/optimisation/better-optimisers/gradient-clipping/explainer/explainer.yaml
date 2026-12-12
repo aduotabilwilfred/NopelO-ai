@@ -1,0 +1,6 @@
+title: A speed limit for gradients
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "A speed limit for gradients", "paragraphs": ["Occasionally a batch produces a gradient that is hundreds of times larger than usual, for example a rare sample the model gets badly wrong. One step with that gradient can undo hours of training. Clipping fixes it. Measure the gradient's norm, its overall length. If it exceeds a limit, shrink the whole gradient so its length equals the limit. The direction is kept exactly. Small gradients are left alone."], "formula": "g ← g · min(1, max_norm / ‖g‖)"}
+  - {"type": "facts", "heading": "Norm or value?", "intro": "Two ways to clip, and only one keeps the direction:", "items": [{"title": "By norm", "detail": "scale the whole gradient down. The direction stays the same. This is the usual choice"}, {"title": "By value", "detail": "clip each number to a range. Cheap, but it changes the direction"}, {"title": "Typical limit", "detail": "a max norm of 1.0 is common for transformers"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\ng = np.array([3.0, 4.0])\nmax_norm = 1.0\nnorm = np.linalg.norm(g)                   # 5.0\ng * min(1.0, max_norm / norm)              # [0.6, 0.8]"}

@@ -1,0 +1,7 @@
+title: The first Adam step
+instructions: "Take x = 1, g = 2, m = 0, v = 0, t = 1, lr = 0.1, β₁ = 0.9 and β₂ = 0.999."
+grids:
+  - {"label": "m", "caption": "0.9 × 0 + 0.1 × 2", "rows": [[0.2]], "blank": true}
+  - {"label": "corrected m̂", "caption": "m / (1 − 0.9)", "rows": [[2]], "blank": true}
+  - {"label": "corrected √v̂", "caption": "v = 0.004, v̂ = 0.004 / 0.001 = 4", "rows": [[2]], "blank": true}
+  - {"label": "new x", "caption": "1 − 0.1 × 2 / 2", "rows": [[0.9]], "blank": true}

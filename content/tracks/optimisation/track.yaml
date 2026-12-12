@@ -6,3 +6,6 @@ modules:
   - id: gradient-descent-basics
     title: Gradient descent basics
     concepts: [gradient-descent, learning-rate, loss-functions, fitting-a-line, minibatch-sgd, local-minima-and-saddles]
+  - id: better-optimisers
+    title: Better optimisers
+    concepts: [momentum, rmsprop, adam, learning-rate-schedules, gradient-clipping, weight-decay]

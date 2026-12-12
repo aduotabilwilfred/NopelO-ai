@@ -1,0 +1,6 @@
+title: Keep the weights small
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Keep the weights small", "paragraphs": ["A model with huge weights can bend to hit every noisy training point and then do badly on new data. Weight decay adds a penalty λ·Σw² to the loss. Now big weights cost something, so the model only keeps a large weight if it really pays for itself in lower error. In the gradient, the penalty adds 2λw: on every step each weight is tugged toward zero, as if it were slowly decaying. That is where the name comes from."], "formula": "loss = mean((Xw − y)²) + λ · Σ w²,   gradient = (2/n) Xᵀ(Xw − y) + 2λw"}
+  - {"type": "facts", "heading": "Tuning λ", "intro": "The strength of the penalty:", "items": [{"title": "λ = 0", "detail": "no penalty: the plain least-squares fit, which can overfit"}, {"title": "Small λ", "detail": "a mild pull toward small weights. Often the best choice"}, {"title": "Large λ", "detail": "weights crushed toward 0 and the model underfits"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nX, y, w, lam = np.eye(2), np.array([1.0, 1.0]), np.array([1.0, 2.0]), 0.5\nerr = X @ w - y                              # [0, 1]\nloss = (err**2).mean() + lam * (w**2).sum()  # 3.0\ngrad = 2 / len(y) * X.T @ err + 2 * lam * w  # [1, 3]"}

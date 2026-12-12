@@ -1,0 +1,7 @@
+title: A heavy ball rolling downhill
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "A heavy ball rolling downhill", "paragraphs": ["Plain gradient descent has no memory: each step looks only at the slope under your feet. In a long narrow valley the slope points mostly across the valley, so you zig-zag from wall to wall while creeping along the floor. Momentum adds a velocity v. Each step, v keeps a fraction β of its old value and adds the new gradient, and x moves along v. Gradients that agree step after step pile up. Gradients that flip sign cancel."], "formula": "v ← β·v + g,   x ← x − lr · v"}
+  - {"type": "optimisers", "lr": 0.03, "beta": 0.9, "caption": "Press Run 10 a few times. Momentum (green) builds speed along the valley floor while plain descent (blue) creeps. Drag β to 0 and momentum becomes plain descent."}
+  - {"type": "facts", "heading": "Reading β", "intro": "The momentum coefficient:", "items": [{"title": "β = 0", "detail": "no memory: exactly plain gradient descent"}, {"title": "β = 0.9", "detail": "a common default. Steady gradients end up about 10 times as strong as one step of plain descent"}, {"title": "β near 1", "detail": "a very heavy ball: fast on long slopes, but it overshoots and oscillates around the minimum"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nx, v, lr, beta = np.array(1.0), np.array(0.0), 0.1, 0.5\nfor _ in range(2):\n    g = 2 * x\n    v = beta * v + g\n    x = x - lr * v\nx   # 0.54"}

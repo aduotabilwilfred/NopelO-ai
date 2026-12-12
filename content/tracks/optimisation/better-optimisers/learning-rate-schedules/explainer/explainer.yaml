@@ -1,0 +1,6 @@
+title: Big steps early, small steps late
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Big steps early, small steps late", "paragraphs": ["A fixed learning rate is a compromise. Large rates make fast early progress but jitter around the minimum, small rates settle nicely but take forever to get there. A schedule gives you both. Modern models usually warm up (ramp the rate linearly from near zero, because the first gradients are unreliable), then decay it along a half cosine curve down to a small final value."], "formula": "lr(t) = lr_min + ½(lr_max − lr_min)(1 + cos(π · progress))"}
+  - {"type": "facts", "heading": "Three phases", "intro": "A typical run:", "items": [{"title": "Warm-up", "detail": "a short linear ramp up to lr_max over the first few hundred steps"}, {"title": "Decay", "detail": "a smooth cosine curve from lr_max down to lr_min. Fast in the middle, gentle at both ends"}, {"title": "Floor", "detail": "after the last step the rate stays at lr_min, never rises again"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import math\nlr_max, lr_min, total = 1.0, 0.0, 100\nprogress = 50 / total\nlr_min + 0.5 * (lr_max - lr_min) * (1 + math.cos(math.pi * progress))   # 0.5"}
