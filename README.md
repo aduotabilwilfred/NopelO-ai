@@ -258,3 +258,7 @@ A new track, `reinforcement-learning` (track 9). Module `bandits-and-mdps` has s
 ## Sprint 30: natural language processing
 
 New track `natural-language-processing` (module `text-as-numbers`): bag of words, TF-IDF, cosine similarity of documents, a bigram language model, edit distance and naive Bayes for text. 112 concepts across ten tracks.
+
+## Sprint 31: computer vision
+
+New track `computer-vision` (module `images-as-arrays`): normalising an image, convolution output size, im2col, intersection over union, non-max suppression and flip-and-crop augmentation. 118 concepts across eleven tracks.

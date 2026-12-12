@@ -1,0 +1,5 @@
+title: im2col quiz
+questions:
+  - {"type": "numeric", "prompt": "How many columns does im2col give for a 1 × 6 × 6 image, a 3 × 3 kernel and stride 1?", "answer": 16, "tolerance": 0.005, "explain_right": "Four positions across and four down: 16.", "explain_wrong": "(6 − 3 + 1)² = 16."}
+  - {"type": "mc", "prompt": "What is the shape of the im2col matrix for a (3, 8, 8) input, a 3 × 3 kernel and stride 1?", "options": ["(27, 36)", "(36, 27)", "(9, 64)", "(27, 64)"], "answer": 0, "explain_right": "C·k·k = 27 rows and 6 × 6 = 36 columns.", "explain_wrong": "27 rows by 36 columns."}
+  - {"type": "bug", "prompt": "Spot the bug: the stride is ignored when cutting the patch. Click the faulty line.", "lines": ["for i in range(oh):", "    for j in range(ow):", "        patch = x[:, i:i + k, j:j + k]"], "answer": 2, "explain_right": "Multiply by the stride: x[:, i*stride:i*stride+k, ...].", "explain_wrong": "That line is fine. Look at how the patch is cut."}

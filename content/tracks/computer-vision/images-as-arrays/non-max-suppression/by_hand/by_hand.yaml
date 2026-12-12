@@ -1,0 +1,6 @@
+title: Three boxes
+instructions: "Boxes 0 and 1 overlap with IoU 0.68, box 2 is far away. Scores are 0.9, 0.8 and 0.7, threshold 0.5."
+grids:
+  - {"label": "the best box (kept first)", "caption": "index of the highest score", "rows": [[0]], "blank": true}
+  - {"label": "is box 1 suppressed? (1 = yes, 0 = no)", "caption": "0.68 > 0.5", "rows": [[1]], "blank": true}
+  - {"label": "the number of boxes kept", "rows": [[2]], "blank": true}

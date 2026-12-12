@@ -1,0 +1,6 @@
+title: How many positions fit?
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "How many positions fit?", "paragraphs": ["Slide a kernel of size k over an input of size n. Padding p adds p zeros on each side, so the input behaves like it has n + 2p entries. The kernel starts at the left edge and moves stride s entries at a time while it still fits entirely. The first position needs k entries, and each further position needs s more, so the number of positions is ⌊(n + 2p − k) / s⌋ + 1. Round down: a window that would hang over the edge is not allowed. The same formula applies to height and to width separately. With s = 1 and p = (k − 1)/2 for odd k the output equals the input size, which is called 'same' padding."], "formula": "out = ⌊ (n + 2p − k) / s ⌋ + 1"}
+  - {"type": "facts", "heading": "Details", "intro": "Remember:", "items": [{"title": "Padding counts twice", "detail": "one strip of p zeros on each side"}, {"title": "Round down", "detail": "windows that do not fit are dropped"}, {"title": "Kernel too big", "detail": "if k > n + 2p there is no valid position at all"}]}
+  - {"type": "code", "heading": "In Python", "code": "n, k, s, p = 28, 3, 2, 1\n(n + 2 * p - k) // s + 1      # 14"}

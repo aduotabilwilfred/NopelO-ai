@@ -1,0 +1,17 @@
+id: flip-and-crop
+title: "Flip and crop augmentation"
+track: computer-vision
+module: images-as-arrays
+summary: "Make new training images from old ones by cropping a window and optionally mirroring it, without changing the label."
+prerequisites: ["normalise-image"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: flip_and_crop
+    difficulty: easy
+  - type: quiz
+    path: quiz

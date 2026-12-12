@@ -1,0 +1,5 @@
+title: Augmentation quiz
+questions:
+  - {"type": "numeric", "prompt": "A 32 × 32 image is cropped to a 28 × 28 window. How many different top-left positions are there along one side?", "answer": 5, "tolerance": 0.005, "explain_right": "Positions 0 to 4: five.", "explain_wrong": "32 − 28 + 1 = 5 positions."}
+  - {"type": "mc", "prompt": "Why return a copy of the crop?", "options": ["A slice is a view, and editing it would change the original image", "To make it faster", "So the flip works", "To keep the colour channels"], "answer": 0, "explain_right": "NumPy slices share memory with the source.", "explain_wrong": "Views leak edits back into the original."}
+  - {"type": "bug", "prompt": "Spot the bug: the flip reverses the height axis, which turns the image upside down. Click the faulty line.", "lines": ["patch = img[:, top:top + size, left:left + size]", "if flip:", "    patch = patch[:, ::-1, :]"], "answer": 2, "explain_right": "A horizontal flip reverses the last axis: patch[:, :, ::-1].", "explain_wrong": "That line is fine. Look at the axis that is reversed."}

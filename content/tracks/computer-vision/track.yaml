@@ -1,0 +1,8 @@
+id: computer-vision
+title: "Computer vision"
+summary: "Images as arrays: normalising, convolution geometry, im2col, boxes, non-max suppression and augmentation."
+order: 11
+modules:
+  - id: images-as-arrays
+    title: Images as arrays
+    concepts: [normalise-image, conv-output-size, im2col, iou, non-max-suppression, flip-and-crop]

@@ -1,0 +1,7 @@
+title: A 3 × 3 image, 2 × 2 patches
+instructions: "The image is the numbers 0 to 8 in reading order. Write the four patches as columns."
+grids:
+  - {"label": "the image", "rows": [[0, 1, 2], [3, 4, 5], [6, 7, 8]]}
+  - {"label": "the first patch (top-left), flattened", "rows": [[0, 1, 3, 4]], "blank": true}
+  - {"label": "the second patch (top-right), flattened", "rows": [[1, 2, 4, 5]], "blank": true}
+  - {"label": "the number of columns", "caption": "two positions across, two down", "rows": [[4]], "blank": true}

@@ -1,0 +1,6 @@
+title: Two squares
+instructions: "Box A is [0, 0, 2, 2] and box B is [1, 1, 3, 3]."
+grids:
+  - {"label": "the intersection area", "caption": "they share a 1 × 1 square", "rows": [[1]], "blank": true}
+  - {"label": "the union area", "caption": "4 + 4 − 1", "rows": [[7]], "blank": true}
+  - {"label": "the IoU", "caption": "1 / 7", "rows": [[0.143]], "blank": true}

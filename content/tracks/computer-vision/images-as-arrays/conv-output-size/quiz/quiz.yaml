@@ -1,0 +1,5 @@
+title: Output size quiz
+questions:
+  - {"type": "numeric", "prompt": "A 5-wide kernel moves over a 32-wide input with stride 1 and no padding. How wide is the output?", "answer": 28, "tolerance": 0.005, "explain_right": "(32 − 5)/1 + 1 = 28.", "explain_wrong": "32 − 5 + 1 = 28."}
+  - {"type": "mc", "prompt": "Which padding keeps a 3 × 3 convolution with stride 1 the same size?", "options": ["1 on each side", "0", "2 on each side", "3 on one side"], "answer": 0, "explain_right": "p = (k − 1)/2 = 1.", "explain_wrong": "One zero on each side keeps the size."}
+  - {"type": "bug", "prompt": "Spot the bug: padding is only counted once. Click the faulty line.", "lines": ["total = n + pad - k", "return total // stride + 1"], "answer": 0, "explain_right": "Padding is added on both sides: n + 2 * pad - k.", "explain_wrong": "That line is fine. Look at the padding."}

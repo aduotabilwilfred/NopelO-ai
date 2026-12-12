@@ -1,0 +1,5 @@
+title: IoU quiz
+questions:
+  - {"type": "numeric", "prompt": "Two boxes each have area 4 and share an area of 2. What is their IoU?", "answer": 0.333, "tolerance": 0.01, "explain_right": "Union = 4 + 4 − 2 = 6, and 2/6 = 0.333.", "explain_wrong": "2 / (4 + 4 − 2) = 1/3."}
+  - {"type": "mc", "prompt": "Why is the shared area subtracted once when computing the union?", "options": ["Because it was counted in both boxes", "Because it is always empty", "To make the IoU smaller", "To normalise to [0, 1]"], "answer": 0, "explain_right": "Adding both areas counts the overlap twice.", "explain_wrong": "The overlap is inside both areas."}
+  - {"type": "bug", "prompt": "Spot the bug: separated boxes can give a positive overlap, since the width is not clipped at 0. Click the faulty line.", "lines": ["w = x2_min - x1_max", "h = y2_min - y1_max", "inter = w * h"], "answer": 0, "explain_right": "Clip at 0: w = max(w, 0).", "explain_wrong": "That line is fine. Look at how the overlap is measured."}
