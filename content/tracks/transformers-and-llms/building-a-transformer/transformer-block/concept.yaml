@@ -1,0 +1,17 @@
+id: transformer-block
+title: "The transformer block"
+track: transformers-and-llms
+module: building-a-transformer
+summary: "A transformer block is the repeating unit: attention, then a feed-forward layer, each wrapped in a LayerNorm and a residual connection."
+prerequisites: ["multi-head-attention", "positional-encodings", "layer-norm-and-residuals", "feed-forward-and-gelu"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: transformer_block
+    difficulty: hard
+  - type: quiz
+    path: quiz

@@ -1,0 +1,17 @@
+id: positional-encodings
+title: "Positional encodings"
+track: transformers-and-llms
+module: building-a-transformer
+summary: "Attention alone cannot tell word order. Positional encodings add a unique pattern of sines and cosines to each position so the model can."
+prerequisites: ["embeddings", "self-attention"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: positional_encoding
+    difficulty: medium
+  - type: quiz
+    path: quiz

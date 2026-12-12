@@ -1,0 +1,14 @@
+title: Follow the shapes through the heads
+instructions: "A sentence has 10 tokens and the model width is 64, with 8 heads. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "reshape", "color": "sky", "rule": "reshape keeps the same numbers in the same order, regrouped"}
+  - {"op": "transpose", "color": "sun", "rule": "swapping axes reorders the dimensions"}
+  - {"op": "attend", "color": "mint", "rule": "attention inside each head turns (T, d_head) into (T, d_head)"}
+  - {"op": "merge", "color": "grape", "rule": "merging undoes the split"}
+steps:
+  - {"code": "x", "comment": "10 tokens, width 64", "op": "reshape", "shape": [10, 64], "given": true}
+  - {"code": "x.reshape(10, 8, 8)", "comment": "split the width into 8 heads of 8", "op": "reshape", "shape": [10, 8, 8], "explain": "64 columns are regrouped into 8 heads of 8 columns: (10, 8, 8), still 640 numbers."}
+  - {"code": "h = _.transpose(1, 0, 2)", "comment": "heads first", "op": "transpose", "shape": [8, 10, 8], "explain": "Moving the heads axis to the front gives (8, 10, 8): one (10, 8) matrix per head."}
+  - {"code": "attention(h)", "comment": "each head attends over its own slice", "op": "attend", "shape": [8, 10, 8], "explain": "Each head turns its (10, 8) slice into another (10, 8). Nothing changes shape: (8, 10, 8)."}
+  - {"code": "h.transpose(1, 0, 2)", "comment": "tokens first again", "op": "transpose", "shape": [10, 8, 8], "explain": "Swapping the first two axes back gives (10, 8, 8)."}
+  - {"code": "_.reshape(10, 64)", "comment": "glue the heads side by side", "op": "merge", "shape": [10, 64], "explain": "8 heads of 8 numbers become one row of 64: (10, 64), the shape we started with."}

@@ -1,0 +1,7 @@
+title: Count the shapes
+instructions: "The model width is d = 8 and the hidden layer is 4 times wider."
+grids:
+  - {"label": "hidden width", "caption": "4 × 8", "rows": [[32]], "blank": true}
+  - {"label": "numbers in W₁ (8 × 32)", "rows": [[256]], "blank": true}
+  - {"label": "all parameters: W₁, b₁, W₂, b₂", "caption": "256 + 32 + 256 + 8", "rows": [[552]], "blank": true}
+  - {"label": "GELU(0)", "rows": [[0]], "blank": true}

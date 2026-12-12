@@ -1,0 +1,19 @@
+id: multi-head-attention
+title: "Multi-head attention"
+track: transformers-and-llms
+module: building-a-transformer
+summary: "Instead of one big attention, the model runs several smaller attentions in parallel, each looking for a different kind of relationship."
+prerequisites: ["self-attention", "causal-masking"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: shape
+    path: shape
+  - type: code
+    path: code
+    entry: split_heads
+    difficulty: medium
+  - type: quiz
+    path: quiz

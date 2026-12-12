@@ -1,0 +1,17 @@
+id: feed-forward-and-gelu
+title: "Feed-forward layers and GELU"
+track: transformers-and-llms
+module: building-a-transformer
+summary: "After attention mixes information between tokens, a small two-layer network processes each token on its own, with a smooth GELU activation in between."
+prerequisites: ["layer-norm-and-residuals"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: feed_forward
+    difficulty: medium
+  - type: quiz
+    path: quiz

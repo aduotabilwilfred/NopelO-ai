@@ -7,6 +7,7 @@ import { BayesDots } from "./BayesDots";
 import { Contour2D } from "./Contour2D";
 import { Curve2D } from "./Curve2D";
 import { Attention } from "./Attention";
+import { Sampler } from "./Sampler";
 import { Descent } from "./Descent";
 import { Optimisers } from "./Optimisers";
 import { Distribution } from "./Distribution";
@@ -73,6 +74,8 @@ export function ExplainerView({
             return <Optimisers key={i} lr={b.lr} beta={b.beta} caption={b.caption} />;
           case "attention":
             return <Attention key={i} tokens={b.tokens} seed={b.seed} causal={b.causal} caption={b.caption} />;
+          case "sampler":
+            return <Sampler key={i} temperature={b.temperature} topK={b.topK} topP={b.topP} caption={b.caption} />;
           case "bayes":
             return <BayesDots key={i} prior={b.prior} sensitivity={b.sensitivity} falsePositive={b.falsePositive} caption={b.caption} />;
           case "sampling":

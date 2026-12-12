@@ -1,0 +1,17 @@
+id: layer-norm-and-residuals
+title: "LayerNorm and residual connections"
+track: transformers-and-llms
+module: building-a-transformer
+summary: "Residual connections let information and gradients skip past each layer. LayerNorm keeps each token's numbers on a steady scale."
+prerequisites: ["self-attention"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: layer_norm
+    difficulty: medium
+  - type: quiz
+    path: quiz

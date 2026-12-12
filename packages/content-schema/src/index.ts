@@ -238,6 +238,16 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     caption: z.string().optional(),
   }),
   z.object({
+    type: z.literal("sampler"),
+    /** Next-token probabilities after "the cat sat on the", with sliders for temperature, top-k and top-p. */
+    temperature: z.number().min(0.1).max(2.5).default(1),
+    /** 8 means off (the vocabulary has 8 tokens). */
+    topK: z.number().int().min(1).max(8).default(8),
+    /** 1 means off. */
+    topP: z.number().min(0.1).max(1).default(1),
+    caption: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("facts"),
     heading: z.string().min(1),
     intro: z.string().optional(),
