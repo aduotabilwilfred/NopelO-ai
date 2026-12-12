@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { HeaderAuth } from "@/components/HeaderAuth";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,24 +19,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=STIX+Two+Text:ital@0;1&display=swap"
         />
       </head>
       <body className="min-h-screen bg-bg text-ink">
-        <header className="flex items-center justify-between border-b border-line px-6 py-3">
-          <Link href="/" className="text-lg font-extrabold tracking-tight text-ink no-underline">
-            Nopel<span className="text-brand">O</span>
-          </Link>
-          <nav aria-label="Main" className="ml-6 mr-auto">
-            <Link href="/learn" className="font-bold text-ink no-underline">
-              Learn
-            </Link>
-          </nav>
-          <div className="flex items-center gap-4">
-            <HeaderAuth />
-            <ThemeToggle />
-          </div>
-        </header>
         {children}
       </body>
     </html>

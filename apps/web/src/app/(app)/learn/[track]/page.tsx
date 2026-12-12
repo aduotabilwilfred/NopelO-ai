@@ -22,18 +22,18 @@ export default async function TrackPage({ params }: { params: Params }) {
   const titles = new Map(track.modules.flatMap((m) => m.concepts).map((c) => [c.id, c.title]));
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
-      <p className="text-sm">
-        <Link href="/learn">All tracks</Link>
+    <main style={{ maxWidth: 860, margin: "0 auto", padding: "32px 28px 64px" }}>
+      <p style={{ margin: 0, fontSize: 14 }}>
+        <Link href="/learn">Roadmap</Link>
       </p>
-      <h1 className="mt-2 text-4xl font-extrabold tracking-tight">{track.title}</h1>
-      <p className="mt-2 text-muted">{track.summary}</p>
+      <h1 style={{ margin: "8px 0 0", fontSize: 32, lineHeight: "38px", fontWeight: 800 }}>{track.title}</h1>
+      <p className="muted" style={{ margin: "6px 0 0", fontSize: 16 }}>{track.summary}</p>
       {track.modules.map((mod) => (
-        <section key={mod.id} className="mt-10" aria-labelledby={`module-${mod.id}`}>
-          <h2 id={`module-${mod.id}`} className="text-xl font-extrabold">
+        <section key={mod.id} aria-labelledby={`module-${mod.id}`} style={{ marginTop: 36 }}>
+          <h2 id={`module-${mod.id}`} className="mono muted" style={{ margin: 0, fontSize: 14 }}>
             {mod.title}
           </h2>
-          <ol className="mt-3 space-y-3">
+          <ol style={{ listStyle: "none", margin: "12px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
             {mod.concepts.map((concept) => (
               <ConceptRow
                 key={concept.id}

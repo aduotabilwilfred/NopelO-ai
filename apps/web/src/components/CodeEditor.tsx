@@ -12,7 +12,7 @@ import { useEffect, useRef } from "react";
 const theme = EditorView.theme({
   "&": { backgroundColor: "var(--editor)", color: "var(--ink)", fontSize: "14px", borderRadius: "12px" },
   "&.cm-focused": { outline: "3px solid var(--focus)", outlineOffset: "2px" },
-  ".cm-scroller": { fontFamily: "var(--font-mono)", lineHeight: "1.6", minHeight: "16rem", maxHeight: "32rem" },
+  ".cm-scroller": { fontFamily: "var(--font-mono)", lineHeight: "1.6", minHeight: "16rem", maxHeight: "26rem" },
   ".cm-content": { caretColor: "var(--ink)", padding: "12px 0" },
   ".cm-cursor": { borderLeftColor: "var(--ink)" },
   ".cm-gutters": { backgroundColor: "transparent", color: "var(--muted)", border: "none" },
@@ -120,5 +120,5 @@ export function CodeEditor({ value, onChange, label }: Props) {
     }
   }, [value]);
 
-  return <div ref={host} data-testid="code-editor" className="mt-2 overflow-hidden rounded-xl border-2 border-outline" />;
+  return <div ref={host} data-testid="code-editor" className="overflow-hidden rounded-xl border border-line" />;
 }

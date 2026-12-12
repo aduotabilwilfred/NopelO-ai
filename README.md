@@ -8,7 +8,7 @@ Practice-first platform for learning the maths and code behind machine learning.
 
 ```
 apps/web/               Next.js app (App Router, TypeScript, Tailwind v4)
-packages/theme/         Design tokens from the design canvas (dark and light)
+packages/theme/         Design tokens and component styles (tokens.css, components.css) ported from the design canvas, dark and light
 packages/content-schema/  Zod schema for concept.yaml, plus the test-result type
 packages/runner/        Python test harness shared by the browser runner and the server grader
 content/tracks/         Concepts and exercises: track / module / concept / code
@@ -96,3 +96,9 @@ Known limit: learner code and tests run in the same Python process, so a determi
 - **Pages:** `/learn` (six tracks), `/learn/<track>` (modules and concepts, with solved ticks), `/learn/<track>/<concept>` (editor, Run, Submit, earlier attempts), `/dashboard` (XP, concepts solved, acceptance rate, what to do next).
 - **Progress** comes from the `submissions` table: a concept is solved once any submission for it is accepted. XP is 10, 20 or 30 for easy, medium or hard, earned once per concept. There are no timers and no speed bonus.
 - **Editor:** CodeMirror 6, themed from the design tokens. Chosen over Monaco because it is far smaller and works well on phones and slow connections. Drafts are saved in the browser only.
+
+## Design canvas coverage
+
+Built to match the canvas: header and app shell, landing page, sign-in, sign-up, forgot and reset password, dashboard, roadmap and track pages, and the code workspace (task and attempts panels, editor, Run and Submit).
+
+Left out because the feature behind them is not built yet: Google and GitHub sign-in, "keep me signed in", the search bar, streaks, daily problem, the Discuss and Problems pages, the AI tutor panel, hints, editorials, the visualizer drawer, onboarding, settings, pricing and checkout, and the other exercise types.

@@ -9,12 +9,12 @@ export default async function ResetPasswordPage({ searchParams }: { searchParams
   const { token } = await searchParams;
   if (!token) {
     return (
-      <main className="mx-auto max-w-md px-6 py-14">
-        <h1 className="text-3xl font-extrabold">This link is not complete</h1>
-        <p className="mt-3 text-muted">
+      <>
+        <h1 style={{ margin: 0, fontSize: 32, lineHeight: "38px", fontWeight: 800 }}>This link is not complete</h1>
+        <p className="muted" style={{ margin: 0 }}>
           Open the link from your email again, or <Link href="/forgot-password">ask for a new one</Link>.
         </p>
-      </main>
+      </>
     );
   }
   return <ResetForm token={token} />;

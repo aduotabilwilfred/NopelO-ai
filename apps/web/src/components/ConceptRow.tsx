@@ -1,10 +1,6 @@
 import Link from "next/link";
 
-const DIFFICULTY_STYLE = {
-  easy: "bg-success-soft text-success",
-  medium: "bg-accent-soft text-accent-text",
-  hard: "bg-danger-soft text-danger",
-} as const;
+const DIFFICULTY_FILL = { easy: "f-mint", medium: "f-sun", hard: "f-peach" } as const;
 
 type Props = {
   href: string;
@@ -20,29 +16,25 @@ export function ConceptRow({ href, title, summary, difficulty, solved, needs }: 
     <li>
       <Link
         href={href}
-        className="flex items-start gap-4 rounded-xl border border-line bg-panel p-4 text-ink no-underline hover:border-outline"
+        className="card lift"
+        style={{ display: "flex", alignItems: "flex-start", gap: 16, padding: "16px 18px", textDecoration: "none", color: "var(--ink)", borderRadius: 20 }}
       >
         <span
           aria-hidden="true"
-          className={`mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 text-xs font-extrabold ${
-            solved ? "border-success bg-success text-bg" : "border-line"
-          }`}
+          className={solved ? "tile f-mint" : "tile"}
+          style={{ width: 30, height: 30, fontSize: 14, marginTop: 2, ...(solved ? {} : { background: "transparent", borderColor: "var(--line)", borderStyle: "dashed" }) }}
         >
           {solved ? "✓" : ""}
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-2">
-            <span className="font-bold">{title}</span>
+        <span style={{ minWidth: 0, flex: 1 }}>
+          <span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+            <span style={{ fontWeight: 700, fontSize: 17 }}>{title}</span>
             {solved && <span className="sr-only">(solved)</span>}
-            {difficulty && (
-              <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${DIFFICULTY_STYLE[difficulty]}`}>
-                {difficulty}
-              </span>
-            )}
+            {difficulty && <span className={`fill ${DIFFICULTY_FILL[difficulty]}`}>{difficulty}</span>}
           </span>
-          <span className="mt-1 block text-sm text-muted">{summary}</span>
+          <span className="muted" style={{ display: "block", marginTop: 4, fontSize: 14, lineHeight: "21px" }}>{summary}</span>
           {needs.length > 0 && (
-            <span className="mt-1 block text-xs text-muted">Best after: {needs.join(", ")}</span>
+            <span className="muted" style={{ display: "block", marginTop: 4, fontSize: 12 }}>Best after: {needs.join(", ")}</span>
           )}
         </span>
       </Link>
