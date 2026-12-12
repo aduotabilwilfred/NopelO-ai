@@ -1,0 +1,30 @@
+title: Cosine similarity quiz
+questions:
+  - type: mc
+    prompt: "What is the cosine similarity of (1, 0) and (0, 1)?"
+    options: ["1", "0", "−1", "0.5"]
+    answer: 1
+    explain_right: "Their dot product is 0, so the cosine is 0. They are at right angles."
+    explain_wrong: "The dot product is 1 × 0 + 0 × 1 = 0, so the cosine is 0."
+  - type: numeric
+    prompt: "What is the cosine similarity of (1, 2) and (−1, −2)?"
+    answer: -1
+    explain_right: "They point in opposite directions, so the cosine is −1."
+    explain_wrong: "(−1, −2) is (1, 2) turned around, so the vectors point in opposite directions and the cosine is −1."
+  - type: mc
+    prompt: "You double the length of one vector without changing its direction. What happens to the cosine similarity?"
+    options: ["It doubles", "It halves", "It does not change", "It becomes zero"]
+    answer: 2
+    explain_right: "The doubled length appears in both the dot product and the denominator, so it cancels out."
+    explain_wrong: "The doubled length appears in both the dot product and the denominator, so it cancels out."
+  - type: bug
+    prompt: "Spot the bug: this cosine similarity returns the wrong number. Click the faulty line."
+    lines:
+      - "def cosine(a, b):"
+      - "    dot = np.sum(a * b)"
+      - "    norm_a = np.sqrt(np.sum(a ** 2))"
+      - "    norm_b = np.sqrt(np.sum(b * 2))"
+      - "    return dot / (norm_a * norm_b)"
+    answer: 3
+    explain_right: "It multiplies b by 2 instead of squaring it, so norm_b is wrong. It should be b ** 2."
+    explain_wrong: "That line is fine. Compare how norm_a and norm_b are computed."

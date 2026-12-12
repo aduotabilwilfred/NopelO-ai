@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { CodeWorkspace } from "@/components/CodeWorkspace";
-import { loadCatalog, loadCodeItem } from "@/lib/content";
-import { conceptKey, getConceptSubmissions, getProgress, totalXp } from "@/lib/progress";
+import { loadCatalog, loadCodeItem, loadSteps } from "@/lib/content";
+import { conceptKey, getConceptSubmissions, getProgress, getStepsDone, totalXp } from "@/lib/progress";
 
 type Params = Promise<{ track: string; concept: string }>;
 
@@ -21,6 +21,7 @@ export default async function ConceptPage({ params }: { params: Params }) {
   const [catalog, progress, history] = session
     ? await Promise.all([loadCatalog(), getProgress(session.user.id), getConceptSubmissions(session.user.id, track, concept)])
     : [await loadCatalog(), null, []];
+  const [steps, stepsDone] = await Promise.all([loadSteps(track, concept), session ? getStepsDone(session.user.id, track, concept) : null]);
   const trackTitle = catalog.find((t) => t.id === track)?.title ?? track;
   const name = session?.user.name ?? "";
   const initials = session
@@ -31,6 +32,8 @@ export default async function ConceptPage({ params }: { params: Params }) {
     <CodeWorkspace
       track={track}
       trackTitle={trackTitle}
+      steps={steps}
+      stepsDone={stepsDone}
       difficulty={catalog.find((t) => t.id === track)?.modules.flatMap((m) => m.concepts).find((c) => c.id === concept)?.difficulty ?? null}
       initials={initials}
       xp={progress ? totalXp(catalog, progress.solved) : null}

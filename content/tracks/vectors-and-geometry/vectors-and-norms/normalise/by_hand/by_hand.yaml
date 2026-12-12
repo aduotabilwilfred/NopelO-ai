@@ -1,0 +1,7 @@
+title: Divide by the length
+instructions: "Find the length of v, divide each entry by it, then check that the result has length 1."
+grids:
+  - {label: v, rows: [[3, 4]]}
+  - {label: "‖v‖", caption: length, rows: [[5]], blank: true}
+  - {label: "v / ‖v‖", caption: normalised, rows: [[0.6, 0.8]], blank: true}
+  - {label: "Σ squares", caption: of the result, rows: [[1]], blank: true}

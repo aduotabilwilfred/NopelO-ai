@@ -99,6 +99,12 @@ Known limit: learner code and tests run in the same Python process, so a determi
 
 ## Design canvas coverage
 
-Built to match the canvas: header and app shell, landing page, sign-in, sign-up, forgot and reset password, dashboard, roadmap and track pages, and the code workspace (task and attempts panels, editor, Run and Submit).
+Built to match the canvas: by-hand and quiz exercises (grids, multiple choice, numeric and spot-the-bug), header and app shell, landing page, sign-in, sign-up, forgot and reset password, dashboard, roadmap and track pages, and the code workspace (task and attempts panels, editor, Run and Submit).
 
 Left out because the feature behind them is not built yet: Google and GitHub sign-in, "keep me signed in", the search bar, streaks, daily problem, the Discuss and Problems pages, the AI tutor panel, hints, editorials, the visualizer drawer, onboarding, settings, pricing and checkout, and the other exercise types.
+
+## Exercises: by hand and quiz
+
+Each concept can carry a `by_hand` item (`by_hand/by_hand.yaml`) and a `quiz` item (`quiz/quiz.yaml`) next to its code item; the formats are in `packages/content-schema`. Answers and explanations are read only on the server and graded by `POST /api/exercise`, so the browser never receives them. Signed-out visitors can try both and get the same feedback, but nothing is saved. Signed-in results go to `exercise_attempts`. A by-hand step is done when every blank is right; a quiz step is done at three quarters correct. The step tabs show a tick on each finished step.
+
+XP still comes from accepted code submissions only. Not built yet: the explainer, shape puzzle and derivation types, hints, and mastery percentages.

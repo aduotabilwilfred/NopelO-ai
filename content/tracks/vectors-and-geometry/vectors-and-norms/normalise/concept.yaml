@@ -9,3 +9,7 @@ items:
     path: code
     entry: normalise
     difficulty: easy
+  - type: by_hand
+    path: by_hand
+  - type: quiz
+    path: quiz

@@ -55,3 +55,24 @@ export const passwordResetTokens = pgTable(
   },
   (t) => [index("reset_tokens_user_created_idx").on(t.userId, t.createdAt)],
 );
+
+/**
+ * Finished by-hand and quiz attempts. `score` of `total` is worked out on the server from the
+ * learner's answers; the answers themselves are not kept.
+ */
+export const exerciseAttempts = pgTable(
+  "exercise_attempts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    track: text("track").notNull(),
+    concept: text("concept").notNull(),
+    kind: text("kind").notNull(), // "by_hand" | "quiz"
+    score: integer("score").notNull(),
+    total: integer("total").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("exercise_attempts_user_concept_idx").on(t.userId, t.track, t.concept)],
+);

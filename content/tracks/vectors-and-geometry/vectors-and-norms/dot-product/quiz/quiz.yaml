@@ -1,0 +1,30 @@
+title: Dot product quiz
+questions:
+  - type: mc
+    prompt: "Two non-zero vectors have a dot product of 0. What is the angle between them?"
+    options: ["0°", "45°", "90°", "180°"]
+    answer: 2
+    explain_right: "cos θ = a · b / (|a| |b|) = 0, so θ = 90°. The vectors are orthogonal."
+    explain_wrong: "cos θ = a · b / (|a| |b|) is 0 only when θ = 90°."
+  - type: numeric
+    prompt: "Compute a · b for a = (2, −1, 3) and b = (4, 0, −2)."
+    answer: 2
+    explain_right: "2 × 4 + (−1) × 0 + 3 × (−2) = 8 + 0 − 6 = 2."
+    explain_wrong: "Multiply matching entries, then add: 2 × 4 + (−1) × 0 + 3 × (−2) = 8 + 0 − 6 = 2. Watch the sign on the last term."
+  - type: bug
+    prompt: "Spot the bug: this cosine similarity returns the wrong number. Click the faulty line."
+    lines:
+      - "def cosine(a, b):"
+      - "    dot = np.sum(a * b)"
+      - "    norm_a = np.sqrt(np.sum(a ** 2))"
+      - "    norm_b = np.sqrt(np.sum(b ** 2))"
+      - "    return dot / norm_a + norm_b"
+    answer: 4
+    explain_right: "Division happens before addition, so this computes (dot / norm_a) + norm_b. It should be dot / (norm_a * norm_b)."
+    explain_wrong: "That line is fine. Look at how the last line combines the three numbers."
+  - type: mc
+    prompt: "Which NumPy call returns the dot product of two 1-D arrays a and b?"
+    options: ["a * b", "np.dot(a, b)", "np.outer(a, b)", "np.cross(a, b)"]
+    answer: 1
+    explain_right: "np.dot(a, b), or a @ b, multiplies matching entries and sums them."
+    explain_wrong: "a * b multiplies entry by entry but never adds them up."
