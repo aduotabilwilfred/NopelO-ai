@@ -1,0 +1,6 @@
+title: Two documents
+instructions: "Counts: document 0 has [2, 0] and document 1 has [1, 1] (two words). Smoothed idf with N = 2."
+grids:
+  - {"label": "idf of the two words", "caption": "word 0 is in both documents (df = 2), word 1 in one (df = 1): ln(3/3) + 1 and ln(3/2) + 1", "rows": [[1, 1.405]], "blank": true}
+  - {"label": "tf of document 1", "rows": [[0.5, 0.5]], "blank": true}
+  - {"label": "the TF-IDF row of document 1", "rows": [[0.5, 0.703]], "blank": true}

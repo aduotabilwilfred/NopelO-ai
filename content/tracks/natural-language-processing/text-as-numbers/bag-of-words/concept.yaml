@@ -1,0 +1,17 @@
+id: bag-of-words
+title: "Bag of words"
+track: natural-language-processing
+module: text-as-numbers
+summary: "The simplest way to turn text into numbers: lowercase it, split it into words, and count how many times each vocabulary word appears."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: bag_of_words
+    difficulty: easy
+  - type: quiz
+    path: quiz

@@ -1,0 +1,8 @@
+id: natural-language-processing
+title: "Natural language processing"
+summary: "Turning text into numbers: counts, TF-IDF, similarity, n-gram models, edit distance and text classifiers."
+order: 10
+modules:
+  - id: text-as-numbers
+    title: Text as numbers
+    concepts: [bag-of-words, tf-idf, cosine-similarity, bigram-language-model, edit-distance, naive-bayes-text]

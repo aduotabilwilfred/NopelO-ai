@@ -1,0 +1,17 @@
+id: cosine-similarity
+title: "Cosine similarity of documents"
+track: natural-language-processing
+module: text-as-numbers
+summary: "Compare two documents by the angle between their vectors, ignoring how long they are."
+prerequisites: ["tf-idf"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: cosine_similarity_matrix
+    difficulty: easy
+  - type: quiz
+    path: quiz

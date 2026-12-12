@@ -1,0 +1,17 @@
+id: edit-distance
+title: "Edit distance"
+track: natural-language-processing
+module: text-as-numbers
+summary: "Measure how different two strings are by the fewest single-character edits (insert, delete, substitute) that turn one into the other."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: edit_distance
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -1,0 +1,17 @@
+id: tf-idf
+title: "TF-IDF"
+track: natural-language-processing
+module: text-as-numbers
+summary: "Weight each word by how often it appears in a document and how rare it is across all documents, so common words matter less."
+prerequisites: ["bag-of-words"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: tf_idf
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -254,3 +254,7 @@ Module `modern-llm-techniques` adds six concepts to the Transformers track: rota
 ## Sprint 29: Reinforcement learning track, module 1
 
 A new track, `reinforcement-learning` (track 9). Module `bandits-and-mdps` has six concepts: ε-greedy bandits with incremental averages, UCB exploration, discounted returns, policy evaluation (the Bellman equation as a linear system), value iteration, and the tabular Q-learning update. The curriculum is now 106 concepts across nine tracks. Policy gradients, actor-critic and a small gridworld figure are planned for module 2.
+
+## Sprint 30: natural language processing
+
+New track `natural-language-processing` (module `text-as-numbers`): bag of words, TF-IDF, cosine similarity of documents, a bigram language model, edit distance and naive Bayes for text. 112 concepts across ten tracks.

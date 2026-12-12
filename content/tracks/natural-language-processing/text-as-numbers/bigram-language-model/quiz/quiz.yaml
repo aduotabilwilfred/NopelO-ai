@@ -1,0 +1,5 @@
+title: Bigram model quiz
+questions:
+  - {"type": "numeric", "prompt": "The word 'the' was followed by 'cat' 3 times out of 10 occurrences. With no smoothing, what is P(cat | the)?", "answer": 0.3, "tolerance": 0.005, "explain_right": "3 / 10 = 0.3.", "explain_wrong": "The relative frequency is 3/10 = 0.3."}
+  - {"type": "mc", "prompt": "Why is smoothing used?", "options": ["A pair never seen in training would get probability 0, ruining any sentence containing it", "To make the model faster", "To remove common words", "To lower the vocabulary size"], "answer": 0, "explain_right": "Every unseen pair would otherwise be impossible.", "explain_wrong": "Smoothing shares a little probability with unseen pairs."}
+  - {"type": "bug", "prompt": "Spot the bug: the denominator forgets to add α for every possible next word. Click the faulty line.", "lines": ["counts[a, b] += 1", "total = counts[a].sum() + alpha", "P[a] = (counts[a] + alpha) / total"], "answer": 1, "explain_right": "It should be counts[a].sum() + alpha * V.", "explain_wrong": "That line is fine. Check what the row is divided by."}

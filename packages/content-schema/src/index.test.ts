@@ -60,7 +60,7 @@ const tracksRoot = fileURLToPath(new URL("../../../content/tracks", import.meta.
 describe("content tracks", () => {
   const trackDirs = readdirSync(tracksRoot, { withFileTypes: true }).filter((d) => d.isDirectory());
 
-  it("has the nine tracks, in order", () => {
+  it("has the ten tracks, in order", () => {
     const tracks = trackDirs
       .map((d) => trackSchema.parse(parse(readFileSync(`${tracksRoot}/${d.name}/track.yaml`, "utf8"))))
       .sort((a, b) => a.order - b.order);
@@ -74,6 +74,7 @@ describe("content tracks", () => {
       "deep-learning",
       "transformers-and-llms",
       "reinforcement-learning",
+      "natural-language-processing",
     ]);
   });
 

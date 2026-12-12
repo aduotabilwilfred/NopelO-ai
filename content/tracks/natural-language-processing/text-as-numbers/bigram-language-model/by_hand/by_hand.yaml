@@ -1,0 +1,5 @@
+title: Counts to probabilities
+instructions: "The text is the ids (0, 1, 0, 1, 1) with V = 2 words and α = 1."
+grids:
+  - {"label": "the bigram counts (row = previous word)", "caption": "pairs: (0,1), (1,0), (0,1), (1,1)", "rows": [[0, 2], [1, 1]], "blank": true}
+  - {"label": "the smoothed probabilities P(next | previous)", "caption": "(count + 1) / (row total + 2)", "rows": [[0.25, 0.75], [0.5, 0.5]], "blank": true}

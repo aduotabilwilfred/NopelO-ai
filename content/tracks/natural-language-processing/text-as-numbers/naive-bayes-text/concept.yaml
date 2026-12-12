@@ -1,0 +1,17 @@
+id: naive-bayes-text
+title: "Naive Bayes for text"
+track: natural-language-processing
+module: text-as-numbers
+summary: "Classify documents by multiplying the class prior with the probability of each word given the class, using word counts and smoothing."
+prerequisites: ["bag-of-words", "bigram-language-model"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: multinomial_nb_predict
+    difficulty: hard
+  - type: quiz
+    path: quiz
