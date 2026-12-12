@@ -1,0 +1,7 @@
+title: Close in on a value
+instructions: "The function is f(x) = (x² − 1) / (x − 1). It cannot be evaluated at x = 1, but you can get close from both sides. Fill in the table, then the limit."
+grids:
+  - {"label": "f(0.9)", "rows": [[1.9]], "blank": true}
+  - {"label": "f(0.99)", "rows": [[1.99]], "blank": true}
+  - {"label": "f(1.01)", "rows": [[2.01]], "blank": true}
+  - {"label": "limit at 1", "caption": "the value both sides head for", "rows": [[2]], "blank": true}

@@ -1,0 +1,7 @@
+title: Rules instead of limits
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Rules instead of limits", "paragraphs": ["Computing a limit every time is slow. A few rules let you write the derivative straight from the formula. The first one matters most: the power of x drops down to the front and goes down by one."], "formula": "d/dx xⁿ = n xⁿ⁻¹"}
+  - {"type": "curve", "fn": "cube", "x": 1, "h": 0.5, "caption": "For x³ the rule says the slope is 3x². Drag the point to x = 1 and the true slope reads 3. At x = 2 it reads 12."}
+  - {"type": "facts", "heading": "The four rules", "intro": "With f and g any two functions:", "items": [{"title": "Power", "detail": "d/dx xⁿ = n xⁿ⁻¹"}, {"title": "Sum", "detail": "(f + g)′ = f′ + g′, and a constant factor stays: (3f)′ = 3f′"}, {"title": "Product", "detail": "(f g)′ = f′ g + f g′"}, {"title": "Chain", "detail": "(f(g(x)))′ = f′(g(x)) · g′(x)"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\n# 5 + 3x + 2x^2, lowest power first\nc = np.array([5.0, 3.0, 2.0])\nc[1:] * np.arange(1, 3)   # [3., 4.]  ->  3 + 4x"}

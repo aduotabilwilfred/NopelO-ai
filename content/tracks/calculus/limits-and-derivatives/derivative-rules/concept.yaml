@@ -1,0 +1,17 @@
+id: derivative-rules
+title: "Derivative rules"
+track: calculus
+module: limits-and-derivatives
+summary: "The power, sum, product and chain rules turn derivatives of simple pieces into derivatives of whole formulas, with no limits to compute."
+prerequisites: ["derivative"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: poly_derivative
+    difficulty: medium
+  - type: quiz
+    path: quiz

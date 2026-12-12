@@ -1,0 +1,17 @@
+id: derivative
+title: "The derivative"
+track: calculus
+module: limits-and-derivatives
+summary: "The derivative f′(x) is the slope of the tangent line: the limit of the average rate of change as the step h shrinks to zero."
+prerequisites: ["limits"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: derivative
+    difficulty: medium
+  - type: quiz
+    path: quiz

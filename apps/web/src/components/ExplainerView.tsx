@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { Explainer } from "@nopelo/content-schema";
+import { Curve2D } from "./Curve2D";
 import { Matrix2D } from "./Matrix2D";
 import { Vectors2D } from "./Vectors2D";
 
@@ -57,6 +58,8 @@ export function ExplainerView({
             );
           case "vectors":
             return <Vectors2D key={i} variant={b.variant} a0={b.a} b0={b.b} caption={b.caption} />;
+          case "curve":
+            return <Curve2D key={i} fn={b.fn} x={b.x} h={b.h} caption={b.caption} />;
           case "matrix":
             return <Matrix2D key={i} matrix={b.matrix} x={b.x} dragX={b.dragX} caption={b.caption} />;
           case "facts":

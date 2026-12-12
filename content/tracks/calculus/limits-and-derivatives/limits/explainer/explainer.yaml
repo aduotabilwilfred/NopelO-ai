@@ -1,0 +1,7 @@
+title: Getting closer and closer
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Getting closer and closer", "paragraphs": ["Some questions have no answer at the exact point but a clear answer nearby. What is the slope of a curve at a single point? Two points are needed for a slope, so at one point the formula gives 0 divided by 0. A limit asks a different question: what does the answer approach as the second point slides closer?"], "formula": "lim (x → a) f(x) = L"}
+  - {"type": "curve", "fn": "cube", "x": 1, "h": 1, "caption": "The slope of the purple line is 7 when h = 1. Shrink h and watch the number settle toward 3. That settled value is the limit."}
+  - {"type": "facts", "heading": "When a limit does not exist", "intro": "Approach from both sides and compare:", "items": [{"title": "A jump", "detail": "left and right settle on different values"}, {"title": "A blow-up", "detail": "the values grow without bound, like 1/x² at 0"}, {"title": "Wild swings", "detail": "the values never settle at all"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nf = lambda x: (x ** 2 - 1) / (x - 1)\nf(0.999), f(1.001)   # 1.999, 2.001: heading for 2"}

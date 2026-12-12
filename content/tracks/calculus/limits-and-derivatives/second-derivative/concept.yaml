@@ -1,0 +1,17 @@
+id: second-derivative
+title: "Higher-order derivatives"
+track: calculus
+module: limits-and-derivatives
+summary: "The second derivative is the slope of the slope. It tells you whether a curve bends up like a bowl, bends down like a cap, or is straight."
+prerequisites: ["derivative"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: second_derivative
+    difficulty: medium
+  - type: quiz
+    path: quiz

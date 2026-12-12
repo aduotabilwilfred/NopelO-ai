@@ -1,0 +1,7 @@
+title: The curves models are built from
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The curves models are built from", "paragraphs": ["Three functions turn up again and again: the exponential, the logarithm and the sigmoid. Their derivatives are worth knowing by heart, because backpropagation uses them constantly. The sigmoid squashes any number into (0, 1), and its slope is never more than 0.25."], "formula": "σ(x) = 1 / (1 + e⁻ˣ),  σ′(x) = σ(x)(1 − σ(x))"}
+  - {"type": "curve", "fn": "sigmoid", "x": 0, "h": 1, "caption": "The slope of the sigmoid is steepest at x = 0, where it is 0.25. Drag toward either end and the slope flattens to almost nothing."}
+  - {"type": "facts", "heading": "The derivatives to remember", "intro": "Each one comes from the rules and a limit:", "items": [{"title": "eˣ", "detail": "its own derivative: slope equals height"}, {"title": "ln x", "detail": "1/x: steep near 0, flat far out"}, {"title": "σ(x)", "detail": "σ(1 − σ): at most 0.25, tiny when the output is near 0 or 1"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\ns = 1 / (1 + np.exp(-2.0))   # 0.8808\ns * (1 - s)                  # 0.1050"}

@@ -1,0 +1,17 @@
+id: average-rate-of-change
+title: "Average rate of change"
+track: calculus
+module: limits-and-derivatives
+summary: "The average rate of change of f between a and b is the slope of the straight line joining the two points: rise over run."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: average_rate
+    difficulty: easy
+  - type: quiz
+    path: quiz
