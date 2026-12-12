@@ -1,0 +1,5 @@
+id: linear-algebra
+title: "Linear algebra"
+summary: "Matrices as machines that move vectors around."
+order: 2
+modules: []

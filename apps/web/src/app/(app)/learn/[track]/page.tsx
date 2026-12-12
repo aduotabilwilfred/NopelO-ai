@@ -1,0 +1,59 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { auth } from "@/auth";
+import { ConceptRow } from "@/components/ConceptRow";
+import { conceptCount, loadCatalog } from "@/lib/content";
+import { conceptKey, getProgress } from "@/lib/progress";
+
+type Params = Promise<{ track: string }>;
+
+export async function generateMetadata({ params }: { params: Params }) {
+  const { track } = await params;
+  const found = (await loadCatalog()).find((t) => t.id === track);
+  return { title: found ? `${found.title} | NopelO` : "Not found | NopelO" };
+}
+
+export default async function TrackPage({ params }: { params: Params }) {
+  const { track: trackId } = await params;
+  const [catalog, session] = await Promise.all([loadCatalog(), auth()]);
+  const track = catalog.find((t) => t.id === trackId);
+  if (!track || conceptCount(track) === 0) notFound();
+  const solved = session ? (await getProgress(session.user.id)).solved : null;
+  const titles = new Map(track.modules.flatMap((m) => m.concepts).map((c) => [c.id, c.title]));
+
+  return (
+    <main style={{ maxWidth: 860, margin: "0 auto", padding: "32px 28px 64px" }}>
+      <p style={{ margin: 0, fontSize: 14 }}>
+        <Link href="/learn">Roadmap</Link>
+      </p>
+      <h1 style={{ margin: "8px 0 0", fontSize: 32, lineHeight: "38px", fontWeight: 800 }}>{track.title}</h1>
+      <p className="muted" style={{ margin: "6px 0 0", fontSize: 16 }}>{track.summary}</p>
+      {track.modules.map((mod) => (
+        <section key={mod.id} aria-labelledby={`module-${mod.id}`} style={{ marginTop: 36 }}>
+          <h2 id={`module-${mod.id}`} className="mono muted" style={{ margin: 0, fontSize: 14 }}>
+            {mod.title}
+          </h2>
+          <ol style={{ listStyle: "none", margin: "12px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+            {mod.concepts.map((concept) => (
+              <ConceptRow
+                key={concept.id}
+                href={`/learn/${track.id}/${concept.id}`}
+                title={concept.title}
+                summary={concept.summary}
+                difficulty={concept.difficulty}
+                solved={solved ? solved.has(conceptKey(track.id, concept.id)) : null}
+                needs={
+                  solved
+                    ? concept.prerequisites
+                        .filter((p) => !solved.has(conceptKey(track.id, p)))
+                        .map((p) => titles.get(p) ?? p)
+                    : []
+                }
+              />
+            ))}
+          </ol>
+        </section>
+      ))}
+    </main>
+  );
+}

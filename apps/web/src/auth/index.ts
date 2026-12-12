@@ -24,13 +24,25 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const [user] = await getDb().select().from(users).where(eq(users.email, email)).limit(1);
         const ok = await verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
         if (!user || !ok) return null;
-        return { id: user.id, email: user.email, name: user.name };
+        return { id: user.id, email: user.email, name: user.name, pwv: user.passwordChangedAt.getTime() };
       },
     }),
   ],
   callbacks: {
-    jwt({ token, user }) {
-      if (user?.id) token.sub = user.id;
+    async jwt({ token, user }) {
+      if (user?.id) {
+        token.sub = user.id;
+        token.pwv = user.pwv;
+        return token;
+      }
+      // An existing session: end it if the password was reset since it was issued (or the user is gone).
+      if (!token.sub) return null;
+      const [row] = await getDb()
+        .select({ changed: users.passwordChangedAt })
+        .from(users)
+        .where(eq(users.id, token.sub))
+        .limit(1);
+      if (!row || row.changed.getTime() !== token.pwv) return null;
       return token;
     },
     session({ session, token }) {

@@ -1,0 +1,5 @@
+id: optimisation
+title: "Optimisation"
+summary: "Gradient descent and its relatives, built from scratch."
+order: 5
+modules: []

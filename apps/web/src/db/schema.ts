@@ -1,4 +1,4 @@
-import { index, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { index, integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 /**
  * Learners. Email is stored lower-cased and is unique.
@@ -11,9 +11,47 @@ export const users = pgTable(
     email: text("email").notNull().unique(),
     name: text("name").notNull(),
     passwordHash: text("password_hash").notNull(),
+    // Changes on every password reset. Sessions remember it, so a reset signs out older sessions.
+    passwordChangedAt: timestamp("password_changed_at", { withTimezone: true }).notNull().defaultNow(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("users_created_at_idx").on(t.createdAt)],
 );
 
 export type User = typeof users.$inferSelect;
+
+/** Every graded Submit. `code` is kept so learners can revisit past attempts. */
+export const submissions = pgTable(
+  "submissions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    track: text("track").notNull(),
+    concept: text("concept").notNull(),
+    code: text("code").notNull(),
+    status: text("status").notNull(),
+    passed: integer("passed").notNull(),
+    total: integer("total").notNull(),
+    runtimeMs: integer("runtime_ms").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("submissions_user_created_idx").on(t.userId, t.createdAt)],
+);
+
+/** Single-use password reset links. Only a SHA-256 of the token is stored, never the token. */
+export const passwordResetTokens = pgTable(
+  "password_reset_tokens",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull().unique(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("reset_tokens_user_created_idx").on(t.userId, t.createdAt)],
+);

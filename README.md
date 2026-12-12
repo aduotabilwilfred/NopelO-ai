@@ -8,7 +8,7 @@ Practice-first platform for learning the maths and code behind machine learning.
 
 ```
 apps/web/               Next.js app (App Router, TypeScript, Tailwind v4)
-packages/theme/         Design tokens from the design canvas (dark and light)
+packages/theme/         Design tokens and component styles (tokens.css, components.css) ported from the design canvas, dark and light
 packages/content-schema/  Zod schema for concept.yaml, plus the test-result type
 packages/runner/        Python test harness shared by the browser runner and the server grader
 content/tracks/         Concepts and exercises: track / module / concept / code
@@ -76,4 +76,29 @@ Change the schema in `apps/web/src/db/schema.ts`, then run `pnpm --filter @nopel
 
 On Render, set `DATABASE_URL` (the Internal Database URL), `AUTH_SECRET` and `AUTH_URL` (the public site address) on the web service, and run `pnpm --filter @nopelo/web db:migrate` as the pre-deploy command.
 
-Not built yet: email verification, password reset, rate limiting on sign-in, Google sign-in.
+Password reset: `/forgot-password` emails a one-hour, single-use link (only a hash of the token is stored; at most 3 requests per hour per account). A reset signs out every older session. Email goes through Resend: set `RESEND_API_KEY` and `EMAIL_FROM` (a sender on a domain you have verified with Resend). In development the email is printed to the server log.
+
+Not built yet: email verification, rate limiting on sign-in, Google sign-in.
+
+## Submit and the grader
+
+Run (in the browser) uses sample tests only. Submit sends the code to the server, which grades it against sample and hidden tests and returns pass/fail per test. Hidden tests live in `tests_hidden.py` and are read only by `apps/web/src/lib/gradingContent.ts`.
+
+- `services/grader/` runs one submission in a subprocess with time, memory and file-size limits and returns a redacted summary (no learner-written text, no expected values). Tests: `uv run pytest services/grader`.
+- **Local development:** Submit calls the grader directly through `uv run`. This has no network isolation, so only run code you trust.
+- **Production:** the web app never runs learner code. Set `GRADER_URL` and `GRADER_TOKEN`; without them Submit returns "grader unavailable". Deploy the grader with `modal deploy services/grader/modal_app.py` (see the file header). The Modal wrapper has not been deployed or tested yet.
+
+Known limit: learner code and tests run in the same Python process, so a determined learner can tamper with their own grade. That matters once there are leaderboards; the fix is to run the tests in a second process.
+
+## Learning side
+
+- **Content layout:** `content/tracks/<track>/track.yaml` lists a track's modules and its concepts in teaching order; each concept lives in `content/tracks/<track>/<module>/<concept>/`. `pnpm test` checks that every listed concept exists, is valid, and comes after its prerequisites.
+- **Pages:** `/learn` (six tracks), `/learn/<track>` (modules and concepts, with solved ticks), `/learn/<track>/<concept>` (editor, Run, Submit, earlier attempts), `/dashboard` (XP, concepts solved, acceptance rate, what to do next).
+- **Progress** comes from the `submissions` table: a concept is solved once any submission for it is accepted. XP is 10, 20 or 30 for easy, medium or hard, earned once per concept. There are no timers and no speed bonus.
+- **Editor:** CodeMirror 6, themed from the design tokens. Chosen over Monaco because it is far smaller and works well on phones and slow connections. Drafts are saved in the browser only.
+
+## Design canvas coverage
+
+Built to match the canvas: header and app shell, landing page, sign-in, sign-up, forgot and reset password, dashboard, roadmap and track pages, and the code workspace (task and attempts panels, editor, Run and Submit).
+
+Left out because the feature behind them is not built yet: Google and GitHub sign-in, "keep me signed in", the search bar, streaks, daily problem, the Discuss and Problems pages, the AI tutor panel, hints, editorials, the visualizer drawer, onboarding, settings, pricing and checkout, and the other exercise types.

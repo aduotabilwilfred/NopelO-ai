@@ -1,10 +1,54 @@
 "use client";
 
 import type { TestResult } from "@nopelo/content-schema";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CodeEditor } from "@/components/CodeEditor";
+import { Logo } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { PythonRunner, type RunnerStatus } from "@/lib/pythonRunner";
 
+type SubmitStatus =
+  | "accepted"
+  | "wrong_answer"
+  | "runtime_error"
+  | "time_limit_exceeded"
+  | "memory_limit_exceeded"
+  | "rejected";
+
+type SubmitOutcome = {
+  status: SubmitStatus;
+  passed: number;
+  total: number;
+  runtime_ms: number;
+  results: { name: string; passed: boolean; check_type: string; message: string | null }[];
+};
+
+const STATUS_TEXT: Record<SubmitStatus, string> = {
+  accepted: "Accepted",
+  wrong_answer: "Not quite yet",
+  runtime_error: "Your code raised an error",
+  time_limit_exceeded: "Took too long",
+  memory_limit_exceeded: "Used too much memory",
+  rejected: "Code was rejected",
+};
+
+export type PastAttempt = { id: string; status: string; passed: number; total: number; code: string; createdAt: string };
+
+const draftKey = (track: string, concept: string) => `nopelo-draft:${track}/${concept}`;
+const formatWhen = (iso: string) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
+
 type Props = {
+  track: string;
+  trackTitle: string;
+  difficulty: "easy" | "medium" | "hard" | null;
+  initials: string | null;
+  xp: number | null;
+  concept: string;
+  signedIn: boolean;
+  solved: boolean;
+  history: PastAttempt[];
   title: string;
   summary: string;
   statement: string;
@@ -12,13 +56,17 @@ type Props = {
   sampleTests: string;
 };
 
-export function CodeWorkspace({ title, summary, statement, starter, sampleTests }: Props) {
+export function CodeWorkspace({ track, trackTitle, difficulty, initials, xp, concept, signedIn, solved, history, title, summary, statement, starter, sampleTests }: Props) {
+  const router = useRouter();
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
   const [statusDetail, setStatusDetail] = useState("");
   const [running, setRunning] = useState(false);
   const [results, setResults] = useState<TestResult[] | null>(null);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [outcome, setOutcome] = useState<SubmitOutcome | null>(null);
+  const [submitError, setSubmitError] = useState("");
   const runner = useRef<PythonRunner | null>(null);
 
   useEffect(() => {
@@ -32,6 +80,34 @@ export function CodeWorkspace({ title, summary, statement, starter, sampleTests 
       runner.current = null;
     };
   }, []);
+
+  // Drafts live in this browser only. Wrapped in try/catch because storage can be blocked or full.
+  const [draftReady, setDraftReady] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(draftKey(track, concept));
+      if (saved) setCode(saved);
+    } catch {
+      /* storage unavailable: start from the starter code */
+    }
+    setDraftReady(true);
+  }, [track, concept]);
+  useEffect(() => {
+    if (!draftReady) return;
+    const timer = setTimeout(() => {
+      try {
+        localStorage.setItem(draftKey(track, concept), code);
+      } catch {
+        /* ignore */
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [code, draftReady, track, concept]);
+
+  const resetToStarter = useCallback(() => {
+    if (code !== starter && !window.confirm("Replace your code with the starter code?")) return;
+    setCode(starter);
+  }, [code, starter]);
 
   const run = useCallback(async () => {
     if (!runner.current) return;
@@ -47,93 +123,211 @@ export function CodeWorkspace({ title, summary, statement, starter, sampleTests 
     }
   }, [code, sampleTests]);
 
+  const submit = useCallback(async () => {
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const response = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ track, concept, code }),
+      });
+      if (response.status === 401) throw new Error("Sign in to submit your answer.");
+      if (response.status === 429) throw new Error("Slow down a little. Try again in a minute.");
+      if (!response.ok) throw new Error("We could not grade that just now. Please try again.");
+      setOutcome((await response.json()) as SubmitOutcome);
+      router.refresh(); // pulls in the updated solved state and attempt history
+    } catch (err) {
+      setOutcome(null);
+      setSubmitError(err instanceof Error ? err.message : "Something went wrong.");
+    } finally {
+      setSubmitting(false);
+    }
+  }, [track, concept, code, router]);
+
   const passed = results?.filter((r) => r.passed).length ?? 0;
 
+  const [tab, setTab] = useState<"task" | "attempts">("task");
+  const diffFill = { easy: "f-mint", medium: "f-sun", hard: "f-peach" } as const;
+
   return (
-    <main className="mx-auto grid max-w-6xl gap-6 px-6 py-8 lg:grid-cols-2">
-      <section aria-labelledby="problem-title" className="min-w-0">
-        <h1 id="problem-title" className="text-3xl font-extrabold tracking-tight">
-          {title}
-        </h1>
-        <p className="mt-2 text-muted">{summary}</p>
-        <pre className="mt-6 whitespace-pre-wrap rounded-xl border border-line bg-panel p-4 font-mono text-sm leading-relaxed">
-          {statement}
-        </pre>
-      </section>
-
-      <section aria-label="Code" className="min-w-0">
-        <label htmlFor="code" className="text-sm font-medium text-muted">
-          Python with NumPy
-        </label>
-        <textarea
-          id="code"
-          value={code}
-          onChange={(event) => setCode(event.target.value)}
-          spellCheck={false}
-          rows={14}
-          className="mt-2 w-full rounded-xl border-2 border-outline bg-editor p-4 font-mono text-sm leading-relaxed text-ink"
-        />
-        <div className="mt-3 flex items-center gap-3">
-          <button
-            type="button"
-            onClick={run}
-            disabled={status !== "ready" || running}
-            className="rounded-xl border-2 border-outline bg-brand px-5 py-2 font-bold text-on shadow-hard disabled:opacity-50"
-          >
-            {running ? "Running…" : "Run"}
-          </button>
-          <p role="status" className="text-sm text-muted">
-            {status === "loading" && "Starting Python in your browser…"}
-            {status === "ready" && "Python is ready."}
-            {status === "error" && `Python could not start. ${statusDetail}`}
-          </p>
-        </div>
-
-        {error && (
-          <p role="alert" className="mt-4 rounded-xl border border-danger bg-danger-soft p-3 text-sm">
-            {error}
-          </p>
+    <div className="flex min-h-screen flex-col lg:h-screen lg:overflow-hidden" style={{ background: "var(--bg)" }}>
+      <header style={{ minHeight: 60, padding: "6px 12px", display: "flex", alignItems: "center", gap: 12, borderBottom: "1px solid var(--line)", background: "var(--panel)", flexWrap: "wrap" }}>
+        <Link href={`/learn/${track}`} aria-label={`Back to ${trackTitle}`} className="btn btn-ghost btn-icon btn-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+        </Link>
+        <Logo size={26} />
+        <nav aria-label="Breadcrumb" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, minWidth: 0 }}>
+          <Link href="/learn" style={{ color: "var(--muted)", textDecoration: "none" }}>Roadmap</Link>
+          <span className="muted">/</span>
+          <Link href={`/learn/${track}`} style={{ color: "var(--muted)", textDecoration: "none" }}>{trackTitle}</Link>
+          <span className="muted">/</span>
+          <span style={{ fontWeight: 700 }} aria-current="page">{title}</span>
+        </nav>
+        <span style={{ flex: 1 }} />
+        {xp !== null && (
+          <span className="statpill" title="Experience points">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd84d" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" />
+            </svg>
+            {xp.toLocaleString("en")} XP
+          </span>
         )}
+        <button type="button" onClick={run} disabled={status !== "ready" || running} className="btn btn-secondary btn-sm">
+          {running ? "Running…" : "Run"}
+        </button>
+        <button
+          type="button"
+          onClick={submit}
+          disabled={submitting || !signedIn}
+          title={signedIn ? undefined : "Sign in to submit"}
+          className="btn btn-go btn-sm"
+        >
+          {submitting ? "Grading…" : "Submit"}
+        </button>
+        <ThemeToggle />
+        {initials ? (
+          <Link href="/dashboard" className="avatar" aria-label="Your dashboard" style={{ width: 36, height: 36 }}>
+            {initials}
+          </Link>
+        ) : (
+          <Link href="/sign-in" className="btn btn-primary btn-sm">Sign in</Link>
+        )}
+      </header>
 
-        {results && (
-          <div className="mt-4" aria-live="polite">
-            <h2 className="font-bold">
-              {passed} of {results.length} sample tests pass
-            </h2>
-            <ul className="mt-2 space-y-2">
-              {results.map((result) => (
-                <li
-                  key={result.name}
-                  className={`rounded-xl border p-3 text-sm ${
-                    result.passed ? "border-success bg-success-soft" : "border-danger bg-danger-soft"
-                  }`}
-                >
-                  <p className="font-mono font-bold">
-                    {result.passed ? "Pass" : "Fail"}: {result.name}
-                  </p>
-                  {result.message && <p className="mt-1">{result.message}</p>}
-                  {(result.expected || result.actual) && (
-                    <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 font-mono text-xs">
-                      {result.expected && (
-                        <>
-                          <dt>Expected</dt>
-                          <dd>{result.expected}</dd>
-                        </>
-                      )}
-                      {result.actual && (
-                        <>
-                          <dt>Got</dt>
-                          <dd>{result.actual}</dd>
-                        </>
-                      )}
-                    </dl>
-                  )}
-                </li>
-              ))}
-            </ul>
+      <div className="grid min-h-0 flex-1 gap-2 p-2 lg:grid-cols-2">
+        <section aria-label="Problem" className="flex min-h-[320px] min-w-0 flex-col overflow-hidden" style={{ background: "var(--panel)", border: "1px solid var(--line)", borderRadius: 16 }}>
+          <div role="tablist" aria-label="Problem panels" className="tabs" style={{ padding: "0 8px" }}>
+            <button type="button" role="tab" aria-selected={tab === "task"} onClick={() => setTab("task")} className="tab">Task</button>
+            {signedIn && (
+              <button type="button" role="tab" aria-selected={tab === "attempts"} onClick={() => setTab("attempts")} className="tab">
+                Attempts{history.length > 0 ? ` (${history.length})` : ""}
+              </button>
+            )}
           </div>
-        )}
-      </section>
-    </main>
+          <div style={{ flex: 1, overflowY: "auto", padding: "22px 24px" }}>
+            {tab === "task" ? (
+              <article style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  <span className="fill f-grape">{trackTitle}</span>
+                  {difficulty && <span className={`fill ${diffFill[difficulty]}`}>{difficulty}</span>}
+                </div>
+                <h1 id="problem-title" style={{ margin: 0, fontSize: 24, lineHeight: "30px", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+                  {title}
+                  {solved && <span className="fill f-mint">Solved ✓</span>}
+                </h1>
+                <p className="muted" style={{ margin: 0, fontSize: 15, lineHeight: "24px" }}>{summary}</p>
+                <pre className="code box" style={{ margin: 0, padding: "14px 16px", fontSize: 13, lineHeight: "22px", whiteSpace: "pre-wrap" }}>{statement}</pre>
+              </article>
+            ) : (
+              <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
+                {history.map((attempt) => (
+                  <li key={attempt.id} className="box" style={{ padding: "12px 14px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8, fontSize: 14 }}>
+                    <span>
+                      <span className={`status ${attempt.status === "accepted" ? "s-ok" : "s-bad"}`}>
+                        {STATUS_TEXT[attempt.status as SubmitStatus] ?? attempt.status}
+                      </span>{" "}
+                      <span className="muted">· {attempt.passed}/{attempt.total} · {formatWhen(attempt.createdAt)}</span>
+                    </span>
+                    <button type="button" onClick={() => setCode(attempt.code)} className="btn btn-secondary btn-sm">
+                      Load this code
+                    </button>
+                  </li>
+                ))}
+                {history.length === 0 && <li className="muted">No attempts yet. Your first Submit will show up here.</li>}
+              </ul>
+            )}
+          </div>
+        </section>
+
+        <section aria-label="Code" className="flex min-h-[420px] min-w-0 flex-col overflow-hidden" style={{ background: "var(--panel)", border: "1px solid var(--line)", borderRadius: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 12px 8px 16px", borderBottom: "1px solid var(--line)" }}>
+            <span id="code-label" className="mono" style={{ fontSize: 13 }}>
+              solution.py <span className="muted">· Python with NumPy</span>
+            </span>
+            <button type="button" onClick={resetToStarter} className="btn btn-ghost btn-sm">Reset to starter</button>
+          </div>
+          <div style={{ flex: 1, overflowY: "auto", padding: 12, display: "flex", flexDirection: "column", gap: 12 }}>
+            <CodeEditor value={code} onChange={setCode} label="Python code" />
+            <p className="muted" style={{ margin: 0, fontSize: 12 }}>Tab indents. Press Esc, then Tab, to leave the editor. Your draft is saved in this browser.</p>
+            <p role="status" className="muted" style={{ margin: 0, fontSize: 13 }}>
+              {status === "loading" && "Starting Python in your browser…"}
+              {status === "ready" && "Python is ready."}
+              {status === "error" && `Python could not start. ${statusDetail}`}
+            </p>
+
+            {!signedIn && (
+              <p className="well muted" style={{ margin: 0, padding: "12px 14px", fontSize: 14 }}>
+                <Link href="/sign-in">Sign in</Link> or <Link href="/sign-up">create an account</Link> to submit your answer and keep your progress.
+              </p>
+            )}
+
+            {submitError && <p role="alert" className="errtext" style={{ margin: 0 }}>{submitError}</p>}
+
+            {outcome && (
+              <div
+                aria-live="polite"
+                data-testid="submit-outcome"
+                className="card pop"
+                style={{
+                  padding: 16,
+                  background: outcome.status === "accepted" ? "var(--success-soft)" : "var(--danger-soft)",
+                  borderColor: outcome.status === "accepted" ? "var(--success)" : "var(--danger)",
+                  borderRadius: 16,
+                }}
+              >
+                <h2 style={{ margin: 0, fontSize: 18 }}>{STATUS_TEXT[outcome.status]}</h2>
+                <p style={{ margin: "2px 0 0", fontSize: 14 }}>
+                  {outcome.passed} of {outcome.total} tests pass
+                  {outcome.status === "accepted" && ` · ${outcome.runtime_ms} ms`}
+                </p>
+                <ul style={{ margin: "8px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 4, fontSize: 13 }}>
+                  {outcome.results.map((r) => (
+                    <li key={r.name} className="mono">
+                      <span style={{ color: r.passed ? "var(--success)" : "var(--danger)" }}>{r.passed ? "Pass" : "Fail"}</span>: {r.name}
+                      {!r.passed && r.message && <span style={{ fontFamily: "inherit" }}> — {r.message}</span>}
+                    </li>
+                  ))}
+                </ul>
+                <p className="muted" style={{ margin: "8px 0 0", fontSize: 12 }}>Some tests are hidden, so you cannot code to them.</p>
+              </div>
+            )}
+
+            {error && <p role="alert" className="errtext" style={{ margin: 0 }}>{error}</p>}
+
+            {results && (
+              <div aria-live="polite">
+                <h2 style={{ margin: 0, fontSize: 16 }}>{passed} of {results.length} sample tests pass</h2>
+                <ul style={{ margin: "8px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
+                  {results.map((result) => (
+                    <li
+                      key={result.name}
+                      className="box"
+                      style={{
+                        padding: 12,
+                        fontSize: 14,
+                        background: result.passed ? "var(--success-soft)" : "var(--danger-soft)",
+                        borderColor: result.passed ? "var(--success)" : "var(--danger)",
+                      }}
+                    >
+                      <p className="mono" style={{ margin: 0, fontWeight: 700 }}>{result.passed ? "Pass" : "Fail"}: {result.name}</p>
+                      {result.message && <p style={{ margin: "4px 0 0" }}>{result.message}</p>}
+                      {(result.expected || result.actual) && (
+                        <dl className="mono" style={{ margin: "4px 0 0", display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 12, fontSize: 12 }}>
+                          {result.expected && (<><dt>Expected</dt><dd style={{ margin: 0 }}>{result.expected}</dd></>)}
+                          {result.actual && (<><dt>Got</dt><dd style={{ margin: 0 }}>{result.actual}</dd></>)}
+                        </dl>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }

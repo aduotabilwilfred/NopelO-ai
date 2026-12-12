@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@nopelo/theme/tokens.css";
+@import "@nopelo/theme/components.css";
 
 @theme inline {
   --color-bg: var(--bg);
@@ -14,15 +15,20 @@
   --color-on: var(--on);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-focus: var(--focus);
   --color-editor: var(--editor);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-grape: var(--grape);
+  --color-peach: var(--peach);
   --shadow-hard: var(--hard);
   --shadow-float: var(--float);
-  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -48,4 +54,10 @@ textarea:focus-visible {
     animation: none !important;
     transition: none !important;
   }
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
 }
