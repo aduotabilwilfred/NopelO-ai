@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HeaderAuth } from "@/components/HeaderAuth";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import "./globals.css";
 
@@ -29,7 +30,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link href="/" className="text-lg font-extrabold tracking-tight text-ink no-underline">
             Nopel<span className="text-brand">O</span>
           </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-4">
+            <HeaderAuth />
+            <ThemeToggle />
+          </div>
         </header>
         {children}
       </body>
