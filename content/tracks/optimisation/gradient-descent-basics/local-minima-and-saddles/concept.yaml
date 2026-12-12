@@ -1,0 +1,17 @@
+id: local-minima-and-saddles
+title: "Local minima and saddle points"
+track: optimisation
+module: gradient-descent-basics
+summary: "A flat gradient does not mean you reached the best point. Curvature tells you whether you are in a valley, on a peak or on a saddle."
+prerequisites: ["gradient-descent"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: count_downhill_directions
+    difficulty: hard
+  - type: quiz
+    path: quiz

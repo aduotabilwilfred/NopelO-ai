@@ -1,0 +1,7 @@
+title: Classify by eigenvalues
+instructions: "For a diagonal matrix the eigenvalues are just the diagonal entries. Take H = [[2, 0], [0, −3]]."
+grids:
+  - {"label": "H", "rows": [[2, 0], [0, -3]]}
+  - {"label": "eigenvalues", "caption": "the diagonal, largest first", "rows": [[2, -3]], "blank": true}
+  - {"label": "negative eigenvalues", "caption": "directions that still go downhill", "rows": [[1]], "blank": true}
+  - {"label": "determinant", "caption": "2 × (−3)", "rows": [[-6]], "blank": true}

@@ -1,0 +1,8 @@
+title: One update
+instructions: "The data is (0, 1), (1, 3), (2, 5), and the line starts at w = 0, b = 0 with a learning rate of 0.1. The errors ŷ − y are −1, −3, −5."
+grids:
+  - {"label": "error × x", "rows": [[0, -3, -10]]}
+  - {"label": "dw", "caption": "2 × mean(err · x) = 2 × (−13/3)", "rows": [[-8.667]], "blank": true}
+  - {"label": "db", "caption": "2 × mean(err)", "rows": [[-6]], "blank": true}
+  - {"label": "new w", "caption": "0 − 0.1 × dw", "rows": [[0.867]], "blank": true}
+  - {"label": "new b", "caption": "0 − 0.1 × db", "rows": [[0.6]], "blank": true}

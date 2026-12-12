@@ -1,0 +1,17 @@
+id: gradient-descent
+title: "Gradient descent"
+track: optimisation
+module: gradient-descent-basics
+summary: "Gradient descent finds a low point by repeatedly stepping against the slope, a little at a time."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: gradient_descent
+    difficulty: easy
+  - type: quiz
+    path: quiz

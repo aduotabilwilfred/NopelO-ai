@@ -1,0 +1,17 @@
+id: minibatch-sgd
+title: "Mini-batch SGD"
+track: optimisation
+module: gradient-descent-basics
+summary: "Instead of using the whole dataset for every step, mini-batch SGD shuffles the data and takes a step on a small batch at a time."
+prerequisites: ["fitting-a-line"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: make_batches
+    difficulty: medium
+  - type: quiz
+    path: quiz

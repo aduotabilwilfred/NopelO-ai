@@ -1,0 +1,6 @@
+title: Many cheap steps beat one slow one
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Many cheap steps beat one slow one", "paragraphs": ["Computing the gradient over a million examples to take a single step is wasteful. A small random batch gives a rough but unbiased estimate of the same gradient for a tiny fraction of the cost. So each epoch you shuffle the data, cut it into batches, and take a step on each. The path is noisier than full-batch descent, but you take far more steps for the same work, and the noise can even help you escape shallow dips."], "formula": "one epoch = shuffle, then a step for each batch"}
+  - {"type": "facts", "heading": "Choosing a batch size", "intro": "Trade-offs:", "items": [{"title": "Small batches", "detail": "cheap, noisy steps, and the noise acts as mild regularisation"}, {"title": "Large batches", "detail": "smooth steps and good hardware use, but fewer updates per epoch"}, {"title": "The last batch", "detail": "is smaller when n is not a multiple of the batch size. Keep it, so every example is used"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nn, batch = 10, 4\nperm = np.random.default_rng(0).permutation(n)\n[perm[i:i + batch] for i in range(0, n, batch)]   # sizes 4, 4, 2"}

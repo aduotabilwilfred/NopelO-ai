@@ -1,0 +1,6 @@
+title: Check the multiplier
+instructions: "For f = ½ h x² each step multiplies x by (1 − lr · h). Take h = 4."
+grids:
+  - {"label": "multiplier at lr = 0.1", "caption": "1 − 0.4", "rows": [[0.6]], "blank": true}
+  - {"label": "multiplier at lr = 0.25", "caption": "lands on the minimum", "rows": [[0]], "blank": true}
+  - {"label": "largest stable lr", "caption": "2 / h", "rows": [[0.5]], "blank": true}
