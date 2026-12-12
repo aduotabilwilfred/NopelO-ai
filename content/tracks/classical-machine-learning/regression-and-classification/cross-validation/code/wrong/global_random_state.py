@@ -1,0 +1,14 @@
+import numpy as np
+
+
+import numpy as np
+
+
+def kfold_assign(n, k, seed=0):
+    if not isinstance(n, (int, np.integer)) or not isinstance(k, (int, np.integer)) or k < 2 or k > n:
+        raise ValueError("need integer n and 2 <= k <= n")
+    np.random.seed(seed)
+    perm = np.random.permutation(n)
+    folds = np.empty(n, dtype=int)
+    folds[perm] = np.arange(n) % k
+    return folds

@@ -1,0 +1,7 @@
+title: One training step
+instructions: "One sample with feature 1 and label 1. The weights start at zero and the learning rate is 1. With the ones column the row is [1, 1]."
+grids:
+  - {"label": "predicted probability at the start", "caption": "σ(0)", "rows": [[0.5]], "blank": true}
+  - {"label": "gradient", "caption": "(p − y) × [1, 1] = −0.5 × [1, 1]", "rows": [[-0.5, -0.5]], "blank": true}
+  - {"label": "weights after one step", "caption": "0 − 1 × gradient", "rows": [[0.5, 0.5]], "blank": true}
+  - {"label": "new probability", "caption": "σ(0.5 + 0.5)", "rows": [[0.731]], "blank": true}

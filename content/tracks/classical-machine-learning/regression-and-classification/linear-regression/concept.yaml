@@ -1,0 +1,17 @@
+id: linear-regression
+title: "Linear regression"
+track: classical-machine-learning
+module: regression-and-classification
+summary: "Fit a straight line, or a flat plane, through noisy data by choosing the weights that make the squared errors as small as possible."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: fit_linear
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -221,3 +221,16 @@ Run executes sample tests in a Web Worker with Pyodide. Pyodide and NumPy are no
 - If Python cannot start, the page says so and Submit still works.
 - Upgrading Pyodide: bump the `pyodide` version, then replace the NumPy wheel in `runner-assets/` with the one named in the package's `pyodide-lock.json` (it is in the release tarball on GitHub).
 - Local setup: `pnpm install`, set `DATABASE_URL` and `AUTH_SECRET` in `apps/web/.env.local`, then `pnpm --filter ./apps/web dev`.
+
+## Classical machine learning (new track 6)
+
+A new track between Optimisation and Transformers (Transformers is now track 7). Module 1, regression and classification, has six concepts: linear regression (least squares with the intercept first), regression metrics (MSE, MAE, R²), logistic regression trained by gradient descent, classification metrics (accuracy, precision, recall, F1), ridge regression, and k-fold cross-validation. The curriculum is now 76 concepts across seven tracks.
+
+- Prerequisites stay inside the track, so the order is linear regression, then everything else builds on it.
+- Zero-denominator cases return 0 rather than `nan` (precision, recall, F1 and R² of a constant target), and the tests check that.
+- No new figures in this module. Module 2 (k-nearest neighbours, k-means, PCA, decision-tree splits, naive Bayes, bias and variance) is planned and will add a clustering figure.
+- Later versions of the app, not v1: CUDA and Triton kernel courses (decided with the owner).
+
+## Plan toward the PRD target (about 120 concepts)
+
+Planned after Classical ML, in this order: deep learning with an autograd engine, more LLM concepts (RoPE, RMSNorm, SwiGLU, KV cache, grouped-query attention, LoRA, DPO, mixture of experts), then NLP, reinforcement learning and computer vision, then more vectors and geometry. Pandas, NumPy and SQL sheets, untimed mock assessments and system-design problems are optional, pending a decision. PyTorch, JAX and GPU kernels are out of scope for v1.

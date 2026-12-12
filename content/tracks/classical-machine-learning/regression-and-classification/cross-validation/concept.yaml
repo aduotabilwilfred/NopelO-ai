@@ -1,0 +1,17 @@
+id: cross-validation
+title: "Train, validate and cross-validate"
+track: classical-machine-learning
+module: regression-and-classification
+summary: "A model scored on its own training data looks better than it is. Hold some data back, and rotate which part you hold back, to get an honest score."
+prerequisites: ["regression-metrics"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: kfold_assign
+    difficulty: medium
+  - type: quiz
+    path: quiz

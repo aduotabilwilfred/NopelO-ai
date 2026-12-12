@@ -1,0 +1,17 @@
+id: classification-metrics
+title: "Accuracy, precision, recall and F1"
+track: classical-machine-learning
+module: regression-and-classification
+summary: "Accuracy alone can hide a useless model. Precision and recall tell you what kind of mistakes it makes."
+prerequisites: ["logistic-regression"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: classification_metrics
+    difficulty: easy
+  - type: quiz
+    path: quiz

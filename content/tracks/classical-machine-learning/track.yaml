@@ -1,0 +1,8 @@
+id: classical-machine-learning
+title: "Classical machine learning"
+summary: "Regression, classification and how to measure a model honestly, with NumPy."
+order: 6
+modules:
+  - id: regression-and-classification
+    title: Regression and classification
+    concepts: [linear-regression, regression-metrics, logistic-regression, classification-metrics, ridge-regression, cross-validation]
