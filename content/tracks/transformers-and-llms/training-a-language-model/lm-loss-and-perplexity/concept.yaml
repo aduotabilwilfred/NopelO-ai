@@ -1,0 +1,17 @@
+id: lm-loss-and-perplexity
+title: "Language-model loss and perplexity"
+track: transformers-and-llms
+module: training-a-language-model
+summary: "A language model is scored by how much probability it gave to the token that really came next. Cross-entropy measures that, and perplexity makes it readable."
+prerequisites: ["softmax-and-temperature"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: lm_loss
+    difficulty: medium
+  - type: quiz
+    path: quiz

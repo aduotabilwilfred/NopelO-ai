@@ -3,7 +3,7 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { exerciseAttempts, submissions } from "@/db/schema";
 import { quizPassed } from "./exerciseGrading";
-import { acceptanceRate, xpFor, type Difficulty } from "./progressMath";
+import { acceptanceRate, averageMastery, conceptMastery, xpFor, type Difficulty, type StepName } from "./progressMath";
 import type { CatalogTrack } from "./content";
 
 export type RecentSubmission = {
@@ -128,4 +128,55 @@ export async function getStepsDone(userId: string, track: string, concept: strin
     quiz: attempts.some((a) => a.kind === "quiz" && quizPassed(a.score, a.total)),
     code: accepted.length > 0,
   };
+}
+
+export type Mastery = {
+  /** "track/concept" -> whole percentage. */
+  concepts: Map<string, number>;
+  /** track id -> whole percentage over all its concepts. */
+  tracks: Map<string, number>;
+  /** "track/module" -> whole percentage over the module's concepts. */
+  modules: Map<string, number>;
+};
+
+/** Mastery for every concept in the catalog from two queries, however many concepts there are. */
+export async function getMastery(userId: string, catalog: CatalogTrack[]): Promise<Mastery> {
+  const db = getDb();
+  const [attempts, accepted] = await Promise.all([
+    db
+      .select({ track: exerciseAttempts.track, concept: exerciseAttempts.concept, kind: exerciseAttempts.kind, score: exerciseAttempts.score, total: exerciseAttempts.total })
+      .from(exerciseAttempts)
+      .where(eq(exerciseAttempts.userId, userId)),
+    db
+      .selectDistinct({ track: submissions.track, concept: submissions.concept })
+      .from(submissions)
+      .where(and(eq(submissions.userId, userId), eq(submissions.status, "accepted"))),
+  ]);
+  const done = new Map<string, Partial<Record<StepName, boolean>>>();
+  const mark = (track: string, concept: string, step: StepName) => {
+    const key = conceptKey(track, concept);
+    done.set(key, { ...done.get(key), [step]: true });
+  };
+  for (const a of attempts) {
+    if (a.kind === "explainer") mark(a.track, a.concept, "explainer");
+    else if (a.kind === "by_hand" && a.total > 0 && a.score === a.total) mark(a.track, a.concept, "by_hand");
+    else if (a.kind === "shape" && a.total > 0 && a.score === a.total) mark(a.track, a.concept, "shape");
+    else if (a.kind === "quiz" && quizPassed(a.score, a.total)) mark(a.track, a.concept, "quiz");
+  }
+  for (const s of accepted) mark(s.track, s.concept, "code");
+
+  const concepts = new Map<string, number>();
+  const modules = new Map<string, number>();
+  const tracks = new Map<string, number>();
+  for (const t of catalog) {
+    const all: number[] = [];
+    for (const m of t.modules) {
+      const values = m.concepts.map((c) => conceptMastery(c.steps, done.get(conceptKey(t.id, c.id)) ?? {}));
+      m.concepts.forEach((c, i) => concepts.set(conceptKey(t.id, c.id), values[i]!));
+      modules.set(`${t.id}/${m.id}`, averageMastery(values));
+      all.push(...values);
+    }
+    tracks.set(t.id, averageMastery(all));
+  }
+  return { concepts, tracks, modules };
 }

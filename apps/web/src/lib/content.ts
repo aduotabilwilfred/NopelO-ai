@@ -2,6 +2,7 @@ import "server-only";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
+import { constraintsOf, humaniseMistake } from "./progressMath";
 import {
   byHandSchema,
   conceptSchema,
@@ -27,6 +28,10 @@ export type CodeItem = {
   starter: string;
   /** Sample tests only. Hidden tests are never read by the web app. */
   sampleTests: string;
+  /** Bullets from the "Constraints" section of the statement. */
+  constraints: string[];
+  /** Names of the mistakes the hidden tests are built to catch (file names only, never the code). */
+  pitfalls: string[];
 };
 
 export async function findConceptDir(track: string, conceptId: string): Promise<string | null> {
@@ -67,7 +72,24 @@ export async function loadCodeItem(track: string, conceptId: string): Promise<Co
     readFile(path.join(/*turbopackIgnore: true*/ codeDir, "starter.py"), "utf8"),
     readFile(path.join(/*turbopackIgnore: true*/ codeDir, "tests_sample.py"), "utf8"),
   ]);
-  return { concept, entry: item.entry, statement, starter, sampleTests };
+  let wrongNames: string[] = [];
+  try {
+    wrongNames = (await readdir(path.join(/*turbopackIgnore: true*/ codeDir, "wrong")))
+      .filter((f) => f.endsWith(".py"))
+      .map((f) => f.slice(0, -3))
+      .sort();
+  } catch {
+    // no wrong/ folder
+  }
+  return {
+    concept,
+    entry: item.entry,
+    statement,
+    starter,
+    sampleTests,
+    constraints: constraintsOf(statement),
+    pitfalls: wrongNames.map(humaniseMistake),
+  };
 }
 
 const STEP_ORDER = ["explainer", "by_hand", "shape", "code", "quiz"] as const;
@@ -84,6 +106,8 @@ export type CatalogConcept = {
   summary: string;
   difficulty: "easy" | "medium" | "hard" | null;
   prerequisites: string[];
+  /** Every step the concept has, in the order of its items. Mastery is scored over these. */
+  steps: ("explainer" | "by_hand" | "shape" | "code" | "quiz")[];
   /** The first step a learner should open: explain when the concept has one, otherwise the first item. */
   firstStep: "explainer" | "by_hand" | "shape" | "code" | "quiz";
 };
@@ -118,6 +142,7 @@ export async function loadCatalog(): Promise<CatalogTrack[]> {
           summary: concept.summary,
           difficulty: code?.difficulty ?? null,
           prerequisites: concept.prerequisites,
+          steps: concept.items.map((i) => i.type).filter((t): t is CatalogConcept["steps"][number] => t !== "derivation"),
           firstStep: firstStepOf(concept.items.map((i) => i.type)),
         });
       }

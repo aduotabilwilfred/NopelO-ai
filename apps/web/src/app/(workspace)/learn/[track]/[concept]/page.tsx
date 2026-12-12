@@ -46,6 +46,8 @@ export default async function ConceptPage({ params }: { params: Params }) {
       statement={item.statement}
       starter={item.starter}
       sampleTests={item.sampleTests}
+      constraints={item.constraints}
+      pitfalls={item.pitfalls}
     />
   );
 }

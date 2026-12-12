@@ -1,0 +1,17 @@
+id: generating-text
+title: "Generating text, one token at a time"
+track: transformers-and-llms
+module: training-a-language-model
+summary: "Generation is a loop: look at the last token, turn its row of scores into probabilities, draw the next token, and repeat."
+prerequisites: ["training-a-bigram-model", "sampling-from-an-llm"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: generate
+    difficulty: medium
+  - type: quiz
+    path: quiz

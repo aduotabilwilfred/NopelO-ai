@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { ConceptRow } from "@/components/ConceptRow";
 import { conceptCount, loadCatalog, STEP_PATH } from "@/lib/content";
-import { conceptKey, getProgress } from "@/lib/progress";
+import { MasteryBar } from "@/components/MasteryBar";
+import { conceptKey, getMastery, getProgress } from "@/lib/progress";
 
 type Params = Promise<{ track: string }>;
 
@@ -18,7 +19,9 @@ export default async function TrackPage({ params }: { params: Params }) {
   const [catalog, session] = await Promise.all([loadCatalog(), auth()]);
   const track = catalog.find((t) => t.id === trackId);
   if (!track || conceptCount(track) === 0) notFound();
-  const solved = session ? (await getProgress(session.user.id)).solved : null;
+  const [solved, mastery] = session
+    ? await Promise.all([getProgress(session.user.id).then((p) => p.solved), getMastery(session.user.id, catalog)])
+    : [null, null];
   const titles = new Map(track.modules.flatMap((m) => m.concepts).map((c) => [c.id, c.title]));
 
   return (
@@ -28,11 +31,21 @@ export default async function TrackPage({ params }: { params: Params }) {
       </p>
       <h1 style={{ margin: "8px 0 0", fontSize: 32, lineHeight: "38px", fontWeight: 800 }}>{track.title}</h1>
       <p className="muted" style={{ margin: "6px 0 0", fontSize: 16 }}>{track.summary}</p>
+      {mastery && (
+        <p style={{ margin: "14px 0 0" }}>
+          <MasteryBar percent={mastery.tracks.get(track.id) ?? 0} label={`${track.title} mastery`} width={200} />
+        </p>
+      )}
       {track.modules.map((mod) => (
         <section key={mod.id} aria-labelledby={`module-${mod.id}`} style={{ marginTop: 36 }}>
           <h2 id={`module-${mod.id}`} className="mono muted" style={{ margin: 0, fontSize: 14 }}>
             {mod.title}
           </h2>
+          {mastery && (
+            <p style={{ margin: "6px 0 0" }}>
+              <MasteryBar percent={mastery.modules.get(`${track.id}/${mod.id}`) ?? 0} label={`${mod.title} mastery`} />
+            </p>
+          )}
           <ol style={{ listStyle: "none", margin: "12px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
             {mod.concepts.map((concept) => (
               <ConceptRow
@@ -42,6 +55,7 @@ export default async function TrackPage({ params }: { params: Params }) {
                 summary={concept.summary}
                 difficulty={concept.difficulty}
                 solved={solved ? solved.has(conceptKey(track.id, concept.id)) : null}
+                mastery={mastery ? (mastery.concepts.get(conceptKey(track.id, concept.id)) ?? 0) : null}
                 needs={
                   solved
                     ? concept.prerequisites

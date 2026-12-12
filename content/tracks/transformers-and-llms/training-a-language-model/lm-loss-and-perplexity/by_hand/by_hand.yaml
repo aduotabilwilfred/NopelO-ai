@@ -1,0 +1,7 @@
+title: Score a clueless model
+instructions: "A model that gives every token the same probability, over a vocabulary of 4."
+grids:
+  - {"label": "loss at each position", "caption": "−ln(1/4) = ln 4", "rows": [[1.386]], "blank": true}
+  - {"label": "perplexity", "caption": "e^1.386", "rows": [[4]], "blank": true}
+  - {"label": "loss if the model gave the right token probability 0.5", "caption": "−ln 0.5", "rows": [[0.693]], "blank": true}
+  - {"label": "positions scored in a sentence of 6 tokens", "caption": "the last logits and the first token are unused", "rows": [[5]], "blank": true}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MasteryBar } from "./MasteryBar";
 
 const DIFFICULTY_FILL = { easy: "f-mint", medium: "f-sun", hard: "f-peach" } as const;
 
@@ -9,9 +10,10 @@ type Props = {
   difficulty: "easy" | "medium" | "hard" | null;
   solved: boolean | null; // null = signed out, show no state
   needs: string[]; // titles of prerequisites the learner has not solved yet
+  mastery?: number | null; // whole percentage, null or missing when signed out
 };
 
-export function ConceptRow({ href, title, summary, difficulty, solved, needs }: Props) {
+export function ConceptRow({ href, title, summary, difficulty, solved, needs, mastery = null }: Props) {
   return (
     <li>
       <Link
@@ -33,6 +35,11 @@ export function ConceptRow({ href, title, summary, difficulty, solved, needs }: 
             {difficulty && <span className={`fill ${DIFFICULTY_FILL[difficulty]}`}>{difficulty}</span>}
           </span>
           <span className="muted" style={{ display: "block", marginTop: 4, fontSize: 14, lineHeight: "21px" }}>{summary}</span>
+          {mastery !== null && (
+            <span style={{ display: "block", marginTop: 8 }}>
+              <MasteryBar percent={mastery} label={`${title} mastery`} />
+            </span>
+          )}
           {needs.length > 0 && (
             <span className="muted" style={{ display: "block", marginTop: 4, fontSize: 12 }}>Best after: {needs.join(", ")}</span>
           )}
