@@ -1,0 +1,8 @@
+id: vectors-and-geometry
+title: "Vectors and geometry"
+summary: "Lengths, directions and angles: the geometry behind every embedding."
+order: 1
+modules:
+  - id: vectors-and-norms
+    title: Vectors and norms
+    concepts: [dot-product, l2-norm, normalise, cosine-similarity]

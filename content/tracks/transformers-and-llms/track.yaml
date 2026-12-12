@@ -1,0 +1,5 @@
+id: transformers-and-llms
+title: "Transformers and LLMs"
+summary: "Tokens, embeddings and attention, up to a small GPT."
+order: 6
+modules: []

@@ -44,6 +44,19 @@ export type ItemType = z.infer<typeof itemTypeSchema>;
 export type ConceptItem = z.infer<typeof conceptItemSchema>;
 export type Concept = z.infer<typeof conceptSchema>;
 
+/** Schema for `track.yaml`: a track, its modules, and the concepts in each module in teaching order. */
+export const trackSchema = z.object({
+  id: slug,
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  order: z.number().int().positive(),
+  modules: z
+    .array(z.object({ id: slug, title: z.string().min(1), concepts: z.array(slug).min(1) }))
+    .default([]),
+});
+
+export type Track = z.infer<typeof trackSchema>;
+
 /** One result from the test harness (Python side: packages/runner/python/nopelo_testing.py). */
 export const testResultSchema = z.object({
   name: z.string(),

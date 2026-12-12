@@ -2,7 +2,9 @@
 
 import type { TestResult } from "@nopelo/content-schema";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CodeEditor } from "@/components/CodeEditor";
 import { PythonRunner, type RunnerStatus } from "@/lib/pythonRunner";
 
 type SubmitStatus =
@@ -30,10 +32,17 @@ const STATUS_TEXT: Record<SubmitStatus, string> = {
   rejected: "Code was rejected",
 };
 
+export type PastAttempt = { id: string; status: string; passed: number; total: number; code: string; createdAt: string };
+
+const draftKey = (track: string, concept: string) => `nopelo-draft:${track}/${concept}`;
+const formatWhen = (iso: string) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
+
 type Props = {
   track: string;
   concept: string;
   signedIn: boolean;
+  solved: boolean;
+  history: PastAttempt[];
   title: string;
   summary: string;
   statement: string;
@@ -41,7 +50,8 @@ type Props = {
   sampleTests: string;
 };
 
-export function CodeWorkspace({ track, concept, signedIn, title, summary, statement, starter, sampleTests }: Props) {
+export function CodeWorkspace({ track, concept, signedIn, solved, history, title, summary, statement, starter, sampleTests }: Props) {
+  const router = useRouter();
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
   const [statusDetail, setStatusDetail] = useState("");
@@ -64,6 +74,34 @@ export function CodeWorkspace({ track, concept, signedIn, title, summary, statem
       runner.current = null;
     };
   }, []);
+
+  // Drafts live in this browser only. Wrapped in try/catch because storage can be blocked or full.
+  const [draftReady, setDraftReady] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(draftKey(track, concept));
+      if (saved) setCode(saved);
+    } catch {
+      /* storage unavailable: start from the starter code */
+    }
+    setDraftReady(true);
+  }, [track, concept]);
+  useEffect(() => {
+    if (!draftReady) return;
+    const timer = setTimeout(() => {
+      try {
+        localStorage.setItem(draftKey(track, concept), code);
+      } catch {
+        /* ignore */
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [code, draftReady, track, concept]);
+
+  const resetToStarter = useCallback(() => {
+    if (code !== starter && !window.confirm("Replace your code with the starter code?")) return;
+    setCode(starter);
+  }, [code, starter]);
 
   const run = useCallback(async () => {
     if (!runner.current) return;
@@ -92,21 +130,25 @@ export function CodeWorkspace({ track, concept, signedIn, title, summary, statem
       if (response.status === 429) throw new Error("Slow down a little. Try again in a minute.");
       if (!response.ok) throw new Error("We could not grade that just now. Please try again.");
       setOutcome((await response.json()) as SubmitOutcome);
+      router.refresh(); // pulls in the updated solved state and attempt history
     } catch (err) {
       setOutcome(null);
       setSubmitError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setSubmitting(false);
     }
-  }, [track, concept, code]);
+  }, [track, concept, code, router]);
 
   const passed = results?.filter((r) => r.passed).length ?? 0;
 
   return (
     <main className="mx-auto grid max-w-6xl gap-6 px-6 py-8 lg:grid-cols-2">
       <section aria-labelledby="problem-title" className="min-w-0">
-        <h1 id="problem-title" className="text-3xl font-extrabold tracking-tight">
+        <h1 id="problem-title" className="flex flex-wrap items-center gap-3 text-3xl font-extrabold tracking-tight">
           {title}
+          {solved && (
+            <span className="rounded-full bg-success-soft px-3 py-1 text-sm font-bold text-success">Solved ✓</span>
+          )}
         </h1>
         <p className="mt-2 text-muted">{summary}</p>
         <pre className="mt-6 whitespace-pre-wrap rounded-xl border border-line bg-panel p-4 font-mono text-sm leading-relaxed">
@@ -115,17 +157,16 @@ export function CodeWorkspace({ track, concept, signedIn, title, summary, statem
       </section>
 
       <section aria-label="Code" className="min-w-0">
-        <label htmlFor="code" className="text-sm font-medium text-muted">
-          Python with NumPy
-        </label>
-        <textarea
-          id="code"
-          value={code}
-          onChange={(event) => setCode(event.target.value)}
-          spellCheck={false}
-          rows={14}
-          className="mt-2 w-full rounded-xl border-2 border-outline bg-editor p-4 font-mono text-sm leading-relaxed text-ink"
-        />
+        <div className="flex items-center justify-between">
+          <span id="code-label" className="text-sm font-medium text-muted">
+            Python with NumPy
+          </span>
+          <button type="button" onClick={resetToStarter} className="text-sm font-bold text-muted underline">
+            Reset to starter
+          </button>
+        </div>
+        <CodeEditor value={code} onChange={setCode} label="Python code" />
+        <p className="mt-1 text-xs text-muted">Tab indents. Press Esc, then Tab, to leave the editor. Your draft is saved in this browser.</p>
         <div className="mt-3 flex items-center gap-3">
           <button
             type="button"
@@ -232,6 +273,33 @@ export function CodeWorkspace({ track, concept, signedIn, title, summary, statem
               ))}
             </ul>
           </div>
+        )}
+
+        {signedIn && history.length > 0 && (
+          <details className="mt-6 rounded-xl border border-line bg-panel p-4">
+            <summary className="cursor-pointer font-bold">Your earlier attempts ({history.length})</summary>
+            <ul className="mt-3 space-y-2 text-sm">
+              {history.map((attempt) => (
+                <li key={attempt.id} className="flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    <span className={attempt.status === "accepted" ? "font-bold text-success" : "font-bold"}>
+                      {STATUS_TEXT[attempt.status as SubmitStatus] ?? attempt.status}
+                    </span>{" "}
+                    <span className="text-muted">
+                      · {attempt.passed}/{attempt.total} · {formatWhen(attempt.createdAt)}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setCode(attempt.code)}
+                    className="rounded-lg border border-outline px-2 py-1 text-xs font-bold"
+                  >
+                    Load this code
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
       </section>
     </main>

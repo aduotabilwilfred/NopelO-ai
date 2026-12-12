@@ -8,13 +8,13 @@ export default function Home() {
         Practice the maths and code behind machine learning, from vectors to Transformers.
       </p>
       <p className="mt-8 text-sm text-muted">
-        Development build. The first concept is live:
+        Development build. Track 1 is live with four concepts:
       </p>
       <Link
-        href="/learn/vectors-and-geometry/dot-product"
+        href="/learn"
         className="mt-3 inline-block rounded-xl border-2 border-outline bg-brand px-5 py-3 font-bold text-on no-underline shadow-hard"
       >
-        Start with the dot product
+        Start learning
       </Link>
     </main>
   );

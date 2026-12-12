@@ -14,7 +14,14 @@
     "db:migrate": "tsx scripts/migrate.ts"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
     "@nopelo/content-schema": "workspace:*",
+    "codemirror": "^6.0.2",
     "drizzle-orm": "^0.45.4",
     "next": "^16.0.0",
     "next-auth": "5.0.0-beta.32",

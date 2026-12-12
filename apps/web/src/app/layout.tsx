@@ -30,6 +30,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link href="/" className="text-lg font-extrabold tracking-tight text-ink no-underline">
             Nopel<span className="text-brand">O</span>
           </Link>
+          <nav aria-label="Main" className="ml-6 mr-auto">
+            <Link href="/learn" className="font-bold text-ink no-underline">
+              Learn
+            </Link>
+          </nav>
           <div className="flex items-center gap-4">
             <HeaderAuth />
             <ThemeToggle />

@@ -89,3 +89,10 @@ Run (in the browser) uses sample tests only. Submit sends the code to the server
 - **Production:** the web app never runs learner code. Set `GRADER_URL` and `GRADER_TOKEN`; without them Submit returns "grader unavailable". Deploy the grader with `modal deploy services/grader/modal_app.py` (see the file header). The Modal wrapper has not been deployed or tested yet.
 
 Known limit: learner code and tests run in the same Python process, so a determined learner can tamper with their own grade. That matters once there are leaderboards; the fix is to run the tests in a second process.
+
+## Learning side
+
+- **Content layout:** `content/tracks/<track>/track.yaml` lists a track's modules and its concepts in teaching order; each concept lives in `content/tracks/<track>/<module>/<concept>/`. `pnpm test` checks that every listed concept exists, is valid, and comes after its prerequisites.
+- **Pages:** `/learn` (six tracks), `/learn/<track>` (modules and concepts, with solved ticks), `/learn/<track>/<concept>` (editor, Run, Submit, earlier attempts), `/dashboard` (XP, concepts solved, acceptance rate, what to do next).
+- **Progress** comes from the `submissions` table: a concept is solved once any submission for it is accepted. XP is 10, 20 or 30 for easy, medium or hard, earned once per concept. There are no timers and no speed bonus.
+- **Editor:** CodeMirror 6, themed from the design tokens. Chosen over Monaco because it is far smaller and works well on phones and slow connections. Drafts are saved in the browser only.

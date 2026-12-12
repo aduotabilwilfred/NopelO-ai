@@ -1,0 +1,11 @@
+id: cosine-similarity
+title: Cosine similarity
+track: vectors-and-geometry
+module: vectors-and-norms
+summary: Compare the direction of two vectors, ignoring their lengths. 1 means the same direction, 0 means at right angles, -1 means opposite.
+prerequisites: [dot-product, l2-norm]
+items:
+  - type: code
+    path: code
+    entry: cosine_similarity
+    difficulty: medium

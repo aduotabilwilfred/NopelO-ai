@@ -1,0 +1,11 @@
+id: normalise
+title: Normalise a vector
+track: vectors-and-geometry
+module: vectors-and-norms
+summary: Divide a vector by its length to get a vector of length 1 that points the same way.
+prerequisites: [l2-norm]
+items:
+  - type: code
+    path: code
+    entry: normalise
+    difficulty: easy

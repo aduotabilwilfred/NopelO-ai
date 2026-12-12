@@ -100,6 +100,20 @@ class check:
             )
 
     @staticmethod
+    def bounded(actual: Any, low: float, high: float) -> None:
+        """Exact range check, no tolerance: low <= actual <= high."""
+        try:
+            got = np.asarray(actual, dtype=float)
+        except (TypeError, ValueError):
+            raise CheckFailed("Result is not a number or array of numbers", actual=_show(actual)) from None
+        if np.any(got < low) or np.any(got > high):
+            raise CheckFailed(
+                f"Result must stay between {low} and {high}, but it does not (rounding can push it just outside)",
+                expected=f"between {low} and {high}",
+                actual=_show(actual),
+            )
+
+    @staticmethod
     def raises(fn: Callable[[], Any], error: type[BaseException]) -> None:
         try:
             fn()

@@ -1,0 +1,11 @@
+id: l2-norm
+title: Length of a vector (L2 norm)
+track: vectors-and-geometry
+module: vectors-and-norms
+summary: The length of a vector is the square root of the sum of its squared entries. It is the straight-line distance from the origin.
+prerequisites: [dot-product]
+items:
+  - type: code
+    path: code
+    entry: l2_norm
+    difficulty: easy
