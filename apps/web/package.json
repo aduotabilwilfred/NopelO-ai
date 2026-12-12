@@ -1,0 +1,30 @@
+{
+  "name": "@nopelo/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/copy-runner.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copy-runner.mjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nopelo/content-schema": "workspace:*",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@nopelo/theme": "workspace:*",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.9.0"
+  }
+}

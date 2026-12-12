@@ -1,0 +1,14 @@
+{
+  "name": "nopelo",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --filter @nopelo/web dev",
+    "build": "pnpm --filter @nopelo/web build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "validate": "uv run tools/validate/validate.py"
+  }
+}

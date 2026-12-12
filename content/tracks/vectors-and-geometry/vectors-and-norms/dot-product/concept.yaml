@@ -1,0 +1,11 @@
+id: dot-product
+title: Dot product
+track: vectors-and-geometry
+module: vectors-and-norms
+summary: Multiply two vectors entry by entry and add the results. The sum measures how much the vectors point the same way.
+prerequisites: []
+items:
+  - type: code
+    path: code
+    entry: dot
+    difficulty: easy

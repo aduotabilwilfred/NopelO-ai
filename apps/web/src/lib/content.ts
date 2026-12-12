@@ -1,0 +1,58 @@
+import "server-only";
+import { readFile, readdir } from "node:fs/promises";
+import path from "node:path";
+import { parse } from "yaml";
+import { conceptSchema, slugSchema, type Concept } from "@nopelo/content-schema";
+
+// apps/web is the working directory for `next dev` and `next build`.
+const CONTENT_ROOT = path.resolve(process.cwd(), "../../content/tracks");
+
+export type CodeItem = {
+  concept: Concept;
+  entry: string;
+  statement: string;
+  starter: string;
+  /** Sample tests only. Hidden tests are never read by the web app. */
+  sampleTests: string;
+};
+
+async function findConceptDir(track: string, conceptId: string): Promise<string | null> {
+  // Route params become file paths, so only accept plain slugs.
+  if (!slugSchema.safeParse(track).success || !slugSchema.safeParse(conceptId).success) return null;
+  const trackDir = path.join(CONTENT_ROOT, track);
+  let modules: string[];
+  try {
+    modules = await readdir(trackDir);
+  } catch {
+    return null;
+  }
+  for (const module of modules) {
+    const dir = path.join(trackDir, module, conceptId);
+    try {
+      await readFile(path.join(dir, "concept.yaml"));
+      return dir;
+    } catch {
+      // not in this module
+    }
+  }
+  return null;
+}
+
+export async function loadCodeItem(track: string, conceptId: string): Promise<CodeItem | null> {
+  const dir = await findConceptDir(track, conceptId);
+  if (!dir) return null;
+
+  const concept = conceptSchema.parse(parse(await readFile(path.join(dir, "concept.yaml"), "utf8")));
+  const item = concept.items.find((i) => i.type === "code");
+  if (!item || !item.entry) return null;
+
+  const codeDir = path.join(/*turbopackIgnore: true*/ dir, item.path);
+  // Item paths come from content files; keep them inside the concept folder.
+  if (!codeDir.startsWith(dir + path.sep)) return null;
+  const [statement, starter, sampleTests] = await Promise.all([
+    readFile(path.join(/*turbopackIgnore: true*/ codeDir, "problem.md"), "utf8"),
+    readFile(path.join(/*turbopackIgnore: true*/ codeDir, "starter.py"), "utf8"),
+    readFile(path.join(/*turbopackIgnore: true*/ codeDir, "tests_sample.py"), "utf8"),
+  ]);
+  return { concept, entry: item.entry, statement, starter, sampleTests };
+}

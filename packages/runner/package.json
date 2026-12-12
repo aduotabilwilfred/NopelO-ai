@@ -1,0 +1,6 @@
+{
+  "name": "@nopelo/runner",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Python test harness shared by the browser runner (Pyodide) and the server grader"
+}
