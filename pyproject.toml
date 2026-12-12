@@ -1,0 +1,9 @@
+[project]
+name = "nopelo-tools"
+version = "0.0.0"
+description = "Content validation and grader tooling for NopelO"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2"]
+
+[tool.uv]
+package = false

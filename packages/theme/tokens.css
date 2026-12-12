@@ -1,0 +1,79 @@
+/*
+ * NopelO design tokens, extracted from the "NopelO core screens" design canvas.
+ * Dark is the default; set data-theme="light" on <html> for the light palette.
+ * Screens use these variables (directly or through the Tailwind names in apps/web)
+ * and never hard-code colours.
+ */
+:root {
+  --bg: #14131f;
+  --panel: #1f1e2e;
+  --sunk: #191827;
+  --line: #34324a;
+  --outline: #d9d6f5;
+  --ink: #f8f7ff;
+  --muted: #b9b6d6;
+  --brand: #ff8466;
+  --brand-soft: #4a2a28;
+  --on: #1a1a2e;
+  --accent: #ffd84d;
+  --accent-soft: #4a4018;
+  --accent-text: #ffd84d;
+  --success: #6fe0b0;
+  --success-soft: #17382b;
+  --danger: #ff8f9a;
+  --danger-soft: #46202a;
+  --focus: #b9adff;
+  --sky: #6ea8fe;
+  --mint: #8ee0b8;
+  --pink: #f7a1c0;
+  --grape: #b08cff;
+  --inv: #f8f7ff;
+  --on-inv: #1a1a2e;
+  --editor: #191827;
+
+  --hard: 0 4px 0 0 #000;
+  --float: 0 12px 28px rgba(0, 0, 0, 0.5);
+
+  --sx-kw: #f7a1c0;
+  --sx-fn: #6ea8fe;
+  --sx-str: #8ee0b8;
+  --sx-num: #ffd84d;
+  --sx-com: #8f8cb0;
+  --sx-ty: #b08cff;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f8f7ff;
+  --panel: #ffffff;
+  --sunk: #edeafb;
+  --line: #ddd9f2;
+  --outline: #1a1a2e;
+  --ink: #1a1a2e;
+  --muted: #5a5873;
+  --brand: #f26b4b;
+  --brand-soft: #fde0d8;
+  --accent-soft: #fff3bf;
+  --accent-text: #7a5600;
+  --success: #0f7a55;
+  --success-soft: #d8f5e8;
+  --danger: #b92a38;
+  --danger-soft: #fde3e6;
+  --focus: #4a3fd0;
+  --inv: #1a1a2e;
+  --on-inv: #f8f7ff;
+  --editor: #fbfaff;
+
+  --hard: 0 4px 0 0 #1a1a2e;
+  --float: 0 12px 28px rgba(26, 26, 46, 0.16);
+
+  --sx-kw: #a8285f;
+  --sx-fn: #2f5fc0;
+  --sx-str: #1a7a52;
+  --sx-num: #7a5600;
+  --sx-com: #6b6888;
+  --sx-ty: #6a3fd0;
+
+  color-scheme: light;
+}
