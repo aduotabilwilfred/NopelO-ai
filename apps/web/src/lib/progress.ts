@@ -98,7 +98,7 @@ export async function getConceptSubmissions(userId: string, track: string, conce
     .limit(5);
 }
 
-export type StepKind = "by_hand" | "code" | "quiz";
+export type StepKind = "explainer" | "by_hand" | "code" | "quiz";
 
 /** Which steps of one concept the learner has finished. Code counts once a submission is accepted. */
 export async function getStepsDone(userId: string, track: string, concept: string): Promise<Record<StepKind, boolean>> {
@@ -122,6 +122,7 @@ export async function getStepsDone(userId: string, track: string, concept: strin
       .limit(1),
   ]);
   return {
+    explainer: attempts.some((a) => a.kind === "explainer"),
     by_hand: attempts.some((a) => a.kind === "by_hand" && a.total > 0 && a.score === a.total),
     quiz: attempts.some((a) => a.kind === "quiz" && quizPassed(a.score, a.total)),
     code: accepted.length > 0,

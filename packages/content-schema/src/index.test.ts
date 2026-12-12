@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { byHandSchema, conceptSchema, quizSchema, trackSchema } from "./index";
+import { byHandSchema, conceptSchema, explainerSchema, quizSchema, trackSchema } from "./index";
 
 const dotProductYaml = fileURLToPath(
   new URL(
@@ -93,6 +93,10 @@ describe("content tracks", () => {
               const f = `${tracksRoot}/${track.id}/${mod.id}/${id}/${item.path}/by_hand.yaml`;
               expect(() => byHandSchema.parse(parse(readFileSync(f, "utf8"))), f).not.toThrow();
             }
+            if (item.type === "explainer") {
+              const f = `${tracksRoot}/${track.id}/${mod.id}/${id}/${item.path}/explainer.yaml`;
+              expect(() => explainerSchema.parse(parse(readFileSync(f, "utf8"))), f).not.toThrow();
+            }
             if (item.type === "quiz") {
               const f = `${tracksRoot}/${track.id}/${mod.id}/${id}/${item.path}/quiz.yaml`;
               expect(() => quizSchema.parse(parse(readFileSync(f, "utf8"))), f).not.toThrow();
@@ -137,5 +141,21 @@ describe("exercise schemas", () => {
   it("rejects a quiz answer outside the options", () => {
     const q = { type: "mc", prompt: "p", options: ["a", "b"], answer: 2, explain_right: "r", explain_wrong: "w" };
     expect(quizSchema.safeParse({ title: "t", questions: [q] }).success).toBe(false);
+  });
+});
+
+describe("explainerSchema", () => {
+  const text = { type: "text", heading: "h", paragraphs: ["p"] };
+  it("accepts text around a dot figure", () => {
+    const fig = { type: "vectors", variant: "dot", a: [4, 1], b: [2, 3] };
+    expect(explainerSchema.safeParse({ title: "t", blocks: [text, fig] }).success).toBe(true);
+  });
+  it("needs a second vector for dot and cosine figures", () => {
+    const fig = { type: "vectors", variant: "cosine", a: [4, 1] };
+    expect(explainerSchema.safeParse({ title: "t", blocks: [text, fig] }).success).toBe(false);
+  });
+  it("rejects a vector at the origin", () => {
+    const fig = { type: "vectors", variant: "length", a: [0, 0] };
+    expect(explainerSchema.safeParse({ title: "t", blocks: [text, fig] }).success).toBe(false);
   });
 });

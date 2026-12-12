@@ -1,0 +1,24 @@
+title: Keep the direction, drop the length
+minutes: 2
+blocks:
+  - type: text
+    heading: Keep the direction, drop the length
+    paragraphs:
+      - "Sometimes only the direction of a vector matters. Divide the vector by its own length and you get a vector of length 1 that points the same way. It is called the unit vector."
+    formula: "v̂ = v / |v|"
+  - type: vectors
+    variant: unit
+    a: [3, 4]
+    caption: "Drag the tip of v. The unit vector stays on the circle of radius 1 and follows its direction."
+  - type: facts
+    heading: Watch out for the zero vector
+    intro: "The zero vector has length 0 and points nowhere, so there is nothing to keep."
+    items:
+      - {title: Any other vector, detail: "v / |v| has length 1"}
+      - {title: The zero vector, detail: "0 / 0 is undefined"}
+  - type: code
+    heading: In NumPy
+    code: |
+      import numpy as np
+      v = np.array([3.0, 4.0])
+      v / np.linalg.norm(v)   # array([0.6, 0.8])

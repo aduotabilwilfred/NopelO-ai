@@ -1,0 +1,26 @@
+title: How long is a vector?
+minutes: 2
+blocks:
+  - type: text
+    heading: How long is a vector?
+    paragraphs:
+      - "A vector is an arrow, and its length is the straight-line distance from the origin to its tip. Pythagoras gives it to you: square each entry, add them, take the square root."
+    formula: "|v| = √(v₁² + v₂² + … + vₙ²)"
+  - type: vectors
+    variant: length
+    a: [3, 4]
+    caption: "Drag the tip. The two dashed legs and the arrow always make a right-angled triangle."
+  - type: facts
+    heading: Three things to notice
+    intro: "These hold in any number of dimensions, not just on this page."
+    items:
+      - {title: Never negative, detail: "|v| ≥ 0"}
+      - {title: Zero only at the origin, detail: "|v| = 0 means v = 0"}
+      - {title: Scaling scales length, detail: "|2v| = 2|v|"}
+  - type: code
+    heading: In NumPy
+    code: |
+      import numpy as np
+      v = np.array([3.0, 4.0])
+      np.sqrt(np.sum(v ** 2))   # 5.0
+      np.linalg.norm(v)         # 5.0, the same thing

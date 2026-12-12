@@ -5,6 +5,8 @@ module: vectors-and-norms
 summary: Divide a vector by its length to get a vector of length 1 that points the same way.
 prerequisites: [l2-norm]
 items:
+  - type: explainer
+    path: explainer
   - type: code
     path: code
     entry: normalise

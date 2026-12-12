@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-export type Step = "by_hand" | "code" | "quiz";
+export type Step = "explainer" | "by_hand" | "code" | "quiz";
 
-const LABEL: Record<Step, string> = { by_hand: "By hand", code: "Code", quiz: "Quiz" };
-const PATH: Record<Step, string> = { by_hand: "/by-hand", code: "", quiz: "/quiz" };
+const LABEL: Record<Step, string> = { explainer: "Explain", by_hand: "By hand", code: "Code", quiz: "Quiz" };
+const PATH: Record<Step, string> = { explainer: "/explain", by_hand: "/by-hand", code: "", quiz: "/quiz" };
 
 const tick = (
   <span className="tile f-mint" style={{ width: 18, height: 18, borderRadius: 99, border: "none", fontSize: 11 }} aria-hidden="true">
