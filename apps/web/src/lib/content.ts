@@ -2,7 +2,18 @@ import "server-only";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
-import { conceptSchema, slugSchema, trackSchema, type Concept } from "@nopelo/content-schema";
+import {
+  byHandSchema,
+  conceptSchema,
+  explainerSchema,
+  quizSchema,
+  slugSchema,
+  trackSchema,
+  type ByHand,
+  type Concept,
+  type Explainer,
+  type Quiz,
+} from "@nopelo/content-schema";
 
 // apps/web is the working directory for `next dev` and `next build`.
 export const CONTENT_ROOT = path.resolve(process.cwd(), "../../content/tracks");
@@ -106,4 +117,41 @@ export async function loadCatalog(): Promise<CatalogTrack[]> {
 
 export function conceptCount(track: CatalogTrack): number {
   return track.modules.reduce((n, m) => n + m.concepts.length, 0);
+}
+
+async function readItemYaml(track: string, conceptId: string, type: "by_hand" | "quiz" | "explainer", file: string): Promise<unknown | null> {
+  const dir = await findConceptDir(track, conceptId);
+  if (!dir) return null;
+  const concept = conceptSchema.parse(parse(await readFile(path.join(dir, "concept.yaml"), "utf8")));
+  const item = concept.items.find((i) => i.type === type);
+  if (!item) return null;
+  const itemDir = path.join(/*turbopackIgnore: true*/ dir, item.path);
+  if (!itemDir.startsWith(dir + path.sep)) return null;
+  return parse(await readFile(path.join(/*turbopackIgnore: true*/ itemDir, file), "utf8"));
+}
+
+/** The full by-hand exercise, answers included. Server only: send `publicByHand` to the browser. */
+export async function loadByHand(track: string, conceptId: string): Promise<ByHand | null> {
+  const raw = await readItemYaml(track, conceptId, "by_hand", "by_hand.yaml");
+  return raw ? byHandSchema.parse(raw) : null;
+}
+
+/** The explainer carries no answers, so it can go to the browser as it is. */
+export async function loadExplainer(track: string, conceptId: string): Promise<Explainer | null> {
+  const raw = await readItemYaml(track, conceptId, "explainer", "explainer.yaml");
+  return raw ? explainerSchema.parse(raw) : null;
+}
+
+/** The full quiz, answers and explanations included. Server only: send `publicQuiz` to the browser. */
+export async function loadQuiz(track: string, conceptId: string): Promise<Quiz | null> {
+  const raw = await readItemYaml(track, conceptId, "quiz", "quiz.yaml");
+  return raw ? quizSchema.parse(raw) : null;
+}
+
+/** Which steps a concept has, in learning order. Used for the step tabs. */
+export async function loadSteps(track: string, conceptId: string): Promise<("explainer" | "by_hand" | "code" | "quiz")[]> {
+  const dir = await findConceptDir(track, conceptId);
+  if (!dir) return [];
+  const concept = conceptSchema.parse(parse(await readFile(path.join(dir, "concept.yaml"), "utf8")));
+  return (["explainer", "by_hand", "code", "quiz"] as const).filter((t) => concept.items.some((i) => i.type === t));
 }

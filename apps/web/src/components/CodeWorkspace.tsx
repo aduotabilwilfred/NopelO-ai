@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { StepTabs, type Step } from "@/components/StepTabs";
 import { PythonRunner, type RunnerStatus } from "@/lib/pythonRunner";
 
 type SubmitStatus =
@@ -42,6 +43,8 @@ const formatWhen = (iso: string) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UT
 type Props = {
   track: string;
   trackTitle: string;
+  steps: Step[];
+  stepsDone: Record<Step, boolean> | null;
   difficulty: "easy" | "medium" | "hard" | null;
   initials: string | null;
   xp: number | null;
@@ -56,7 +59,7 @@ type Props = {
   sampleTests: string;
 };
 
-export function CodeWorkspace({ track, trackTitle, difficulty, initials, xp, concept, signedIn, solved, history, title, summary, statement, starter, sampleTests }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, signedIn, solved, history, title, summary, statement, starter, sampleTests }: Props) {
   const router = useRouter();
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
@@ -167,6 +170,11 @@ export function CodeWorkspace({ track, trackTitle, difficulty, initials, xp, con
           <span style={{ fontWeight: 700 }} aria-current="page">{title}</span>
         </nav>
         <span style={{ flex: 1 }} />
+        {steps.length > 1 && (
+          <div className="hidden md:block">
+            <StepTabs track={track} concept={concept} steps={steps} active="code" done={stepsDone} />
+          </div>
+        )}
         {xp !== null && (
           <span className="statpill" title="Experience points">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd84d" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">

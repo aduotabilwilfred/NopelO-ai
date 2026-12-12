@@ -1,0 +1,7 @@
+title: Multiply, then add
+instructions: "Fill the blank cells. Multiply each pair of matching entries, then add the three products."
+grids:
+  - {label: a, rows: [[2, -1, 3]]}
+  - {label: b, rows: [[4, 0, -2]]}
+  - {label: "a⊙b", caption: products, rows: [[8, 0, -6]], blank: true}
+  - {label: "a·b", caption: sum, rows: [[2]], blank: true}

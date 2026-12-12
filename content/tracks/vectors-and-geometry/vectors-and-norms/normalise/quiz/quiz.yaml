@@ -1,0 +1,30 @@
+title: Normalise quiz
+questions:
+  - type: mc
+    prompt: "What is normalise([0, 2])?"
+    options: ["[0, 1]", "[0, 2]", "[0, 0.5]", "[1, 0]"]
+    answer: 0
+    explain_right: "The length is 2, so divide each entry by 2: [0, 1]."
+    explain_wrong: "The length of [0, 2] is 2. Divide each entry by 2 to get [0, 1]."
+  - type: numeric
+    prompt: "What is the first entry of normalise([6, 8])?"
+    answer: 0.6
+    tolerance: 0.01
+    explain_right: "The length is 10, so 6 / 10 = 0.6."
+    explain_wrong: "The length of [6, 8] is 10, so the first entry is 6 / 10 = 0.6."
+  - type: mc
+    prompt: "What goes wrong if you try to normalise the zero vector?"
+    options: ["It returns the zero vector", "You divide by zero, because its direction is undefined", "It returns [1, 0]", "It returns a vector of length 2"]
+    answer: 1
+    explain_right: "The length is 0, so the division is by zero. The zero vector points nowhere, so there is no direction to keep."
+    explain_wrong: "The length of the zero vector is 0, and dividing by it is undefined. It has no direction to keep."
+  - type: bug
+    prompt: "Spot the bug: this function should return a vector of length 1, but it does not. Click the faulty line."
+    lines:
+      - "def normalise(v):"
+      - "    v = np.asarray(v, dtype=float)"
+      - "    length = np.sqrt(np.sum(v))"
+      - "    return v / length"
+    answer: 2
+    explain_right: "The entries are added without being squared first, so this is not the length. It should be np.sqrt(np.sum(v ** 2))."
+    explain_wrong: "That line is fine. Look at how the length is computed."

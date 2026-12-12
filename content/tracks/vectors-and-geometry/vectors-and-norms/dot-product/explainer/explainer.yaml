@@ -1,0 +1,27 @@
+title: How much do two vectors agree?
+minutes: 2
+blocks:
+  - type: text
+    heading: How much do two vectors agree?
+    paragraphs:
+      - "Multiply the matching entries of two vectors and add them up. The single number you get says how much they point the same way."
+    formula: "a · b = Σ aᵢbᵢ = |a| |b| cos θ"
+  - type: vectors
+    variant: dot
+    a: [4, 1]
+    b: [2, 3]
+    caption: "Drag the round tips, or focus one and use the arrow keys."
+  - type: facts
+    heading: The sign tells you the angle
+    intro: "Drag b past the perpendicular and watch the dot product change sign. At exactly 90° it is zero: the vectors share nothing."
+    items:
+      - {title: Same direction, detail: "a · b > 0"}
+      - {title: Perpendicular, detail: "a · b = 0"}
+      - {title: Opposite, detail: "a · b < 0"}
+  - type: code
+    heading: In NumPy
+    code: |
+      import numpy as np
+      a = np.array([4.0, 1.0])
+      b = np.array([2.0, 3.0])
+      np.dot(a, b)   # 11.0, the same as a @ b

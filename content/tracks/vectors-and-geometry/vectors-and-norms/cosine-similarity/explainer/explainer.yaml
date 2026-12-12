@@ -1,0 +1,27 @@
+title: Compare directions, ignore lengths
+minutes: 2
+blocks:
+  - type: text
+    heading: Compare directions, ignore lengths
+    paragraphs:
+      - "Two texts about the same topic point the same way even when one is much longer. Cosine similarity measures the angle between two vectors and ignores how long they are."
+    formula: "cos θ = (a · b) / (|a| |b|)"
+  - type: vectors
+    variant: cosine
+    a: [3, 1]
+    b: [1, 3]
+    caption: "Drag either tip. Stretch a vector without turning it and the cosine does not move."
+  - type: facts
+    heading: Reading the number
+    intro: "The result always lies between −1 and 1."
+    items:
+      - {title: Same direction, detail: "cos θ = 1"}
+      - {title: Right angles, detail: "cos θ = 0"}
+      - {title: Opposite, detail: "cos θ = −1"}
+  - type: code
+    heading: In NumPy
+    code: |
+      import numpy as np
+      a = np.array([3.0, 1.0])
+      b = np.array([1.0, 3.0])
+      np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))   # 0.6

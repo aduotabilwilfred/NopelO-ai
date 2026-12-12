@@ -1,0 +1,8 @@
+title: Dot product over the two lengths
+instructions: "Work out the dot product, then multiply the two lengths, then divide. Each length is √5."
+grids:
+  - {label: a, rows: [[1, 2]]}
+  - {label: b, rows: [[2, 1]]}
+  - {label: "a·b", caption: dot product, rows: [[4]], blank: true}
+  - {label: "‖a‖‖b‖", caption: product of lengths, rows: [[5]], blank: true}
+  - {label: cos, caption: similarity, rows: [[0.8]], blank: true}

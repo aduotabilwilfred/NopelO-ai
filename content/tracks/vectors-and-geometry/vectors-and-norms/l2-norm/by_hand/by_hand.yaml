@@ -1,0 +1,7 @@
+title: Square, add, then take the root
+instructions: "Square every entry, add the squares, then take the square root to get the length."
+grids:
+  - {label: v, rows: [[3, 4, 12]]}
+  - {label: "v²", caption: squares, rows: [[9, 16, 144]], blank: true}
+  - {label: "Σ v²", caption: sum of squares, rows: [[169]], blank: true}
+  - {label: "‖v‖", caption: length, rows: [[13]], blank: true}

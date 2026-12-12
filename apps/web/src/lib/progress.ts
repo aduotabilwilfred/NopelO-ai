@@ -1,7 +1,8 @@
 import "server-only";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { submissions } from "@/db/schema";
+import { exerciseAttempts, submissions } from "@/db/schema";
+import { quizPassed } from "./exerciseGrading";
 import { acceptanceRate, xpFor, type Difficulty } from "./progressMath";
 import type { CatalogTrack } from "./content";
 
@@ -95,4 +96,35 @@ export async function getConceptSubmissions(userId: string, track: string, conce
     .where(and(eq(submissions.userId, userId), eq(submissions.track, track), eq(submissions.concept, concept)))
     .orderBy(desc(submissions.createdAt))
     .limit(5);
+}
+
+export type StepKind = "explainer" | "by_hand" | "code" | "quiz";
+
+/** Which steps of one concept the learner has finished. Code counts once a submission is accepted. */
+export async function getStepsDone(userId: string, track: string, concept: string): Promise<Record<StepKind, boolean>> {
+  const db = getDb();
+  const [attempts, accepted] = await Promise.all([
+    db
+      .select({ kind: exerciseAttempts.kind, score: exerciseAttempts.score, total: exerciseAttempts.total })
+      .from(exerciseAttempts)
+      .where(and(eq(exerciseAttempts.userId, userId), eq(exerciseAttempts.track, track), eq(exerciseAttempts.concept, concept))),
+    db
+      .select({ id: submissions.id })
+      .from(submissions)
+      .where(
+        and(
+          eq(submissions.userId, userId),
+          eq(submissions.track, track),
+          eq(submissions.concept, concept),
+          eq(submissions.status, "accepted"),
+        ),
+      )
+      .limit(1),
+  ]);
+  return {
+    explainer: attempts.some((a) => a.kind === "explainer"),
+    by_hand: attempts.some((a) => a.kind === "by_hand" && a.total > 0 && a.score === a.total),
+    quiz: attempts.some((a) => a.kind === "quiz" && quizPassed(a.score, a.total)),
+    code: accepted.length > 0,
+  };
 }

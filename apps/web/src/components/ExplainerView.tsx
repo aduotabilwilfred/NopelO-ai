@@ -1,0 +1,93 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import type { Explainer } from "@nopelo/content-schema";
+import { Vectors2D } from "./Vectors2D";
+
+/** The "See it" step: text blocks around an interactive figure, then a nudge to the next step. */
+export function ExplainerView({
+  track,
+  concept,
+  explainer,
+  signedIn,
+  nextHref,
+  nextLabel,
+}: {
+  track: string;
+  concept: string;
+  explainer: Explainer;
+  signedIn: boolean;
+  nextHref: string;
+  nextLabel: string;
+}) {
+  // Opening the page is what counts as seeing it. The server ignores this for signed-out learners.
+  const sent = useRef(false);
+  useEffect(() => {
+    if (!signedIn || sent.current) return;
+    sent.current = true;
+    void fetch("/api/exercise", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ kind: "explainer", track, concept }),
+    }).catch(() => undefined);
+  }, [signedIn, track, concept]);
+
+  return (
+    <div style={{ maxWidth: 980, margin: "0 auto", width: "100%", padding: "8px 28px 64px", display: "grid", gap: 28 }}>
+      <span className="fill f-mint" style={{ justifySelf: "start" }}>
+        See it · about {explainer.minutes} minutes, no score
+      </span>
+      {explainer.blocks.map((b, i) => {
+        switch (b.type) {
+          case "text":
+            return (
+              <section key={i} style={{ display: "grid", gap: 12 }}>
+                <h2 style={{ margin: 0, fontSize: 28 }}>{b.heading}</h2>
+                {b.paragraphs.map((p, j) => (
+                  <p key={j} style={{ margin: 0, fontSize: 17, lineHeight: "28px", maxWidth: 680 }}>{p}</p>
+                ))}
+                {b.formula ? (
+                  <div className="well math" style={{ padding: "16px 20px", fontSize: 22 }} role="img" aria-label={b.formula}>
+                    {b.formula}
+                  </div>
+                ) : null}
+              </section>
+            );
+          case "vectors":
+            return <Vectors2D key={i} variant={b.variant} a0={b.a} b0={b.b} caption={b.caption} />;
+          case "facts":
+            return (
+              <section key={i} style={{ display: "grid", gap: 12 }}>
+                <h2 style={{ margin: 0, fontSize: 24 }}>{b.heading}</h2>
+                {b.intro ? <p style={{ margin: 0, maxWidth: 680, lineHeight: "26px" }}>{b.intro}</p> : null}
+                <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))" }}>
+                  {b.items.map((it) => (
+                    <div key={it.title} className="box" style={{ padding: 16, display: "grid", gap: 6 }}>
+                      <strong>{it.title}</strong>
+                      <span className="mono muted">{it.detail}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          case "code":
+            return (
+              <section key={i} style={{ display: "grid", gap: 12 }}>
+                <h2 style={{ margin: 0, fontSize: 24 }}>{b.heading}</h2>
+                <pre className="code box" style={{ margin: 0, padding: 16, overflowX: "auto" }}>{b.code}</pre>
+              </section>
+            );
+        }
+      })}
+      <div className="card" style={{ padding: 20, display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+        <span className="tile f-mint" style={{ width: 44, height: 44 }} aria-hidden="true">→</span>
+        <div style={{ flex: 1, minWidth: 220 }}>
+          <strong>Ready for the next step?</strong>
+          <p className="muted" style={{ margin: "4px 0 0" }}>Seeing it once is not the same as doing it. The next step makes it stick.</p>
+        </div>
+        <Link href={nextHref} className="btn btn-primary btn-lg">{nextLabel}</Link>
+      </div>
+    </div>
+  );
+}

@@ -69,4 +69,126 @@ export const testResultSchema = z.object({
 
 export type TestResult = z.infer<typeof testResultSchema>;
 
+/**
+ * By-hand exercise (`by_hand/by_hand.yaml`): small grids the learner fills in with a pencil.
+ * Each grid is either shown as given, or is a set of blanks whose `rows` hold the answers.
+ * The answers never leave the server; the web app only sends the shape of the blanks.
+ */
+export const byHandGridSchema = z.object({
+  label: z.string().min(1),
+  caption: z.string().optional(),
+  rows: z.array(z.array(z.number()).min(1)).min(1),
+  blank: z.boolean().default(false),
+});
+
+export const byHandSchema = z
+  .object({
+    title: z.string().min(1),
+    instructions: z.string().min(1),
+    /** A blank is right when it is within this distance of the answer. */
+    tolerance: z.number().positive().default(0.011),
+    grids: z.array(byHandGridSchema).min(2),
+  })
+  .refine((e) => e.grids.some((g) => g.blank), { message: "needs at least one grid of blanks", path: ["grids"] })
+  .refine((e) => e.grids.every((g) => g.rows.every((r) => r.length === g.rows[0].length)), {
+    message: "every row in a grid must be the same length",
+    path: ["grids"],
+  });
+
+/** Quiz (`quiz/quiz.yaml`): short questions with an explanation shown after each answer. */
+const explain = {
+  explain_right: z.string().min(1),
+  explain_wrong: z.string().min(1),
+};
+
+export const quizQuestionSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("mc"),
+    prompt: z.string().min(1),
+    options: z.array(z.string().min(1)).min(2).max(6),
+    answer: z.number().int().nonnegative(),
+    ...explain,
+  }),
+  z.object({
+    type: z.literal("numeric"),
+    prompt: z.string().min(1),
+    answer: z.number(),
+    tolerance: z.number().nonnegative().default(0),
+    ...explain,
+  }),
+  z.object({
+    type: z.literal("bug"),
+    prompt: z.string().min(1),
+    lines: z.array(z.string()).min(2),
+    /** Index of the faulty line. */
+    answer: z.number().int().nonnegative(),
+    ...explain,
+  }),
+]);
+
+export const quizSchema = z
+  .object({ title: z.string().min(1), questions: z.array(quizQuestionSchema).min(1).max(12) })
+  .superRefine((quiz, ctx) => {
+    quiz.questions.forEach((q, i) => {
+      const limit = q.type === "mc" ? q.options.length : q.type === "bug" ? q.lines.length : Infinity;
+      if (q.type !== "numeric" && q.answer >= limit) {
+        ctx.addIssue({ code: "custom", message: "answer index is out of range", path: ["questions", i, "answer"] });
+      }
+    });
+  });
+
+/**
+ * Explainer (`explainer/explainer.yaml`): the "See it" step. Short text blocks around one interactive figure.
+ * `vectors` blocks draw a 2-D plane where the learner drags vector tips and watches the numbers change.
+ */
+const pair = z.tuple([z.number(), z.number()]);
+
+export const explainerBlockSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("text"),
+    heading: z.string().min(1),
+    paragraphs: z.array(z.string().min(1)).min(1),
+    /** Shown on its own line in the maths font, for example "a · b = Σ aᵢbᵢ". */
+    formula: z.string().optional(),
+  }),
+  z.object({
+    type: z.literal("vectors"),
+    /** dot: two vectors, a · b. cosine: two vectors, the angle. length: one vector, its length. unit: one vector and its unit vector. */
+    variant: z.enum(["dot", "cosine", "length", "unit"]),
+    a: pair,
+    b: pair.optional(),
+    caption: z.string().optional(),
+  }),
+  z.object({
+    type: z.literal("facts"),
+    heading: z.string().min(1),
+    intro: z.string().optional(),
+    items: z.array(z.object({ title: z.string().min(1), detail: z.string().min(1) })).min(2).max(4),
+  }),
+  z.object({ type: z.literal("code"), heading: z.string().min(1), code: z.string().min(1) }),
+]);
+
+export const explainerSchema = z
+  .object({
+    title: z.string().min(1),
+    minutes: z.number().int().positive().default(2),
+    blocks: z.array(explainerBlockSchema).min(2),
+  })
+  .superRefine((e, ctx) => {
+    e.blocks.forEach((b, i) => {
+      if (b.type === "vectors" && (b.variant === "dot" || b.variant === "cosine") && !b.b) {
+        ctx.addIssue({ code: "custom", message: `${b.variant} needs a second vector b`, path: ["blocks", i, "b"] });
+      }
+      if (b.type === "vectors" && b.a[0] === 0 && b.a[1] === 0) {
+        ctx.addIssue({ code: "custom", message: "a vector cannot start at the origin", path: ["blocks", i, "a"] });
+      }
+    });
+  });
+
+export type Explainer = z.infer<typeof explainerSchema>;
+export type ExplainerBlock = z.infer<typeof explainerBlockSchema>;
+export type ByHand = z.infer<typeof byHandSchema>;
+export type Quiz = z.infer<typeof quizSchema>;
+export type QuizQuestion = z.infer<typeof quizQuestionSchema>;
+
 export { slug as slugSchema };
