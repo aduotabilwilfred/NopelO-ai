@@ -1,0 +1,17 @@
+id: softmax-and-temperature
+title: "Softmax and temperature"
+track: transformers-and-llms
+module: attention-from-scratch
+summary: "Softmax turns any list of scores into probabilities that are positive and add up to 1. Temperature controls how sharp or flat they are."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: softmax
+    difficulty: medium
+  - type: quiz
+    path: quiz

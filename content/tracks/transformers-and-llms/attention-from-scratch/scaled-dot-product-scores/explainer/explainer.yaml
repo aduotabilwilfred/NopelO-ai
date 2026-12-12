@@ -1,0 +1,6 @@
+title: Queries, keys and a match score
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Queries, keys and a match score", "paragraphs": ["Attention is a soft lookup. Each token makes a query vector (what am I looking for?) and a key vector (what do I contain?). The match between a query and a key is their dot product: large when the vectors point the same way. Doing every query against every key at once is one matrix product, Q Kᵀ, giving a table with one row per query and one column per key. Then divide by √d. Without this, long vectors give huge dot products, softmax saturates and learning stalls."], "formula": "scores = Q Kᵀ / √d"}
+  - {"type": "facts", "heading": "Why the √d", "intro": "The size of a dot product grows with the vector length:", "items": [{"title": "Random vectors", "detail": "a dot product of two random d-dimensional vectors has a typical size of about √d"}, {"title": "Dividing by √d", "detail": "keeps the scores around size 1 whatever d is"}, {"title": "Otherwise", "detail": "softmax would give almost all the weight to one key and the gradients would vanish"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nQ = np.array([[1.0, 2.0]])               # one query, d = 2\nK = np.array([[3.0, 4.0], [1.0, 0.0]])   # two keys\nQ @ K.T / np.sqrt(2)                      # [[7.78, 0.707]]"}

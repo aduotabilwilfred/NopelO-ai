@@ -1,0 +1,6 @@
+title: From ids to vectors
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "From ids to vectors", "paragraphs": ["A token id like 4217 is just a label. Models need numbers they can do arithmetic on, so every token id is mapped to a vector, say 768 numbers long. The map is an embedding matrix E with one row per token in the vocabulary. Looking up token t means taking row t. These rows are learned in training, and tokens used in similar ways drift to similar vectors."], "formula": "embedding of token t = row t of E,   shape (tokens, d)"}
+  - {"type": "facts", "heading": "Shapes to remember", "intro": "For a sentence of T tokens and an embedding size d:", "items": [{"title": "E", "detail": "has shape (vocabulary size, d)"}, {"title": "ids", "detail": "a list of T integers, each between 0 and vocabulary size − 1"}, {"title": "E[ids]", "detail": "has shape (T, d): one row per token, in order"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nE = np.array([[1., 0.], [0., 1.], [2., 3.]])   # 3 tokens, d = 2\nids = [2, 0, 2]\nE[ids]   # [[2, 3], [1, 0], [2, 3]]"}

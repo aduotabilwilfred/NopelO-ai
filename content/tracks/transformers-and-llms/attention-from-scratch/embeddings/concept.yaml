@@ -1,0 +1,17 @@
+id: embeddings
+title: "Embeddings"
+track: transformers-and-llms
+module: attention-from-scratch
+summary: "An embedding turns each token id into a vector of numbers, a point in space where similar tokens end up close together."
+prerequisites: ["tokens-and-bpe"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: embed
+    difficulty: easy
+  - type: quiz
+    path: quiz

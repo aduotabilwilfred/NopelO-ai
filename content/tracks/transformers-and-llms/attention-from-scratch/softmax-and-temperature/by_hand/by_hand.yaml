@@ -1,0 +1,6 @@
+title: Softmax by hand
+instructions: "The scores are 0 and 1.0986. Since e^1.0986 = 3, the exponentials are 1 and 3."
+grids:
+  - {"label": "sum of the exponentials", "rows": [[4]], "blank": true}
+  - {"label": "probabilities", "caption": "1/4 and 3/4", "rows": [[0.25, 0.75]], "blank": true}
+  - {"label": "second probability at temperature 2", "caption": "scores become 0 and 0.5493, so the exponentials are 1 and 1.732", "rows": [[0.634]], "blank": true}

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { bernoulliLikelihood, binomPmf, normalCdf, normalPdf } from "@/lib/distMath";
 
 const W = 560, H = 320, L = 44, R = 16, T = 16, B = 30;
+/** Round chart coordinates so the server and the browser print identical numbers. */
+const r2 = (v: number) => Math.round(v * 100) / 100;
 const f3 = (v: number) => (Math.abs(v) < 0.0005 ? 0 : v).toFixed(3);
 
 type Props = { kind: "binomial" | "normal" | "likelihood"; n: number; p: number; mu: number; sigma: number; heads: number; caption?: string };
@@ -12,8 +14,8 @@ type Props = { kind: "binomial" | "normal" | "likelihood"; n: number; p: number;
 export function Distribution({ kind, n: n0, p: p0, mu: mu0, sigma: s0, heads, caption }: Props) {
   const [n, setN] = useState(n0), [p, setP] = useState(p0);
   const [mu, setMu] = useState(mu0), [sigma, setSigma] = useState(s0), [x, setX] = useState(mu0 + s0);
-  const sx = (v: number, lo: number, hi: number) => L + ((v - lo) / (hi - lo)) * (W - L - R);
-  const sy = (v: number, top: number) => H - B - (v / top) * (H - T - B);
+  const sx = (v: number, lo: number, hi: number) => r2(L + ((v - lo) / (hi - lo)) * (W - L - R));
+  const sy = (v: number, top: number) => r2(H - B - (v / top) * (H - T - B));
 
   let plot: React.ReactNode, readouts: [string, string][], controls: React.ReactNode, label: string;
   const slider = (name: string, value: number, set: (v: number) => void, min: number, max: number, step: number, id: string) => (

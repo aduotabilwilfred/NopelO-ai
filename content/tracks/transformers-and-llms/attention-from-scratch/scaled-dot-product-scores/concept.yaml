@@ -1,0 +1,19 @@
+id: scaled-dot-product-scores
+title: "Scaled dot-product scores"
+track: transformers-and-llms
+module: attention-from-scratch
+summary: "Attention scores say how well each query matches each key. They are dot products, scaled down by the square root of the vector length."
+prerequisites: ["embeddings", "softmax-and-temperature"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: shape
+    path: shape
+  - type: code
+    path: code
+    entry: attention_scores
+    difficulty: medium
+  - type: quiz
+    path: quiz

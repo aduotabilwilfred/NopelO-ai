@@ -229,6 +229,15 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     caption: z.string().optional(),
   }),
   z.object({
+    type: z.literal("attention"),
+    /** A heatmap of a small, fixed self-attention layer over these tokens. Click a token to inspect its row. */
+    tokens: z.array(z.string().min(1)).min(2).max(8),
+    seed: z.number().int().default(3),
+    /** Start with the causal mask switched on. */
+    causal: z.boolean().default(false),
+    caption: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("facts"),
     heading: z.string().min(1),
     intro: z.string().optional(),

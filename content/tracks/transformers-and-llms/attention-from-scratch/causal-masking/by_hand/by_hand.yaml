@@ -1,0 +1,6 @@
+title: Count the allowed positions
+instructions: "A sentence has 4 tokens, so the mask is a 4 × 4 table. Token i may attend to tokens 0 … i."
+grids:
+  - {"label": "allowed entries in the 4 × 4 table", "caption": "1 + 2 + 3 + 4", "rows": [[10]], "blank": true}
+  - {"label": "weight of token 0 on itself", "rows": [[1]], "blank": true}
+  - {"label": "weights of token 1 over all four tokens, if its two allowed scores are equal", "rows": [[0.5, 0.5, 0, 0]], "blank": true}
