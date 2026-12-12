@@ -187,6 +187,21 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     caption: z.string().optional(),
   }),
   z.object({
+    type: z.literal("bayes"),
+    /** 1000 people as dots. Three sliders set how common the condition is and how good the test is. */
+    prior: z.number().min(0).max(0.5).default(0.01),
+    sensitivity: z.number().min(0).max(1).default(0.95),
+    falsePositive: z.number().min(0).max(0.5).default(0.05),
+    caption: z.string().optional(),
+  }),
+  z.object({
+    type: z.literal("sampling"),
+    /** Flip coins or roll dice with a seeded generator and watch the running mean settle. */
+    kind: z.enum(["coin", "die"]),
+    seed: z.number().int().default(1),
+    caption: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("facts"),
     heading: z.string().min(1),
     intro: z.string().optional(),

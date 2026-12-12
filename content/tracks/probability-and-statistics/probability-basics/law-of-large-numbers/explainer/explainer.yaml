@@ -1,0 +1,7 @@
+title: Averages settle down
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Averages settle down", "paragraphs": ["Roll a die twice and your average could be anywhere. Roll it a thousand times and it will be very close to 3.5. This is the law of large numbers: the sample mean of independent draws converges to the expected value. It is why training on lots of data gives stable estimates, and why one lucky batch tells you little."], "formula": "mean of n samples → E[X] as n grows"}
+  - {"type": "sampling", "kind": "die", "seed": 3, "caption": "Press Roll ×1 a few times and the line swings wildly. Then roll thousands: it flattens onto the dashed true mean of 3.5. Reset and you will see the same run again, because the seed is fixed."}
+  - {"type": "facts", "heading": "What it does and does not say", "intro": "Be careful with the claim:", "items": [{"title": "Averages converge", "detail": "the mean gets close to E[X]"}, {"title": "Counts do not even out", "detail": "the gap in raw counts can keep growing; only the average settles"}, {"title": "Slowly", "detail": "the typical error shrinks like 1 / √n: 100 times the data buys 10 times the accuracy"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nrng = np.random.default_rng(0)\nrolls = rng.integers(1, 7, size=10000)\nnp.cumsum(rolls) / np.arange(1, 10001)   # the last value is near 3.5"}

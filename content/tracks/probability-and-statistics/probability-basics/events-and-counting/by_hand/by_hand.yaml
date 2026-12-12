@@ -1,0 +1,6 @@
+title: Count two dice
+instructions: "Two dice are rolled, so there are 36 equally likely outcomes. Count the outcomes where the total is 7, and where it is 9 or more."
+grids:
+  - {"label": "total outcomes", "rows": [[36]], "blank": true}
+  - {"label": "ways to roll a 7", "caption": "(1,6) (2,5) (3,4) (4,3) (5,2) (6,1)", "rows": [[6]], "blank": true}
+  - {"label": "ways to roll 9 or more", "caption": "9: 4 ways, 10: 3, 11: 2, 12: 1", "rows": [[10]], "blank": true}

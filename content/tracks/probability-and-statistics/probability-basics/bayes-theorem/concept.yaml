@@ -1,0 +1,17 @@
+id: bayes-theorem
+title: "Bayes' theorem"
+track: probability-and-statistics
+module: probability-basics
+summary: "Bayes' theorem updates a belief after seeing evidence. It flips P(evidence | hypothesis) into P(hypothesis | evidence), and it needs the base rate."
+prerequisites: ["conditional-probability"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: posterior
+    difficulty: medium
+  - type: quiz
+    path: quiz

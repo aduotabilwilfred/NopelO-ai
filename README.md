@@ -145,3 +145,11 @@ The second Calculus module has six concepts: partial derivatives, the gradient, 
 - **New explainer figure** `{type: "contour", fn, x, y}`: a top-down view of `bowl`, `valley` or `saddle` with shaded level bands, a draggable point, the gradient and downhill arrows, and a "Step downhill" button for gradient descent. The maths is in `lib/surfaceMath.ts`.
 - Exercises take a function of a 1-D NumPy array and use central differences. The Hessian uses the four-point formula.
 - This finishes the planned v1 Calculus track (12 concepts).
+
+## Probability and statistics: probability basics
+
+The Probability and statistics track is live with its first module, six concepts: events and counting, conditional probability, Bayes' theorem, independence, expected value and variance, and the law of large numbers.
+
+- **New figures.** `{type: "bayes", prior, sensitivity, falsePositive}` shows 1000 people as dots, coloured by health and test result, with three sliders and the live P(sick | positive). `{type: "sampling", kind: "coin"|"die", seed}` rolls with a seeded generator (`lib/probMath.ts`) so the same seed always gives the same run.
+- Exercises that involve randomness use a fixed seed, so grading is deterministic.
+- Next: module 2 (binomial, normal, standardising data, covariance and correlation, maximum likelihood, entropy and cross-entropy).

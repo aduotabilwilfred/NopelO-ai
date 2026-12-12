@@ -81,7 +81,7 @@ export function Contour2D({ fn, x: x0, y: y0, caption }: { fn: SurfaceName; x: n
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setP([clampPoint(x0), clampPoint(y0)]); setSteps(0); }}>Reset</button>
         </div>
         <figcaption className="muted" style={{ fontSize: 14, marginTop: 10 }}>
-          {caption ?? "Drag the orange point. The green arrow is the gradient, pointing straight uphill. Shaded bands are level curves: the gradient always crosses them at a right angle."}
+          {caption ?? "Drag the yellow point. The green arrow is the gradient, pointing straight uphill. Shaded bands are level curves: the gradient always crosses them at a right angle."}
         </figcaption>
       </div>
       <div aria-live="polite" data-testid="readout" style={{ display: "grid", gap: 10, alignContent: "start" }}>

@@ -75,7 +75,7 @@ export function Curve2D({ fn, x: x0, h: h0, caption }: { fn: CurveName; x: numbe
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setX(clampX(fn, x0)); setH(h0); }}>Reset</button>
         </div>
         <figcaption className="muted" style={{ fontSize: 14, marginTop: 10 }}>
-          {caption ?? "Drag the orange point along the curve. The purple line joins it to a neighbour h away; the dashed green line is the tangent."}
+          {caption ?? "Drag the yellow point along the curve. The purple line joins it to a neighbour h away; the dashed green line is the tangent."}
         </figcaption>
       </div>
       <div aria-live="polite" data-testid="readout" style={{ display: "grid", gap: 10, alignContent: "start" }}>

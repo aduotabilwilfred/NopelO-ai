@@ -2,4 +2,7 @@ id: probability-and-statistics
 title: "Probability and statistics"
 summary: "Uncertainty, distributions and evidence."
 order: 4
-modules: []
+modules:
+  - id: probability-basics
+    title: Probability basics
+    concepts: [events-and-counting, conditional-probability, bayes-theorem, independence, expectation-and-variance, law-of-large-numbers]

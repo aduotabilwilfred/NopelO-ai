@@ -1,0 +1,17 @@
+id: events-and-counting
+title: "Events and counting"
+track: probability-and-statistics
+module: probability-basics
+summary: "The probability of an event is the number of outcomes where it happens divided by the number of equally likely outcomes."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: event_probability
+    difficulty: easy
+  - type: quiz
+    path: quiz
