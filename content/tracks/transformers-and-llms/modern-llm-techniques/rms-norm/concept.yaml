@@ -1,0 +1,17 @@
+id: rms-norm
+title: "RMSNorm"
+track: transformers-and-llms
+module: modern-llm-techniques
+summary: "A cheaper cousin of LayerNorm used in modern LLMs: divide each vector by its root-mean-square, with no mean subtraction."
+prerequisites: ["layer-norm-and-residuals"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: rms_norm
+    difficulty: easy
+  - type: quiz
+    path: quiz

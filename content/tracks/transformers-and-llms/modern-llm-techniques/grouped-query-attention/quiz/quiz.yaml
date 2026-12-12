@@ -1,0 +1,6 @@
+title: GQA quiz
+questions:
+  - {"type": "numeric", "prompt": "A model has 32 query heads and 8 key/value heads. How many query heads share each key/value head?", "answer": 4, "tolerance": 0.01, "explain_right": "32 / 8 = 4.", "explain_wrong": "Each group has 32 // 8 = 4 query heads."}
+  - {"type": "mc", "prompt": "What is the main benefit of grouped-query attention?", "options": ["A smaller KV cache", "More query heads", "No softmax", "Faster training of the embeddings"], "answer": 0, "explain_right": "Fewer key/value heads means fewer vectors to store per token.", "explain_wrong": "The KV cache shrinks by a factor of h / g."}
+  - {"type": "mc", "prompt": "What does GQA become when the number of key/value heads equals the number of query heads?", "options": ["Multi-head attention", "Multi-query attention", "A feed-forward layer", "Nothing"], "answer": 0, "explain_right": "Every head then has its own keys and values.", "explain_wrong": "Ordinary multi-head attention."}
+  - {"type": "bug", "prompt": "Spot the bug: all the query heads use the first key/value head. Click the faulty line.", "lines": ["group = h // g", "j = 0", "s = K[j] @ Q[i] / np.sqrt(d)"], "answer": 1, "explain_right": "Head i should use j = i // group.", "explain_wrong": "That line is fine. Look at which key/value head is chosen."}

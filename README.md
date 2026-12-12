@@ -246,3 +246,7 @@ A new track, `deep-learning` (track 7; Transformers moves to 8). Module `neural-
 ## Sprint 27: Deep learning track, module 2
 
 Module `training-tricks-and-cnns` adds six concepts: weight initialisation (He, Xavier, LeCun), dropout (forward and backward), the Adam optimiser, 2-D convolution (with stride), max pooling (forward and backward), and softmax with cross-entropy loss. The curriculum is now 94 concepts across eight tracks.
+
+## Sprint 28: Transformers, module 4 (modern LLM techniques)
+
+Module `modern-llm-techniques` adds six concepts to the Transformers track: rotary position embeddings (RoPE), RMSNorm, the SwiGLU feed-forward block, the KV cache (checked against full causal attention), grouped-query attention, and LoRA (with parameter counts). The curriculum is now 100 concepts across eight tracks. DPO and mixture-of-experts are planned for a later module.

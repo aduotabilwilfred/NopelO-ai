@@ -1,0 +1,17 @@
+id: kv-cache
+title: "The KV cache"
+track: transformers-and-llms
+module: modern-llm-techniques
+summary: "When generating text one token at a time, remember every earlier token's key and value instead of recomputing them."
+prerequisites: ["causal-masking"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: attend_with_cache
+    difficulty: hard
+  - type: quiz
+    path: quiz

@@ -1,0 +1,17 @@
+id: rotary-embeddings
+title: "Rotary position embeddings (RoPE)"
+track: transformers-and-llms
+module: modern-llm-techniques
+summary: "Encode position by rotating pairs of features through an angle that grows with the position, so attention scores depend on relative distance."
+prerequisites: ["positional-encodings"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: rope
+    difficulty: hard
+  - type: quiz
+    path: quiz

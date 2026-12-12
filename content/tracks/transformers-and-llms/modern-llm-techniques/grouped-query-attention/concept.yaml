@@ -1,0 +1,17 @@
+id: grouped-query-attention
+title: "Grouped-query attention"
+track: transformers-and-llms
+module: modern-llm-techniques
+summary: "Let several query heads share one set of keys and values, shrinking the KV cache without losing much quality."
+prerequisites: ["multi-head-attention"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: grouped_query_attention
+    difficulty: hard
+  - type: quiz
+    path: quiz

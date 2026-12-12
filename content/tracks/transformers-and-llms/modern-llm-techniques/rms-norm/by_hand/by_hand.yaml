@@ -1,0 +1,6 @@
+title: Normalise (3, 4)
+instructions: "One token has the features (3, 4) and the gain is (1, 1). Ignore ε."
+grids:
+  - {"label": "the mean of the squares", "caption": "(9 + 16) / 2", "rows": [[12.5]], "blank": true}
+  - {"label": "the root mean square", "caption": "√12.5", "rows": [[3.536]], "blank": true}
+  - {"label": "the normalised vector", "caption": "3 / 3.536 and 4 / 3.536", "rows": [[0.849, 1.131]], "blank": true}

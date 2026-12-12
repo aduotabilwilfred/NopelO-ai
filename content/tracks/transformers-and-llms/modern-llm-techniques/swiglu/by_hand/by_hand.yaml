@@ -1,0 +1,6 @@
+title: One feature through the gate
+instructions: "Use a single feature: x = 1, W_gate = 2, W_up = 3, W_down = 1."
+grids:
+  - {"label": "silu of the gate path (z = 2)", "caption": "2 · σ(2) = 2 · 0.881", "rows": [[1.762]], "blank": true}
+  - {"label": "the up path", "rows": [[3]], "blank": true}
+  - {"label": "the output", "caption": "1.762 · 3 · 1", "rows": [[5.285]], "blank": true}

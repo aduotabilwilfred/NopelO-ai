@@ -1,0 +1,6 @@
+title: Which keys does each head use?
+instructions: "A model has 4 query heads and 2 key/value heads, so the heads form groups of 2. Count heads from 0."
+grids:
+  - {"label": "the key/value head used by query head 3", "caption": "3 // 2", "rows": [[1]], "blank": true}
+  - {"label": "the KV cache is smaller than with 4 key/value heads by a factor of", "rows": [[2]], "blank": true}
+  - {"label": "query heads per key/value head when h = 8 and g = 2", "rows": [[4]], "blank": true}
