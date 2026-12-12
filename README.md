@@ -190,7 +190,7 @@ The Transformers and LLMs track is live with its first module, six concepts: tok
 
 ## Transformers and LLMs: building a transformer
 
-The second Transformers module has six concepts: multi-head attention (with a shape puzzle), sinusoidal positional encodings, LayerNorm and residual connections, feed-forward layers and GELU, the full pre-norm transformer block, and sampling from a language model (temperature, top-k, top-p). This completes the v1 curriculum: six tracks, 120 concepts.
+The second Transformers module has six concepts: multi-head attention (with a shape puzzle), sinusoidal positional encodings, LayerNorm and residual connections, feed-forward layers and GELU, the full pre-norm transformer block, and sampling from a language model (temperature, top-k, top-p). All six tracks now have content. The curriculum stands at 70 concepts, short of the PRD's target of about 120.
 
 - **New figure** `{type: "sampler", temperature, topK, topP}`: next-token probabilities for a fixed 8-word vocabulary. Sliders for temperature, top-k and top-p, and a Draw button that uses a seeded generator, so the same settings give the same draws. Logic lives in `apps/web/src/lib/samplerMath.ts` with unit tests.
 - The block exercise is checked against a reference written in the tests, plus properties: zero weights return the input, the future cannot change the past, shape in equals shape out.
@@ -206,9 +206,18 @@ The second Transformers module has six concepts: multi-head attention (with a sh
 
 ## Transformers and LLMs: training a language model
 
-A third Transformers module closes the track with four concepts: language-model loss and perplexity (with the next-token shift), training a bigram model by gradient descent, generating text one token at a time, and a tiny GPT forward pass that assembles embeddings, positions, blocks, a final LayerNorm and a tied output layer. The curriculum is now 124 concepts.
+A third Transformers module closes the track with four concepts: language-model loss and perplexity (with the next-token shift), training a bigram model by gradient descent, generating text one token at a time, and a tiny GPT forward pass that assembles embeddings, positions, blocks, a final LayerNorm and a tied output layer. The curriculum is now 70 concepts across six tracks (the PRD target is about 120).
 
 - No new figures: the generating-text page reuses the sampler, and the tiny-GPT page reuses the causal attention heatmap.
 - The tiny-GPT starter ships the earlier `transformer_block` and `positional_encoding` as given helpers, so the exercise is the assembly, not a rewrite.
 - Training is the bigram table only, with the gradient written out (softmax minus one-hot). Backpropagation through attention is not part of v1.
 - Next: not planned.
+
+## In-browser Python (self-hosted Pyodide)
+
+Run executes sample tests in a Web Worker with Pyodide. Pyodide and NumPy are now served by the app itself from `/runner/pyodide/`, with no CDN. `apps/web/scripts/copy-runner.mjs` (run by `predev` and `prebuild`) copies the core files from the pinned `pyodide@0.29.5` npm package and the NumPy wheel from `apps/web/runner-assets/`, and checks the wheel's SHA-256 against Pyodide's lock file. The first visit to a code page downloads about 15 MB (less over the wire, since the files compress).
+
+- Verified in Chrome: starts without any CDN request; failing, passing, erroring and syntax-error code are all reported; an infinite loop is stopped after 8 seconds and Python restarts; and all 70 reference solutions pass their sample tests in the browser.
+- If Python cannot start, the page says so and Submit still works.
+- Upgrading Pyodide: bump the `pyodide` version, then replace the NumPy wheel in `runner-assets/` with the one named in the package's `pyodide-lock.json` (it is in the release tarball on GitHub).
+- Local setup: `pnpm install`, set `DATABASE_URL` and `AUTH_SECRET` in `apps/web/.env.local`, then `pnpm --filter ./apps/web dev`.

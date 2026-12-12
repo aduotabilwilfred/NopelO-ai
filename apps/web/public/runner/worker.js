@@ -5,12 +5,13 @@
  * Messages out: { type: "ready" } | { type: "load-error", error }
  *               { type: "result", id, ok: true, results } | { type: "result", id, ok: false, error }
  */
-const PYODIDE_VERSION = "0.29.5";
+// Pyodide and NumPy are served from this app (see scripts/copy-runner.mjs), not from a CDN.
+const PYODIDE_URL = "/runner/pyodide/";
 
-importScripts(`https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/pyodide.js`);
+importScripts(`${PYODIDE_URL}pyodide.js`);
 
 const ready = (async () => {
-  const pyodide = await loadPyodide();
+  const pyodide = await loadPyodide({ indexURL: PYODIDE_URL });
   await pyodide.loadPackage("numpy");
   const harness = await (await fetch("/runner/nopelo_testing.py")).text();
   pyodide.FS.writeFile("/home/pyodide/nopelo_testing.py", harness);
