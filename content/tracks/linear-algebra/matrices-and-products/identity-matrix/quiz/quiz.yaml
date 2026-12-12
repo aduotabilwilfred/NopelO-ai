@@ -1,0 +1,6 @@
+title: Identity quiz
+questions:
+  - {"type": "mc", "prompt": "Which matrix is the 2 by 2 identity?", "options": ["[[1, 1], [1, 1]]", "[[1, 0], [0, 1]]", "[[0, 1], [1, 0]]", "[[1, 0], [0, 0]]"], "answer": 1, "explain_right": "1s on the diagonal and 0s elsewhere.", "explain_wrong": "The identity has 1s from top left to bottom right and 0s elsewhere."}
+  - {"type": "numeric", "prompt": "How many 1s are in the 5 by 5 identity matrix?", "answer": 5, "tolerance": 0.01, "explain_right": "One 1 per row, so 5.", "explain_wrong": "There is one 1 on the diagonal for each row: 5."}
+  - {"type": "mc", "prompt": "A is any 3 by 3 matrix and I is the 3 by 3 identity. What is A @ I?", "options": ["The zero matrix", "I", "A", "Aᵀ"], "answer": 2, "explain_right": "The identity changes nothing.", "explain_wrong": "Multiplying by the identity leaves a matrix unchanged, so A @ I = A."}
+  - {"type": "bug", "prompt": "Spot the bug: this should build the n by n identity. Click the faulty line.", "lines": ["def identity(n):", "    out = np.zeros((n, n))", "    for i in range(n):", "        out[i, 0] = 1.0", "    return out"], "answer": 3, "explain_right": "Every 1 lands in column 0. It should be out[i, i] = 1.0, so the 1 moves along the diagonal.", "explain_wrong": "That line is fine. Look at which cell gets the 1."}

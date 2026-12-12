@@ -1,0 +1,17 @@
+id: trace
+title: "Trace"
+track: linear-algebra
+module: matrices-and-products
+summary: "The trace of a square matrix is the sum of its diagonal entries."
+prerequisites: ["identity-matrix"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: trace
+    difficulty: easy
+  - type: quiz
+    path: quiz

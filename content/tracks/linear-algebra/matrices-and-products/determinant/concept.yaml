@@ -1,0 +1,17 @@
+id: determinant
+title: "Determinant"
+track: linear-algebra
+module: matrices-and-products
+summary: "The determinant of a square matrix says how much it scales area (or volume). It is zero when the matrix squashes space flat."
+prerequisites: ["matrix-multiplication"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: det
+    difficulty: medium
+  - type: quiz
+    path: quiz

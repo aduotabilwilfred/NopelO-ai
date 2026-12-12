@@ -1,0 +1,6 @@
+title: Singular values quiz
+questions:
+  - {"type": "mc", "prompt": "What are the singular values of a rotation matrix?", "options": ["0 and 0", "1 and 1", "1 and −1", "cos θ and sin θ"], "answer": 1, "explain_right": "A rotation does not stretch anything, so both are 1.", "explain_wrong": "A rotation keeps every length, so both stretch factors are 1."}
+  - {"type": "numeric", "prompt": "A = [[2, 0], [0, 5]]. What is its larger singular value?", "answer": 5, "tolerance": 0.01, "explain_right": "AᵀA = [[4, 0], [0, 25]], and √25 = 5.", "explain_wrong": "AᵀA has eigenvalues 4 and 25, and the larger square root is 5."}
+  - {"type": "mc", "prompt": "The singular values multiply to 12. What is |det A|?", "options": ["12", "144", "√12", "1/12"], "answer": 0, "explain_right": "σ₁σ₂ = |det A|: both measure the area scale.", "explain_wrong": "The product of the singular values equals the absolute value of the determinant, so 12."}
+  - {"type": "bug", "prompt": "Spot the bug: this should return the singular values. Click the faulty line.", "lines": ["def singular_values_2x2(A):", "    M = A.T @ A", "    lam = eigenvalues_2x2(M)", "    return lam"], "answer": 3, "explain_right": "The singular values are the square roots of those eigenvalues: np.sqrt(lam).", "explain_wrong": "That line is fine. Look at what is returned."}

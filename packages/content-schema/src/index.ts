@@ -160,6 +160,16 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     caption: z.string().optional(),
   }),
   z.object({
+    type: z.literal("matrix"),
+    /** A 2 by 2 matrix as rows. The learner drags its two columns. */
+    matrix: z.tuple([pair, pair]),
+    /** The vector the matrix is applied to. */
+    x: pair.default([1, 1]),
+    /** When true the matrix is fixed and the learner drags x instead, to hunt for eigenvectors. */
+    dragX: z.boolean().default(false),
+    caption: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("facts"),
     heading: z.string().min(1),
     intro: z.string().optional(),
@@ -185,9 +195,43 @@ export const explainerSchema = z
     });
   });
 
+/**
+ * Shape puzzle (`shape/shape.yaml`): follow a value through a few NumPy steps and type the shape after each one.
+ * The first step is `given`, and later steps may be too (for a second input). Every other step has its shape hidden from the browser and graded on the server.
+ */
+export const shapeStepSchema = z.object({
+  code: z.string().min(1),
+  comment: z.string().optional(),
+  /** A short tag such as matmul or transpose. Matches a name in `rules` when there is one. */
+  op: z.string().min(1),
+  shape: z.array(z.number().int().positive()).min(1).max(4),
+  given: z.boolean().default(false),
+  /** Shown when the learner's answer for this step is wrong. Required unless the step is given. */
+  explain: z.string().optional(),
+});
+
+export const shapeSchema = z
+  .object({
+    title: z.string().min(1),
+    instructions: z.string().min(1),
+    rules: z
+      .array(z.object({ op: z.string().min(1), color: z.enum(["sky", "sun", "mint", "grape"]).default("sky"), rule: z.string().min(1) }))
+      .max(6)
+      .default([]),
+    steps: z.array(shapeStepSchema).min(3).max(8),
+  })
+  .refine((e) => e.steps.some((s) => !s.given), { message: "needs at least one step to solve", path: ["steps"] })
+  .superRefine((e, ctx) => {
+    if (!e.steps[0].given) ctx.addIssue({ code: "custom", message: "the first step must be given", path: ["steps", 0, "given"] });
+    e.steps.forEach((st, i) => {
+      if (!st.given && !st.explain) ctx.addIssue({ code: "custom", message: "a step to solve needs an explanation", path: ["steps", i, "explain"] });
+    });
+  });
+
 export type Explainer = z.infer<typeof explainerSchema>;
 export type ExplainerBlock = z.infer<typeof explainerBlockSchema>;
 export type ByHand = z.infer<typeof byHandSchema>;
+export type ShapePuzzle = z.infer<typeof shapeSchema>;
 export type Quiz = z.infer<typeof quizSchema>;
 export type QuizQuestion = z.infer<typeof quizQuestionSchema>;
 

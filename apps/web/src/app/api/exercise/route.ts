@@ -5,20 +5,22 @@ import { slugSchema } from "@nopelo/content-schema";
 import { auth } from "@/auth";
 import { getDb } from "@/db";
 import { exerciseAttempts } from "@/db/schema";
-import { loadByHand, loadExplainer, loadQuiz } from "@/lib/content";
-import { gradeByHand, isCorrect } from "@/lib/exerciseGrading";
+import { loadByHand, loadExplainer, loadQuiz, loadShapes } from "@/lib/content";
+import { gradeByHand, gradeShapes, isCorrect } from "@/lib/exerciseGrading";
 
 /**
  * Grades by-hand grids and quiz answers on the server, so the answers never reach the browser.
  * Signed-out visitors can try exercises: they get the same answers back, but nothing is recorded.
  *  - explainer: marks the "See it" step as seen.
  *  - by_hand: checking is free and repeatable; a fully correct grid is recorded once per check that solves it.
+ *  - shape: grades each step's dimensions; the explanation for a wrong step is sent back only after it is checked.
  *  - quiz "check": right or wrong for one question, with its explanation. Nothing is recorded.
  *  - quiz "finish": grades every answer again and records the score.
  */
 const base = { track: slugSchema, concept: slugSchema };
 const answerText = z.string().max(40);
 const bodySchema = z.union([
+  z.object({ ...base, kind: z.literal("shape"), answers: z.record(z.string().max(8), answerText).refine((a) => Object.keys(a).length <= 40) }),
   z.object({ ...base, kind: z.literal("explainer") }),
   z.object({ ...base, kind: z.literal("by_hand"), answers: z.record(z.string().max(12), answerText).refine((a) => Object.keys(a).length <= 64) }),
   z.object({ ...base, kind: z.literal("quiz"), action: z.literal("check"), question: z.number().int().min(0).max(11), answer: z.union([z.number().int().min(0).max(50), answerText]) }),
@@ -41,7 +43,7 @@ export async function POST(request: Request) {
       .where(and(eq(exerciseAttempts.userId, userId), gt(exerciseAttempts.createdAt, new Date(Date.now() - 60_000))));
     if (recent >= MAX_PER_MINUTE) return NextResponse.json({ error: "too_many_attempts" }, { status: 429 });
   }
-  const record = async (kind: "explainer" | "by_hand" | "quiz", score: number, total: number) => {
+  const record = async (kind: "explainer" | "by_hand" | "shape" | "quiz", score: number, total: number) => {
     if (userId) await getDb().insert(exerciseAttempts).values({ userId, track: body.track, concept: body.concept, kind, score, total });
   };
 
@@ -56,6 +58,14 @@ export async function POST(request: Request) {
       if (seen === 0) await record("explainer", 1, 1);
     }
     return NextResponse.json({ ok: true });
+  }
+
+  if (body.kind === "shape") {
+    const spec = await loadShapes(body.track, body.concept);
+    if (!spec) return NextResponse.json({ error: "not_found" }, { status: 404 });
+    const verdict = gradeShapes(spec, body.answers);
+    if (verdict.solved) await record("shape", verdict.correct, verdict.total);
+    return NextResponse.json(verdict);
   }
 
   if (body.kind === "by_hand") {

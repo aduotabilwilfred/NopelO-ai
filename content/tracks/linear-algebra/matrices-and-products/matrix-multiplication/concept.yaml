@@ -1,0 +1,19 @@
+id: matrix-multiplication
+title: "Matrix multiplication"
+track: linear-algebra
+module: matrices-and-products
+summary: "Entry (i, j) of AB is row i of A dotted with column j of B. The inner sizes must match: (m, n) times (n, p) gives (m, p)."
+prerequisites: ["matrix-vector-product"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: shape
+    path: shape
+  - type: code
+    path: code
+    entry: matmul
+    difficulty: medium
+  - type: quiz
+    path: quiz

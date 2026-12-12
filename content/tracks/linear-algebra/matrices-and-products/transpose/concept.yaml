@@ -1,0 +1,19 @@
+id: transpose
+title: "Transpose"
+track: linear-algebra
+module: matrices-and-products
+summary: "Flip a matrix over its diagonal so rows become columns. A matrix of shape (m, n) becomes shape (n, m)."
+prerequisites: ["matrix-shapes"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: shape
+    path: shape
+  - type: code
+    path: code
+    entry: transpose
+    difficulty: easy
+  - type: quiz
+    path: quiz

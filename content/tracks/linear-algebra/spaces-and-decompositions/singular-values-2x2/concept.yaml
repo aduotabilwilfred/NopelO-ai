@@ -1,0 +1,17 @@
+id: singular-values-2x2
+title: "Singular values of a 2×2"
+track: linear-algebra
+module: spaces-and-decompositions
+summary: "The singular values of A say how much it stretches space along its two most-stretched perpendicular directions. They are the square roots of the eigenvalues of AᵀA."
+prerequisites: ["eigenvalues-2x2", "transpose", "matrix-multiplication"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: singular_values_2x2
+    difficulty: hard
+  - type: quiz
+    path: quiz

@@ -76,3 +76,17 @@ export const exerciseAttempts = pgTable(
   },
   (t) => [index("exercise_attempts_user_concept_idx").on(t.userId, t.track, t.concept)],
 );
+
+/**
+ * Failed sign-in attempts, kept to slow down password guessing. `key` is "email:<address>" or "ip:<address>".
+ * Rows are deleted for an email after a successful sign-in, and old rows are ignored by the lockout check.
+ */
+export const loginAttempts = pgTable(
+  "login_attempts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    key: text("key").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("login_attempts_key_created_idx").on(t.key, t.createdAt)],
+);

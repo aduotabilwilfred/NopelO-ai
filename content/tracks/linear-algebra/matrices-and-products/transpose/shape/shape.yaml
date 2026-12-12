@@ -1,0 +1,10 @@
+title: Follow the shape through transposes
+instructions: "A starts with shape (3, 4). Type the shape after each step, one box per dimension."
+rules:
+  - {"op": "transpose", "color": "sun", "rule": "(m, n) becomes (n, m)"}
+  - {"op": "slice", "color": "mint", "rule": "A[:2] keeps the first 2 rows"}
+steps:
+  - {"code": "A", "comment": "a (3, 4) matrix", "op": "input", "shape": [3, 4], "given": true}
+  - {"code": "A.T", "op": "transpose", "shape": [4, 3], "explain": "Transpose swaps rows and columns: (3, 4) becomes (4, 3)."}
+  - {"code": "A.T.T", "comment": "flip twice", "op": "transpose", "shape": [3, 4], "explain": "Two flips cancel out, so the shape is back to (3, 4)."}
+  - {"code": "A.T[:2]", "comment": "first 2 rows of A.T", "op": "slice", "shape": [2, 3], "explain": "A.T has 4 rows of 3. Keeping the first 2 rows gives (2, 3)."}

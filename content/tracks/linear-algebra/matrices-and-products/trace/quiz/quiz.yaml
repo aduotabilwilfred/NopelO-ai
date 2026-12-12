@@ -1,0 +1,6 @@
+title: Trace quiz
+questions:
+  - {"type": "numeric", "prompt": "What is the trace of [[3, 1], [5, 4]]?", "answer": 7, "tolerance": 0.01, "explain_right": "The diagonal is 3 and 4, and 3 + 4 = 7.", "explain_wrong": "Add the diagonal entries: 3 + 4 = 7."}
+  - {"type": "mc", "prompt": "For which matrix is the trace defined?", "options": ["A 2 by 3 matrix", "A 3 by 3 matrix", "A 1 by 4 matrix", "A 4 by 1 matrix"], "answer": 1, "explain_right": "Only square matrices have a full diagonal.", "explain_wrong": "The trace needs a square matrix, and only the 3 by 3 matrix is square."}
+  - {"type": "numeric", "prompt": "What is the trace of the 4 by 4 identity matrix?", "answer": 4, "tolerance": 0.01, "explain_right": "Four 1s on the diagonal add up to 4.", "explain_wrong": "The identity has a 1 in each of 4 diagonal cells, so the trace is 4."}
+  - {"type": "bug", "prompt": "Spot the bug: this should return the trace. Click the faulty line.", "lines": ["def trace(A):", "    total = 0.0", "    for i in range(A.shape[0]):", "        total += A[i, 0]", "    return total"], "answer": 3, "explain_right": "It adds the first column. The diagonal entry is A[i, i].", "explain_wrong": "That line is fine. Look at which entry is added."}

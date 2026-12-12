@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { byHandSchema, conceptSchema, explainerSchema, quizSchema, trackSchema } from "./index";
+import { byHandSchema, conceptSchema, explainerSchema, shapeSchema, quizSchema, trackSchema } from "./index";
 
 const dotProductYaml = fileURLToPath(
   new URL(
@@ -93,6 +93,10 @@ describe("content tracks", () => {
               const f = `${tracksRoot}/${track.id}/${mod.id}/${id}/${item.path}/by_hand.yaml`;
               expect(() => byHandSchema.parse(parse(readFileSync(f, "utf8"))), f).not.toThrow();
             }
+            if (item.type === "shape") {
+              const f = `${tracksRoot}/${track.id}/${mod.id}/${id}/${item.path}/shape.yaml`;
+              expect(() => shapeSchema.parse(parse(readFileSync(f, "utf8"))), f).not.toThrow();
+            }
             if (item.type === "explainer") {
               const f = `${tracksRoot}/${track.id}/${mod.id}/${id}/${item.path}/explainer.yaml`;
               expect(() => explainerSchema.parse(parse(readFileSync(f, "utf8"))), f).not.toThrow();
@@ -157,5 +161,20 @@ describe("explainerSchema", () => {
   it("rejects a vector at the origin", () => {
     const fig = { type: "vectors", variant: "length", a: [0, 0] };
     expect(explainerSchema.safeParse({ title: "t", blocks: [text, fig] }).success).toBe(false);
+  });
+});
+
+describe("shapeSchema", () => {
+  const given = { code: "x", op: "input", shape: [2, 3], given: true };
+  const step = (n: number) => ({ code: "y", op: "matmul", shape: [n, 3], explain: "because" });
+  it("accepts a given step followed by steps to solve", () => {
+    expect(shapeSchema.safeParse({ title: "t", instructions: "i", steps: [given, step(2), step(4)] }).success).toBe(true);
+  });
+  it("needs the first step to be given", () => {
+    expect(shapeSchema.safeParse({ title: "t", instructions: "i", steps: [step(1), step(2), step(3)] }).success).toBe(false);
+  });
+  it("needs an explanation on every step to solve", () => {
+    const bare = { code: "y", op: "matmul", shape: [2, 3] };
+    expect(shapeSchema.safeParse({ title: "t", instructions: "i", steps: [given, bare, step(2)] }).success).toBe(false);
   });
 });

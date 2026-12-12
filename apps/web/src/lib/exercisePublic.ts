@@ -1,4 +1,4 @@
-import type { ByHand, Quiz } from "@nopelo/content-schema";
+import type { ByHand, Quiz, ShapePuzzle } from "@nopelo/content-schema";
 
 /**
  * What the browser may see. Answers, tolerances and explanations stay on the server:
@@ -35,5 +35,18 @@ export function publicQuiz(quiz: Quiz): PublicQuiz {
       if (q.type === "bug") return { type: "bug", prompt: q.prompt, lines: q.lines };
       return { type: "numeric", prompt: q.prompt };
     }),
+  };
+}
+
+/** A step to solve is sent as the number of boxes to show, never the shape itself. */
+export type PublicShapeStep = { code: string; comment?: string; op: string; given: boolean; shape: number[] | null; dims: number };
+export type PublicShape = { title: string; instructions: string; rules: ShapePuzzle["rules"]; steps: PublicShapeStep[] };
+
+export function publicShape(spec: ShapePuzzle): PublicShape {
+  return {
+    title: spec.title,
+    instructions: spec.instructions,
+    rules: spec.rules,
+    steps: spec.steps.map((st) => ({ code: st.code, comment: st.comment, op: st.op, given: st.given, shape: st.given ? st.shape : null, dims: st.shape.length })),
   };
 }

@@ -1,0 +1,11 @@
+title: Follow the shape through matrix-vector products
+instructions: "A has shape (3, 4) and x has 4 entries. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "matvec", "color": "sky", "rule": "(m, n) @ (n,) gives (m,)"}
+  - {"op": "transpose", "color": "sun", "rule": "(m, n) becomes (n, m)"}
+steps:
+  - {"code": "A", "comment": "a (3, 4) matrix", "op": "input", "shape": [3, 4], "given": true}
+  - {"code": "x", "comment": "a vector", "op": "input", "shape": [4], "given": true}
+  - {"code": "y = A @ x", "op": "matvec", "shape": [3], "explain": "(3, 4) @ (4,): the 4s match and the 3 rows give 3 entries, so the shape is (3,)."}
+  - {"code": "A.T", "op": "transpose", "shape": [4, 3], "explain": "Transpose swaps rows and columns: (3, 4) becomes (4, 3)."}
+  - {"code": "z = A.T @ y", "comment": "y has 3 entries", "op": "matvec", "shape": [4], "explain": "(4, 3) @ (3,): the 3s match and the 4 rows give 4 entries, so the shape is (4,)."}

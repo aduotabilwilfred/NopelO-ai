@@ -1,0 +1,7 @@
+title: Cross, then subtract
+instructions: "For a 2 by 2 matrix the determinant is ad − bc. Work out both."
+grids:
+  - {"label": "A", "rows": [[3, 1], [2, 4]]}
+  - {"label": "det A", "rows": [[10]], "blank": true}
+  - {"label": "B", "rows": [[2, 4], [1, 2]]}
+  - {"label": "det B", "caption": "what does this mean?", "rows": [[0]], "blank": true}

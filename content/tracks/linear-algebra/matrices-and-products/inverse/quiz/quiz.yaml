@@ -1,0 +1,6 @@
+title: Inverse quiz
+questions:
+  - {"type": "mc", "prompt": "Which matrix has no inverse?", "options": ["[[2, 0], [0, 2]]", "[[1, 2], [3, 4]]", "[[1, 2], [2, 4]]", "[[0, 1], [1, 0]]"], "answer": 2, "explain_right": "Its determinant is 1 × 4 − 2 × 2 = 0.", "explain_wrong": "[[1, 2], [2, 4]] has determinant 4 − 4 = 0, so it cannot be undone."}
+  - {"type": "numeric", "prompt": "A = [[2, 0], [0, 5]]. What is the bottom-right entry of its inverse?", "answer": 0.2, "tolerance": 0.01, "explain_right": "The inverse is [[0.5, 0], [0, 0.2]], so the entry is 1/5 = 0.2.", "explain_wrong": "Swap the diagonal and divide by the determinant 10: the bottom-right entry is 2 / 10 = 0.2."}
+  - {"type": "mc", "prompt": "A is invertible. What is A times its inverse?", "options": ["The zero matrix", "A", "The identity", "Aᵀ"], "answer": 2, "explain_right": "That is what undoing means: the identity.", "explain_wrong": "Multiplying a matrix by its inverse gives the identity matrix."}
+  - {"type": "bug", "prompt": "Spot the bug: this should return the inverse. Click the faulty line.", "lines": ["def inverse_2x2(A):", "    a, b = A[0]", "    c, d = A[1]", "    det = a * d - b * c", "    return np.array([[d, -b], [-c, a]])"], "answer": 4, "explain_right": "The matrix still has to be divided by the determinant.", "explain_wrong": "That line is fine. Look at what happens to det."}

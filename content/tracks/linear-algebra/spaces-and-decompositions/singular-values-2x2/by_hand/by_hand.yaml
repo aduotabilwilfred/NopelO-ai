@@ -1,0 +1,6 @@
+title: Build AᵀA
+instructions: "Work out AᵀA for this diagonal matrix, then take the square roots of its eigenvalues (they sit on its diagonal)."
+grids:
+  - {"label": "A", "rows": [[3, 0], [0, -2]]}
+  - {"label": "AᵀA", "rows": [[9, 0], [0, 4]], "blank": true}
+  - {"label": "σ", "caption": "larger, then smaller", "rows": [[3, 2]], "blank": true}

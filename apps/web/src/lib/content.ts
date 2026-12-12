@@ -6,12 +6,14 @@ import {
   byHandSchema,
   conceptSchema,
   explainerSchema,
+  shapeSchema,
   quizSchema,
   slugSchema,
   trackSchema,
   type ByHand,
   type Concept,
   type Explainer,
+  type ShapePuzzle,
   type Quiz,
 } from "@nopelo/content-schema";
 
@@ -68,12 +70,22 @@ export async function loadCodeItem(track: string, conceptId: string): Promise<Co
   return { concept, entry: item.entry, statement, starter, sampleTests };
 }
 
+const STEP_ORDER = ["explainer", "by_hand", "shape", "code", "quiz"] as const;
+export function firstStepOf(types: string[]): (typeof STEP_ORDER)[number] {
+  return STEP_ORDER.find((t) => types.includes(t)) ?? "code";
+}
+
+/** The page for a step. Code is the concept's own URL, so existing links keep working. */
+export const STEP_PATH = { explainer: "/explain", by_hand: "/by-hand", shape: "/shapes", code: "", quiz: "/quiz" } as const;
+
 export type CatalogConcept = {
   id: string;
   title: string;
   summary: string;
   difficulty: "easy" | "medium" | "hard" | null;
   prerequisites: string[];
+  /** The first step a learner should open: explain when the concept has one, otherwise the first item. */
+  firstStep: "explainer" | "by_hand" | "shape" | "code" | "quiz";
 };
 export type CatalogModule = { id: string; title: string; concepts: CatalogConcept[] };
 export type CatalogTrack = {
@@ -106,6 +118,7 @@ export async function loadCatalog(): Promise<CatalogTrack[]> {
           summary: concept.summary,
           difficulty: code?.difficulty ?? null,
           prerequisites: concept.prerequisites,
+          firstStep: firstStepOf(concept.items.map((i) => i.type)),
         });
       }
       modules.push({ id: mod.id, title: mod.title, concepts });
@@ -119,7 +132,7 @@ export function conceptCount(track: CatalogTrack): number {
   return track.modules.reduce((n, m) => n + m.concepts.length, 0);
 }
 
-async function readItemYaml(track: string, conceptId: string, type: "by_hand" | "quiz" | "explainer", file: string): Promise<unknown | null> {
+async function readItemYaml(track: string, conceptId: string, type: "by_hand" | "quiz" | "explainer" | "shape", file: string): Promise<unknown | null> {
   const dir = await findConceptDir(track, conceptId);
   if (!dir) return null;
   const concept = conceptSchema.parse(parse(await readFile(path.join(dir, "concept.yaml"), "utf8")));
@@ -142,6 +155,12 @@ export async function loadExplainer(track: string, conceptId: string): Promise<E
   return raw ? explainerSchema.parse(raw) : null;
 }
 
+/** The full shape puzzle, answers included. Server only: send `publicShape` to the browser. */
+export async function loadShapes(track: string, conceptId: string): Promise<ShapePuzzle | null> {
+  const raw = await readItemYaml(track, conceptId, "shape", "shape.yaml");
+  return raw ? shapeSchema.parse(raw) : null;
+}
+
 /** The full quiz, answers and explanations included. Server only: send `publicQuiz` to the browser. */
 export async function loadQuiz(track: string, conceptId: string): Promise<Quiz | null> {
   const raw = await readItemYaml(track, conceptId, "quiz", "quiz.yaml");
@@ -149,9 +168,9 @@ export async function loadQuiz(track: string, conceptId: string): Promise<Quiz |
 }
 
 /** Which steps a concept has, in learning order. Used for the step tabs. */
-export async function loadSteps(track: string, conceptId: string): Promise<("explainer" | "by_hand" | "code" | "quiz")[]> {
+export async function loadSteps(track: string, conceptId: string): Promise<("explainer" | "by_hand" | "shape" | "code" | "quiz")[]> {
   const dir = await findConceptDir(track, conceptId);
   if (!dir) return [];
   const concept = conceptSchema.parse(parse(await readFile(path.join(dir, "concept.yaml"), "utf8")));
-  return (["explainer", "by_hand", "code", "quiz"] as const).filter((t) => concept.items.some((i) => i.type === t));
+  return (["explainer", "by_hand", "shape", "code", "quiz"] as const).filter((t) => concept.items.some((i) => i.type === t));
 }

@@ -2,4 +2,10 @@ id: linear-algebra
 title: "Linear algebra"
 summary: "Matrices as machines that move vectors around."
 order: 2
-modules: []
+modules:
+  - id: matrices-and-products
+    title: Matrices and products
+    concepts: [matrix-shapes, transpose, identity-matrix, trace, matrix-vector-product, matrix-multiplication, determinant, inverse, orthogonality]
+  - id: spaces-and-decompositions
+    title: Spaces and decompositions
+    concepts: [rank, projection, eigenvalues-2x2, eigenvector-check, singular-values-2x2]

@@ -1,0 +1,6 @@
+title: Undoing a matrix
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Undoing a matrix", "paragraphs": ["If a matrix turns x into y, its inverse turns y back into x. Multiply them together and you get the identity. For a 2 by 2 matrix there is a short recipe: swap the two diagonal entries, flip the sign of the other two, and divide everything by the determinant."], "formula": "[[a, b], [c, d]]⁻¹ = 1/(ad − bc) · [[d, −b], [−c, a]]"}
+  - {"type": "facts", "heading": "When there is no inverse", "intro": "You cannot undo a squash:", "items": [{"title": "det ≠ 0", "detail": "the inverse exists"}, {"title": "det = 0", "detail": "no inverse: the matrix is singular"}, {"title": "A · A⁻¹ = I", "detail": "and A⁻¹ · A = I"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nA = np.array([[4.0, 7.0],\n              [2.0, 6.0]])\nnp.linalg.inv(A)\n# [[ 0.6, -0.7],\n#  [-0.2,  0.4]]"}

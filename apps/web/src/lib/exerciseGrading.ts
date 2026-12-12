@@ -1,4 +1,4 @@
-import type { ByHand, QuizQuestion } from "@nopelo/content-schema";
+import type { ByHand, QuizQuestion, ShapePuzzle } from "@nopelo/content-schema";
 
 /** Pure grading for by-hand grids and quiz questions. No file or database access, so it is easy to test. */
 
@@ -54,4 +54,32 @@ export function isCorrect(question: QuizQuestion, answer: number | string): bool
 /** A quiz counts as passed with at least three quarters right. */
 export function quizPassed(score: number, total: number): boolean {
   return total > 0 && score * 4 >= total * 3;
+}
+
+export type ShapeStepVerdict = { filled: boolean; correct: boolean; explain?: string; cells: boolean[] };
+export type ShapeVerdict = { steps: Record<string, ShapeStepVerdict>; correct: number; total: number; solved: boolean };
+
+export const shapeKey = (step: number, dim: number) => `${step}_${dim}`;
+
+/** A dimension must be a whole number: "8" or "8.0" pass, "eight" and "8.5" do not. */
+const parseDim = (text: string): number => {
+  const n = parseNumber(text);
+  return Number.isInteger(n) ? n : NaN;
+};
+
+/** Grades each step on its own. The explanation is only sent for a step that is filled in and wrong. */
+export function gradeShapes(spec: ShapePuzzle, answers: Record<string, string>): ShapeVerdict {
+  const steps: Record<string, ShapeStepVerdict> = {};
+  let correct = 0;
+  let total = 0;
+  spec.steps.forEach((st, i) => {
+    if (st.given) return;
+    const cells = st.shape.map((expected, d) => parseDim(answers[shapeKey(i, d)] ?? "") === expected);
+    const filled = st.shape.every((_, d) => (answers[shapeKey(i, d)] ?? "").trim() !== "");
+    const ok = filled && cells.every(Boolean);
+    total += 1;
+    if (ok) correct += 1;
+    steps[String(i)] = { filled, correct: ok, cells, ...(filled && !ok ? { explain: st.explain } : {}) };
+  });
+  return { steps, correct, total, solved: total > 0 && correct === total };
 }

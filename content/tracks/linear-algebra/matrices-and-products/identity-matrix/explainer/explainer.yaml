@@ -1,0 +1,6 @@
+title: The matrix that does nothing
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The matrix that does nothing", "paragraphs": ["The identity matrix is the number 1 of the matrix world. It is square, with 1s on the main diagonal (top left to bottom right) and 0s elsewhere. Multiply any matrix by it and you get the same matrix back."], "formula": "I · A = A · I = A"}
+  - {"type": "facts", "heading": "Where the 1s go", "intro": "For an n by n identity, entry (i, j) is 1 when i = j and 0 otherwise:", "items": [{"title": "I₂", "detail": "[[1, 0], [0, 1]]"}, {"title": "I₃", "detail": "three 1s on the diagonal"}, {"title": "Always square", "detail": "n rows and n columns"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nnp.eye(3)\n# [[1., 0., 0.],\n#  [0., 1., 0.],\n#  [0., 0., 1.]]"}

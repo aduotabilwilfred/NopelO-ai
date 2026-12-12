@@ -1,0 +1,17 @@
+id: matrix-shapes
+title: "Matrix shapes and indexing"
+track: linear-algebra
+module: matrices-and-products
+summary: "A matrix is a grid of numbers. Its shape is (rows, columns), and A[i, j] is the entry in row i, column j, counting from 0."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: matrix_shape
+    difficulty: easy
+  - type: quiz
+    path: quiz
