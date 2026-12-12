@@ -1,0 +1,17 @@
+id: fitting-a-line
+title: "Fitting a line"
+track: optimisation
+module: gradient-descent-basics
+summary: "Fitting a line means choosing a slope and an intercept that minimise the loss, and gradient descent can find them."
+prerequisites: ["gradient-descent", "loss-functions"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: fit_line
+    difficulty: medium
+  - type: quiz
+    path: quiz

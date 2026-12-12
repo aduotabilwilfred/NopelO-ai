@@ -1,0 +1,6 @@
+title: Training your first model
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Training your first model", "paragraphs": ["The model is a line, ŷ = w·x + b, with two numbers to learn: the slope w and the intercept b. The loss is the mean squared error between ŷ and the data. Its slope with respect to w is 2·mean(err·x), and with respect to b it is 2·mean(err), where err = ŷ − y. Run gradient descent on both numbers together and the line settles onto the data."], "formula": "w ← w − lr · 2·mean(err · x),   b ← b − lr · 2·mean(err)"}
+  - {"type": "facts", "heading": "What to watch", "intro": "While you train:", "items": [{"title": "The loss", "detail": "should fall almost every step. If it rises, the learning rate is too big"}, {"title": "Scale of x", "detail": "large inputs make the slope direction steep and force a tiny rate. Standardising x fixes it"}, {"title": "The answer", "detail": "for a line, gradient descent should agree with the exact least-squares solution"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nx, y = np.array([0., 1., 2.]), np.array([1., 3., 5.])\nw = b = 0.0\nerr = w * x + b - y                  # [-1, -3, -5]\ndw, db = 2 * np.mean(err * x), 2 * np.mean(err)   # -8.667, -6.0"}

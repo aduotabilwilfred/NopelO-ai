@@ -1,0 +1,17 @@
+id: loss-functions
+title: "Loss functions"
+track: optimisation
+module: gradient-descent-basics
+summary: "A loss function turns the gap between predictions and truth into one number that training tries to shrink."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: huber_loss
+    difficulty: medium
+  - type: quiz
+    path: quiz

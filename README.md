@@ -161,3 +161,12 @@ The second Probability module has six concepts: the binomial distribution, the n
 - **New figure** `{type: "distribution", kind: "binomial"|"normal"|"likelihood", n, p, mu, sigma, heads}`: binomial bars with sliders for n and p; a bell curve with sliders for the mean, spread and a probe point (z-score, density, cumulative probability); and the likelihood of a fixed coin data set as p slides. The maths is in `lib/distMath.ts`.
 - Exercises use the population standard deviation (divide by n) throughout, which is the maximum likelihood choice. The binomial exercise works in logs so large n does not overflow.
 - Next: the Optimisation track.
+
+## Optimisation: gradient descent basics
+
+The Optimisation track is live with its first module, six concepts: gradient descent, the learning rate, loss functions (Huber), fitting a line by gradient descent, mini-batch SGD, and local minima and saddle points.
+
+- **New figure** `{type: "descent", fn: "bowl"|"bumpy", x, lr}`: a point on a one-dimensional curve with Step, Run 10 and Reset buttons and sliders for the learning rate and the start. `bowl` is f(x) = x² (try a rate of 1, then 1.2). `bumpy` has two valleys, so the start decides where you end. The maths is in `lib/descentMath.ts`.
+- Exercises are deterministic: shuffling uses `np.random.default_rng(seed)`, and the line fit is checked against `np.polyfit`.
+- The saddle-point exercise returns a count (downhill-curving directions) because the test helper compares numbers only.
+- Next: module 2 (momentum, RMSProp, Adam, learning-rate schedules, gradient clipping, weight decay).

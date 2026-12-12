@@ -2,4 +2,7 @@ id: optimisation
 title: "Optimisation"
 summary: "Gradient descent and its relatives, built from scratch."
 order: 5
-modules: []
+modules:
+  - id: gradient-descent-basics
+    title: Gradient descent basics
+    concepts: [gradient-descent, learning-rate, loss-functions, fitting-a-line, minibatch-sgd, local-minima-and-saddles]

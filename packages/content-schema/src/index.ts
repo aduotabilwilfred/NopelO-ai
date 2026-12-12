@@ -214,6 +214,14 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     caption: z.string().optional(),
   }),
   z.object({
+    type: z.literal("descent"),
+    /** A point rolls downhill: bowl has one valley, bumpy has two. Change the learning rate and press Step. */
+    fn: z.enum(["bowl", "bumpy"]),
+    x: z.number().default(3),
+    lr: z.number().positive().max(1.2).default(0.1),
+    caption: z.string().optional(),
+  }),
+  z.object({
     type: z.literal("facts"),
     heading: z.string().min(1),
     intro: z.string().optional(),

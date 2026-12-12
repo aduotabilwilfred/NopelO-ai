@@ -1,0 +1,7 @@
+title: Walk downhill
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Walk downhill", "paragraphs": ["Imagine standing on a hill in fog. You cannot see the valley, but you can feel which way the ground tilts under your feet. Step the other way. Repeat. That is gradient descent. At each step you compute the slope (the gradient) and move by a small multiple of it in the opposite direction. The size of that multiple is the learning rate."], "formula": "x ← x − lr · f′(x)"}
+  - {"type": "descent", "fn": "bowl", "x": 3, "lr": 0.1, "caption": "Press Step to move downhill on f(x) = x². The steps start big where the slope is steep and shrink as the curve flattens near the bottom."}
+  - {"type": "facts", "heading": "The three ingredients", "intro": "Every gradient descent loop needs:", "items": [{"title": "A gradient", "detail": "a function that returns the slope at the current point"}, {"title": "A start", "detail": "where you begin. For the same curve, different starts can end in different places"}, {"title": "A learning rate", "detail": "how far to move per unit of slope: too small is slow, too big overshoots"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\ngrad = lambda x: 2 * x          # slope of f(x) = x**2\nx, lr = np.array(3.0), 0.1\nfor _ in range(2):\n    x = x - lr * grad(x)\nx   # 1.92"}

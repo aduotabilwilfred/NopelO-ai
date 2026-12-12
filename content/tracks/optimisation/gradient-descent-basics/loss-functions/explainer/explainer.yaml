@@ -1,0 +1,6 @@
+title: One number for how wrong you are
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "One number for how wrong you are", "paragraphs": ["To train a model you need a score for how bad its predictions are. The residual r = truth − prediction measures one miss. Mean squared error squares it, which punishes big misses heavily and has a smooth slope. Absolute error uses |r|, which treats all misses equally but has a corner at 0. The Huber loss takes the best of both: squared for small misses, linear for large ones, so a single wild outlier cannot dominate."], "formula": "Huber(r) = ½r² if |r| ≤ δ, else δ(|r| − ½δ)"}
+  - {"type": "facts", "heading": "Choosing a loss", "intro": "Rules of thumb:", "items": [{"title": "Squared error", "detail": "smooth, and the best choice when errors look like a normal bell curve. Outliers hurt a lot"}, {"title": "Absolute error", "detail": "robust to outliers, but the slope is the same size whether you are close or far"}, {"title": "Huber", "detail": "squared near zero and linear far away. The two pieces meet smoothly at δ"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nr = np.array([0.5, 3.0])          # residuals\ndelta = 1.0\nnp.where(np.abs(r) <= delta, 0.5 * r**2, delta * (np.abs(r) - 0.5 * delta)).mean()   # 1.3125"}

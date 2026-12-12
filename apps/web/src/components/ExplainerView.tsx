@@ -6,6 +6,7 @@ import type { Explainer } from "@nopelo/content-schema";
 import { BayesDots } from "./BayesDots";
 import { Contour2D } from "./Contour2D";
 import { Curve2D } from "./Curve2D";
+import { Descent } from "./Descent";
 import { Distribution } from "./Distribution";
 import { Matrix2D } from "./Matrix2D";
 import { Sampling } from "./Sampling";
@@ -64,6 +65,8 @@ export function ExplainerView({
             return <Vectors2D key={i} variant={b.variant} a0={b.a} b0={b.b} caption={b.caption} />;
           case "distribution":
             return <Distribution key={i} kind={b.kind} n={b.n} p={b.p} mu={b.mu} sigma={b.sigma} heads={b.heads} caption={b.caption} />;
+          case "descent":
+            return <Descent key={i} fn={b.fn} x={b.x} lr={b.lr} caption={b.caption} />;
           case "bayes":
             return <BayesDots key={i} prior={b.prior} sensitivity={b.sensitivity} falsePositive={b.falsePositive} caption={b.caption} />;
           case "sampling":

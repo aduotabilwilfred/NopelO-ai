@@ -1,0 +1,17 @@
+id: learning-rate
+title: "The learning rate"
+track: optimisation
+module: gradient-descent-basics
+summary: "The learning rate sets the step size. Too small and training crawls. Too large and every step overshoots, and the run can blow up."
+prerequisites: ["gradient-descent"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: steps_to_converge
+    difficulty: medium
+  - type: quiz
+    path: quiz

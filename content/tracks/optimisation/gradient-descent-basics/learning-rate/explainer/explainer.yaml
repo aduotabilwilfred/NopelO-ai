@@ -1,0 +1,7 @@
+title: Goldilocks step sizes
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Goldilocks step sizes", "paragraphs": ["On f(x) = x², each step turns x into x(1 − 2·lr). That multiplier decides everything. With lr = 0.1 it is 0.8: x shrinks smoothly. With lr = 0.5 it is 0: you land on the minimum in one step. With lr = 1 it is −1: x bounces between 3 and −3 forever. Above 1 it is below −1, so every step overshoots by more and x explodes."], "formula": "x ← (1 − 2·lr) · x   for f(x) = x²"}
+  - {"type": "descent", "fn": "bowl", "x": 3, "lr": 0.9, "caption": "Try a rate of 0.9, then 1.0, then 1.1, and press Run 10 each time. Then drop it to 0.05 and see how many steps it takes."}
+  - {"type": "facts", "heading": "Reading the multiplier", "intro": "For a curve with curvature h (f = ½ h x²) the step multiplies x by 1 − lr·h:", "items": [{"title": "|1 − lr·h| < 1", "detail": "converges. Negative values converge by zig-zagging across the minimum"}, {"title": "lr = 1/h", "detail": "lands on the minimum in one step, the best possible rate"}, {"title": "lr > 2/h", "detail": "diverges: the limit of stability is 2/h"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "h, lr, x = 4.0, 0.3, 1.0\nfactor = 1 - lr * h     # -0.2\nfor k in range(1, 4):\n    x *= factor\n    print(k, x)         # -0.2, 0.04, -0.008"}
