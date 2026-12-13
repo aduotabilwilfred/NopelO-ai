@@ -82,7 +82,7 @@ export function ThreadCard(t: ThreadProps) {
   }
   const small = { fontSize: 13 } as const;
   return (
-    <article className="card" style={{ padding: 20, display: "flex", gap: 16 }}>
+    <article id={`thread-${t.id}`} className="card" style={{ padding: 20, display: "flex", gap: 16, scrollMarginTop: 90 }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, width: 44, flex: "none" }}>
         <button type="button" className="btn btn-secondary btn-sm btn-icon" aria-pressed={t.voted} aria-label={`${t.voted ? "Remove upvote from" : "Upvote"} ${t.title}`} disabled={!t.signedIn || t.mine} onClick={() => act({ action: "vote", threadId: t.id })} style={t.voted ? { background: "var(--accent)", color: "#1a1a2e" } : undefined}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>

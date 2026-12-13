@@ -4,6 +4,9 @@ import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { AppearanceForm, DeleteAccountForm, ProfileForm, SettingRow } from "@/components/SettingsForms";
 import { getProfile } from "@/lib/profile";
+import { TrialButton } from "@/components/TrialButton";
+import { getAccess, paymentHistory, trialEligible } from "@/lib/billing";
+import { PLANS, daysLeft } from "@/lib/plans";
 
 export const metadata: Metadata = { title: "Settings | NopelO" };
 
@@ -26,6 +29,9 @@ export default async function SettingsPage() {
   if (!session) redirect("/sign-in");
   const profile = await getProfile(session.user.id);
   if (!profile) redirect("/sign-in");
+  const [access, history, canTrial] = await Promise.all([getAccess(session.user.id), paymentHistory(session.user.id), trialEligible(session.user.id)]);
+  const left = daysLeft(access.until, new Date());
+  const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const initials = profile.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
 
   return (
@@ -51,23 +57,60 @@ export default async function SettingsPage() {
 
         <section id="plan" className="card" style={card} aria-labelledby="plan-h">
           <h2 id="plan-h" style={{ margin: 0, fontSize: 20 }}>Plan and billing</h2>
-          <div className="well" style={{ padding: "18px 20px", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+          <div className="well" style={{ padding: "18px 20px", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }} data-testid="plan-status">
             <span className="tile f-grape" style={{ width: 48, height: 48 }}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none" }}>
                 <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
               </svg>
             </span>
             <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 2 }}>
-              <strong style={{ fontSize: 17 }}>Free</strong>
-              <span className="muted" style={{ fontSize: 14 }}>Everything is open while we build. You won’t be charged for anything.</span>
+              <strong style={{ fontSize: 17 }}>{access.lifetime ? "Pro, lifetime" : access.pro ? "Pro" : "Free"}</strong>
+              <span className="muted" style={{ fontSize: 14 }}>
+                {access.lifetime
+                  ? "Yours for good. No renewals, nothing more to pay."
+                  : access.pro
+                    ? `Active until ${fmt(access.until!)} (${left} ${left === 1 ? "day" : "days"} left). It won’t renew by itself.`
+                    : access.until
+                      ? `Pro ended on ${fmt(access.until)}. Your progress is kept; the Pro tracks are locked until you pay again.`
+                      : "The first three tracks are free. Pro opens the other nine."}
+              </span>
+              {access.pro && !access.lifetime && left !== null && left <= 7 && (
+                <span className="fill f-sun" style={{ alignSelf: "flex-start", marginTop: 6 }}>Ending soon</span>
+              )}
             </div>
-            {soon}
+            {canTrial && <TrialButton className="btn btn-secondary btn-sm" />}
+            {!access.lifetime && (
+              <Link href={`/checkout?plan=${access.pro ? "monthly" : "yearly"}`} className="btn btn-primary btn-sm">
+                {access.pro ? "Add more time" : access.until ? "Renew Pro" : "Get Pro"}
+              </Link>
+            )}
           </div>
-          <SettingRow title="Payment method" detail="Added when you choose a plan">
-            <button type="button" className="btn btn-secondary btn-sm" disabled>Update</button>
+          {access.pro && !access.lifetime && (
+            <p className="muted" style={{ margin: 0, fontSize: 14 }}>Paying early adds time on top of what is left. Or <Link href="/checkout?plan=lifetime">go lifetime for $249</Link>.</p>
+          )}
+          <div>
+            <h3 style={{ margin: "0 0 8px", fontSize: 16 }}>Receipts</h3>
+            {history.length === 0 ? (
+              <p className="muted" style={{ margin: 0, fontSize: 14 }} data-testid="no-receipts">No payments yet.</p>
+            ) : (
+              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 }} data-testid="receipts">
+                {history.map((h) => (
+                  <li key={h.reference} className="well" style={{ padding: "12px 16px", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", fontSize: 14 }}>
+                    <strong>{PLANS[h.plan].label}</strong>
+                    <span>${(h.amountCents / 100).toFixed(2)} {h.currency}</span>
+                    <span className="muted">{fmt(h.paidAt)}</span>
+                    {h.promoCode && <span className="chip">{h.promoCode}</span>}
+                    <span className="mono muted" style={{ marginLeft: "auto", fontSize: 12 }}>{h.reference}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <SettingRow title="Payment method" detail="Entered on Paystack’s page each time you pay. We never see or keep card details.">
+            <span className="muted" style={{ fontSize: 13 }}>Nothing stored</span>
           </SettingRow>
-          <SettingRow title="Student discount" detail="Verify to get 40% off Pro">
-            <button type="button" className="btn btn-secondary btn-sm" disabled>Verify</button>
+          <SettingRow title="Promo or student code" detail="Have a code? Enter it at checkout.">
+            <Link href="/checkout?plan=yearly" className="btn btn-secondary btn-sm">Go to checkout</Link>
           </SettingRow>
         </section>
 

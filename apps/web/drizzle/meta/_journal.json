@@ -92,6 +92,20 @@
       "when": 1797175673077,
       "tag": "0012_certificates",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797177400003,
+      "tag": "0013_trial_promo",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797179408815,
+      "tag": "0014_editorial_peeks",
+      "breakpoints": true
     }
   ]
 }

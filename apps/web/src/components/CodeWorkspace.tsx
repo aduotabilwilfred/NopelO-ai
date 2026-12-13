@@ -1,5 +1,9 @@
 "use client";
 
+import { SubmissionsPanel, type PastAttempt } from "./SubmissionsPanel";
+import { EditorialPanel } from "./EditorialPanel";
+import type { EditorialContent } from "@/lib/editorial";
+import { isPassed } from "@/lib/assisted";
 import { announce } from "./MomentHost";
 import type { TestResult } from "@nopelo/content-schema";
 import Link from "next/link";
@@ -31,6 +35,7 @@ type SubmitOutcome = {
   runtime_ms: number;
   attempt?: number;
   faster?: number | null;
+  assisted?: boolean;
   moment?: { from: number; to: number; xp: number; streak: number | null; nextConcept: { id: string; title: string } | null } | null;
   results: { name: string; passed: boolean; check_type: string; message: string | null }[];
 };
@@ -44,7 +49,6 @@ const STATUS_TEXT: Record<SubmitStatus, string> = {
   rejected: "Code was rejected",
 };
 
-export type PastAttempt = { id: string; status: string; passed: number; total: number; code: string; createdAt: string };
 
 const ordinal = (n: number) => { const v = n % 100; return `${n}${["th", "st", "nd", "rd"][(v - 20) % 10] || ["th", "st", "nd", "rd"][v] || "th"}`; };
 const draftKey = (track: string, concept: string) => `nopelo-draft:${track}/${concept}`;
@@ -68,6 +72,8 @@ type Props = {
   discussCount: number;
   trace: Trace;
   history: PastAttempt[];
+  editorial: EditorialContent | null;
+  assistedActive: boolean;
   title: string;
   summary: string;
   statement: string;
@@ -77,7 +83,7 @@ type Props = {
   pitfalls: string[];
 };
 
-export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, discussCount, trace, history, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, discussCount, trace, history, editorial, assistedActive, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
   const router = useRouter();
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
@@ -174,8 +180,8 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
 
   const passed = results?.filter((r) => r.passed).length ?? 0;
 
-  const [tab, setTab] = useState<"task" | "hints" | "attempts">("task");
-  const failedAttempts = history.filter((h) => h.status !== "accepted").length + runFails;
+  const [tab, setTab] = useState<"task" | "hints" | "editorial" | "attempts">("task");
+  const failedAttempts = history.filter((h) => !isPassed(h.status)).length + runFails;
   const levels = hintLevelsOpen(failedAttempts);
   const lessonLinks = steps.filter((st) => st === "explainer" || st === "by_hand");
   const LESSON = { explainer: { label: "the explainer", path: "/explain" }, by_hand: { label: "the by-hand step", path: "/by-hand" } } as const;
@@ -248,9 +254,10 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
           <div role="tablist" aria-label="Problem panels" className="tabs" style={{ padding: "0 8px" }}>
             <button type="button" role="tab" aria-selected={tab === "task"} onClick={() => setTab("task")} className="tab">Task</button>
             <button type="button" role="tab" aria-selected={tab === "hints"} onClick={() => setTab("hints")} className="tab" data-testid="tab-hints">Hints</button>
+            <button type="button" role="tab" aria-selected={tab === "editorial"} onClick={() => setTab("editorial")} className="tab" data-testid="tab-editorial">Editorial</button>
             {signedIn && (
-              <button type="button" role="tab" aria-selected={tab === "attempts"} onClick={() => setTab("attempts")} className="tab">
-                Attempts{history.length > 0 ? ` (${history.length})` : ""}
+              <button type="button" role="tab" aria-selected={tab === "attempts"} onClick={() => setTab("attempts")} className="tab" data-testid="tab-submissions">
+                Submissions{history.length > 0 ? ` (${history.length})` : ""}
               </button>
             )}
           </div>
@@ -316,23 +323,10 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
                   <p className="well muted" data-testid="hint-3-locked" style={{ margin: 0, padding: "12px 14px", fontSize: 14 }}>Level 3 opens after your second attempt that does not pass.</p>
                 )}
               </div>
+            ) : tab === "editorial" ? (
+              <EditorialPanel key={editorial ? "open" : "locked"} track={track} concept={concept} signedIn={signedIn} initial={editorial} assistedActive={assistedActive} onHints={() => setTab("hints")} />
             ) : (
-              <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
-                {history.map((attempt) => (
-                  <li key={attempt.id} className="box" style={{ padding: "12px 14px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8, fontSize: 14 }}>
-                    <span>
-                      <span className={`status ${attempt.status === "accepted" ? "s-ok" : "s-bad"}`}>
-                        {STATUS_TEXT[attempt.status as SubmitStatus] ?? attempt.status}
-                      </span>{" "}
-                      <span className="muted">· {attempt.passed}/{attempt.total} · {formatWhen(attempt.createdAt)}</span>
-                    </span>
-                    <button type="button" onClick={() => setCode(attempt.code)} className="btn btn-secondary btn-sm">
-                      Load this code
-                    </button>
-                  </li>
-                ))}
-                {history.length === 0 && <li className="muted">No attempts yet. Your first Submit will show up here.</li>}
-              </ul>
+              <SubmissionsPanel history={history} onLoad={setCode} />
             )}
           </div>
         </section>
@@ -382,9 +376,14 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
                 }}
               >
                 <h2 style={{ margin: 0, fontSize: 18 }}>
-                  {outcome.status === "accepted" && outcome.attempt ? `Accepted on your ${ordinal(outcome.attempt)} ${outcome.attempt === 1 ? "try" : "try"}` : STATUS_TEXT[outcome.status]}
+                  {outcome.status === "accepted" && outcome.attempt ? `${outcome.assisted ? "Passed with the editorial, on" : "Accepted on"} your ${ordinal(outcome.attempt)} try` : STATUS_TEXT[outcome.status]}
                 </h2>
-                {outcome.status === "accepted" && (
+                {outcome.status === "accepted" && outcome.assisted && (
+                  <p className="well" data-testid="assisted-outcome" style={{ margin: "8px 0 0", padding: "8px 12px", fontSize: 13 }}>
+                    You opened the editorial first, so this pass is recorded as assisted and doesn’t count toward mastery, XP or your streak. Solve it fresh tomorrow to count it.
+                  </p>
+                )}
+                {outcome.status === "accepted" && !outcome.assisted && (
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 0" }}>
                     {outcome.moment && outcome.moment.to > outcome.moment.from && <span className="chip mono" style={{ fontSize: 12 }}>Mastery {outcome.moment.from}% → {outcome.moment.to}%</span>}
                     {outcome.moment && outcome.moment.xp > 0 && <span className="chip" style={{ fontSize: 12 }}>+{outcome.moment.xp} XP</span>}

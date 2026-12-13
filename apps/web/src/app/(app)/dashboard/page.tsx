@@ -16,6 +16,7 @@ export const metadata: Metadata = { title: "Dashboard | NopelO" };
 
 const STATUS_LABEL: Record<string, string> = {
   accepted: "Accepted",
+  accepted_assisted: "Accepted (assisted)",
   wrong_answer: "Wrong answer",
   runtime_error: "Error",
   time_limit_exceeded: "Too slow",

@@ -22,3 +22,31 @@ describe("plans", () => {
   it("lifetime wins", () => expect(accessFrom([{ plan: "lifetime", accessUntil: null }], now)).toEqual({ pro: true, lifetime: true, until: null }));
   it("tracks after the third are Pro", () => { expect(isProTrackOrder(3)).toBe(false); expect(isProTrackOrder(4)).toBe(true); });
 });
+
+import { daysLeft } from "./plans";
+describe("daysLeft", () => {
+  const now = new Date("2026-12-01T12:00:00Z");
+  it("rounds up whole days", () => expect(daysLeft(new Date("2026-12-03T00:00:00Z"), now)).toBe(2));
+  it("is null when ended or lifetime", () => {
+    expect(daysLeft(new Date("2026-11-30T00:00:00Z"), now)).toBeNull();
+    expect(daysLeft(null, now)).toBeNull();
+  });
+});
+
+import { discountedCents, normalizeCode } from "./plans";
+describe("promo maths", () => {
+  it("takes a percentage off", () => {
+    expect(discountedCents(1200, 40)).toBe(720);
+    expect(discountedCents(24900, 33)).toBe(16683);
+  });
+  it("never goes past the cap or below zero", () => {
+    expect(discountedCents(1000, 100)).toBe(100);
+    expect(discountedCents(1000, -5)).toBe(1000);
+  });
+  it("normalises codes", () => {
+    expect(normalizeCode(" student40 ")).toBe("STUDENT40");
+    expect(normalizeCode("no spaces")).toBeNull();
+    expect(normalizeCode("ab")).toBeNull();
+    expect(normalizeCode(5)).toBeNull();
+  });
+});

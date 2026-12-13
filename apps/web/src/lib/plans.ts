@@ -21,7 +21,7 @@ export function extendUntil(plan: PlanId, currentUntil: Date | null, now: Date):
 }
 
 /** Work out access from a learner's settled payments (lifetime wins; otherwise the latest end date). */
-export function accessFrom(paid: { plan: PlanId; accessUntil: Date | null }[], now: Date): Access {
+export function accessFrom(paid: { plan: PlanId | "trial"; accessUntil: Date | null }[], now: Date): Access {
   if (paid.some((p) => p.plan === "lifetime")) return { pro: true, lifetime: true, until: null };
   const ends = paid.map((p) => p.accessUntil).filter((d): d is Date => d !== null);
   const latest = ends.length ? new Date(Math.max(...ends.map((d) => d.getTime()))) : null;
@@ -31,3 +31,28 @@ export function accessFrom(paid: { plan: PlanId; accessUntil: Date | null }[], n
 /** Tracks from the fourth on need Pro (the same rule the roadmap labels use). */
 export const FREE_TRACK_COUNT = 3;
 export const isProTrackOrder = (order: number) => order > FREE_TRACK_COUNT;
+
+/** Whole days of Pro left, rounded up; null for lifetime or no access. */
+export function daysLeft(until: Date | null, now: Date): number | null {
+  if (!until || until.getTime() <= now.getTime()) return null;
+  return Math.ceil((until.getTime() - now.getTime()) / 86_400_000);
+}
+
+/** A no-card trial: once per account. It is stored as a zero-dollar payment row with this plan name. */
+export const TRIAL_DAYS = 7;
+export const TRIAL_PLAN = "trial";
+
+export const MAX_PROMO_PERCENT = 90;
+
+/** Price after a percentage discount, in cents, rounded to the nearest cent. */
+export function discountedCents(cents: number, percentOff: number): number {
+  const p = Math.min(MAX_PROMO_PERCENT, Math.max(0, Math.floor(percentOff)));
+  return Math.round((cents * (100 - p)) / 100);
+}
+
+/** Codes are letters, digits, dash or underscore, 3 to 24 long, and not case sensitive. Returns the stored form or null. */
+export function normalizeCode(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const c = raw.trim().toUpperCase();
+  return /^[A-Z0-9_-]{3,24}$/.test(c) ? c : null;
+}

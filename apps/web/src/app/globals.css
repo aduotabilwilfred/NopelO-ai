@@ -144,3 +144,12 @@ h3 {
   .cert-sheet { box-shadow: none !important; border: 3px solid #1a1a2e !important; color: #1a1a2e !important; background: #fff !important; }
   .cert-sheet * { color: #1a1a2e !important; }
 }
+
+/* on/off switch that reads at a glance: green when on, red when off */
+.toggle.onoff[aria-checked=true]{background:var(--mint)}
+.toggle.onoff[aria-checked=false]{background:var(--danger)}
+.toggle.onoff::after{background:#fff}
+.toggle.onoff[aria-checked=true]::after{background:#1a1a2e}
+.onoff-label{font-weight:700;font-size:13px;min-width:26px}
+.onoff-label.on{color:var(--mint)}
+.onoff-label.off{color:var(--danger)}

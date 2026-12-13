@@ -7,6 +7,8 @@ import { isLocked } from "@/lib/gate";
 import { PhoneCodeGate } from "@/components/PhoneCodeGate";
 import { loadCatalog, loadCodeItem, loadShapes, loadSteps, STEP_PATH } from "@/lib/content";
 import { countThreads } from "@/lib/discuss";
+import { getPeek, hasPassed, loadEditorial } from "@/lib/editorial";
+import { inAssistedWindow } from "@/lib/assisted";
 import { conceptKey, getConceptSubmissions, getProgress, getStepsDone, totalXp } from "@/lib/progress";
 
 type Params = Promise<{ track: string; concept: string }>;
@@ -36,6 +38,10 @@ export default async function ConceptPage({ params }: { params: Params }) {
     : [await loadCatalog(), null, []];
   const [steps, stepsDone] = await Promise.all([loadSteps(track, concept), session ? getStepsDone(session.user.id, track, concept) : null]);
   const discussCount = await countThreads(track, concept);
+  // The editorial (with the reference solution) is only sent to the browser once the learner has solved the problem or chosen to give up.
+  const [passedBefore, peek] = session ? await Promise.all([hasPassed(session.user.id, track, concept), getPeek(session.user.id, track, concept)]) : [false, null];
+  const editorial = passedBefore || peek ? await loadEditorial(track, concept) : null;
+  const assistedActive = !passedBefore && peek !== null && inAssistedWindow(peek, new Date());
   // The trace is the Shapes answer key, so it only opens once that step is solved.
   const shapes = steps.includes("shape") ? await loadShapes(track, concept) : null;
   const trace: Trace = !shapes
@@ -74,6 +80,8 @@ export default async function ConceptPage({ params }: { params: Params }) {
       signedIn={signedIn}
       solved={progress ? progress.solved.has(conceptKey(track, concept)) : false}
       history={history.map((h) => ({ ...h, createdAt: h.createdAt.toISOString() }))}
+      editorial={editorial}
+      assistedActive={assistedActive}
       title={item.concept.title}
       summary={item.concept.summary}
       statement={item.statement}
