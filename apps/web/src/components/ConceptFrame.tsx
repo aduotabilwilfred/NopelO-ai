@@ -6,6 +6,10 @@ import { loadCatalog, loadSteps, STEP_PATH } from "@/lib/content";
 import { getMastery, getStepsDone } from "@/lib/progress";
 import { Ring } from "./Ring";
 import { StepTabs, type Step } from "./StepTabs";
+import { TutorPanel } from "./TutorPanel";
+import { SaveToList } from "./SaveToList";
+
+const TUTOR_STEP = { explainer: "explain", by_hand: "by hand", shape: "shapes", code: "code", quiz: "quiz" } as const;
 
 const TILES = ["f-mint", "f-sky", "f-sun", "f-pink", "f-peach", "f-grape"];
 const chev = (
@@ -73,6 +77,8 @@ export async function ConceptFrame({
               </div>
             )}
           </div>
+          <SaveToList track={track} concept={concept} signedIn={Boolean(session)} />
+          <TutorPanel track={track} concept={concept} step={TUTOR_STEP[active as keyof typeof TUTOR_STEP] ?? "explain"} signedIn={Boolean(session)} />
           {next && (
             <Link href={`/learn/${next.track.id}/${next.concept.id}${STEP_PATH[next.concept.firstStep]}`} className="btn btn-secondary">
               Next concept: {next.concept.title}

@@ -100,6 +100,29 @@ def validate_assessments(content: Path) -> list[str]:
     return problems
 
 
+def validate_study_lists(content: Path) -> list[str]:
+    """Each study-list item must name a concept that exists, with no repeats."""
+    try:
+        import yaml
+    except ImportError:
+        return []
+    problems: list[str] = []
+    folder = content / "study-lists"
+    if not folder.is_dir():
+        return problems
+    for f in sorted(folder.glob("*.yaml")):
+        spec = yaml.safe_load(f.read_text(encoding="utf-8"))
+        seen: set[tuple[str, str]] = set()
+        for i, item in enumerate(spec.get("items", []), 1):
+            key = (item["track"], item["concept"])
+            if key in seen:
+                problems.append(f"{f.name}: item {i} repeats {key[0]}/{key[1]}")
+            seen.add(key)
+            if not list((content / "tracks" / key[0]).glob(f"*/{key[1]}/concept.yaml")):
+                problems.append(f"{f.name}: item {i} names {key[0]}/{key[1]}, which does not exist")
+    return problems
+
+
 def main(argv: list[str]) -> int:
     roots = [Path(a).resolve() for a in argv] or [ROOT / "content"]
     code_dirs = sorted({p.parent for root in roots for p in root.rglob("solution.py")})
@@ -113,6 +136,7 @@ def main(argv: list[str]) -> int:
         problems.extend(validate_item(code_dir))
 
     problems.extend(validate_assessments(ROOT / "content"))
+    problems.extend(validate_study_lists(ROOT / "content"))
     if problems:
         print("\nFAILED")
         for problem in problems:

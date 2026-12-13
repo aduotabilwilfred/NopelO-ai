@@ -1,4 +1,4 @@
-import { index, integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { index, integer, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 /**
  * Learners. Email is stored lower-cased and is unique.
@@ -96,4 +96,32 @@ export const loginAttempts = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("login_attempts_key_created_idx").on(t.key, t.createdAt)],
+);
+
+/** A learner's own study list. The curated lists live in content/study-lists and are not stored here. */
+export const studyLists = pgTable(
+  "study_lists",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("study_lists_user_idx").on(t.userId)],
+);
+
+/** One concept saved in a study list. A concept can be in a list only once. */
+export const studyListItems = pgTable(
+  "study_list_items",
+  {
+    listId: uuid("list_id")
+      .notNull()
+      .references(() => studyLists.id, { onDelete: "cascade" }),
+    track: text("track").notNull(),
+    concept: text("concept").notNull(),
+    addedAt: timestamp("added_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.listId, t.track, t.concept] })],
 );

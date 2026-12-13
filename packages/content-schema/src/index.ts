@@ -340,6 +340,17 @@ export const assessmentSchema = z.object({
 });
 export type Assessment = z.infer<typeof assessmentSchema>;
 
+/** Curated study list (`content/study-lists/<id>.yaml`): a named, ordered set of concepts shown to every learner. */
+export const studyListSchema = z.object({
+  id: slug,
+  order: z.number().int().positive(),
+  title: z.string().min(1).max(60),
+  summary: z.string().min(1).max(160),
+  color: z.enum(["grape", "sky", "mint", "sun", "pink", "peach"]),
+  items: z.array(z.object({ track: slug, concept: slug })).min(1).max(60),
+});
+export type StudyListSpec = z.infer<typeof studyListSchema>;
+
 export type Explainer = z.infer<typeof explainerSchema>;
 export type ExplainerBlock = z.infer<typeof explainerBlockSchema>;
 export type ByHand = z.infer<typeof byHandSchema>;

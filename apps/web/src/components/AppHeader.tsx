@@ -3,7 +3,8 @@ import { auth } from "@/auth";
 import { signOutAction } from "@/auth/actions";
 import { getActivity } from "@/lib/activity";
 import { getProgress, totalXp } from "@/lib/progress";
-import { loadCatalog } from "@/lib/content";
+import { loadCatalog, STEP_PATH } from "@/lib/content";
+import { HeaderSearch } from "./HeaderSearch";
 import { Logo } from "./Logo";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
@@ -25,10 +26,12 @@ function initials(name: string) {
 
 export async function AppHeader() {
   const session = await auth();
+  const catalogAll = await loadCatalog();
+  const searchItems = catalogAll.flatMap((t) => t.modules.flatMap((m) => m.concepts.map((c) => ({ title: c.title, track: t.title, href: `/learn/${t.id}/${c.id}${STEP_PATH[c.firstStep]}` }))));
   let xp: number | null = null;
   let streak = 0;
   if (session) {
-    const [catalog, progress, activity] = await Promise.all([loadCatalog(), getProgress(session.user.id), getActivity(session.user.id)]);
+    const [catalog, progress, activity] = await Promise.all([Promise.resolve(catalogAll), getProgress(session.user.id), getActivity(session.user.id)]);
     xp = totalXp(catalog, progress.solved);
     streak = activity.streak;
   }
@@ -37,6 +40,7 @@ export async function AppHeader() {
       <Logo />
       <NavLinks />
       <span style={{ flex: 1 }} />
+      <HeaderSearch items={searchItems} />
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         {xp !== null && (
           <span className="statpill" title="Days in a row you practised" style={{ background: "var(--accent-soft)" }}>

@@ -1,0 +1,47 @@
+# Curated study list: shown to every learner.
+id: linear-algebra-refresher
+order: 3
+title: Linear algebra refresher
+color: mint
+summary: Vectors, matrices and the handful of decompositions ML leans on.
+items:
+- track: vectors-and-geometry
+  concept: dot-product
+- track: vectors-and-geometry
+  concept: projection
+- track: vectors-and-geometry
+  concept: normalise
+- track: vectors-and-geometry
+  concept: l2-norm
+- track: vectors-and-geometry
+  concept: cosine-similarity
+- track: linear-algebra
+  concept: matrix-shapes
+- track: linear-algebra
+  concept: transpose
+- track: linear-algebra
+  concept: identity-matrix
+- track: linear-algebra
+  concept: trace
+- track: linear-algebra
+  concept: matrix-vector-product
+- track: linear-algebra
+  concept: matrix-multiplication
+- track: linear-algebra
+  concept: determinant
+- track: linear-algebra
+  concept: inverse
+- track: linear-algebra
+  concept: orthogonality
+- track: linear-algebra
+  concept: rank
+- track: linear-algebra
+  concept: projection
+- track: linear-algebra
+  concept: eigenvalues-2x2
+- track: linear-algebra
+  concept: eigenvector-check
+- track: linear-algebra
+  concept: singular-values-2x2
+- track: classical-machine-learning
+  concept: pca

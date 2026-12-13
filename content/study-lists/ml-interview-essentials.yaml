@@ -1,0 +1,61 @@
+# Curated study list: shown to every learner.
+id: ml-interview-essentials
+order: 2
+title: ML interview essentials
+color: sky
+summary: 'The questions that keep coming up: metrics, regularisation, probability and optimisation.'
+items:
+- track: probability-and-statistics
+  concept: bayes-theorem
+- track: probability-and-statistics
+  concept: conditional-probability
+- track: probability-and-statistics
+  concept: expectation-and-variance
+- track: probability-and-statistics
+  concept: maximum-likelihood
+- track: probability-and-statistics
+  concept: entropy-and-cross-entropy
+- track: classical-machine-learning
+  concept: linear-regression
+- track: classical-machine-learning
+  concept: logistic-regression
+- track: classical-machine-learning
+  concept: ridge-regression
+- track: classical-machine-learning
+  concept: bias-and-variance
+- track: classical-machine-learning
+  concept: cross-validation
+- track: classical-machine-learning
+  concept: classification-metrics
+- track: classical-machine-learning
+  concept: regression-metrics
+- track: classical-machine-learning
+  concept: k-means
+- track: classical-machine-learning
+  concept: k-nearest-neighbours
+- track: classical-machine-learning
+  concept: naive-bayes
+- track: classical-machine-learning
+  concept: pca
+- track: classical-machine-learning
+  concept: gini-and-best-split
+- track: optimisation
+  concept: gradient-descent
+- track: optimisation
+  concept: learning-rate
+- track: optimisation
+  concept: momentum
+- track: optimisation
+  concept: adam
+- track: optimisation
+  concept: weight-decay
+- track: deep-learning
+  concept: dropout
+- track: deep-learning
+  concept: batch-norm
+- track: deep-learning
+  concept: weight-initialisation
+- track: deep-learning
+  concept: softmax-cross-entropy
+- track: transformers-and-llms
+  concept: self-attention

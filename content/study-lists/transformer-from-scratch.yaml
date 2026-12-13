@@ -1,0 +1,43 @@
+# Curated study list: shown to every learner.
+id: transformer-from-scratch
+order: 1
+title: Transformer from scratch
+color: grape
+summary: 'Tokens to text: every piece of a small GPT, in the order you would build it.'
+items:
+- track: vectors-and-geometry
+  concept: dot-product
+- track: linear-algebra
+  concept: matrix-multiplication
+- track: deep-learning
+  concept: softmax-cross-entropy
+- track: transformers-and-llms
+  concept: tokens-and-bpe
+- track: transformers-and-llms
+  concept: embeddings
+- track: transformers-and-llms
+  concept: scaled-dot-product-scores
+- track: transformers-and-llms
+  concept: causal-masking
+- track: transformers-and-llms
+  concept: self-attention
+- track: transformers-and-llms
+  concept: multi-head-attention
+- track: transformers-and-llms
+  concept: positional-encodings
+- track: transformers-and-llms
+  concept: layer-norm-and-residuals
+- track: transformers-and-llms
+  concept: feed-forward-and-gelu
+- track: transformers-and-llms
+  concept: transformer-block
+- track: transformers-and-llms
+  concept: lm-loss-and-perplexity
+- track: transformers-and-llms
+  concept: softmax-and-temperature
+- track: transformers-and-llms
+  concept: sampling-from-an-llm
+- track: transformers-and-llms
+  concept: tiny-gpt-forward
+- track: transformers-and-llms
+  concept: generating-text
