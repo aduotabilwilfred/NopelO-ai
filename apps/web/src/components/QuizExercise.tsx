@@ -31,7 +31,7 @@ export function QuizExercise({
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [checked, setChecked] = useState<Checked | null>(null);
   const [finish, setFinish] = useState<Finish | null>(null);
-  const [gain, setGain] = useState<{ from: number; to: number; xp: number } | null>(null);
+  const [gain, setGain] = useState<{ from: number; to: number; xp: number; next: { id: string; title: string } | null } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -79,7 +79,7 @@ export function QuizExercise({
       const filled = Array.from({ length: total }, (_, i) => answers[i] ?? null);
       const out = (await post({ kind: "quiz", track, concept, action: "finish", answers: filled })) as Finish & { moment?: Parameters<typeof announce>[0] };
       setFinish(out);
-      setGain(out.moment ? { from: out.moment.from, to: out.moment.to, xp: out.moment.xp } : null);
+      setGain(out.moment ? { from: out.moment.from, to: out.moment.to, xp: out.moment.xp, next: out.moment.nextConcept } : null);
       announce(out.moment);
       setStep(total);
     } catch (e) {
@@ -230,6 +230,7 @@ export function QuizExercise({
             )}
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <button type="button" className="btn btn-primary" onClick={restart}>Try again</button>
+              {gain?.next && finish.score * 4 >= finish.total * 3 && <Link href={`/learn/${track}/${gain.next.id}`} className="btn btn-secondary">Next concept: {gain.next.title}</Link>}
               {nextHref && <Link href={nextHref} className="btn btn-secondary">Back to the track</Link>}
             </div>
           </div>
