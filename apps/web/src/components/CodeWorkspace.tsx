@@ -52,6 +52,7 @@ type Props = {
   concept: string;
   signedIn: boolean;
   solved: boolean;
+  discussCount: number;
   history: PastAttempt[];
   title: string;
   summary: string;
@@ -62,7 +63,7 @@ type Props = {
   pitfalls: string[];
 };
 
-export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, signedIn, solved, history, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, signedIn, solved, discussCount, history, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
   const router = useRouter();
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
@@ -205,6 +206,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
         >
           {submitting ? "Grading…" : "Submit"}
         </button>
+        <Link href={`/discuss/${track}/${concept}`} className="btn btn-ghost btn-sm">Discuss ({discussCount})</Link>
         <ThemeToggle />
         {initials ? (
           <Link href="/dashboard" className="avatar" aria-label="Your dashboard" style={{ width: 36, height: 36 }}>

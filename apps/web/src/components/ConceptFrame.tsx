@@ -77,6 +77,7 @@ export async function ConceptFrame({
               </div>
             )}
           </div>
+          <Link href={`/discuss/${track}/${concept}`} className="btn btn-secondary btn-sm">Discuss</Link>
           <SaveToList track={track} concept={concept} signedIn={Boolean(session)} />
           <TutorPanel track={track} concept={concept} step={TUTOR_STEP[active as keyof typeof TUTOR_STEP] ?? "explain"} signedIn={Boolean(session)} />
           {next && (
