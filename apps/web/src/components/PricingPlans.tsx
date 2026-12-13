@@ -62,7 +62,7 @@ export function PricingPlans({ signedIn }: { signedIn: boolean }) {
             </div>
             <p style={{ margin: "10px 0 0", fontSize: 15, color: "var(--muted)" }}>{p.note}</p>
           </div>
-          <List items={["Everything in Free", "All twelve tracks, including Transformers and LLMs", "AI tutor on every exercise", "Editorials and community solutions (coming soon)", "Certificates per track (coming soon)"]} />
+          <List items={["Everything in Free", "All twelve tracks, including Transformers and LLMs", "AI tutor on every exercise", "Editorials and community solutions (coming soon)", "A shareable certificate for every Pro track you finish"]} />
           <span style={{ flex: 1 }} />
           <Link href={`/checkout?plan=${b === "annual" ? "yearly" : b}`} className="btn btn-primary btn-lg">Get Pro</Link>
           <span className="muted" style={{ fontSize: 13, textAlign: "center", marginTop: -8 }}>Secure checkout by Paystack. Charged in US dollars.</span>
