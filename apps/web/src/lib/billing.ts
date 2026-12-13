@@ -1,16 +1,40 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { payments, users } from "@/db/schema";
+import { payments, promoCodes, users } from "@/db/schema";
 import { sendEmail } from "./email";
-import { PLANS, accessFrom, amountInCents, extendUntil, isPlanId, type Access, type PlanId } from "./plans";
+import { PLANS, TRIAL_DAYS, TRIAL_PLAN, accessFrom, amountInCents, extendUntil, isPlanId, type Access, type PlanId } from "./plans";
+import { checkPromo, type PromoCheck } from "./promo";
 import { initializeTransaction, verifyTransaction } from "./paystack";
 
 export async function getAccess(userId: string | null | undefined): Promise<Access> {
   if (!userId) return { pro: false, lifetime: false, until: null };
   const rows = await getDb().select({ plan: payments.plan, accessUntil: payments.accessUntil }).from(payments).where(and(eq(payments.userId, userId), eq(payments.status, "paid")));
-  return accessFrom(rows.filter((r): r is { plan: PlanId; accessUntil: Date | null } => isPlanId(r.plan)), new Date());
+  return accessFrom(rows.filter(isAccessRow), new Date());
+}
+
+type AccessRow = { plan: PlanId | "trial"; accessUntil: Date | null };
+const isAccessRow = (r: { plan: string; accessUntil: Date | null }): r is AccessRow => isPlanId(r.plan) || r.plan === TRIAL_PLAN;
+
+/** A trial is for someone who has never paid and never had one. */
+export async function trialEligible(userId: string | null | undefined): Promise<boolean> {
+  if (!userId) return false;
+  const rows = await getDb().select({ plan: payments.plan, status: payments.status }).from(payments).where(eq(payments.userId, userId));
+  if (rows.some((r) => r.plan === TRIAL_PLAN)) return false;
+  return !rows.some((r) => r.status === "paid");
+}
+
+/** Starts the 7-day trial with no card. Returns false if the learner is not eligible. */
+export async function startTrial(userId: string): Promise<boolean> {
+  if (!(await trialEligible(userId))) return false;
+  const now = new Date();
+  const done = await getDb()
+    .insert(payments)
+    .values({ userId, reference: `trial_${randomUUID().replace(/-/g, "")}`, plan: TRIAL_PLAN, amountCents: 0, status: "paid", paidAt: now, accessUntil: new Date(now.getTime() + TRIAL_DAYS * 86_400_000) })
+    .onConflictDoNothing()
+    .returning({ id: payments.id });
+  return done.length > 0;
 }
 
 function siteUrl(): string {
@@ -18,10 +42,23 @@ function siteUrl(): string {
 }
 
 /** Records a pending payment and asks Paystack for its hosted checkout page. Card and mobile money details are typed there, never here. */
-export async function startCheckout(user: { id: string; email: string }, plan: PlanId): Promise<string> {
+export class PromoError extends Error {
+  constructor(public reason: string) {
+    super(reason);
+  }
+}
+
+export async function startCheckout(user: { id: string; email: string }, plan: PlanId, promo?: string | null): Promise<string> {
   const reference = `nop_${randomUUID().replace(/-/g, "")}`;
-  const amountCents = amountInCents(plan);
-  await getDb().insert(payments).values({ userId: user.id, reference, plan, amountCents, currency: "USD" });
+  let amountCents = amountInCents(plan);
+  let promoCode: string | null = null;
+  if (promo) {
+    const c: PromoCheck = await checkPromo(promo, user.id, amountCents);
+    if (!c.ok) throw new PromoError(c.reason);
+    amountCents = c.amountCents;
+    promoCode = c.code;
+  }
+  await getDb().insert(payments).values({ userId: user.id, reference, plan, amountCents, currency: "USD", promoCode });
   const tx = await initializeTransaction({ email: user.email, amountCents, currency: "USD", reference, callbackUrl: `${siteUrl()}/checkout/success?reference=${reference}`, plan });
   return tx.authorization_url;
 }
@@ -43,22 +80,23 @@ export async function settlePayment(reference: string): Promise<Settled> {
 
   return db.transaction(async (db2) => {
     const prior = await db2.select({ plan: payments.plan, accessUntil: payments.accessUntil }).from(payments).where(and(eq(payments.userId, row.userId), eq(payments.status, "paid")));
-    const current = accessFrom(prior.filter((r): r is { plan: PlanId; accessUntil: Date | null } => isPlanId(r.plan)), new Date());
+    const current = accessFrom(prior.filter(isAccessRow), new Date());
     const now = new Date();
     const done = await db2
       .update(payments)
       .set({ status: "paid", paidAt: now, accessUntil: extendUntil(row.plan as PlanId, current.until, now) })
       .where(and(eq(payments.id, row.id), eq(payments.status, "pending")))
       .returning({ id: payments.id });
+    if (done.length > 0 && row.promoCode) await db2.update(promoCodes).set({ uses: sql`${promoCodes.uses} + 1` }).where(eq(promoCodes.code, row.promoCode));
     return done.length > 0 ? "paid" : "already";
   }).then(async (result) => {
-    if (result === "paid") await sendReceipt(row.userId, row.plan as PlanId, row.reference);
+    if (result === "paid") await sendReceipt(row.userId, row.plan as PlanId, row.reference, row.amountCents);
     return result;
   });
 }
 
 /** A short receipt. Best effort: a failed email never undoes a payment. */
-async function sendReceipt(userId: string, plan: PlanId, reference: string): Promise<void> {
+async function sendReceipt(userId: string, plan: PlanId, reference: string, amountCents: number): Promise<void> {
   try {
     const [u] = await getDb().select({ email: users.email, name: users.name }).from(users).where(eq(users.id, userId));
     if (!u) return;
@@ -66,17 +104,17 @@ async function sendReceipt(userId: string, plan: PlanId, reference: string): Pro
     await sendEmail({
       to: u.email,
       subject: "Your NopelO Pro receipt",
-      text: [`Hi ${u.name},`, "", `Thank you. NopelO Pro (${p.label}) is on. We charged $${p.usd}.00 USD.`, `Reference: ${reference}`, "", "Each payment buys a fixed period and does not renew by itself.", "", "Questions? Reply to this email."].join("\n"),
+      text: [`Hi ${u.name},`, "", `Thank you. NopelO Pro (${p.label}) is on. We charged $${(amountCents / 100).toFixed(2)} USD.`, `Reference: ${reference}`, "", "Each payment buys a fixed period and does not renew by itself.", "", "Questions? Reply to this email."].join("\n"),
     });
   } catch (e) {
     console.error("receipt email failed:", e instanceof Error ? e.message : e);
   }
 }
 
-export type PaymentRow = { reference: string; plan: PlanId; amountCents: number; currency: string; paidAt: Date; accessUntil: Date | null };
+export type PaymentRow = { reference: string; plan: PlanId; amountCents: number; currency: string; paidAt: Date; accessUntil: Date | null; promoCode: string | null };
 
 /** The learner's settled payments, newest first, for the billing page. */
 export async function paymentHistory(userId: string): Promise<PaymentRow[]> {
   const rows = await getDb().select().from(payments).where(and(eq(payments.userId, userId), eq(payments.status, "paid"))).orderBy(desc(payments.paidAt));
-  return rows.filter((r) => isPlanId(r.plan) && r.paidAt).map((r) => ({ reference: r.reference, plan: r.plan as PlanId, amountCents: r.amountCents, currency: r.currency, paidAt: r.paidAt!, accessUntil: r.accessUntil }));
+  return rows.filter((r) => isPlanId(r.plan) && r.paidAt).map((r) => ({ reference: r.reference, plan: r.plan as PlanId, amountCents: r.amountCents, currency: r.currency, paidAt: r.paidAt!, accessUntil: r.accessUntil, promoCode: r.promoCode }));
 }

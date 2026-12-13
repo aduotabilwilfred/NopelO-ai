@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { AppearanceForm, DeleteAccountForm, ProfileForm, SettingRow } from "@/components/SettingsForms";
 import { getProfile } from "@/lib/profile";
-import { getAccess, paymentHistory } from "@/lib/billing";
+import { TrialButton } from "@/components/TrialButton";
+import { getAccess, paymentHistory, trialEligible } from "@/lib/billing";
 import { PLANS, daysLeft } from "@/lib/plans";
 
 export const metadata: Metadata = { title: "Settings | NopelO" };
@@ -28,7 +29,7 @@ export default async function SettingsPage() {
   if (!session) redirect("/sign-in");
   const profile = await getProfile(session.user.id);
   if (!profile) redirect("/sign-in");
-  const [access, history] = await Promise.all([getAccess(session.user.id), paymentHistory(session.user.id)]);
+  const [access, history, canTrial] = await Promise.all([getAccess(session.user.id), paymentHistory(session.user.id), trialEligible(session.user.id)]);
   const left = daysLeft(access.until, new Date());
   const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const initials = profile.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
@@ -77,6 +78,7 @@ export default async function SettingsPage() {
                 <span className="fill f-sun" style={{ alignSelf: "flex-start", marginTop: 6 }}>Ending soon</span>
               )}
             </div>
+            {canTrial && <TrialButton className="btn btn-secondary btn-sm" />}
             {!access.lifetime && (
               <Link href={`/checkout?plan=${access.pro ? "monthly" : "yearly"}`} className="btn btn-primary btn-sm">
                 {access.pro ? "Add more time" : access.until ? "Renew Pro" : "Get Pro"}
@@ -97,6 +99,7 @@ export default async function SettingsPage() {
                     <strong>{PLANS[h.plan].label}</strong>
                     <span>${(h.amountCents / 100).toFixed(2)} {h.currency}</span>
                     <span className="muted">{fmt(h.paidAt)}</span>
+                    {h.promoCode && <span className="chip">{h.promoCode}</span>}
                     <span className="mono muted" style={{ marginLeft: "auto", fontSize: 12 }}>{h.reference}</span>
                   </li>
                 ))}
@@ -106,8 +109,8 @@ export default async function SettingsPage() {
           <SettingRow title="Payment method" detail="Entered on Paystack’s page each time you pay. We never see or keep card details.">
             <span className="muted" style={{ fontSize: 13 }}>Nothing stored</span>
           </SettingRow>
-          <SettingRow title="Student discount" detail="Verify to get 40% off Pro">
-            <span className="fill f-sun">Coming soon</span>
+          <SettingRow title="Promo or student code" detail="Have a code? Enter it at checkout.">
+            <Link href="/checkout?plan=yearly" className="btn btn-secondary btn-sm">Go to checkout</Link>
           </SettingRow>
         </section>
 

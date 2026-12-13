@@ -39,4 +39,6 @@ Set `TUTOR_API_URL`, `TUTOR_API_KEY`, `TUTOR_MODEL` to switch the AI tutor on.
 - Each payment buys a fixed period: monthly 31 days, annual 366 days, lifetime forever. It does not renew by
   itself (no Paystack subscription plans yet). Paying early adds time.
 - Certificates: issued when every concept in a Pro track is mastered while you have Pro; private until the learner makes the link public.
-- Not built: free trial, promo/student codes, refunds screen, billing page in Settings, subscription renewals.
+- Free trial: one 7-day Pro trial per account, no card (started from a paywall or Settings). Promo codes: a moderator (an email in `ADMIN_EMAILS`) makes percentage-off codes at `/admin/promos` (max 90%, once per learner, optional use limit and end date). For a student discount, make a code such as STUDENT40 and give it out yourself.
+- Not built: student verification, refunds screen, subscription renewals.
+- Run migration 0013 (trial and promo codes) as well.

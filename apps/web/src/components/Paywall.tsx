@@ -1,11 +1,17 @@
 import Link from "next/link";
+import { auth } from "@/auth";
+import { trialEligible } from "@/lib/billing";
+import { TRIAL_DAYS } from "@/lib/plans";
+import { TrialButton } from "./TrialButton";
 
 const tick = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--grape)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none" }}><path d="M5 12l5 5L20 7" /></svg>
 );
 
 /** Shown in place of the hands-on steps of a Pro track. The explainer stays free. */
-export function Paywall({ title, trackTitle, signedIn, freeHref }: { title: string; trackTitle: string; signedIn: boolean; freeHref: string }) {
+export async function Paywall({ title, trackTitle, signedIn, freeHref }: { title: string; trackTitle: string; signedIn: boolean; freeHref: string }) {
+  const session = signedIn ? await auth() : null;
+  const trial = await trialEligible(session?.user?.id);
   return (
     <div style={{ display: "grid", placeItems: "center", padding: "40px 20px" }} data-testid="paywall">
       <section className="card" style={{ maxWidth: 640, width: "100%", padding: 28, display: "flex", flexDirection: "column", gap: 16 }}>
@@ -21,9 +27,10 @@ export function Paywall({ title, trackTitle, signedIn, freeHref }: { title: stri
         </ul>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <Link href="/checkout?plan=yearly" className="btn btn-primary btn-lg">{signedIn ? "Get Pro, $96 a year" : "Sign in to get Pro"}</Link>
-          <Link href="/pricing" className="btn btn-secondary btn-lg">See plans</Link>
+          {trial ? <TrialButton /> : <Link href="/pricing" className="btn btn-secondary btn-lg">See plans</Link>}
         </div>
         <Link href={freeHref} className="muted" style={{ fontSize: 14 }}>Keep going with the free tracks</Link>
+        {trial && <span className="muted" style={{ fontSize: 13 }}>No card needed. {TRIAL_DAYS} days, once per account.</span>}
       </section>
     </div>
   );

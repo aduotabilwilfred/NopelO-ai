@@ -32,3 +32,21 @@ describe("daysLeft", () => {
     expect(daysLeft(null, now)).toBeNull();
   });
 });
+
+import { discountedCents, normalizeCode } from "./plans";
+describe("promo maths", () => {
+  it("takes a percentage off", () => {
+    expect(discountedCents(1200, 40)).toBe(720);
+    expect(discountedCents(24900, 33)).toBe(16683);
+  });
+  it("never goes past the cap or below zero", () => {
+    expect(discountedCents(1000, 100)).toBe(100);
+    expect(discountedCents(1000, -5)).toBe(1000);
+  });
+  it("normalises codes", () => {
+    expect(normalizeCode(" student40 ")).toBe("STUDENT40");
+    expect(normalizeCode("no spaces")).toBeNull();
+    expect(normalizeCode("ab")).toBeNull();
+    expect(normalizeCode(5)).toBeNull();
+  });
+});

@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { boolean, index, integer, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 /**
@@ -243,10 +244,28 @@ export const payments = pgTable(
     /** When this payment's access ends; null for lifetime and for payments not yet settled. */
     accessUntil: timestamp("access_until", { withTimezone: true }),
     paidAt: timestamp("paid_at", { withTimezone: true }),
+    /** The promo code applied at checkout, if any. `amountCents` is already the discounted price. */
+    promoCode: text("promo_code"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("payments_user_idx").on(t.userId, t.status)],
+  (t) => [
+    index("payments_user_idx").on(t.userId, t.status),
+    // one free trial per account
+    uniqueIndex("payments_one_trial_idx").on(t.userId).where(sql`${t.plan} = 'trial'`),
+  ],
 );
+
+/** A percentage-off code made by a moderator. `uses` counts settled payments only. */
+export const promoCodes = pgTable("promo_codes", {
+  code: text("code").primaryKey(),
+  percentOff: integer("percent_off").notNull(),
+  maxUses: integer("max_uses"),
+  uses: integer("uses").notNull().default(0),
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
+  active: boolean("active").notNull().default(true),
+  note: text("note"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
 
 /** A "completed this track on NopelO" certificate. The id is the random public link; it is only visible to others once `isPublic`. */
 export const certificates = pgTable(
