@@ -1,8 +1,11 @@
 id: reinforcement-learning
 title: "Reinforcement learning"
-summary: "Learning by trial and reward: bandits, returns, value functions and Q-learning."
+summary: "Learning by trial and reward: bandits, returns, value functions, Q-learning, temporal-difference learning and policy gradients."
 order: 9
 modules:
   - id: bandits-and-mdps
     title: Bandits and Markov decision processes
     concepts: [epsilon-greedy-bandit, ucb-exploration, discounted-returns, policy-evaluation, value-iteration, q-learning-update]
+  - id: policy-gradients
+    title: Temporal differences and policy gradients
+    concepts: [td-zero, sarsa-update, reinforce-gradient, baseline-advantage, gae, ppo-clip-objective]

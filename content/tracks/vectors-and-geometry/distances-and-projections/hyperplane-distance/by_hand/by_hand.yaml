@@ -1,0 +1,6 @@
+title: A line in the plane
+instructions: "The boundary is 3x + 4y − 5 = 0, so w = (3, 4), b = −5 and ‖w‖ = 5."
+grids:
+  - {"label": "signed distance of (0, 0)", "caption": "(0 − 5) / 5: negative side", "rows": [[-1]], "blank": true}
+  - {"label": "signed distance of (3, 4)", "caption": "(25 − 5) / 5", "rows": [[4]], "blank": true}
+  - {"label": "signed distance of (1, 0.5)", "caption": "(5 − 5) / 5: on the boundary", "rows": [[0]], "blank": true}

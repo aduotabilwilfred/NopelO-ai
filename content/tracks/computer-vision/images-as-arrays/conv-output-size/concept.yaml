@@ -1,0 +1,17 @@
+id: conv-output-size
+title: "Convolution output size"
+track: computer-vision
+module: images-as-arrays
+summary: "Work out how many positions a kernel can take along one side of an image, given its size, stride and padding."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: conv_output_size
+    difficulty: easy
+  - type: quiz
+    path: quiz

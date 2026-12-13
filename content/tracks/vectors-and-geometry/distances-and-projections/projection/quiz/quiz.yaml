@@ -1,0 +1,5 @@
+title: Projection quiz
+questions:
+  - {"type": "numeric", "prompt": "What is the first component of the projection of (3, 4) onto (1, 0)?", "answer": 3, "tolerance": 0.01, "explain_right": "(3 / 1) × (1, 0) = (3, 0).", "explain_wrong": "The shadow on the x-axis is (3, 0)."}
+  - {"type": "mc", "prompt": "Why divide by b·b?", "options": ["So the projection does not depend on the length of b", "To make it a unit vector", "To make it positive", "To get the angle"], "answer": 0, "explain_right": "Doubling b doubles a·b and quadruples b·b, so the result stays the same.", "explain_wrong": "Doubling b leaves the result unchanged."}
+  - {"type": "bug", "prompt": "Spot the bug: this divides by the length of b instead of b·b. Click the faulty line.", "lines": ["denom = np.sqrt(b @ b)", "return (a @ b) / denom * b"], "answer": 0, "explain_right": "Use b @ b.", "explain_wrong": "That line is fine. Look at the denominator."}

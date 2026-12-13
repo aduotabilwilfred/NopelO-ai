@@ -1,0 +1,17 @@
+id: normalise-image
+title: "Normalising an image"
+track: computer-vision
+module: images-as-arrays
+summary: "Turn a height-width-channel array of 0 to 255 integers into the channels-first, centred floats a network expects."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: normalise_image
+    difficulty: easy
+  - type: quiz
+    path: quiz

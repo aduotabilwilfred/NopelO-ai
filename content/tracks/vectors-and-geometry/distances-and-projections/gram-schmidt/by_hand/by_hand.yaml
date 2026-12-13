@@ -1,0 +1,6 @@
+title: Two vectors in the plane
+instructions: "v₁ = (3, 0) and v₂ = (1, 2)."
+grids:
+  - {"label": "q₁", "caption": "normalise v₁", "rows": [[1, 0]], "blank": true}
+  - {"label": "the leftover of v₂ after removing its projection on q₁", "caption": "(1, 2) − 1 × (1, 0)", "rows": [[0, 2]], "blank": true}
+  - {"label": "q₂", "rows": [[0, 1]], "blank": true}

@@ -1,0 +1,17 @@
+id: gae
+title: "Generalised advantage estimation"
+track: reinforcement-learning
+module: policy-gradients
+summary: "Blend one-step TD errors over many steps with a decay λ, trading off bias against variance in the advantage."
+prerequisites: ["td-zero", "baseline-advantage"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: gae_advantages
+    difficulty: hard
+  - type: quiz
+    path: quiz

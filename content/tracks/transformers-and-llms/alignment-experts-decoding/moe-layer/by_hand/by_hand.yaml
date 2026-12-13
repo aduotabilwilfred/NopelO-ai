@@ -1,0 +1,6 @@
+title: Two experts, equal weights
+instructions: "The token is (1, 0). Expert 0 maps it to 2 and expert 1 to 4. The router gives weights (0.5, 0.5)."
+grids:
+  - {"label": "the two expert outputs", "rows": [[2, 4]], "blank": true}
+  - {"label": "the layer output", "caption": "0.5 × 2 + 0.5 × 4", "rows": [[3]], "blank": true}
+  - {"label": "the output if the weights were (1, 0)", "rows": [[2]], "blank": true}

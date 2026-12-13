@@ -1,0 +1,5 @@
+title: NMS quiz
+questions:
+  - {"type": "numeric", "prompt": "Three boxes have scores 0.9, 0.8, 0.7. Box 0 overlaps box 1 strongly (above the threshold), box 2 is isolated. How many boxes does NMS keep?", "answer": 2, "tolerance": 0.005, "explain_right": "Box 0 is kept, box 1 is dropped, box 2 is kept.", "explain_wrong": "Boxes 0 and 2 are kept."}
+  - {"type": "mc", "prompt": "Which boxes may suppress others?", "options": ["Only boxes that were kept", "Any box with a higher score", "Any box that overlaps", "Only the very first box"], "answer": 0, "explain_right": "A removed box has no say.", "explain_wrong": "Only kept boxes suppress others."}
+  - {"type": "bug", "prompt": "Spot the bug: boxes are processed in ascending score order. Click the faulty line.", "lines": ["order = np.argsort(scores)", "keep.append(order[0])", "order = rest[overlap <= iou_threshold]"], "answer": 0, "explain_right": "Sort by descending score: np.argsort(-scores).", "explain_wrong": "That line is fine. Look at the sorting."}

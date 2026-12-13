@@ -1,0 +1,17 @@
+id: moe-layer
+title: "A mixture-of-experts layer"
+track: transformers-and-llms
+module: alignment-experts-decoding
+summary: "Send every token through its chosen experts and add up their outputs, weighted by the router."
+prerequisites: ["topk-gating"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: moe_forward
+    difficulty: hard
+  - type: quiz
+    path: quiz

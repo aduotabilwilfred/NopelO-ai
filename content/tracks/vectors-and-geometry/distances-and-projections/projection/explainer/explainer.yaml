@@ -1,0 +1,6 @@
+title: The shadow of a on b
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The shadow of a on b", "paragraphs": ["Shine a light straight down onto the line through b: the shadow of a on that line is the projection of a onto b. It is a vector pointing along b, and it is the closest point on the line to a. Its formula is proj_b(a) = (a·b / b·b) · b. The number a·b / b·b says how many copies of b to take. Dividing by b·b, not by the length ‖b‖, is what makes the answer correct for a b of any length: the projection depends only on the direction of b. What is left, a − proj_b(a), is perpendicular to b (their dot product is 0). Together the two parts add back to a. Projecting onto the zero vector makes no sense since it has no direction, so that is an error."], "formula": "proj_b(a) = ( a·b / b·b ) b,       a − proj_b(a) ⟂ b"}
+  - {"type": "facts", "heading": "Details", "intro": "Keep in mind:", "items": [{"title": "Divide by b·b", "detail": "not by ‖b‖: the projection must not depend on the length of b"}, {"title": "Perpendicular remainder", "detail": "a − proj_b(a) has dot product 0 with b"}, {"title": "Zero vector", "detail": "there is no direction to project on"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\na = np.array([3.0, 4.0]); b = np.array([2.0, 0.0])\n(a @ b) / (b @ b) * b       # [3, 0]"}

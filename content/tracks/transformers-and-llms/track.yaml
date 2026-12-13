@@ -1,6 +1,6 @@
 id: transformers-and-llms
 title: "Transformers and LLMs"
-summary: "Tokens, embeddings and attention, up to a small GPT."
+summary: "Tokens, embeddings and attention, up to a small GPT, modern techniques, preference tuning, experts and decoding."
 order: 8
 modules:
   - id: attention-from-scratch
@@ -15,3 +15,6 @@ modules:
   - id: modern-llm-techniques
     title: Modern LLM techniques
     concepts: [rotary-embeddings, rms-norm, swiglu, kv-cache, grouped-query-attention, lora]
+  - id: alignment-experts-decoding
+    title: Alignment, experts and decoding
+    concepts: [dpo-loss, topk-gating, moe-layer, load-balancing-loss, beam-search, lr-warmup-cosine]

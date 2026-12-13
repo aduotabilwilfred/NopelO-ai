@@ -1,0 +1,17 @@
+id: reinforce-gradient
+title: "The REINFORCE gradient"
+track: reinforcement-learning
+module: policy-gradients
+summary: "Estimate how to change a softmax policy: raise the probability of actions that were followed by high returns."
+prerequisites: ["discounted-returns"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: reinforce_gradient
+    difficulty: hard
+  - type: quiz
+    path: quiz

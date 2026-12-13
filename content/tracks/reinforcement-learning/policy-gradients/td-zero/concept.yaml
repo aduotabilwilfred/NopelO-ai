@@ -1,0 +1,17 @@
+id: td-zero
+title: "TD(0) value update"
+track: reinforcement-learning
+module: policy-gradients
+summary: "Update a state's value after one step, using the reward and the current estimate of the next state instead of waiting for the whole episode."
+prerequisites: ["discounted-returns"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: td_zero_update
+    difficulty: medium
+  - type: quiz
+    path: quiz

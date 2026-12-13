@@ -1,0 +1,17 @@
+id: lr-warmup-cosine
+title: "Warmup and cosine learning rate"
+track: transformers-and-llms
+module: alignment-experts-decoding
+summary: "The schedule used to train most large models: ramp the learning rate up gently, then let it glide down along a cosine curve."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: lr_warmup_cosine
+    difficulty: easy
+  - type: quiz
+    path: quiz

@@ -1,0 +1,17 @@
+id: im2col
+title: "im2col"
+track: computer-vision
+module: images-as-arrays
+summary: "Unroll every kernel-sized patch of an image into a column, so a whole convolution becomes one matrix product."
+prerequisites: ["conv-output-size"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: im2col
+    difficulty: hard
+  - type: quiz
+    path: quiz

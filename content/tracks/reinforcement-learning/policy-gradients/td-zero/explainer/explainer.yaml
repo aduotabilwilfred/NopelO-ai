@@ -1,0 +1,6 @@
+title: Learning from one step
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Learning from one step", "paragraphs": ["Monte Carlo methods wait for an episode to end to know the true return. Temporal-difference (TD) learning updates after every step by bootstrapping: it guesses the return as the reward just received plus the discounted value estimate of the next state. That guess is the TD target, r + γ·V(s′). The gap between the target and the current estimate, δ = r + γ V(s′) − V(s), is the TD error. We move V(s) a fraction α of the way: V(s) ← V(s) + α·δ. If the step ended the episode, there is no next state, so the future term is 0. Updating from guesses is biased but has less variance and learns online."], "formula": "δ = r + γ V(s′) − V(s),      V(s) ← V(s) + α δ      (V(s′) counts as 0 when the episode ended)"}
+  - {"type": "facts", "heading": "Details", "intro": "Keep in mind:", "items": [{"title": "Target", "detail": "r + γ V(s′): one real reward plus a bootstrapped estimate"}, {"title": "Terminal step", "detail": "when done, drop the γ V(s′) term"}, {"title": "Only V(s) changes", "detail": "the next state's value is read, not written"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nV = np.array([1.0, 2.0])\ndelta = 1 + 0.9 * V[1] - V[0]     # 1.8\nV[0] += 0.5 * delta               # 1.9"}

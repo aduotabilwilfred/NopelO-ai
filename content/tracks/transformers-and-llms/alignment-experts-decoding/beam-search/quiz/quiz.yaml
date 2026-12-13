@@ -1,0 +1,5 @@
+title: Beam search quiz
+questions:
+  - {"type": "numeric", "prompt": "A beam of width 3 extends each beam by every token of a 10-token vocabulary. How many candidates are scored at the next step?", "answer": 30, "tolerance": 0.005, "explain_right": "3 beams × 10 tokens = 30.", "explain_wrong": "beam_width × V = 30."}
+  - {"type": "mc", "prompt": "What is beam search with a width of 1?", "options": ["Greedy decoding", "Random sampling", "An exhaustive search", "Not defined"], "answer": 0, "explain_right": "It keeps only the single best sequence.", "explain_wrong": "One beam always follows the best next token."}
+  - {"type": "bug", "prompt": "Spot the bug: only the newest step's log-probability is used as the score. Click the faulty line.", "lines": ["for score, seq in beams:", "    candidates.append((logp[seq[-1], tok], seq + [tok]))"], "answer": 1, "explain_right": "Add it to the running score: score + logp[...].", "explain_wrong": "That line is fine. Look at how the score is computed."}

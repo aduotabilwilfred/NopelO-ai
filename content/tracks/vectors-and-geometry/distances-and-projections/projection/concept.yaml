@@ -1,0 +1,17 @@
+id: projection
+title: "Projecting one vector onto another"
+track: vectors-and-geometry
+module: distances-and-projections
+summary: "Find the part of a vector that lies along another vector: its shadow on that direction."
+prerequisites: ["dot-product", "l2-norm"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: project_onto
+    difficulty: medium
+  - type: quiz
+    path: quiz

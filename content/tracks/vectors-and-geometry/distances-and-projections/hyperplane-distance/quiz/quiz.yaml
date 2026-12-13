@@ -1,0 +1,5 @@
+title: Hyperplane quiz
+questions:
+  - {"type": "numeric", "prompt": "The boundary is x + y − 2 = 0 (w = (1, 1), b = −2). What is the signed distance of (3, 3)? Round to 2 decimals.", "answer": 2.83, "tolerance": 0.02, "explain_right": "(6 − 2) / √2 = 2.83.", "explain_wrong": "(3 + 3 − 2) / 1.414 = 2.83."}
+  - {"type": "mc", "prompt": "Why divide w·x + b by ‖w‖?", "options": ["So the value does not change when w is scaled", "To make it positive", "To get an angle", "To normalise x"], "answer": 0, "explain_right": "Doubling w and b describes the same boundary.", "explain_wrong": "Otherwise the number depends on the scale of w."}
+  - {"type": "bug", "prompt": "Spot the bug: the score is never divided by the length of w. Click the faulty line.", "lines": ["score = X @ w + b", "return score"], "answer": 1, "explain_right": "Divide by np.linalg.norm(w).", "explain_wrong": "That line is fine. Look at what is returned."}

@@ -1,8 +1,11 @@
 id: vectors-and-geometry
 title: "Vectors and geometry"
-summary: "Lengths, directions and angles: the geometry behind every embedding."
+summary: "Lengths, directions, distances and angles: the geometry behind every embedding."
 order: 1
 modules:
   - id: vectors-and-norms
     title: Vectors and norms
     concepts: [dot-product, l2-norm, normalise, cosine-similarity]
+  - id: distances-and-projections
+    title: Distances and projections
+    concepts: [euclidean-distance, minkowski-distance, projection, angle-between, hyperplane-distance, gram-schmidt]

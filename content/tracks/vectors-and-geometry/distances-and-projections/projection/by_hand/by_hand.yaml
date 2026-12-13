@@ -1,0 +1,6 @@
+title: Shadow on the x-axis
+instructions: "Project a = (3, 4) onto b = (2, 0)."
+grids:
+  - {"label": "a · b and b · b", "rows": [[6, 4]], "blank": true}
+  - {"label": "the projection", "caption": "(6 / 4) × (2, 0)", "rows": [[3, 0]], "blank": true}
+  - {"label": "the perpendicular remainder a − proj", "rows": [[0, 4]], "blank": true}

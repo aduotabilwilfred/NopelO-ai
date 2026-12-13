@@ -1,0 +1,5 @@
+title: Minkowski quiz
+questions:
+  - {"type": "numeric", "prompt": "What is the Manhattan (p = 1) distance between (1, 1) and (4, 5)?", "answer": 7, "tolerance": 0.01, "explain_right": "3 + 4 = 7.", "explain_wrong": "The absolute differences are 3 and 4, and they add to 7."}
+  - {"type": "mc", "prompt": "What does p = ∞ give?", "options": ["The largest coordinate difference", "The sum of differences", "The Euclidean distance", "Always 1"], "answer": 0, "explain_right": "As p grows, the biggest difference dominates.", "explain_wrong": "d_∞ = max |aᵢ − bᵢ|."}
+  - {"type": "bug", "prompt": "Spot the bug: without the absolute value, positive and negative differences cancel. Click the faulty line.", "lines": ["d = a - b", "return float((d ** 1).sum())"], "answer": 0, "explain_right": "Take np.abs(a - b).", "explain_wrong": "That line is fine. Look at the differences."}

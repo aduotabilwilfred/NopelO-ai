@@ -1,0 +1,5 @@
+title: Normalising quiz
+questions:
+  - {"type": "numeric", "prompt": "A pixel of value 51 is scaled to [0, 1], then normalised with mean 0.5 and std 0.5. What is the result?", "answer": -0.6, "tolerance": 0.005, "explain_right": "51/255 = 0.2, and (0.2 − 0.5)/0.5 = −0.6.", "explain_wrong": "Scale to 0.2 first, then (0.2 − 0.5) / 0.5 = −0.6."}
+  - {"type": "mc", "prompt": "What is the channels-first shape of a 32 × 48 RGB image stored as (H, W, C)?", "options": ["(3, 32, 48)", "(32, 48, 3)", "(48, 32, 3)", "(3, 48, 32)"], "answer": 0, "explain_right": "Channels move to the front: (C, H, W).", "explain_wrong": "Channels first means (3, 32, 48)."}
+  - {"type": "bug", "prompt": "Spot the bug: the pixels are never scaled to [0, 1]. Click the faulty line.", "lines": ["x = img", "x = (x - mean) / std", "return np.transpose(x, (2, 0, 1))"], "answer": 0, "explain_right": "Divide by 255 first: x = img / 255.0.", "explain_wrong": "That line is fine. Look at the first step."}

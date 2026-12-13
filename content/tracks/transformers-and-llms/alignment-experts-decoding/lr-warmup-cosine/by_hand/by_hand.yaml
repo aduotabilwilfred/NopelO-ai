@@ -1,0 +1,7 @@
+title: A schedule
+instructions: "max_lr = 1, min_lr = 0, warmup = 10 steps, total = 100 steps."
+grids:
+  - {"label": "lr at step 4", "caption": "(4 + 1) / 10", "rows": [[0.5]], "blank": true}
+  - {"label": "lr at step 10", "caption": "progress 0: the peak", "rows": [[1]], "blank": true}
+  - {"label": "lr at step 55", "caption": "progress 0.5: the midpoint", "rows": [[0.5]], "blank": true}
+  - {"label": "lr at step 100", "rows": [[0]], "blank": true}

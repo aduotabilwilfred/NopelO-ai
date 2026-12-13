@@ -1,0 +1,5 @@
+title: REINFORCE quiz
+questions:
+  - {"type": "numeric", "prompt": "θ = (0, 0), action 0 chosen, return 4. What is the first component of the gradient estimate?", "answer": 2, "tolerance": 0.005, "explain_right": "4 × (1 − 0.5) = 2.", "explain_wrong": "The return times (1 − π₀) = 4 × 0.5 = 2."}
+  - {"type": "mc", "prompt": "What is ∇θ log π(a) for a softmax policy?", "options": ["One-hot of a minus the probability vector", "The probability vector", "The one-hot of a", "Minus the logits"], "answer": 0, "explain_right": "e_a − π.", "explain_wrong": "It is e_a − π."}
+  - {"type": "bug", "prompt": "Spot the bug: the probability vector is left out of the log-gradient. Click the faulty line.", "lines": ["onehot[np.arange(T), actions] = 1.0", "grad = (returns[:, None] * onehot).mean(axis=0)"], "answer": 1, "explain_right": "Use onehot − p.", "explain_wrong": "That line is fine. Look at the gradient of the log-probability."}

@@ -1,0 +1,5 @@
+title: SARSA quiz
+questions:
+  - {"type": "numeric", "prompt": "Q(s′, ·) = [2, 6], the agent will take action 0 next, r = 1, γ = 0.5. What is the SARSA target?", "answer": 2, "tolerance": 0.005, "explain_right": "1 + 0.5 × 2 = 2.", "explain_wrong": "It uses Q(s′, 0) = 2, giving 1 + 1 = 2."}
+  - {"type": "mc", "prompt": "What makes SARSA on-policy?", "options": ["Its target uses the action actually taken next", "It never explores", "It uses a bigger table", "It needs a model of the environment"], "answer": 0, "explain_right": "It evaluates the policy that it is following, exploration included.", "explain_wrong": "The next action a′ comes from the behaviour policy."}
+  - {"type": "bug", "prompt": "Spot the bug: this turns SARSA into Q-learning. Click the faulty line.", "lines": ["target = r + gamma * Q[s_next].max()", "Q[s, a] += alpha * (target - Q[s, a])"], "answer": 0, "explain_right": "Use the action actually taken: Q[s_next, a_next].", "explain_wrong": "That line is fine. Look at the target."}

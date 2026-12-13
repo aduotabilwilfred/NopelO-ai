@@ -1,0 +1,17 @@
+id: load-balancing-loss
+title: "Load-balancing loss"
+track: transformers-and-llms
+module: alignment-experts-decoding
+summary: "A penalty that stops a mixture-of-experts router from sending everything to one favourite expert."
+prerequisites: ["topk-gating"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: load_balancing_loss
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -1,0 +1,6 @@
+title: Counting windows
+instructions: "Compute the output length along one side."
+grids:
+  - {"label": "n = 28, k = 3, stride 1, no padding", "rows": [[26]], "blank": true}
+  - {"label": "n = 28, k = 3, stride 2, padding 1", "caption": "(28 + 2 − 3) // 2 + 1", "rows": [[14]], "blank": true}
+  - {"label": "n = 10, k = 3, stride 3, no padding", "caption": "(7) // 3 + 1: round down", "rows": [[3]], "blank": true}

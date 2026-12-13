@@ -1,0 +1,17 @@
+id: non-max-suppression
+title: "Non-max suppression"
+track: computer-vision
+module: images-as-arrays
+summary: "Keep the best-scoring box for each object by repeatedly dropping lower-scoring boxes that overlap it too much."
+prerequisites: ["iou"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: non_max_suppression
+    difficulty: hard
+  - type: quiz
+    path: quiz

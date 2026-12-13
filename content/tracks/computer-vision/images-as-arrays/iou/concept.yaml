@@ -1,0 +1,17 @@
+id: iou
+title: "Intersection over union"
+track: computer-vision
+module: images-as-arrays
+summary: "Score how well two bounding boxes overlap: the area they share divided by the area they cover together."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: iou
+    difficulty: medium
+  - type: quiz
+    path: quiz

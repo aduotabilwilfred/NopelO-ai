@@ -1,0 +1,6 @@
+title: Same step, two targets
+instructions: "Q(0, 0) = 0.5 and the next state's row is [1, 3]. Reward 0, γ = 1, α = 0.5. The agent explores and picks action 0 next."
+grids:
+  - {"label": "the SARSA target", "caption": "Q(s′, a′) with a′ = 0", "rows": [[1]], "blank": true}
+  - {"label": "the new Q(0, 0) with SARSA", "caption": "0.5 + 0.5 × (1 − 0.5)", "rows": [[0.75]], "blank": true}
+  - {"label": "the new Q(0, 0) with Q-learning", "caption": "target = max = 3: 0.5 + 0.5 × (3 − 0.5)", "rows": [[1.75]], "blank": true}

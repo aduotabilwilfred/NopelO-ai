@@ -258,3 +258,19 @@ A new track, `reinforcement-learning` (track 9). Module `bandits-and-mdps` has s
 ## Sprint 30: natural language processing
 
 New track `natural-language-processing` (module `text-as-numbers`): bag of words, TF-IDF, cosine similarity of documents, a bigram language model, edit distance and naive Bayes for text. 112 concepts across ten tracks.
+
+## Sprint 31: computer vision
+
+New track `computer-vision` (module `images-as-arrays`): normalising an image, convolution output size, im2col, intersection over union, non-max suppression and flip-and-crop augmentation. 118 concepts across eleven tracks.
+
+## Sprint 32: reinforcement learning, module 2
+
+New module `policy-gradients` in the reinforcement-learning track: TD(0) update, SARSA update, the REINFORCE gradient, baselines and advantages, generalised advantage estimation and the PPO clipped objective. 124 concepts across eleven tracks.
+
+## Sprint 33: geometry, module 2
+
+New module `distances-and-projections` in the vectors-and-geometry track: pairwise Euclidean distances, Minkowski distance, projection, the angle between vectors, signed distance to a hyperplane and Gram-Schmidt. 130 concepts across eleven tracks.
+
+## Sprint 34: Transformers module 5
+
+New module `alignment-experts-decoding` in the Transformers and LLMs track: the DPO loss, top-k expert gating, a mixture-of-experts layer, the load-balancing loss, beam search and a warmup plus cosine learning-rate schedule. 136 concepts across eleven tracks.

@@ -1,0 +1,5 @@
+title: Load-balancing quiz
+questions:
+  - {"type": "numeric", "prompt": "With 4 experts, every token has probability 1 for expert 0. What is the load-balancing loss?", "answer": 4, "tolerance": 0.005, "explain_right": "f = P = (1, 0, 0, 0), so 4 × 1 = 4.", "explain_wrong": "It equals E = 4 for a full collapse."}
+  - {"type": "mc", "prompt": "What is the loss when tokens are spread perfectly evenly?", "options": ["1", "0", "E", "E²"], "answer": 0, "explain_right": "f_i = P_i = 1/E gives E × E × (1/E²) = 1.", "explain_wrong": "The minimum is 1."}
+  - {"type": "bug", "prompt": "Spot the bug: the E factor is missing. Click the faulty line.", "lines": ["f = np.bincount(top, minlength=E) / N", "return np.sum(f * P.mean(axis=0))"], "answer": 1, "explain_right": "Multiply by E.", "explain_wrong": "That line is fine. Look at the return value."}

@@ -1,0 +1,17 @@
+id: angle-between
+title: "The angle between two vectors"
+track: vectors-and-geometry
+module: distances-and-projections
+summary: "Turn cosine similarity back into an actual angle in radians, safely."
+prerequisites: ["cosine-similarity"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: angle_between
+    difficulty: easy
+  - type: quiz
+    path: quiz

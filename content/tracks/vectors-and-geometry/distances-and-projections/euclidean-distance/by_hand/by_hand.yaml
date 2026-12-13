@@ -1,0 +1,6 @@
+title: A 3-4-5 triangle
+instructions: "X holds the point (0, 0); Y holds (3, 4) and (1, 0)."
+grids:
+  - {"label": "the squared distances", "caption": "3² + 4² and 1² + 0²", "rows": [[25, 1]], "blank": true}
+  - {"label": "the distances", "rows": [[5, 1]], "blank": true}
+  - {"label": "the shape of the table for 4 points in X and 6 points in Y", "rows": [[4, 6]], "blank": true}

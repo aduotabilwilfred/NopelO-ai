@@ -1,0 +1,5 @@
+title: Angle quiz
+questions:
+  - {"type": "numeric", "prompt": "What is the angle in degrees between (1, 0) and (1, 1)?", "answer": 45, "tolerance": 0.5, "explain_right": "cos θ = 1/√2, so θ = 45°.", "explain_wrong": "The cosine is 0.707, which is 45 degrees."}
+  - {"type": "mc", "prompt": "Why clip the cosine before arccos?", "options": ["Rounding can push it slightly outside [−1, 1]", "To make the angle larger", "To get degrees", "To avoid dividing by zero"], "answer": 0, "explain_right": "arccos of 1.0000000000000002 is nan.", "explain_wrong": "Floating-point rounding can overshoot 1."}
+  - {"type": "bug", "prompt": "Spot the bug: the cosine is not clipped, so a vector and itself can give nan. Click the faulty line.", "lines": ["cos = (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))", "return np.arccos(cos)"], "answer": 1, "explain_right": "Clip it first: np.arccos(np.clip(cos, -1, 1)).", "explain_wrong": "That line is fine. Look at what is passed to arccos."}

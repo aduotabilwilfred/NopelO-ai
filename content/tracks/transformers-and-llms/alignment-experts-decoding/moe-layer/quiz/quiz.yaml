@@ -1,0 +1,5 @@
+title: MoE layer quiz
+questions:
+  - {"type": "numeric", "prompt": "Two experts output 6 and 2 for a token, and the gate weights are (0.25, 0.75). What is the layer output?", "answer": 3, "tolerance": 0.005, "explain_right": "0.25 × 6 + 0.75 × 2 = 3.", "explain_wrong": "1.5 + 1.5 = 3."}
+  - {"type": "mc", "prompt": "Why can a mixture-of-experts model have many parameters but low cost per token?", "options": ["Each token uses only k of the experts", "The experts share one weight matrix", "The router has no parameters", "It skips the attention layers"], "answer": 0, "explain_right": "Unused experts are not computed.", "explain_wrong": "Only the chosen experts run for a token."}
+  - {"type": "bug", "prompt": "Spot the bug: the outputs of the chosen experts are added with weight 1 instead of the gate weights. Click the faulty line.", "lines": ["g = topk_gate(gate_logits, k)", "return np.einsum('ne,neh->nh', (g > 0).astype(float), expert_out)"], "answer": 1, "explain_right": "Weight by g: np.einsum('ne,neh->nh', g, expert_out).", "explain_wrong": "That line is fine. Look at the final combination."}
