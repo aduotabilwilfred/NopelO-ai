@@ -1,0 +1,17 @@
+title: "Follow the shapes through grouped-query attention"
+instructions: "A sentence has 6 tokens. There are 8 query heads but only 2 key/value heads, and each head has 16 numbers. So 4 query heads share each key/value head. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "repeat", "color": "mint", "rule": "repeating each of h heads g times along the head axis gives (h * g, ...)"}
+  - {"op": "transpose", "color": "sky", "rule": "swapping the last two axes: (h, a, b) becomes (h, b, a)"}
+  - {"op": "matmul", "color": "sun", "rule": "batched: (h, a, b) @ (h, b, c) gives (h, a, c)"}
+  - {"op": "softmax", "color": "grape", "rule": "softmax keeps the shape"}
+  - {"op": "merge", "color": "grape", "rule": "joining heads puts them side by side: (heads, tokens, d) becomes (tokens, heads * d)"}
+steps:
+  - {"code": "Q", "comment": "8 query heads, 6 tokens, 16 numbers", "op": "matmul", "shape": [8, 6, 16], "given": true}
+  - {"code": "K", "comment": "only 2 key heads", "op": "matmul", "shape": [2, 6, 16], "given": true}
+  - {"code": "K8 = np.repeat(K, 4, axis=0)", "comment": "each key head is shared by 4 query heads", "op": "repeat", "shape": [8, 6, 16], "explain": "2 heads repeated 4 times each gives 8 heads: (8, 6, 16)."}
+  - {"code": "K8.transpose(0, 2, 1)", "comment": "swap the last two axes", "op": "transpose", "shape": [8, 16, 6], "explain": "Only the last two axes swap: (8, 16, 6)."}
+  - {"code": "S = Q @ K8.transpose(0, 2, 1)", "comment": "scores for every head", "op": "matmul", "shape": [8, 6, 6], "explain": "(8, 6, 16) @ (8, 16, 6): per head (6, 16) @ (16, 6) = (6, 6). Result (8, 6, 6)."}
+  - {"code": "W = softmax(S / 4, axis=-1)", "comment": "weights", "op": "softmax", "shape": [8, 6, 6], "explain": "Softmax keeps the shape: (8, 6, 6)."}
+  - {"code": "W @ V8", "comment": "V8 is (8, 6, 16), repeated like K: mix the values", "op": "matmul", "shape": [8, 6, 16], "explain": "(8, 6, 6) @ (8, 6, 16) gives (8, 6, 16)."}
+  - {"code": "out.transpose(1, 0, 2).reshape(6, 128)", "comment": "put the heads side by side", "op": "merge", "shape": [6, 128], "explain": "Move tokens first (6, 8, 16), then join the last two axes: 8 × 16 = 128. Result (6, 128)."}

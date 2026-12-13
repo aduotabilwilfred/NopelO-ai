@@ -1,0 +1,15 @@
+title: "Follow the shapes through layer norm"
+instructions: "A sentence has 6 tokens and each token is a vector of 64 numbers. Layer norm works on each token separately, along the last axis. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "reduce", "color": "grape", "rule": "a mean or variance along an axis removes it; keepdims=True leaves it as size 1"}
+  - {"op": "broadcast", "color": "sky", "rule": "a size-1 axis stretches to match the other array, so the result has the bigger shape"}
+  - {"op": "elementwise", "color": "mint", "rule": "adding, multiplying or dividing same-shaped arrays keeps the shape"}
+steps:
+  - {"code": "x", "comment": "6 tokens of 64 numbers", "op": "elementwise", "shape": [6, 64], "given": true}
+  - {"code": "mu = x.mean(axis=-1, keepdims=True)", "comment": "one mean per token", "op": "reduce", "shape": [6, 1], "explain": "The 64 axis is averaged away but kept as size 1: (6, 1)."}
+  - {"code": "x - mu", "comment": "subtract each token's mean", "op": "broadcast", "shape": [6, 64], "explain": "(6, 64) minus (6, 1): the size-1 axis stretches across 64. Result (6, 64)."}
+  - {"code": "var = ((x - mu) ** 2).mean(axis=-1, keepdims=True)", "comment": "one variance per token", "op": "reduce", "shape": [6, 1], "explain": "Same reduction as the mean: (6, 1)."}
+  - {"code": "(x - mu) / np.sqrt(var + eps)", "comment": "normalised tokens", "op": "broadcast", "shape": [6, 64], "explain": "(6, 64) divided by (6, 1) gives (6, 64)."}
+  - {"code": "gamma", "comment": "a learned scale, one per feature", "op": "elementwise", "shape": [64], "given": true}
+  - {"code": "gamma * xhat", "comment": "scale each feature", "op": "broadcast", "shape": [6, 64], "explain": "(64,) lines up with the last axis of (6, 64) and stretches over the 6 tokens: (6, 64)."}
+  - {"code": "x + sublayer_out", "comment": "the residual connection", "op": "elementwise", "shape": [6, 64], "explain": "Adding two arrays of the same shape keeps it: (6, 64)."}
