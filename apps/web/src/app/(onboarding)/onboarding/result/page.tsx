@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { arrowLeft, arrowRight, OnboardingFooter } from "@/components/OnboardingBits";
 import { conceptCount, loadCatalog, STEP_PATH } from "@/lib/content";
+import { getCredits } from "@/lib/assessmentRecord";
 import { getProfile } from "@/lib/profile";
 
 export const metadata: Metadata = { title: "Your starting point | NopelO" };
@@ -13,7 +14,7 @@ const TILES = ["f-mint", "f-sky", "f-sun", "f-pink", "f-peach", "f-grape", "f-mi
 export default async function ResultPage() {
   const session = await auth();
   if (!session) redirect("/sign-in");
-  const [profile, catalog] = await Promise.all([getProfile(session.user.id), loadCatalog()]);
+  const [profile, catalog, credits] = await Promise.all([getProfile(session.user.id), loadCatalog(), getCredits(session.user.id)]);
   if (!profile?.startTrack || profile.placementScore === null) redirect("/onboarding/placement");
   const placed = catalog.slice(0, 8);
   const startIndex = Math.max(0, placed.findIndex((t) => t.id === profile.startTrack));
@@ -47,7 +48,11 @@ export default async function ResultPage() {
                 </div>
               </div>
             )}
-            <p className="muted" style={{ margin: 0, fontSize: 14, lineHeight: "21px" }}>Nothing is marked as done. Every track stays open, and a quiz confirms a concept whenever you like.</p>
+            <p className="muted" style={{ margin: 0, fontSize: 14, lineHeight: "21px" }}>
+              {credits.concepts.size > 0
+                ? `Concepts you got right now count toward mastery (${credits.concepts.size} so far, +${credits.xp} XP). Nothing else is marked as done, and every track stays open.`
+                : "Nothing is marked as done. Every track stays open, and a quiz confirms a concept whenever you like."}
+            </p>
           </div>
           <ol aria-label="Your tracks" style={{ flex: "1 1 360px", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10 }}>
             {placed.map((t, i) => {

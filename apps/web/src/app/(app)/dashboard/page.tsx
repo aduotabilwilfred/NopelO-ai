@@ -56,7 +56,7 @@ export default async function DashboardPage() {
   const steps = next ? await getStepsDone(session.user.id, next.track.id, next.concept.id) : null;
   const titleOf = new Map(all.map(({ track, concept }) => [conceptKey(track.id, concept.id), concept.title]));
   const trackOf = new Map(catalog.map((t) => [t.id, t.title]));
-  const xp = totalXp(catalog, progress.solved);
+  const xp = totalXp(catalog, progress.solved, progress.mockXp);
   const first = (session.user.name ?? "").split(/\s+/)[0] || "there";
   const daily = dailyPick(problems, now);
   const stepsTotal = next ? next.concept.steps.length : 0;

@@ -36,7 +36,7 @@ export default async function ConceptPage({ params }: { params: Params }) {
       stepsDone={stepsDone}
       difficulty={catalog.find((t) => t.id === track)?.modules.flatMap((m) => m.concepts).find((c) => c.id === concept)?.difficulty ?? null}
       initials={initials}
-      xp={progress ? totalXp(catalog, progress.solved) : null}
+      xp={progress ? totalXp(catalog, progress.solved, progress.mockXp) : null}
       concept={concept}
       signedIn={signedIn}
       solved={progress ? progress.solved.has(conceptKey(track, concept)) : false}

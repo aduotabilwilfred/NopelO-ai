@@ -50,6 +50,13 @@
       "when": 1797129293633,
       "tag": "0006_study_lists",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797149086325,
+      "tag": "0007_assessment_credits",
+      "breakpoints": true
     }
   ]
 }
