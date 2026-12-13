@@ -2,11 +2,20 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
-import { loadCatalog, loadSteps } from "@/lib/content";
-import { getStepsDone } from "@/lib/progress";
+import { loadCatalog, loadSteps, STEP_PATH } from "@/lib/content";
+import { getMastery, getStepsDone } from "@/lib/progress";
+import { Ring } from "./Ring";
 import { StepTabs, type Step } from "./StepTabs";
 
-/** The page chrome shared by the by-hand and quiz steps: breadcrumb, title and the step tabs. */
+const TILES = ["f-mint", "f-sky", "f-sun", "f-pink", "f-peach", "f-grape"];
+const chev = (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+);
+
+/**
+ * The page chrome shared by the by-hand, shapes, explain and quiz steps, as drawn on the canvas:
+ * breadcrumb, mastery ring, title, what the concept builds on, the next concept, and the step tabs.
+ */
 export async function ConceptFrame({
   track,
   concept,
@@ -20,20 +29,57 @@ export async function ConceptFrame({
 }) {
   const [catalog, session, steps] = await Promise.all([loadCatalog(), auth(), loadSteps(track, concept)]);
   const t = catalog.find((x) => x.id === track);
-  const c = t?.modules.flatMap((m) => m.concepts).find((x) => x.id === concept);
-  if (!t || !c || !steps.includes(active)) notFound();
-  const done = session ? await getStepsDone(session.user.id, track, concept) : null;
+  const mod = t?.modules.find((m) => m.concepts.some((x) => x.id === concept));
+  const c = mod?.concepts.find((x) => x.id === concept);
+  if (!t || !mod || !c || !steps.includes(active)) notFound();
+  const [done, mastery] = session ? await Promise.all([getStepsDone(session.user.id, track, concept), getMastery(session.user.id, catalog)]) : [null, null];
+
+  const all = catalog.flatMap((tr) => tr.modules.flatMap((m) => m.concepts.map((x) => ({ track: tr, concept: x }))));
+  const here = all.findIndex((x) => x.track.id === track && x.concept.id === concept);
+  const next = here >= 0 ? all[here + 1] : undefined;
+  const titleOf = new Map(t.modules.flatMap((m) => m.concepts).map((x) => [x.id, x.title]));
+  const pct = mastery?.concepts.get(`${track}/${concept}`) ?? 0;
+  const builds = c.prerequisites.filter((p) => titleOf.has(p));
+
   return (
     <main style={{ minHeight: "calc(100vh - 62px)", display: "flex", flexDirection: "column" }}>
-      <div style={{ maxWidth: 980, margin: "0 auto", width: "100%", padding: "24px 28px 0" }}>
-        <nav aria-label="Breadcrumb" style={{ display: "flex", gap: 8, fontSize: 14 }} className="muted">
-          <Link href="/learn">Roadmap</Link>
-          <span>/</span>
-          <Link href={`/learn/${track}`}>{t.title}</Link>
-          <span>/</span>
-          <span aria-current="page" style={{ color: "var(--ink)" }}>{c.title}</span>
+      <div style={{ padding: "16px 28px 0", display: "flex", flexDirection: "column", gap: 12, background: "var(--panel)", borderBottom: "1px solid var(--line)" }}>
+        <nav aria-label="Breadcrumb" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, flexWrap: "wrap" }}>
+          <span className={`fill ${TILES[(t.order - 1) % TILES.length]}`} style={{ padding: "2px 8px" }}>{t.order}</span>
+          <Link href={`/learn/${track}`} style={{ color: "var(--muted)", textDecoration: "none" }}>{t.title}</Link>
+          {chev}
+          <Link href={`/learn/${track}`} style={{ color: "var(--muted)", textDecoration: "none" }}>{mod.title}</Link>
+          {chev}
+          <span aria-current="page" style={{ fontWeight: 700 }}>{c.title}</span>
         </nav>
-        <h1 style={{ margin: "10px 0 14px", fontSize: 32, lineHeight: "38px" }}>{c.title}</h1>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+          <Ring percent={pct} size={58} label={`${pct}% mastery of ${c.title}`} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: "1 1 360px", minWidth: 0 }}>
+            <h1 style={{ margin: 0, fontSize: 30, lineHeight: "36px", fontWeight: 800, letterSpacing: "-0.02em" }}>{c.title}</h1>
+            {builds.length > 0 && (
+              <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                <span className="muted" style={{ fontSize: 13, marginRight: 2 }}>Builds on</span>
+                {builds.map((p) => {
+                  const ok = (mastery?.concepts.get(`${track}/${p}`) ?? 0) >= 80;
+                  return (
+                    <Link key={p} href={`/learn/${track}/${p}/explain`} className="chip" style={{ textDecoration: "none" }}>
+                      {ok && (
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--success)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
+                      )}
+                      {titleOf.get(p)}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+          {next && (
+            <Link href={`/learn/${next.track.id}/${next.concept.id}${STEP_PATH[next.concept.firstStep]}`} className="btn btn-secondary">
+              Next concept: {next.concept.title}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </Link>
+          )}
+        </div>
         <StepTabs track={track} concept={concept} steps={steps} active={active} done={done} />
       </div>
       {children({ signedIn: Boolean(session), trackHref: `/learn/${track}` })}
