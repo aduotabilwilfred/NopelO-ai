@@ -34,6 +34,8 @@ Set `ADMIN_EMAILS=you@example.com` on Render, then open `/admin/discuss`.
 ## 6. Tutor (optional)
 Set `TUTOR_API_URL`, `TUTOR_API_KEY`, `TUTOR_MODEL` to switch the AI tutor on.
 
+After this, work through `docs/LAUNCH-CHECKLIST.md` and the **/admin/health** page, which test each service for real.
+
 ## How Pro works today
 - Tracks 4 to 12 are Pro. Their explainers are free; by-hand, shapes, derivation, code and quiz need Pro.
 - Each payment buys a fixed period: monthly 31 days, annual 366 days, lifetime forever. It does not renew by
