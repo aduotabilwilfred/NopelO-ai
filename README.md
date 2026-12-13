@@ -266,3 +266,7 @@ New track `computer-vision` (module `images-as-arrays`): normalising an image, c
 ## Sprint 32: reinforcement learning, module 2
 
 New module `policy-gradients` in the reinforcement-learning track: TD(0) update, SARSA update, the REINFORCE gradient, baselines and advantages, generalised advantage estimation and the PPO clipped objective. 124 concepts across eleven tracks.
+
+## Sprint 33: geometry, module 2
+
+New module `distances-and-projections` in the vectors-and-geometry track: pairwise Euclidean distances, Minkowski distance, projection, the angle between vectors, signed distance to a hyperplane and Gram-Schmidt. 130 concepts across eleven tracks.

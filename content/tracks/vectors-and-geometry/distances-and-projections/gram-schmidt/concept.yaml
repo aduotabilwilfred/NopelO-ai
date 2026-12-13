@@ -1,0 +1,17 @@
+id: gram-schmidt
+title: "Gram-Schmidt orthonormalisation"
+track: vectors-and-geometry
+module: distances-and-projections
+summary: "Turn a set of independent vectors into a set of perpendicular unit vectors that span the same space."
+prerequisites: ["projection", "normalise"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: gram_schmidt
+    difficulty: hard
+  - type: quiz
+    path: quiz

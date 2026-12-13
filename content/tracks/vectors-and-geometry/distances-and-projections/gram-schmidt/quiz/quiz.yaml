@@ -1,0 +1,5 @@
+title: Gram-Schmidt quiz
+questions:
+  - {"type": "numeric", "prompt": "Gram-Schmidt on (1, 0) and (1, 1): what is the second component of the second output vector?", "answer": 1, "tolerance": 0.005, "explain_right": "The leftover after removing (1, 0) is (0, 1), already a unit vector.", "explain_wrong": "u₂ = (1,1) − 1·(1,0) = (0,1), so the component is 1."}
+  - {"type": "mc", "prompt": "What does it mean if a vector's remainder is zero?", "options": ["It lies in the span of the earlier vectors, so the input was linearly dependent", "The vectors are orthogonal", "The vectors are unit length", "The output is complete"], "answer": 0, "explain_right": "It adds no new direction.", "explain_wrong": "Nothing new is left, so there is no direction to normalise."}
+  - {"type": "bug", "prompt": "Spot the bug: only the previous q is subtracted, not all earlier ones. Click the faulty line.", "lines": ["for j in range(max(i - 1, 0), i):", "    v = v - (v @ Q[j]) * Q[j]"], "answer": 0, "explain_right": "Loop over all earlier rows: range(i).", "explain_wrong": "That line is fine. Look at which projections are removed."}

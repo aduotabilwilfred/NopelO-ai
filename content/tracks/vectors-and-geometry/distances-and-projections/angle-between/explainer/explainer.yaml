@@ -1,0 +1,6 @@
+title: From cosine to angle
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "From cosine to angle", "paragraphs": ["Cosine similarity tells us cos θ = a·b / (‖a‖‖b‖). To get the angle itself, apply arccos: θ = arccos(a·b / (‖a‖‖b‖)). The answer is in radians, between 0 (same direction) and π (opposite directions), with π/2 meaning perpendicular. There are two traps. First, floating-point rounding can push the ratio just above 1 or below −1 (for example 1.0000000000000002 for a vector and itself), and arccos of such a number is nan. Clip the cosine to [−1, 1] first. Second, a zero vector has no direction, so its angle with anything is undefined, which we report as an error."], "formula": "θ = arccos( clip( a·b / (‖a‖ ‖b‖), −1, 1 ) ),     0 ≤ θ ≤ π"}
+  - {"type": "facts", "heading": "Details", "intro": "Keep in mind:", "items": [{"title": "Radians", "detail": "π/2 ≈ 1.5708 is a right angle"}, {"title": "Clip", "detail": "rounding can give 1.0000000000000002, and arccos of that is nan"}, {"title": "Zero vector", "detail": "no direction, so no angle"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\ncos = (1 * 0 + 0 * 1) / (1 * 1)     # 0\nnp.arccos(cos)                       # 1.5708 = pi / 2"}

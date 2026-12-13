@@ -1,0 +1,17 @@
+id: minkowski-distance
+title: "Minkowski distance (L1, L2, L∞)"
+track: vectors-and-geometry
+module: distances-and-projections
+summary: "One family of distances: sum the p-th powers of the coordinate differences and take the p-th root. p = 1 is the taxi-cab distance, p = 2 the usual one, p = ∞ the largest difference."
+prerequisites: ["l2-norm"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: minkowski_distance
+    difficulty: medium
+  - type: quiz
+    path: quiz

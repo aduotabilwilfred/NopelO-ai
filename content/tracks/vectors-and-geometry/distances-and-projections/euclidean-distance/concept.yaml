@@ -1,0 +1,17 @@
+id: euclidean-distance
+title: "Euclidean distance between many points"
+track: vectors-and-geometry
+module: distances-and-projections
+summary: "Measure how far apart two sets of points are, for every pair at once, with broadcasting."
+prerequisites: ["l2-norm"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: pairwise_distances
+    difficulty: easy
+  - type: quiz
+    path: quiz

@@ -1,0 +1,6 @@
+title: Common angles
+instructions: "Give the angle in radians (round to 2 decimals)."
+grids:
+  - {"label": "(1, 0) and (0, 1)", "rows": [[1.57]], "blank": true}
+  - {"label": "(1, 0) and (1, 1)", "caption": "cos = 0.707", "rows": [[0.79]], "blank": true}
+  - {"label": "(1, 0) and (−1, 0)", "rows": [[3.14]], "blank": true}

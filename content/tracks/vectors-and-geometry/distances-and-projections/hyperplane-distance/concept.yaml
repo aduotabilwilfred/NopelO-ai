@@ -1,0 +1,17 @@
+id: hyperplane-distance
+title: "Distance to a hyperplane"
+track: vectors-and-geometry
+module: distances-and-projections
+summary: "How far a point is from the line (or plane) w·x + b = 0, and on which side it lies: the geometry of linear classifiers."
+prerequisites: ["dot-product", "l2-norm"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: signed_distance
+    difficulty: medium
+  - type: quiz
+    path: quiz
