@@ -69,3 +69,14 @@ h3 {
 [data-code-size="16"] { --code-size: 16px; }
 [data-code-size] .cm-editor, [data-code-size] .code { font-size: var(--code-size) !important; }
 [data-reduce-motion] *, [data-reduce-motion] *::before, [data-reduce-motion] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+/* Dashboard: main column and a 360px side column, stacked on narrow screens. */
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+.dash-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.mastery-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1080px) { .dash-grid { grid-template-columns: minmax(0, 1fr); } .mastery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .dash-two { grid-template-columns: minmax(0, 1fr); } }
+
+/* Roadmap: the map beside a 360px preview panel; stacks on narrow screens. */
+.road { display: flex; min-height: calc(100vh - 64px); }
+@media (max-width: 980px) { .road { flex-direction: column; } .road > aside { flex-basis: auto !important; border-left: 0 !important; border-top: 1px solid var(--line); } }

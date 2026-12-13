@@ -13,6 +13,7 @@ export type RecentSubmission = {
   status: string;
   passed: number;
   total: number;
+  runtimeMs: number;
   createdAt: Date;
 };
 
@@ -49,6 +50,7 @@ export async function getProgress(userId: string): Promise<Progress> {
         status: submissions.status,
         passed: submissions.passed,
         total: submissions.total,
+        runtimeMs: submissions.runtimeMs,
         createdAt: submissions.createdAt,
       })
       .from(submissions)
@@ -137,6 +139,8 @@ export type Mastery = {
   tracks: Map<string, number>;
   /** "track/module" -> whole percentage over the module's concepts. */
   modules: Map<string, number>;
+  /** "track/concept" -> the steps finished. */
+  steps: Map<string, Partial<Record<StepName, boolean>>>;
 };
 
 /** Mastery for every concept in the catalog from two queries, however many concepts there are. */
@@ -178,5 +182,5 @@ export async function getMastery(userId: string, catalog: CatalogTrack[]): Promi
     }
     tracks.set(t.id, averageMastery(all));
   }
-  return { concepts, tracks, modules };
+  return { concepts, tracks, modules, steps: done };
 }
