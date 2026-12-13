@@ -1,0 +1,41 @@
+# Going live: the accounts and settings only you can create
+
+The code for the grader, email and checkout is in the repo and tested against fakes.
+These steps connect it to the real services. Do them in order.
+
+## 1. Database (Render)
+Run `pnpm --filter ./apps/web db:migrate` against the production database. Migrations 0006 to 0011 are new
+(study lists, mock credit, discuss, issue reports, payments).
+
+## 2. Grader (Modal)
+1. Create a Modal account, then `pip install modal && modal setup`.
+2. `modal secret create nopelo-grader GRADER_TOKEN=<a long random string>`
+3. `modal deploy services/grader/modal_app.py` — it prints a URL ending `-web.modal.run`.
+4. On Render set `GRADER_URL=<that URL>/` (keep the trailing slash) and `GRADER_TOKEN=<the same string>`.
+5. Submit a solution on a free track and check it is graded. Not yet run on real Modal: expect to adjust.
+
+## 3. Email (Resend)
+1. Create a Resend account and verify the sending domain (nopelo.ai) with the DNS records Resend shows.
+2. On Render set `RESEND_API_KEY` and `EMAIL_FROM` (for example `NopelO <hello@nopelo.ai>`).
+3. Try "Forgot password". Pro receipts use the same sender.
+
+## 4. Checkout (Paystack)
+1. Create a Paystack business account and complete verification. Ask Paystack to enable **USD** charges on the account:
+   prices are in US dollars, and without that the checkout will fail.
+2. On Render set `PAYSTACK_SECRET_KEY` (start with the `sk_test_…` key, switch to `sk_live_…` when ready).
+3. In the Paystack dashboard (Settings > API Keys & Webhooks) set the webhook URL to
+   `https://nopelo.ai/api/paystack/webhook`.
+4. Test with a Paystack test card, then check that Pro turns on and the receipt arrives.
+5. `AUTH_URL` must be the real site URL (`https://nopelo.ai`), since Paystack sends learners back to it.
+
+## 5. Moderation
+Set `ADMIN_EMAILS=you@example.com` on Render, then open `/admin/discuss`.
+
+## 6. Tutor (optional)
+Set `TUTOR_API_URL`, `TUTOR_API_KEY`, `TUTOR_MODEL` to switch the AI tutor on.
+
+## How Pro works today
+- Tracks 4 to 12 are Pro. Their explainers are free; by-hand, shapes, derivation, code and quiz need Pro.
+- Each payment buys a fixed period: monthly 31 days, annual 366 days, lifetime forever. It does not renew by
+  itself (no Paystack subscription plans yet). Paying early adds time.
+- Not built: free trial, promo/student codes, refunds screen, billing page in Settings, subscription renewals.

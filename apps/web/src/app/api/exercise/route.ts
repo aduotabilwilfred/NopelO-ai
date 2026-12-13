@@ -2,6 +2,7 @@ import { and, eq, gt, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { slugSchema } from "@nopelo/content-schema";
+import { isLocked } from "@/lib/gate";
 import { auth } from "@/auth";
 import { getDb } from "@/db";
 import { exerciseAttempts } from "@/db/schema";
@@ -40,6 +41,8 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: "invalid_request" }, { status: 400 });
   const body = parsed.data;
   const userId = session?.user.id ?? null;
+  // Pro tracks: the explainer is free, every other step needs Pro.
+  if (body.kind !== "explainer" && (await isLocked(body.track, userId))) return NextResponse.json({ error: "pro_required" }, { status: 402 });
 
   if (userId) {
     const [{ recent }] = await getDb()

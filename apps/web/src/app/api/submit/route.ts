@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { getDb } from "@/db";
 import { submissions } from "@/db/schema";
 import { GraderUnavailableError, gradeSubmission } from "@/lib/grader";
+import { isLocked } from "@/lib/gate";
 import { fasterThan } from "@/lib/rank";
 import { momentSince, takeSnapshot } from "@/lib/moments";
 import { loadGradingTests } from "@/lib/gradingContent";
@@ -25,6 +26,7 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid_request" }, { status: 400 });
   const { track, concept, code } = parsed.data;
+  if (await isLocked(track, session.user.id)) return NextResponse.json({ error: "pro_required" }, { status: 402 });
 
   const db = getDb();
   const [{ recent }] = await db

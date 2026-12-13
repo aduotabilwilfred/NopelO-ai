@@ -19,7 +19,7 @@ const icon = (d: string, size = 18, stroke = "currentColor") => (
 const SPARK = "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z";
 
 /** A button in the concept header that opens the tutor drawer: hints and questions, never the answer. */
-export function TutorPanel({ track, concept, step, signedIn }: { track: string; concept: string; step: Step; signedIn: boolean }) {
+export function TutorPanel({ track, concept, step, signedIn, shortcut = false }: { track: string; concept: string; step: Step; signedIn: boolean; shortcut?: boolean }) {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
@@ -28,6 +28,14 @@ export function TutorPanel({ track, concept, step, signedIn }: { track: string; 
   const end = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    if (!shortcut) return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setOpen(true); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [shortcut]);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, busy, note]);
   useEffect(() => {
     if (!open) return;
@@ -60,7 +68,7 @@ export function TutorPanel({ track, concept, step, signedIn }: { track: string; 
   return (
     <>
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
-        {icon(SPARK, 16)}Ask the tutor
+        {icon(SPARK, 16)}Ask the tutor{shortcut && <kbd className="mono m-hide" aria-hidden="true" style={{ fontSize: 11, color: "var(--muted)", border: "1px solid var(--line)", borderRadius: 6, padding: "0 5px" }}>Ctrl K</kbd>}
       </button>
       {open && (
         <aside role="dialog" aria-label="AI tutor" style={{ position: "fixed", top: 0, right: 0, bottom: 0, width: "min(360px, 100vw)", zIndex: 60, borderLeft: "2.5px solid var(--outline)", background: "var(--panel)", display: "flex", flexDirection: "column", boxShadow: "-8px 0 24px rgba(0,0,0,.25)" }}>

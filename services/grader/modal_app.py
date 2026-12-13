@@ -1,4 +1,4 @@
-"""Modal deployment of the grader.  NOT TESTED YET: needs a Modal account to deploy.
+"""Modal deployment of the grader.  NOT TESTED ON MODAL YET: needs a Modal account to deploy.
 
     pip install modal && modal setup
     modal secret create nopelo-grader GRADER_TOKEN=<long random string>
@@ -7,6 +7,7 @@
 Each submission runs in its own Modal Sandbox (gVisor) with outbound network blocked,
 so learner code cannot call out, even if it tries. The web app calls the endpoint below
 with `Authorization: Bearer <GRADER_TOKEN>`.
+After `modal deploy`, Modal prints the URL (…-web.modal.run): set GRADER_URL to it, with a trailing slash.
 """
 
 from __future__ import annotations
@@ -41,10 +42,23 @@ LIMITS = {"cpu_seconds": 5, "memory_mb": 1024}
 
 
 @app.function(image=web_image, secrets=[modal.Secret.from_name("nopelo-grader")], timeout=60)
-@modal.fastapi_endpoint(method="POST")
-def grade_submission(body: dict, authorization: str | None = None) -> dict:
+@modal.asgi_app()
+def web():
+    """The grading endpoint. An ASGI app so the Authorization header is read as a header (a plain
+    function argument would be read from the query string instead).
+    POST <url>/  with JSON {solution_code, tests_source} and `Authorization: Bearer <GRADER_TOKEN>`."""
     import fastapi
 
+    api = fastapi.FastAPI()
+
+    @api.post("/")
+    def grade_submission(body: dict, authorization: str | None = fastapi.Header(default=None)) -> dict:
+        return _grade(body, authorization, fastapi)
+
+    return api
+
+
+def _grade(body: dict, authorization: str | None, fastapi) -> dict:
     expected = f"Bearer {os.environ['GRADER_TOKEN']}"
     if not authorization or not hmac.compare_digest(authorization, expected):
         raise fastapi.HTTPException(status_code=401)

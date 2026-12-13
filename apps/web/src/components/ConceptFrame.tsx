@@ -9,6 +9,8 @@ import { StepTabs, type Step } from "./StepTabs";
 import { TutorPanel } from "./TutorPanel";
 import { SaveToList } from "./SaveToList";
 import { ReportIssue } from "./ReportIssue";
+import { Paywall } from "./Paywall";
+import { isLocked } from "@/lib/gate";
 
 const TUTOR_STEP = { explainer: "explain", derivation: "derivation", by_hand: "by hand", shape: "shapes", code: "code", quiz: "quiz" } as const;
 
@@ -93,7 +95,11 @@ export async function ConceptFrame({
         </div>
         <StepTabs track={track} concept={concept} steps={steps} active={active} done={done} />
       </div>
-      {children({ signedIn: Boolean(session), trackHref: `/learn/${track}` })}
+      {active !== "explainer" && (await isLocked(track, session?.user?.id)) ? (
+        <Paywall title={c.title} trackTitle={t.title} signedIn={Boolean(session)} freeHref="/learn" />
+      ) : (
+        children({ signedIn: Boolean(session), trackHref: `/learn/${track}` })
+      )}
     </main>
   );
 }
