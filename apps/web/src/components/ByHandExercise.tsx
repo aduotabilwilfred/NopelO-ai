@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { PublicByHand } from "@/lib/exercisePublic";
-import { Banner } from "./formBits";
 
 type Verdict = { cells: Record<string, { filled: boolean; correct: boolean }>; correct: number; total: number; solved: boolean };
 
@@ -87,7 +86,8 @@ export function ByHandExercise({
 
   return (
     <>
-      <div style={{ padding: "28px 28px 8px", maxWidth: 980, margin: "0 auto", width: "100%", display: "flex", flexDirection: "column", gap: 20 }}>
+      <div className="byhand-grid">
+        <div style={{ display: "flex", flexDirection: "column", gap: 20, minWidth: 0 }}>
         <div>
           <h2 style={{ margin: 0, fontSize: 24 }}>{exercise.title}</h2>
           <p className="muted" style={{ margin: "6px 0 0", fontSize: 16 }}>{exercise.instructions}</p>
@@ -145,21 +145,34 @@ export function ByHandExercise({
           ))}
         </div>
 
-        {verdict?.solved ? (
-          <Banner kind="ok">
-            <strong>All {verdict.total} cells are right.</strong>{" "}
-            {signedIn ? "This step is saved." : <><Link href="/sign-up">Create an account</Link> to keep your progress.</>}
-          </Banner>
-        ) : verdict ? (
-          <p className="well" role="status" style={{ margin: 0, padding: "12px 16px", fontSize: 14 }}>
-            {verdict.correct} of {verdict.total} cells right{wrong > 0 ? `. ${wrong === 1 ? "One cell is" : `${wrong} cells are`} marked, so check ${wrong === 1 ? "it" : "them"} again.` : ". Fill in the rest, then check again."}
-          </p>
-        ) : (
-          <p className="well muted" style={{ margin: 0, padding: "12px 16px", fontSize: 14 }}>
-            {filled} of {blanks.length} cells filled. Press Enter in a cell, or Check, to see how you are doing.
-          </p>
-        )}
         {error && <p role="alert" className="errtext" style={{ margin: 0 }}>{error}</p>}
+        </div>
+
+        <aside aria-label="Progress" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <section className="box" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14 }}>
+              <strong>Progress</strong>
+              <span className="muted">{verdict ? verdict.correct : filled} of {blanks.length} cells</span>
+            </div>
+            <div className="bar"><span style={{ width: `${blanks.length ? Math.round(((verdict ? verdict.correct : filled) / blanks.length) * 100) : 0}%`, background: "var(--brand)" }} /></div>
+            <span className="muted" style={{ fontSize: 13, lineHeight: "19px" }}>Tab or arrow keys move between blanks. Enter checks.</span>
+          </section>
+          {verdict?.solved ? (
+            <section className="card pop" role="status" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10, background: "var(--success-soft)", borderColor: "var(--success)" }}>
+              <strong>All {verdict.total} cells right</strong>
+              <span style={{ fontSize: 14 }}>{signedIn ? "This step is saved." : <><Link href="/sign-up">Create an account</Link> to keep your progress.</>}</span>
+              {nextHref && <Link href={nextHref} className="btn btn-primary btn-sm" style={{ alignSelf: "flex-start" }}>Next step</Link>}
+            </section>
+          ) : verdict ? (
+            <section className="well" role="status" style={{ padding: "12px 16px", fontSize: 14, lineHeight: "20px" }}>
+              {verdict.correct} of {verdict.total} cells right{wrong > 0 ? `. ${wrong === 1 ? "One cell is" : `${wrong} cells are`} marked, so check ${wrong === 1 ? "it" : "them"} again.` : ". Fill in the rest, then check again."}
+            </section>
+          ) : (
+            <section className="well muted" style={{ padding: "12px 16px", fontSize: 14, lineHeight: "20px" }}>
+              {filled} of {blanks.length} cells filled. Press Enter in a cell, or Check, to see how you are doing.
+            </section>
+          )}
+        </aside>
       </div>
 
       <div className="gfoot" role="group" aria-label="Exercise actions" style={{ marginTop: "auto" }}>

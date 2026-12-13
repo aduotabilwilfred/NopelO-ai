@@ -1,64 +1,49 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { auth } from "@/auth";
-import { Ring } from "@/components/Ring";
-import { conceptCount, loadCatalog } from "@/lib/content";
-import { conceptKey, getMastery, getProgress } from "@/lib/progress";
-import { pluralise } from "@/lib/progressMath";
+import { RoadmapMap, type RoadmapTrack, type UpNext } from "@/components/RoadmapMap";
+import { loadCatalog, STEP_PATH } from "@/lib/content";
+import { conceptKey, getMastery } from "@/lib/progress";
 
 export const metadata: Metadata = { title: "Roadmap | NopelO" };
 
-const TILES = ["f-mint", "f-sky", "f-sun", "f-pink", "f-peach", "f-grape"];
-
 export default async function LearnPage() {
   const [catalog, session] = await Promise.all([loadCatalog(), auth()]);
-  const [solved, mastery] = session
-    ? await Promise.all([getProgress(session.user.id).then((p) => p.solved), getMastery(session.user.id, catalog)])
-    : [null, null];
+  const mastery = session ? await getMastery(session.user.id, catalog) : null;
 
-  return (
-    <main style={{ maxWidth: 1180, margin: "0 auto", padding: "32px 28px 64px" }}>
-      <h1 style={{ margin: 0, fontSize: 32, lineHeight: "38px", fontWeight: 800 }}>Roadmap</h1>
-      <p className="muted" style={{ margin: "6px 0 0", fontSize: 16 }}>Twelve tracks, from vectors to a small GPT, reinforcement learning, NLP, vision and data skills. Start at the top and work down.</p>
-      <p style={{ margin: "10px 0 0", fontSize: 15 }}>
-        Want to test yourself across tracks? Try the <Link href="/learn/mocks">mock assessments</Link>: untimed, with an explanation for every answer.
-      </p>
-      <ol style={{ listStyle: "none", margin: "28px 0 0", padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: 20 }}>
-        {catalog.map((track, i) => {
-          const total = conceptCount(track);
-          const done = solved
-            ? track.modules.flatMap((m) => m.concepts).filter((c) => solved.has(conceptKey(track.id, c.id))).length
-            : 0;
-          const open = total > 0;
-          const body = (
-            <>
-              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <span className={`tile ${TILES[i % TILES.length]}`} style={{ width: 44, height: 44, fontSize: 18 }}>{track.order}</span>
-                <span className="muted" style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>Track {track.order}</span>
-                {open && solved && <Ring size={56} percent={mastery?.tracks.get(track.id) ?? 0} label={`${track.title}: ${mastery?.tracks.get(track.id) ?? 0}% mastered`} />}
-              </div>
-              <span style={{ fontSize: 22, fontWeight: 800 }}>{track.title}</span>
-              <span className="muted" style={{ fontSize: 15, lineHeight: "22px", flex: 1 }}>{track.summary}</span>
-              <span style={{ fontSize: 14, fontWeight: 700 }}>
-                {open ? (solved ? `${done} of ${pluralise(total, "concept", "concepts")} solved` : pluralise(total, "concept", "concepts")) : "Coming soon"}
-              </span>
-            </>
-          );
-          return (
-            <li key={track.id}>
-              {open ? (
-                <Link href={`/learn/${track.id}`} className="card lift" style={{ padding: 22, display: "flex", flexDirection: "column", gap: 10, height: "100%", textDecoration: "none", color: "var(--ink)" }}>
-                  {body}
-                </Link>
-              ) : (
-                <div className="node locked" style={{ position: "static", borderRadius: 24, padding: 22, flexDirection: "column", alignItems: "stretch", gap: 10, height: "100%", cursor: "default" }}>
-                  {body}
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </main>
-  );
+  const tracks: RoadmapTrack[] = catalog
+    .filter((t) => t.modules.some((m) => m.concepts.length > 0))
+    .map((t) => ({
+      id: t.id,
+      title: t.title,
+      order: t.order,
+      mastery: mastery?.tracks.get(t.id) ?? 0,
+      modules: t.modules.map((m) => ({ id: m.id, title: m.title })),
+      concepts: t.modules.flatMap((m) =>
+        m.concepts.map((c) => {
+          const key = conceptKey(t.id, c.id);
+          const done = mastery?.steps.get(key) ?? {};
+          return {
+            id: c.id,
+            title: c.title,
+            module: m.id,
+            moduleTitle: m.title,
+            prerequisites: c.prerequisites,
+            steps: [...new Set(c.steps)],
+            stepsDone: [...new Set(c.steps)].filter((s) => done[s]),
+            mastery: mastery?.concepts.get(key) ?? 0,
+            href: `/learn/${t.id}/${c.id}${STEP_PATH[c.firstStep]}`,
+          };
+        }),
+      ),
+    }));
+
+  // The first three concepts that are not mastered yet, taking one track at a time from the top.
+  const upNext: UpNext[] = [];
+  for (const t of tracks) {
+    for (const c of t.concepts) {
+      if (c.mastery < 80 && upNext.length < 3) upNext.push({ title: c.title, track: t.title, trackOrder: t.order, href: c.href });
+    }
+  }
+
+  return <RoadmapMap tracks={tracks} upNext={upNext} signedIn={!!session} />;
 }

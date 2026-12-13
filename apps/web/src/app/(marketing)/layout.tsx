@@ -15,8 +15,9 @@ export default async function MarketingLayout({ children }: { children: ReactNod
           <Logo size={32} />
           <nav aria-label="Main" style={{ display: "flex", flexWrap: "wrap", gap: "4px 24px", flex: "1 1 auto" }}>
             <a href="#roadmap" style={navLink}>Roadmap</a>
+            <Link href="/problems" style={navLink}>Problems</Link>
             <a href="#how" style={navLink}>How it works</a>
-            <a href="#pricing" style={navLink}>Pricing</a>
+            <Link href="/pricing" style={navLink}>Pricing</Link>
           </nav>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <ThemeToggle />
