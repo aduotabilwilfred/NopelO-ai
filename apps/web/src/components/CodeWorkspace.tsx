@@ -6,6 +6,7 @@ import Link from "next/link";
 import { OfflineBanner } from "./OfflineBanner";
 import { Scratchpad, type Trace } from "./Scratchpad";
 import { useRouter } from "next/navigation";
+import { TutorPanel } from "./TutorPanel";
 import { ReportIssue } from "./ReportIssue";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor";
@@ -214,6 +215,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
             {xp.toLocaleString("en")} XP
           </span>
         )}
+        <TutorPanel track={track} concept={concept} step="code" signedIn={signedIn} shortcut />
         <button type="button" onClick={run} disabled={status !== "ready" || running} className="btn btn-secondary btn-sm">
           {running ? "Running…" : "Run"}
         </button>
