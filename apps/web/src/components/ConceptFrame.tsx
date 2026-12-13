@@ -8,6 +8,7 @@ import { Ring } from "./Ring";
 import { StepTabs, type Step } from "./StepTabs";
 import { TutorPanel } from "./TutorPanel";
 import { SaveToList } from "./SaveToList";
+import { ReportIssue } from "./ReportIssue";
 
 const TUTOR_STEP = { explainer: "explain", derivation: "derivation", by_hand: "by hand", shape: "shapes", code: "code", quiz: "quiz" } as const;
 
@@ -79,6 +80,7 @@ export async function ConceptFrame({
           </div>
           <div className="concept-actions" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <Link href={`/discuss/${track}/${concept}`} className="btn btn-secondary btn-sm">Discuss</Link>
+          <ReportIssue track={track} concept={concept} step={TUTOR_STEP[active as keyof typeof TUTOR_STEP] ?? "explain"} signedIn={Boolean(session)} />
           <SaveToList track={track} concept={concept} signedIn={Boolean(session)} />
           <TutorPanel track={track} concept={concept} step={TUTOR_STEP[active as keyof typeof TUTOR_STEP] ?? "explain"} signedIn={Boolean(session)} />
           {next && (

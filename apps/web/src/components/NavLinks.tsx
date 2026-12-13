@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/learn", label: "Roadmap" },
   { href: "/problems", label: "Problems" },
+  { href: "/lists", label: "Lists" },
 ];
 
 export function NavLinks() {
