@@ -168,7 +168,7 @@ h3 {
 @keyframes bg-tf{0%{opacity:0}84.146%{opacity:0}86.585%{opacity:1}97.561%{opacity:1}100%{opacity:0}}
 .bg-tf{animation:bg-tf 41s linear infinite both}
 .bg-layer{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.bg-stage{position:sticky;top:0;height:min(100vh,900px);width:100%;overflow:hidden}
+.bg-stage{opacity:var(--backdrop-opacity,.1);position:sticky;top:0;height:min(100vh,900px);width:100%;overflow:hidden}
 .bg-slide{position:absolute;inset:0;opacity:0}
 .bg-slide>img,.bg-slide>svg{width:100%;height:100%;display:block}
 .bg-img{filter:invert(1) hue-rotate(180deg)}
