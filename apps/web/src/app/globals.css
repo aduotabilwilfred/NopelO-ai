@@ -137,3 +137,10 @@ h3 {
 .only-phone { display: none; }
 @media (max-width: 767px) { .only-phone { display: block; } }
 @media (max-width: 767px) { .settings-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 20px !important; padding: 16px 16px 40px !important; } .settings-grid nav { display: flex; overflow-x: auto; gap: 6px; } }
+
+@media print {
+  header, nav, .no-print, .bottom-nav, .moment-toasts { display: none !important; }
+  body { background: #fff !important; }
+  .cert-sheet { box-shadow: none !important; border: 3px solid #1a1a2e !important; color: #1a1a2e !important; background: #fff !important; }
+  .cert-sheet * { color: #1a1a2e !important; }
+}

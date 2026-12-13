@@ -10,6 +10,8 @@ export type Moment = {
   unlocked: string[];
   nextConcept: { id: string; title: string } | null;
   trackComplete: { id: string; title: string; concepts: number; next: { id: string; title: string } | null } | null;
+  /** Set when finishing the track earned a certificate (Pro tracks only). */
+  certificateId?: string | null;
   /** A streak milestone reached by this action. */
   streak: number | null;
 };

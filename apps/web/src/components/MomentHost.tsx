@@ -127,8 +127,11 @@ export function MomentHost() {
                 </>
               ) : (
                 <>
+                  {modal.moment.certificateId && (
+                    <Link href="/certificates" className="btn btn-primary" onClick={close}>See your certificate</Link>
+                  )}
                   {modal.moment.trackComplete!.next && (
-                    <Link href={`/learn/${modal.moment.trackComplete!.next.id}`} className="btn btn-primary" onClick={close}>Start {modal.moment.trackComplete!.next.title}</Link>
+                    <Link href={`/learn/${modal.moment.trackComplete!.next.id}`} className={modal.moment.certificateId ? "btn btn-secondary" : "btn btn-primary"} onClick={close}>Start {modal.moment.trackComplete!.next.title}</Link>
                   )}
                   <Link href="/roadmap" className="btn btn-secondary" onClick={close}>See the roadmap</Link>
                 </>

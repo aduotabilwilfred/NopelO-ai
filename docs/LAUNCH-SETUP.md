@@ -38,4 +38,5 @@ Set `TUTOR_API_URL`, `TUTOR_API_KEY`, `TUTOR_MODEL` to switch the AI tutor on.
 - Tracks 4 to 12 are Pro. Their explainers are free; by-hand, shapes, derivation, code and quiz need Pro.
 - Each payment buys a fixed period: monthly 31 days, annual 366 days, lifetime forever. It does not renew by
   itself (no Paystack subscription plans yet). Paying early adds time.
+- Certificates: issued when every concept in a Pro track is mastered while you have Pro; private until the learner makes the link public.
 - Not built: free trial, promo/student codes, refunds screen, billing page in Settings, subscription renewals.

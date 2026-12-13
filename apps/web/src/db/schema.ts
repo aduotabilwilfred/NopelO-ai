@@ -1,4 +1,4 @@
-import { index, integer, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, index, integer, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 /**
  * Learners. Email is stored lower-cased and is unique.
@@ -246,4 +246,23 @@ export const payments = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("payments_user_idx").on(t.userId, t.status)],
+);
+
+/** A "completed this track on NopelO" certificate. The id is the random public link; it is only visible to others once `isPublic`. */
+export const certificates = pgTable(
+  "certificates",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    track: text("track").notNull(),
+    trackTitle: text("track_title").notNull(),
+    /** The name printed on it. Starts as the account name; the learner can change it. */
+    displayName: text("display_name").notNull(),
+    concepts: integer("concepts").notNull(),
+    isPublic: boolean("is_public").notNull().default(false),
+    issuedAt: timestamp("issued_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("certificates_user_track_idx").on(t.userId, t.track)],
 );
