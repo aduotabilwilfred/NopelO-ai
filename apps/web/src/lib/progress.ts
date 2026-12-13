@@ -105,7 +105,7 @@ export async function getConceptSubmissions(userId: string, track: string, conce
     .limit(5);
 }
 
-export type StepKind = "explainer" | "by_hand" | "shape" | "code" | "quiz";
+export type StepKind = "explainer" | "derivation" | "by_hand" | "shape" | "code" | "quiz";
 
 /** Which steps of one concept the learner has finished. Code counts once a submission is accepted. */
 export async function getStepsDone(userId: string, track: string, concept: string): Promise<Record<StepKind, boolean>> {
@@ -131,6 +131,7 @@ export async function getStepsDone(userId: string, track: string, concept: strin
   ]);
   return {
     explainer: attempts.some((a) => a.kind === "explainer"),
+    derivation: attempts.some((a) => a.kind === "derivation" && a.total > 0 && a.score === a.total),
     by_hand: attempts.some((a) => a.kind === "by_hand" && a.total > 0 && a.score === a.total),
     shape: attempts.some((a) => a.kind === "shape" && a.total > 0 && a.score === a.total),
     quiz: attempts.some((a) => a.kind === "quiz" && quizPassed(a.score, a.total)) || credits.concepts.has(conceptKey(track, concept)),
@@ -170,6 +171,7 @@ export async function getMastery(userId: string, catalog: CatalogTrack[]): Promi
   };
   for (const a of attempts) {
     if (a.kind === "explainer") mark(a.track, a.concept, "explainer");
+    else if (a.kind === "derivation" && a.total > 0 && a.score === a.total) mark(a.track, a.concept, "derivation");
     else if (a.kind === "by_hand" && a.total > 0 && a.score === a.total) mark(a.track, a.concept, "by_hand");
     else if (a.kind === "shape" && a.total > 0 && a.score === a.total) mark(a.track, a.concept, "shape");
     else if (a.kind === "quiz" && quizPassed(a.score, a.total)) mark(a.track, a.concept, "quiz");

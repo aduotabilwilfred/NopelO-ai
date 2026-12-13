@@ -1,0 +1,17 @@
+title: "Differentiate x·σ(x)"
+instructions: "This is the Swish activation. Use the product rule, and remember σ′ = σ(1 − σ). Fill the two blank lines."
+variables: [x]
+lines:
+  - label: "f(x) ="
+    expr: "x*sigma(x)"
+  - label: "f′(x) ="
+    expr: "sigma(x) + x*sigma(x)*(1-sigma(x))"
+    blank: true
+    hints:
+      - "Product rule: (u′)v + u(v′) with u = x and v = σ(x)."
+      - "u′ = 1, and v′ = σ(x)(1 − σ(x))."
+  - label: ""
+    expr: "sigma(x)*(1 + x*(1-sigma(x)))"
+    blank: true
+    hints:
+      - "Both terms in line 2 contain σ(x). Factor it out."

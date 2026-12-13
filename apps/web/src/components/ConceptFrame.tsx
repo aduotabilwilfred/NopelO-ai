@@ -9,7 +9,7 @@ import { StepTabs, type Step } from "./StepTabs";
 import { TutorPanel } from "./TutorPanel";
 import { SaveToList } from "./SaveToList";
 
-const TUTOR_STEP = { explainer: "explain", by_hand: "by hand", shape: "shapes", code: "code", quiz: "quiz" } as const;
+const TUTOR_STEP = { explainer: "explain", derivation: "derivation", by_hand: "by hand", shape: "shapes", code: "code", quiz: "quiz" } as const;
 
 const TILES = ["f-mint", "f-sky", "f-sun", "f-pink", "f-peach", "f-grape"];
 const chev = (

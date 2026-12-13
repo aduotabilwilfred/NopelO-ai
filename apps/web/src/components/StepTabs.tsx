@@ -1,12 +1,13 @@
 import Link from "next/link";
 
-export type Step = "explainer" | "by_hand" | "shape" | "code" | "quiz";
+export type Step = "explainer" | "derivation" | "by_hand" | "shape" | "code" | "quiz";
 
-const LABEL: Record<Step, string> = { explainer: "Explain", by_hand: "By hand", shape: "Shapes", code: "Code", quiz: "Quiz" };
-const PATH: Record<Step, string> = { explainer: "/explain", by_hand: "/by-hand", shape: "/shapes", code: "", quiz: "/quiz" };
+const LABEL: Record<Step, string> = { explainer: "Explain", derivation: "Derivation", by_hand: "By hand", shape: "Shapes", code: "Code", quiz: "Quiz" };
+const PATH: Record<Step, string> = { explainer: "/explain", derivation: "/derivation", by_hand: "/by-hand", shape: "/shapes", code: "", quiz: "/quiz" };
 
 const ICON: Record<Step, React.ReactNode> = {
   explainer: <path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10" />,
+  derivation: <path d="M5 5h14l-7 7 7 7H5" />,
   by_hand: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,
   shape: <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" />,
   code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,

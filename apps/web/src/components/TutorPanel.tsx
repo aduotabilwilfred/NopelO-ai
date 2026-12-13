@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type Msg = { role: "user" | "assistant"; content: string };
-type Step = "explain" | "by hand" | "shapes" | "code" | "quiz";
+type Step = "explain" | "derivation" | "by hand" | "shapes" | "code" | "quiz";
 
 const NOTE: Record<string, string> = {
   not_connected: "The tutor isn’t switched on yet. Hints will appear here once it is.",

@@ -1,0 +1,23 @@
+title: "Show that σ′(x) = σ(x)(1 − σ(x))"
+instructions: "Fill the two blank lines. Type plain text like e^(-x) or use the symbol buttons. The preview updates as you type."
+variables: [x]
+lines:
+  - label: "σ(x) ="
+    expr: "1/(1+e^(-x))"
+  - label: "σ′(x) ="
+    expr: "-(1+e^(-x))^(-2) * (-e^(-x))"
+  - label: ""
+    expr: "e^(-x)/(1+e^(-x))^2"
+    blank: true
+    hints:
+      - "Line 2 is a product of two negatives. Multiply them and write the result as a fraction."
+      - "−(1+e^(-x))^(-2) is −1 over (1+e^(-x))², and the other factor is −e^(-x)."
+  - label: ""
+    expr: "(1/(1+e^(-x))) * (e^(-x)/(1+e^(-x)))"
+  - label: ""
+    expr: "sigma(x)*(1-sigma(x))"
+    blank: true
+    hints:
+      - "The first factor in line 4 is exactly σ(x). The second is the one to rewrite."
+      - "Write 1 − σ(x) as one fraction first: (1+e^(-x))/(1+e^(-x)) − 1/(1+e^(-x))."
+      - "That fraction simplifies to e^(-x)/(1+e^(-x)), which is the second factor in line 4."

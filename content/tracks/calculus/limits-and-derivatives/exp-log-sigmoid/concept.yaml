@@ -7,6 +7,8 @@ prerequisites: ["derivative-rules"]
 items:
   - type: explainer
     path: explainer
+  - type: derivation
+    path: derivation
   - type: by_hand
     path: by_hand
   - type: code

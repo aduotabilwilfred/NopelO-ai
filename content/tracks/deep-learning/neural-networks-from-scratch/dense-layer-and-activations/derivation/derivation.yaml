@@ -1,0 +1,24 @@
+title: "Show that tanh′(x) = 1 − tanh²(x)"
+instructions: "Use the quotient rule on the definition of tanh. Fill the three blank lines."
+variables: [x]
+lines:
+  - label: "tanh(x) ="
+    expr: "(e^x - e^(-x))/(e^x + e^(-x))"
+  - label: "tanh′(x) ="
+    expr: "((e^x + e^(-x))*(e^x + e^(-x)) - (e^x - e^(-x))*(e^x - e^(-x)))/(e^x + e^(-x))^2"
+  - label: ""
+    expr: "((e^x + e^(-x))^2 - (e^x - e^(-x))^2)/(e^x + e^(-x))^2"
+    blank: true
+    hints:
+      - "Each product in line 2 is a square."
+  - label: ""
+    expr: "4/(e^x + e^(-x))^2"
+    blank: true
+    hints:
+      - "Expand both squares. The e^(2x) and e^(-2x) terms cancel, and 2 + 2 = 4."
+  - label: ""
+    expr: "1 - tanh(x)^2"
+    blank: true
+    hints:
+      - "Start from 1 − tanh²(x) and put it over the common denominator (e^x + e^(-x))²."
+      - "The numerator becomes (e^x + e^(-x))² − (e^x − e^(-x))², which is 4."

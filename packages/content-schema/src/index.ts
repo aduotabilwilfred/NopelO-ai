@@ -95,6 +95,29 @@ export const byHandSchema = z
     path: ["grids"],
   });
 
+/**
+ * Derivation (`derivation/derivation.yaml`): a worked derivation as numbered lines. Given lines are shown; blank lines
+ * hold the expected expression in `expr`, which never leaves the server. Hints are revealed one at a time and are free.
+ */
+export const derivationLineSchema = z.object({
+  /** What stands before the expression, e.g. "σ′(x) =". */
+  label: z.string().default(""),
+  expr: z.string().min(1),
+  blank: z.boolean().default(false),
+  hints: z.array(z.string().min(1)).max(3).default([]),
+});
+
+export const derivationSchema = z
+  .object({
+    title: z.string().min(1),
+    instructions: z.string().min(1),
+    /** Variable names learners may use besides e and pi. */
+    variables: z.array(z.string().regex(/^[a-z]$/)).min(1).default(["x"]),
+    lines: z.array(derivationLineSchema).min(3),
+  })
+  .refine((d) => d.lines.some((l) => l.blank), { message: "needs at least one blank line", path: ["lines"] })
+  .refine((d) => d.lines.every((l) => !l.blank || l.hints.length > 0), { message: "every blank line needs at least one hint", path: ["lines"] });
+
 /** Quiz (`quiz/quiz.yaml`): short questions with an explanation shown after each answer. */
 const explain = {
   explain_right: z.string().min(1),
@@ -354,6 +377,7 @@ export type StudyListSpec = z.infer<typeof studyListSchema>;
 export type Explainer = z.infer<typeof explainerSchema>;
 export type ExplainerBlock = z.infer<typeof explainerBlockSchema>;
 export type ByHand = z.infer<typeof byHandSchema>;
+export type Derivation = z.infer<typeof derivationSchema>;
 export type ShapePuzzle = z.infer<typeof shapeSchema>;
 export type Quiz = z.infer<typeof quizSchema>;
 export type QuizQuestion = z.infer<typeof quizQuestionSchema>;
