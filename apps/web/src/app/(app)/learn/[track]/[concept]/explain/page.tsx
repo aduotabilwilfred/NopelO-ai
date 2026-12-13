@@ -10,14 +10,14 @@ export async function generateMetadata({ params }: { params: Params }) {
   return { title: `Explain: ${concept.replace(/-/g, " ")} | NopelO` };
 }
 
-const PATH = { by_hand: "/by-hand", code: "", quiz: "/quiz" } as const;
-const LABEL = { by_hand: "Try it by hand", code: "Code it", quiz: "Take the quiz" } as const;
+const PATH = { derivation: "/derivation", by_hand: "/by-hand", code: "", quiz: "/quiz" } as const;
+const LABEL = { derivation: "Work the derivation", by_hand: "Try it by hand", code: "Code it", quiz: "Take the quiz" } as const;
 
 export default async function ExplainPage({ params }: { params: Params }) {
   const { track, concept } = await params;
   const [explainer, steps] = await Promise.all([loadExplainer(track, concept), loadSteps(track, concept)]);
   if (!explainer) notFound();
-  const next = steps.find((s): s is "by_hand" | "code" | "quiz" => s !== "explainer") ?? "code";
+  const next = steps.find((s): s is "derivation" | "by_hand" | "code" | "quiz" => s !== "explainer") ?? "code";
   return (
     <ConceptFrame track={track} concept={concept} active="explainer">
       {({ signedIn }) => (

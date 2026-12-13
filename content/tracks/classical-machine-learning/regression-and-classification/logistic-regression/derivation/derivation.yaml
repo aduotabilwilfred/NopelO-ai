@@ -1,0 +1,20 @@
+title: "Show that the gradient of the log loss is σ(x) − 1"
+instructions: "For a positive example the loss is −ln σ(x), where x is the score. Fill the blank lines, then see why the gradient is so tidy."
+variables: [x]
+lines:
+  - label: "L(x) ="
+    expr: "-ln(sigma(x))"
+  - label: ""
+    expr: "ln(1+e^(-x))"
+    blank: true
+    hints:
+      - "Write σ(x) out as 1/(1+e^(-x)) first."
+      - "−ln of a fraction is ln of the flipped fraction."
+  - label: "L′(x) ="
+    expr: "-e^(-x)/(1+e^(-x))"
+  - label: ""
+    expr: "sigma(x)-1"
+    blank: true
+    hints:
+      - "Divide top and bottom of line 3 by e^(-x)... or write the answer as σ(x) − 1 and expand σ."
+      - "σ(x) − 1 = 1/(1+e^(-x)) − (1+e^(-x))/(1+e^(-x)) = −e^(-x)/(1+e^(-x))."

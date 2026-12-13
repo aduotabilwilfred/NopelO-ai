@@ -12,7 +12,7 @@ import { cleanMessages, makeLimiter, MAX_CHARS, systemPrompt } from "@/lib/tutor
 const bodySchema = z.object({
   track: slugSchema,
   concept: slugSchema,
-  step: z.enum(["explain", "by hand", "shapes", "code", "quiz"]),
+  step: z.enum(["explain", "derivation", "by hand", "shapes", "code", "quiz"]),
   messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(4000) })).min(1).max(40),
 });
 

@@ -21,7 +21,7 @@ export type UpNext = { title: string; track: string; trackOrder: number; href: s
 
 const COLORS = ["var(--mint)", "var(--sky)", "var(--accent)", "var(--pink)", "var(--peach)", "var(--grape)"];
 const TILES = ["f-mint", "f-sky", "f-sun", "f-pink", "f-peach", "f-grape"];
-const STEP_LABEL: Record<string, string> = { explainer: "Explain", by_hand: "By hand", shape: "Shapes", code: "Code", quiz: "Quiz" };
+const STEP_LABEL: Record<string, string> = { explainer: "Explain", derivation: "Derivation", by_hand: "By hand", shape: "Shapes", code: "Code", quiz: "Quiz" };
 const color = (order: number) => COLORS[(order - 1) % COLORS.length];
 
 const legend = (bg: string, border: string) => <span style={{ width: 16, height: 16, borderRadius: 99, background: bg, border }} />;

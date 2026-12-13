@@ -57,3 +57,16 @@ export function publicAssessment(a: Assessment): PublicAssessment {
   const pub = publicQuiz({ title: a.title, questions: a.questions.map((q) => q.question) });
   return { id: a.id, title: a.title, summary: a.summary, questions: pub.questions.map((q, i) => ({ ...q, track: a.questions[i].track, concept: a.questions[i].concept })) };
 }
+
+export type PublicDerivationLine = { label: string; blank: boolean; expr: string | null; hintCount: number };
+export type PublicDerivation = { title: string; instructions: string; variables: string[]; lines: PublicDerivationLine[] };
+
+/** Blank lines go out without their expression, and with only the number of hints they have. */
+export function publicDerivation(spec: import("@nopelo/content-schema").Derivation): PublicDerivation {
+  return {
+    title: spec.title,
+    instructions: spec.instructions,
+    variables: spec.variables,
+    lines: spec.lines.map((l) => ({ label: l.label, blank: l.blank, expr: l.blank ? null : l.expr, hintCount: l.blank ? l.hints.length : 0 })),
+  };
+}

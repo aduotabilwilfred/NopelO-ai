@@ -5,8 +5,9 @@ import { slugSchema } from "@nopelo/content-schema";
 import { auth } from "@/auth";
 import { getDb } from "@/db";
 import { exerciseAttempts } from "@/db/schema";
-import { loadByHand, loadExplainer, loadQuiz, loadShapes } from "@/lib/content";
+import { loadByHand, loadDerivation, loadExplainer, loadQuiz, loadShapes } from "@/lib/content";
 import { momentSince, takeSnapshot } from "@/lib/moments";
+import { gradeDerivation, hintFor } from "@/lib/derivationGrade";
 import { gradeByHand, gradeShapes, isCorrect } from "@/lib/exerciseGrading";
 
 /**
@@ -23,6 +24,8 @@ const answerText = z.string().max(40);
 const bodySchema = z.union([
   z.object({ ...base, kind: z.literal("shape"), answers: z.record(z.string().max(8), answerText).refine((a) => Object.keys(a).length <= 40) }),
   z.object({ ...base, kind: z.literal("explainer") }),
+  z.object({ ...base, kind: z.literal("derivation"), action: z.literal("check"), answers: z.record(z.string().max(3), z.string().max(200)).refine((a) => Object.keys(a).length <= 12) }),
+  z.object({ ...base, kind: z.literal("derivation"), action: z.literal("hint"), line: z.number().int().min(0).max(30), n: z.number().int().min(0).max(2) }),
   z.object({ ...base, kind: z.literal("by_hand"), answers: z.record(z.string().max(12), answerText).refine((a) => Object.keys(a).length <= 64) }),
   z.object({ ...base, kind: z.literal("quiz"), action: z.literal("check"), question: z.number().int().min(0).max(11), answer: z.union([z.number().int().min(0).max(50), answerText]) }),
   z.object({ ...base, kind: z.literal("quiz"), action: z.literal("finish"), answers: z.array(z.union([z.number().int().min(0).max(50), answerText, z.null()])).min(1).max(12) }),
@@ -44,10 +47,10 @@ export async function POST(request: Request) {
       .where(and(eq(exerciseAttempts.userId, userId), gt(exerciseAttempts.createdAt, new Date(Date.now() - 60_000))));
     if (recent >= MAX_PER_MINUTE) return NextResponse.json({ error: "too_many_attempts" }, { status: 429 });
   }
-  const recordsSomething = body.kind !== "quiz" || body.action === "finish";
+  const recordsSomething = (body.kind !== "quiz" && !(body.kind === "derivation" && body.action === "hint")) || (body.kind === "quiz" && body.action === "finish");
   const before = userId && recordsSomething ? await takeSnapshot(userId) : null;
   const moment = async () => (userId && before ? await momentSince(userId, before, body.track, body.concept) : null);
-  const record = async (kind: "explainer" | "by_hand" | "shape" | "quiz", score: number, total: number) => {
+  const record = async (kind: "explainer" | "derivation" | "by_hand" | "shape" | "quiz", score: number, total: number) => {
     if (userId) await getDb().insert(exerciseAttempts).values({ userId, track: body.track, concept: body.concept, kind, score, total });
   };
 
@@ -69,6 +72,18 @@ export async function POST(request: Request) {
     if (!spec) return NextResponse.json({ error: "not_found" }, { status: 404 });
     const verdict = gradeShapes(spec, body.answers);
     if (verdict.solved) await record("shape", verdict.correct, verdict.total);
+    return NextResponse.json({ ...verdict, moment: verdict.solved ? await moment() : null });
+  }
+
+  if (body.kind === "derivation") {
+    const spec = await loadDerivation(body.track, body.concept);
+    if (!spec) return NextResponse.json({ error: "not_found" }, { status: 404 });
+    if (body.action === "hint") {
+      const hint = hintFor(spec, body.line, body.n);
+      return hint ? NextResponse.json({ hint }) : NextResponse.json({ error: "not_found" }, { status: 404 });
+    }
+    const verdict = gradeDerivation(spec, body.answers);
+    if (verdict.solved) await record("derivation", verdict.correct, verdict.total);
     return NextResponse.json({ ...verdict, moment: verdict.solved ? await moment() : null });
   }
 

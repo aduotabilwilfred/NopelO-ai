@@ -22,7 +22,7 @@ const STATUS_LABEL: Record<string, string> = {
   memory_limit_exceeded: "Too much memory",
   rejected: "Rejected",
 };
-const STEP_LABEL = { explainer: "Explain", by_hand: "By hand", shape: "Shapes", code: "Code", quiz: "Quiz" } as const;
+const STEP_LABEL = { explainer: "Explain", derivation: "Derivation", by_hand: "By hand", shape: "Shapes", code: "Code", quiz: "Quiz" } as const;
 
 const svg = (size: number, d: React.ReactNode, stroke = "currentColor") => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none" }}>{d}</svg>

@@ -20,10 +20,10 @@ export function pluralise(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-export type StepName = "explainer" | "by_hand" | "shape" | "code" | "quiz";
+export type StepName = "explainer" | "derivation" | "by_hand" | "shape" | "code" | "quiz";
 
 /** What each step is worth towards a concept's mastery. Code carries the most weight because it is graded on hidden tests. */
-export const STEP_WEIGHT: Record<StepName, number> = { explainer: 10, by_hand: 20, shape: 10, code: 40, quiz: 20 };
+export const STEP_WEIGHT: Record<StepName, number> = { explainer: 10, derivation: 20, by_hand: 20, shape: 10, code: 40, quiz: 20 };
 
 /**
  * Mastery of one concept as a whole percentage: the weight of the finished steps over the weight of the steps the concept
