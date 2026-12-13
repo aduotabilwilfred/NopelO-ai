@@ -1,6 +1,6 @@
 id: deep-learning
 title: "Deep learning"
-summary: "Neural networks built from scratch: layers, backpropagation, an autograd engine, training, and convolutions."
+summary: "Neural networks built from scratch: layers, backpropagation, an autograd engine, training, convolutions and diffusion models."
 order: 7
 modules:
   - id: neural-networks-from-scratch
@@ -9,3 +9,6 @@ modules:
   - id: training-tricks-and-cnns
     title: Training tricks and convolutions
     concepts: [weight-initialisation, dropout, adam-optimiser, convolution-2d, max-pooling, softmax-cross-entropy]
+  - id: diffusion-models
+    title: Diffusion models
+    concepts: [noise-schedule, forward-diffusion, predict-x0, ddpm-step, ddim-step, classifier-free-guidance]

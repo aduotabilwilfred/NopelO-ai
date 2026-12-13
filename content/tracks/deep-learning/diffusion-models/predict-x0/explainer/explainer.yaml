@@ -1,0 +1,6 @@
+title: Subtract the noise, undo the scaling
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Subtract the noise, undo the scaling", "paragraphs": ["A diffusion network is trained to look at a noisy image x_t and the step t and predict the noise ε that was added. If we trust that prediction, we can solve the forward formula x_t = √ᾱ x₀ + √(1−ᾱ) ε for x₀: first subtract the noise part, then divide by √ᾱ. So x̂₀ = (x_t − √(1−ᾱ_t) · ε̂) / √ᾱ_t. With the true noise this gives the true clean image back exactly. With a predicted noise it gives the model's best one-shot guess of the clean image, which is blurry early on (when t is large, ᾱ is tiny, and dividing by √ᾱ amplifies any error) and sharp near the end. This estimate is used inside the samplers. ᾱ must be positive to divide by its root."], "formula": "x̂₀ = ( x_t − √(1 − ᾱ_t) · ε̂ ) / √ᾱ_t"}
+  - {"type": "facts", "heading": "Details", "intro": "Keep in mind:", "items": [{"title": "Inverse of the forward step", "detail": "feeding the true noise returns the true x₀"}, {"title": "Order", "detail": "subtract the noise term first, then divide"}, {"title": "Large t", "detail": "dividing by a tiny √ᾱ amplifies errors"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nab = 0.64\nxt = np.array([0.8]); eps = np.array([0.0])\n(xt - np.sqrt(1 - ab) * eps) / np.sqrt(ab)      # [1.0]"}

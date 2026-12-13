@@ -1,0 +1,5 @@
+title: DDIM quiz
+questions:
+  - {"type": "numeric", "prompt": "For the first step (t = 0), what is the 'previous' ᾱ used by DDIM?", "answer": 1, "tolerance": 0.005, "explain_right": "1, meaning no noise.", "explain_wrong": "ᾱ is 1 at the clean end."}
+  - {"type": "mc", "prompt": "What makes DDIM sampling deterministic?", "options": ["It adds no fresh random noise at each step", "It uses fewer parameters", "It ignores the noise prediction", "It uses a different network"], "answer": 0, "explain_right": "The same start gives the same image.", "explain_wrong": "There is no random z in the update."}
+  - {"type": "bug", "prompt": "Spot the bug: at t = 0 this uses the last alpha_bar by wrapping around. Click the faulty line.", "lines": ["a = ab[t]", "a_prev = ab[t - 1]"], "answer": 1, "explain_right": "Use 1.0 when t == 0.", "explain_wrong": "That line is fine. Look at the previous level."}

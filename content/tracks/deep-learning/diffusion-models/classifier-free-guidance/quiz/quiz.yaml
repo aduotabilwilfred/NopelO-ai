@@ -1,0 +1,5 @@
+title: Guidance quiz
+questions:
+  - {"type": "numeric", "prompt": "ε_u = 2, ε_c = 5 and w = 3. What is the guided prediction?", "answer": 11, "tolerance": 0.005, "explain_right": "2 + 3 × (5 − 2) = 11.", "explain_wrong": "2 + 9 = 11."}
+  - {"type": "mc", "prompt": "What does w = 0 do?", "options": ["Ignores the prompt", "Doubles the prompt", "Stops the sampler", "Uses only the conditional prediction"], "answer": 0, "explain_right": "ε = ε_u: the unconditional prediction.", "explain_wrong": "With w = 0 only ε_u is used."}
+  - {"type": "bug", "prompt": "Spot the bug: the guided prediction starts from the conditional one instead of the unconditional one. Click the faulty line.", "lines": ["diff = eps_cond - eps_uncond", "return eps_cond + w * diff"], "answer": 1, "explain_right": "Start from eps_uncond.", "explain_wrong": "That line is fine. Look at the starting point."}

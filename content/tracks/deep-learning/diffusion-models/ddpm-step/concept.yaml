@@ -1,0 +1,17 @@
+id: ddpm-step
+title: "One DDPM sampling step"
+track: deep-learning
+module: diffusion-models
+summary: "Take one step from noise toward an image: remove the predicted noise, then add back a little fresh randomness."
+prerequisites: ["forward-diffusion"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: ddpm_step
+    difficulty: hard
+  - type: quiz
+    path: quiz

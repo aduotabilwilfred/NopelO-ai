@@ -1,0 +1,6 @@
+title: A step with zero predicted noise
+instructions: "ᾱ = (0.9, 0.64), t = 1, x_t = 0.8 and ε̂ = 0."
+grids:
+  - {"label": "the estimated x̂₀", "caption": "0.8 / √0.64", "rows": [[1]], "blank": true}
+  - {"label": "the output x_{t−1}", "caption": "√0.9 × 1 + 0", "rows": [[0.95]], "blank": true}
+  - {"label": "the output if t = 0 and x_t = 0.8, with ᾱ₀ = 0.64", "caption": "the previous level is 1: just x̂₀", "rows": [[1]], "blank": true}

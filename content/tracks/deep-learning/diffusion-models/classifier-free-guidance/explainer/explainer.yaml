@@ -1,0 +1,6 @@
+title: Turning up the prompt
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Turning up the prompt", "paragraphs": ["A text-to-image model predicts noise twice at every step: once with the text prompt (the conditional prediction ε_c) and once with the prompt left blank (the unconditional prediction ε_u). The difference ε_c − ε_u points in the direction 'more like the prompt'. Classifier-free guidance moves along that direction by a guidance scale w: ε = ε_u + w · (ε_c − ε_u). With w = 0 the prompt is ignored (pure unconditional), with w = 1 you get the ordinary conditional prediction, and with w greater than 1 the model exaggerates the prompt, giving images that follow the text more closely but are less varied (typical values are 3 to 8). The function works on arrays of any shape. A negative scale would push away from the prompt, which we do not allow here."], "formula": "ε = ε_u + w · ( ε_c − ε_u )"}
+  - {"type": "facts", "heading": "Details", "intro": "Keep in mind:", "items": [{"title": "w = 0", "detail": "the prompt is ignored"}, {"title": "w = 1", "detail": "the plain conditional prediction"}, {"title": "w > 1", "detail": "extra emphasis on the prompt, at the cost of variety"}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\nu = np.array([0.0, 1.0]); c = np.array([1.0, 3.0])\nu + 5.0 * (c - u)       # [5, 11]"}

@@ -274,3 +274,7 @@ New module `distances-and-projections` in the vectors-and-geometry track: pairwi
 ## Sprint 34: Transformers module 5
 
 New module `alignment-experts-decoding` in the Transformers and LLMs track: the DPO loss, top-k expert gating, a mixture-of-experts layer, the load-balancing loss, beam search and a warmup plus cosine learning-rate schedule. 136 concepts across eleven tracks.
+
+## Sprint 35: diffusion models
+
+New module `diffusion-models` in the deep-learning track: the noise schedule, the forward diffusion step, recovering the clean image, one DDPM step, one DDIM step and classifier-free guidance. 142 concepts across eleven tracks.

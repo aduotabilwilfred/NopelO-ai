@@ -1,0 +1,5 @@
+title: Predict x0 quiz
+questions:
+  - {"type": "numeric", "prompt": "ᾱ = 0.25, x_t = 3, predicted noise ε̂ = 2. What is the estimated clean pixel? (√(1 − ᾱ) ≈ 0.866; round to 2 decimals.)", "answer": 2.53, "tolerance": 0.02, "explain_right": "(3 − 0.866 × 2) / 0.5 = 2.536.", "explain_wrong": "(3 − 1.732) / 0.5 ≈ 2.54."}
+  - {"type": "mc", "prompt": "What happens if the predicted noise equals the true noise?", "options": ["The true clean image comes back exactly", "The image becomes pure noise", "Nothing changes", "The result is blurred"], "answer": 0, "explain_right": "The formula is the exact inverse of the forward step.", "explain_wrong": "It undoes the forward formula."}
+  - {"type": "bug", "prompt": "Spot the bug: this multiplies by √ᾱ where it should divide. Click the faulty line.", "lines": ["x0_hat = xt - np.sqrt(1 - a) * eps_pred", "return x0_hat * np.sqrt(a)"], "answer": 1, "explain_right": "Divide by np.sqrt(a).", "explain_wrong": "That line is fine. Look at the last step."}

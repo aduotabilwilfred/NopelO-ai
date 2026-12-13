@@ -1,0 +1,17 @@
+id: noise-schedule
+title: "The noise schedule"
+track: deep-learning
+module: diffusion-models
+summary: "Decide how much noise to add at each step of a diffusion model, and how much of the original image survives after t steps."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: noise_schedule
+    difficulty: easy
+  - type: quiz
+    path: quiz

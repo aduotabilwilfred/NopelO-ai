@@ -1,0 +1,17 @@
+id: classifier-free-guidance
+title: "Classifier-free guidance"
+track: deep-learning
+module: diffusion-models
+summary: "Steer a text-to-image diffusion model: push the noise prediction further in the direction the prompt suggests."
+prerequisites: ["predict-x0"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: guided_noise
+    difficulty: easy
+  - type: quiz
+    path: quiz

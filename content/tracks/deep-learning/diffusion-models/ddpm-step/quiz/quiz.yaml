@@ -1,0 +1,5 @@
+title: DDPM step quiz
+questions:
+  - {"type": "numeric", "prompt": "At t = 0 with x_t = 3, predicted noise 0 and α₀ = 0.81, what is the output?", "answer": 3.33, "tolerance": 0.02, "explain_right": "3 / √0.81 = 3.33, with no added noise.", "explain_wrong": "3 / 0.9 = 3.33."}
+  - {"type": "mc", "prompt": "Why is no fresh noise added at the last step?", "options": ["We want the final clean image, not another noisy one", "Because β is zero there", "Because the network is trained without noise", "To save time"], "answer": 0, "explain_right": "Noise at the end would leave the image noisy.", "explain_wrong": "The final step should give a clean image."}
+  - {"type": "bug", "prompt": "Spot the bug: noise is added at every step, including the last. Click the faulty line.", "lines": ["mean = (xt - coef * eps_pred) / np.sqrt(alphas[t])", "return mean + np.sqrt(betas[t]) * z"], "answer": 1, "explain_right": "Return only the mean when t == 0.", "explain_wrong": "That line is fine. Look at the last step."}
