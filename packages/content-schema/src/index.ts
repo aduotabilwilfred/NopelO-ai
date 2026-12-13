@@ -314,6 +314,30 @@ export const shapeSchema = z
     });
   });
 
+
+/**
+ * Untimed mock assessment (`content/assessments/<id>.yaml`): questions drawn across concepts, graded together at the end.
+ * Each question names the concept it tests, so the results can point back to what to revisit.
+ */
+export const assessmentSchema = z.object({
+  id: slug,
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  order: z.number().int().positive(),
+  questions: z
+    .array(z.object({ track: slug, concept: slug, question: quizQuestionSchema }))
+    .min(3)
+    .max(30),
+}).superRefine((a, ctx) => {
+  a.questions.forEach(({ question: q }, i) => {
+    const limit = q.type === "mc" ? q.options.length : q.type === "bug" ? q.lines.length : Infinity;
+    if (q.type !== "numeric" && q.answer >= limit) {
+      ctx.addIssue({ code: "custom", message: "answer index is out of range", path: ["questions", i, "question", "answer"] });
+    }
+  });
+});
+export type Assessment = z.infer<typeof assessmentSchema>;
+
 export type Explainer = z.infer<typeof explainerSchema>;
 export type ExplainerBlock = z.infer<typeof explainerBlockSchema>;
 export type ByHand = z.infer<typeof byHandSchema>;

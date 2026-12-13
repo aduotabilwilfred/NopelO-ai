@@ -1,0 +1,5 @@
+title: Ranking quiz
+questions:
+  - {"type": "numeric", "prompt": "The values 4, 9, 9, 9, 12 are ranked with ties averaged. What rank does each 9 get?", "answer": 3, "tolerance": 0.005, "explain_right": "The 9s share positions 2, 3 and 4: the average is 3.", "explain_wrong": "(2 + 3 + 4) / 3 = 3."}
+  - {"type": "mc", "prompt": "Why are ranks robust to outliers?", "options": ["They keep only the order, not the sizes", "They remove the largest value", "They normalise the variance", "They sort the data in place"], "answer": 0, "explain_right": "A huge value is just 'the largest'.", "explain_wrong": "The size of an outlier does not matter, only that it is last."}
+  - {"type": "bug", "prompt": "Spot the bug: ties get the lowest position instead of the average. Click the faulty line.", "lines": ["first = np.searchsorted(s, x, side='left')", "return first + 1.0"], "answer": 1, "explain_right": "Average first and last: (first + 1 + last) / 2.", "explain_wrong": "That line is fine. Look at the return value."}

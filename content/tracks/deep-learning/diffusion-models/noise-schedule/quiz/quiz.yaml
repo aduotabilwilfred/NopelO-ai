@@ -1,0 +1,5 @@
+title: Noise schedule quiz
+questions:
+  - {"type": "numeric", "prompt": "β = (0.5, 0.5). What is ᾱ at the second step?", "answer": 0.25, "tolerance": 0.005, "explain_right": "(1 − 0.5) × (1 − 0.5) = 0.25.", "explain_wrong": "0.5 × 0.5 = 0.25."}
+  - {"type": "mc", "prompt": "What does ᾱ_t measure?", "options": ["How much of the original signal is left after t noising steps", "The noise variance at step t alone", "The learning rate", "The number of steps"], "answer": 0, "explain_right": "The cumulative product of the kept fractions.", "explain_wrong": "It is the share of the original signal that survives."}
+  - {"type": "bug", "prompt": "Spot the bug: the kept fractions are added up instead of multiplied. Click the faulty line.", "lines": ["alphas = 1.0 - betas", "return np.cumsum(alphas)"], "answer": 1, "explain_right": "Use np.cumprod.", "explain_wrong": "That line is fine. Look at how the steps are combined."}

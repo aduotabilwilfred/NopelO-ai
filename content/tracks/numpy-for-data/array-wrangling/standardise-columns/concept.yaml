@@ -1,0 +1,17 @@
+id: standardise-columns
+title: "Standardising columns"
+track: numpy-for-data
+module: array-wrangling
+summary: "Give every feature mean 0 and standard deviation 1, so no column dominates just because its numbers are bigger."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: standardise_columns
+    difficulty: easy
+  - type: quiz
+    path: quiz

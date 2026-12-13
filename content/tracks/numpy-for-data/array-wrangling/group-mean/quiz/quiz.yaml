@@ -1,0 +1,5 @@
+title: Group means quiz
+questions:
+  - {"type": "numeric", "prompt": "Values 2, 4, 9 are in groups 0, 0, 1. What is the mean of group 0?", "answer": 3, "tolerance": 0.005, "explain_right": "(2 + 4) / 2 = 3.", "explain_wrong": "The group holds 2 and 4: mean 3."}
+  - {"type": "mc", "prompt": "What does np.bincount(groups) return?", "options": ["How many rows each group has", "The group of each row", "The sorted groups", "The largest group"], "answer": 0, "explain_right": "Entry g counts the occurrences of g.", "explain_wrong": "It counts how often each integer appears."}
+  - {"type": "bug", "prompt": "Spot the bug: the sums are divided by the total number of rows instead of the group counts. Click the faulty line.", "lines": ["sums = np.bincount(groups, weights=values, minlength=n)", "return sums / len(values)"], "answer": 1, "explain_right": "Divide by np.bincount(groups, minlength=n), guarding empty groups.", "explain_wrong": "That line is fine. Look at the denominator."}

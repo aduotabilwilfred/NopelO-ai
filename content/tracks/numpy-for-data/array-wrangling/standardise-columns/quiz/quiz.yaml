@@ -1,0 +1,5 @@
+title: Standardising quiz
+questions:
+  - {"type": "numeric", "prompt": "A column holds 2, 4, 6. What is the standardised value of 6? (population std, round to 2 decimals)", "answer": 1.22, "tolerance": 0.02, "explain_right": "mean 4, std √(8/3) = 1.633, so (6 − 4)/1.633 = 1.22.", "explain_wrong": "2 / 1.633 = 1.22."}
+  - {"type": "mc", "prompt": "Which axis gives one mean per column of an (N, d) array?", "options": ["axis=0", "axis=1", "axis=None", "axis=2"], "answer": 0, "explain_right": "axis=0 runs down the rows.", "explain_wrong": "axis=0 averages over the rows, leaving d numbers."}
+  - {"type": "bug", "prompt": "Spot the bug: this standardises each row instead of each column. Click the faulty line.", "lines": ["mean = X.mean(axis=1, keepdims=True)", "return (X - mean) / X.std(axis=1, keepdims=True)"], "answer": 0, "explain_right": "Use axis=0.", "explain_wrong": "That line is fine. Look at the axis."}

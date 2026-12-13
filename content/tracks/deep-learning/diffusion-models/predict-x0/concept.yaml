@@ -1,0 +1,17 @@
+id: predict-x0
+title: "Recovering the clean image"
+track: deep-learning
+module: diffusion-models
+summary: "Run the noising formula backwards: from a noisy image and a guess of its noise, estimate the clean image."
+prerequisites: ["forward-diffusion"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: predict_x0
+    difficulty: medium
+  - type: quiz
+    path: quiz

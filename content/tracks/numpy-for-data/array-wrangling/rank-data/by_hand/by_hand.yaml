@@ -1,0 +1,6 @@
+title: Ties
+instructions: "The data are 10, 20, 20, 30."
+grids:
+  - {"label": "the positions in sorted order", "rows": [[1, 2, 3, 4]]}
+  - {"label": "the ranks", "caption": "the two 20s share positions 2 and 3", "rows": [[1, 2.5, 2.5, 4]], "blank": true}
+  - {"label": "the sum of the ranks", "rows": [[10]], "blank": true}

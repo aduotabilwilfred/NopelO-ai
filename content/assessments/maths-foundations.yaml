@@ -1,0 +1,172 @@
+id: maths-foundations
+title: Maths foundations check
+summary: Vectors, matrices, calculus and probability in one sitting. Answer at your own pace; nothing
+  is timed.
+order: 1
+questions:
+- track: vectors-and-geometry
+  concept: dot-product
+  question:
+    type: mc
+    prompt: Two non-zero vectors have a dot product of 0. What is the angle between them?
+    options:
+    - 0°
+    - 45°
+    - 90°
+    - 180°
+    answer: 2
+    explain_right: cos θ = a · b / (|a| |b|) = 0, so θ = 90°. The vectors are orthogonal.
+    explain_wrong: cos θ = a · b / (|a| |b|) is 0 only when θ = 90°.
+- track: vectors-and-geometry
+  concept: cosine-similarity
+  question:
+    type: numeric
+    prompt: What is the cosine similarity of (1, 2) and (−1, −2)?
+    answer: -1
+    explain_right: They point in opposite directions, so the cosine is −1.
+    explain_wrong: (−1, −2) is (1, 2) turned around, so the vectors point in opposite directions and the
+      cosine is −1.
+- track: vectors-and-geometry
+  concept: projection
+  question:
+    type: bug
+    prompt: 'Spot the bug: this divides by the length of b instead of b·b. Click the faulty line.'
+    lines:
+    - denom = np.sqrt(b @ b)
+    - return (a @ b) / denom * b
+    answer: 0
+    explain_right: Use b @ b.
+    explain_wrong: That line is fine. Look at the denominator.
+- track: linear-algebra
+  concept: matrix-shapes
+  question:
+    type: numeric
+    prompt: A = [[2, 4, 6], [8, 10, 12]]. What is A[1, 0]?
+    answer: 8
+    tolerance: 0.01
+    explain_right: 'Row 1 is [8, 10, 12], and column 0 is its first entry: 8.'
+    explain_wrong: Row 1 is the second row, [8, 10, 12]. Column 0 is its first entry, which is 8.
+- track: linear-algebra
+  concept: trace
+  question:
+    type: numeric
+    prompt: What is the trace of the 4 by 4 identity matrix?
+    answer: 4
+    tolerance: 0.01
+    explain_right: Four 1s on the diagonal add up to 4.
+    explain_wrong: The identity has a 1 in each of 4 diagonal cells, so the trace is 4.
+- track: linear-algebra
+  concept: inverse
+  question:
+    type: bug
+    prompt: 'Spot the bug: this should return the inverse. Click the faulty line.'
+    lines:
+    - 'def inverse_2x2(A):'
+    - '    a, b = A[0]'
+    - '    c, d = A[1]'
+    - '    det = a * d - b * c'
+    - '    return np.array([[d, -b], [-c, a]])'
+    answer: 4
+    explain_right: The matrix still has to be divided by the determinant.
+    explain_wrong: That line is fine. Look at what happens to det.
+- track: linear-algebra
+  concept: projection
+  question:
+    type: mc
+    prompt: What is the projection of [0, 5] onto [3, 0]?
+    options:
+    - '[0, 5]'
+    - '[3, 0]'
+    - '[0, 0]'
+    - '[3, 5]'
+    answer: 2
+    explain_right: They are perpendicular, so the shadow is the zero vector.
+    explain_wrong: The vectors are at right angles (dot product 0), so the shadow has no length.
+- track: calculus
+  concept: average-rate-of-change
+  question:
+    type: mc
+    prompt: What is the average rate of change of f(x) = 3x + 2 over any interval?
+    options:
+    - It depends on the interval
+    - '3'
+    - '2'
+    - '5'
+    answer: 1
+    explain_right: 'A straight line has the same slope everywhere: 3.'
+    explain_wrong: For a straight line the slope is the same everywhere. Here it is 3.
+- track: calculus
+  concept: exp-log-sigmoid
+  question:
+    type: bug
+    prompt: 'Spot the bug: this should return σ(1 − σ). Click the faulty line.'
+    lines:
+    - 'def sigmoid_grad(x):'
+    - '    x = np.asarray(x, dtype=float)'
+    - '    s = 1 / (1 + np.exp(-x))'
+    - '    return s * s'
+    answer: 3
+    explain_right: The slope is s · (1 − s), not s · s.
+    explain_wrong: That line is fine. Look at the last factor of the result.
+- track: calculus
+  concept: jacobian
+  question:
+    type: mc
+    prompt: f maps 4 inputs to 3 outputs. What is the shape of its Jacobian?
+    options:
+    - (4, 3)
+    - (3, 4)
+    - (4,)
+    - (12,)
+    answer: 1
+    explain_right: 'One row per output and one column per input: (3, 4).'
+    explain_wrong: Rows are outputs and columns are inputs, so the Jacobian is (3, 4).
+- track: probability-and-statistics
+  concept: events-and-counting
+  question:
+    type: numeric
+    prompt: Two fair coins are flipped. What is the probability that both land heads?
+    answer: 0.25
+    tolerance: 0.01
+    explain_right: 'There are 4 equally likely outcomes (HH, HT, TH, TT) and 1 is both heads: 1/4.'
+    explain_wrong: 'List the outcomes: HH, HT, TH, TT. Only HH counts, so 1 out of 4.'
+- track: probability-and-statistics
+  concept: independence
+  question:
+    type: mc
+    prompt: If P(A | B) = P(A), what does that say?
+    options:
+    - A and B are mutually exclusive
+    - A and B are independent
+    - B is certain
+    - A is impossible
+    answer: 1
+    explain_right: Learning B does not change the chance of A, which is exactly independence.
+    explain_wrong: 'It says B carries no information about A: independence.'
+- track: probability-and-statistics
+  concept: binomial-distribution
+  question:
+    type: mc
+    prompt: Why does the binomial formula multiply by C(n, k)?
+    options:
+    - To make the probabilities add to 1 by force
+    - Because there are C(n, k) different sequences with exactly k successes
+    - Because p is small
+    - To handle ties
+    answer: 1
+    explain_right: Each specific sequence has probability pᵏ(1 − p)ⁿ⁻ᵏ, and C(n, k) counts the sequences.
+    explain_wrong: The same probability pᵏ(1 − p)ⁿ⁻ᵏ applies to every arrangement, so you multiply by
+      the number of arrangements.
+- track: probability-and-statistics
+  concept: covariance-and-correlation
+  question:
+    type: bug
+    prompt: 'Spot the bug: this should centre each column first. Click the faulty line.'
+    lines:
+    - 'def correlation_matrix(X):'
+    - '    A = np.asarray(X, dtype=float)'
+    - '    Z = A / A.std(axis=0)'
+    - '    return Z.T @ Z / len(A)'
+    answer: 2
+    explain_right: 'Subtract the column means before scaling: (A − A.mean(axis=0)) / std.'
+    explain_wrong: That line is fine. Look at what is done before dividing by the standard deviation.

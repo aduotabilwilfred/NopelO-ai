@@ -4,6 +4,7 @@ import path from "node:path";
 import { parse } from "yaml";
 import { constraintsOf, humaniseMistake } from "./progressMath";
 import {
+  assessmentSchema,
   byHandSchema,
   conceptSchema,
   explainerSchema,
@@ -11,6 +12,7 @@ import {
   quizSchema,
   slugSchema,
   trackSchema,
+  type Assessment,
   type ByHand,
   type Concept,
   type Explainer,
@@ -198,4 +200,25 @@ export async function loadSteps(track: string, conceptId: string): Promise<("exp
   if (!dir) return [];
   const concept = conceptSchema.parse(parse(await readFile(path.join(dir, "concept.yaml"), "utf8")));
   return (["explainer", "by_hand", "shape", "code", "quiz"] as const).filter((t) => concept.items.some((i) => i.type === t));
+}
+
+const ASSESSMENT_ROOT = path.resolve(CONTENT_ROOT, "../assessments");
+
+/** Every mock assessment, in order, answers included. Server only: send `publicAssessment` to the browser. */
+export async function loadAssessments(): Promise<Assessment[]> {
+  let files: string[] = [];
+  try {
+    files = (await readdir(/*turbopackIgnore: true*/ ASSESSMENT_ROOT)).filter((f) => f.endsWith(".yaml"));
+  } catch {
+    return [];
+  }
+  const all = await Promise.all(
+    files.map(async (f) => assessmentSchema.parse(parse(await readFile(path.join(/*turbopackIgnore: true*/ ASSESSMENT_ROOT, f), "utf8")))),
+  );
+  return all.sort((a, b) => a.order - b.order);
+}
+
+export async function loadAssessment(id: string): Promise<Assessment | null> {
+  if (!slugSchema.safeParse(id).success) return null;
+  return (await loadAssessments()).find((a) => a.id === id) ?? null;
 }

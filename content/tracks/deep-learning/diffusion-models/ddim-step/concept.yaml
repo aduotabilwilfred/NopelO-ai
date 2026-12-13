@@ -1,0 +1,17 @@
+id: ddim-step
+title: "One DDIM sampling step"
+track: deep-learning
+module: diffusion-models
+summary: "A deterministic way to step backwards: estimate the clean image, then re-noise it to the previous, lower noise level using the same noise estimate."
+prerequisites: ["predict-x0"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: ddim_step
+    difficulty: hard
+  - type: quiz
+    path: quiz

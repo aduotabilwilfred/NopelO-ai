@@ -1,0 +1,175 @@
+id: training-and-optimisation
+title: Training and optimisation check
+summary: Gradient descent, optimisers, classical models and neural networks.
+order: 2
+questions:
+- track: optimisation
+  concept: gradient-descent
+  question:
+    type: mc
+    prompt: The slope at your point is positive. Which way does gradient descent move x?
+    options:
+    - Right (larger x)
+    - Left (smaller x)
+    - It stays put
+    - It jumps to zero
+    answer: 1
+    explain_right: A positive slope means the curve rises to the right, so downhill is to the left.
+    explain_wrong: The step is x − lr × slope. A positive slope makes that smaller.
+- track: optimisation
+  concept: fitting-a-line
+  question:
+    type: mc
+    prompt: Why do we take the mean of the squared errors rather than the sum?
+    options:
+    - The mean is always smaller
+    - The gradient then does not grow with the number of data points, so one learning rate works for any
+      dataset size
+    - Sums are not differentiable
+    - It makes the line steeper
+    answer: 1
+    explain_right: A sum scales the gradient with n, so the stable rate shrinks as the data grows.
+    explain_wrong: With a mean, the stable learning rate does not depend on how many points you have.
+- track: optimisation
+  concept: momentum
+  question:
+    type: bug
+    prompt: 'Spot the bug: this has no memory of earlier velocity. Click the faulty line.'
+    lines:
+    - v = np.zeros_like(x)
+    - 'for _ in range(steps):'
+    - '    v = grad(x)'
+    - '    x = x - lr * v'
+    answer: 2
+    explain_right: 'v must keep a fraction of its old value: v = beta * v + grad(x).'
+    explain_wrong: That line is fine. Look at how the velocity is updated.
+- track: optimisation
+  concept: learning-rate-schedules
+  question:
+    type: numeric
+    prompt: A cosine schedule goes from lr_max = 0.1 to 0 over 100 steps. What is the rate at step 50?
+    answer: 0.05
+    tolerance: 0.01
+    explain_right: Halfway the cosine term is 0, so the rate is 0.5 × lr_max = 0.05.
+    explain_wrong: At progress 0.5 the factor 0.5(1 + cos(π/2)) is 0.5, giving 0.05.
+- track: classical-machine-learning
+  concept: linear-regression
+  question:
+    type: numeric
+    prompt: The line is y = 1 + 2x. What does it predict at x = 4?
+    answer: 9
+    tolerance: 0.01
+    explain_right: 1 + 2 × 4 = 9.
+    explain_wrong: 'Plug in: 1 + 2 × 4 = 9.'
+- track: classical-machine-learning
+  concept: classification-metrics
+  question:
+    type: mc
+    prompt: A fraud detector flags nothing and is 99.5% accurate because 0.5% of transactions are fraud.
+      What does its recall equal?
+    options:
+    - '1.0'
+    - '0.995'
+    - '0.0'
+    - '0.5'
+    answer: 2
+    explain_right: It finds none of the real fraud, so recall is 0 even though accuracy looks great.
+    explain_wrong: It catches none of the fraud, so TP = 0 and recall = 0.
+- track: classical-machine-learning
+  concept: k-nearest-neighbours
+  question:
+    type: mc
+    prompt: Why standardise the features before using k-NN?
+    options:
+    - Distances are dominated by features with large numbers, so the others stop mattering
+    - It is required to compute the vote
+    - It makes k smaller
+    - It removes ties
+    answer: 0
+    explain_right: A feature measured in thousands swamps one measured in fractions when you add up squared
+      differences.
+    explain_wrong: Without scaling, the feature with the biggest numbers decides who is nearest.
+- track: classical-machine-learning
+  concept: gini-and-best-split
+  question:
+    type: bug
+    prompt: 'Spot the bug: this averages the two impurities without weighting by group size. Click the
+      faulty line.'
+    lines:
+    - left, right = y[x <= t], y[x > t]
+    - score = (gini(left) + gini(right)) / 2
+    - 'if score < best_score: best_t, best_score = t, score'
+    answer: 1
+    explain_right: 'Weight each side: (len(left) * gini(left) + len(right) * gini(right)) / len(y).'
+    explain_wrong: That line is fine. Look at how the two sides are combined.
+- track: deep-learning
+  concept: dense-layer-and-activations
+  question:
+    type: mc
+    prompt: What does ReLU(−3) equal?
+    options:
+    - −3
+    - '3'
+    - '0'
+    - '0.05'
+    answer: 2
+    explain_right: ReLU keeps positive numbers and sets negative ones to 0.
+    explain_wrong: max(0, −3) = 0.
+- track: deep-learning
+  concept: autograd-engine
+  question:
+    type: bug
+    prompt: 'Spot the bug: the product rule uses each value''s own data instead of the other''s. Click
+      the faulty line.'
+    lines:
+    - out = Value(self.data * other.data, (self, other))
+    - self.grad += self.data * out.grad
+    - other.grad += self.data * out.grad
+    answer: 1
+    explain_right: 'The gradient of a·b with respect to a is b: self.grad += other.data * out.grad.'
+    explain_wrong: That line is fine. Look at which value multiplies the incoming gradient.
+- track: deep-learning
+  concept: weight-initialisation
+  question:
+    type: numeric
+    prompt: What standard deviation does He initialisation use for a layer with 50 inputs? Give it to
+      two decimals.
+    answer: 0.2
+    tolerance: 0.005
+    explain_right: √(2/50) = √0.04 = 0.2.
+    explain_wrong: He uses √(2 / 50) = 0.2.
+- track: deep-learning
+  concept: convolution-2d
+  question:
+    type: mc
+    prompt: Why does a convolutional layer need far fewer weights than a dense layer on the same image?
+    options:
+    - The same small kernel is reused at every position
+    - It ignores most pixels
+    - It uses lower precision
+    - It has no bias
+    answer: 0
+    explain_right: 'Weight sharing: one kernel of a few weights scans the whole image.'
+    explain_wrong: The kernel's weights are shared across all positions.
+- track: deep-learning
+  concept: noise-schedule
+  question:
+    type: numeric
+    prompt: β = (0.5, 0.5). What is ᾱ at the second step?
+    answer: 0.25
+    tolerance: 0.005
+    explain_right: (1 − 0.5) × (1 − 0.5) = 0.25.
+    explain_wrong: 0.5 × 0.5 = 0.25.
+- track: deep-learning
+  concept: ddpm-step
+  question:
+    type: mc
+    prompt: Why is no fresh noise added at the last step?
+    options:
+    - We want the final clean image, not another noisy one
+    - Because β is zero there
+    - Because the network is trained without noise
+    - To save time
+    answer: 0
+    explain_right: Noise at the end would leave the image noisy.
+    explain_wrong: The final step should give a clean image.

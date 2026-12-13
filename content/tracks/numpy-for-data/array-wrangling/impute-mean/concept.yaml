@@ -1,0 +1,17 @@
+id: impute-mean
+title: "Imputing missing values"
+track: numpy-for-data
+module: array-wrangling
+summary: "Fill the gaps in a data table with each column's average, using nan-aware masks."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: impute_mean
+    difficulty: medium
+  - type: quiz
+    path: quiz

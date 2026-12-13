@@ -1,0 +1,5 @@
+title: IQR filter quiz
+questions:
+  - {"type": "numeric", "prompt": "Q1 = 10 and Q3 = 20. What is the upper fence?", "answer": 35, "tolerance": 0.005, "explain_right": "20 + 1.5 × 10 = 35.", "explain_wrong": "IQR = 10, so the fence is 20 + 15 = 35."}
+  - {"type": "mc", "prompt": "Why use quartiles instead of the mean and standard deviation to find outliers?", "options": ["Quartiles are not dragged around by the outliers", "They are faster", "They need no sorting", "They only work for integers"], "answer": 0, "explain_right": "One huge value moves the mean and std a lot, but barely moves the quartiles.", "explain_wrong": "Quartiles are robust."}
+  - {"type": "bug", "prompt": "Spot the bug: low outliers are never removed. Click the faulty line.", "lines": ["high = q3 + 1.5 * iqr", "return x[x <= high]"], "answer": 1, "explain_right": "Also require x >= low.", "explain_wrong": "That line is fine. Look at the mask."}

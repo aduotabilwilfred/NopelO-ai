@@ -1,0 +1,6 @@
+title: Three groups, one empty
+instructions: "Values 1, 3, 5, 7 belong to groups 0, 0, 1, 1. There are three groups in total."
+grids:
+  - {"label": "the sum of each group", "rows": [[4, 12, 0]], "blank": true}
+  - {"label": "the count of each group", "rows": [[2, 2, 0]], "blank": true}
+  - {"label": "the mean of each group (0 for the empty one)", "rows": [[2, 6, 0]], "blank": true}

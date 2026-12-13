@@ -1,0 +1,5 @@
+title: Imputation quiz
+questions:
+  - {"type": "numeric", "prompt": "A column holds 2, nan, 6, nan, 10. What value fills each nan?", "answer": 6, "tolerance": 0.005, "explain_right": "(2 + 6 + 10) / 3 = 6.", "explain_wrong": "The mean of the three observed values is 6."}
+  - {"type": "mc", "prompt": "Why can't you just call np.mean on a column with missing values?", "options": ["nan spreads: the mean would be nan", "np.mean ignores them", "It would raise an error", "It would return 0"], "answer": 0, "explain_right": "Any arithmetic with nan gives nan.", "explain_wrong": "One nan makes the whole mean nan."}
+  - {"type": "bug", "prompt": "Spot the bug: the holes are counted as zeros when averaging over all rows. Click the faulty line.", "lines": ["sums = np.where(missing, 0.0, X).sum(axis=0)", "means = sums / X.shape[0]"], "answer": 1, "explain_right": "Divide by the number of observed entries in each column.", "explain_wrong": "That line is fine. Look at the denominator."}

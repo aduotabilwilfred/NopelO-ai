@@ -1,4 +1,4 @@
-import type { ByHand, Quiz, ShapePuzzle } from "@nopelo/content-schema";
+import type { Assessment, ByHand, Quiz, ShapePuzzle } from "@nopelo/content-schema";
 
 /**
  * What the browser may see. Answers, tolerances and explanations stay on the server:
@@ -49,4 +49,11 @@ export function publicShape(spec: ShapePuzzle): PublicShape {
     rules: spec.rules,
     steps: spec.steps.map((st) => ({ code: st.code, comment: st.comment, op: st.op, given: st.given, shape: st.given ? st.shape : null, dims: st.shape.length })),
   };
+}
+
+export type PublicAssessment = { id: string; title: string; summary: string; questions: (PublicQuestion & { track: string; concept: string })[] };
+
+export function publicAssessment(a: Assessment): PublicAssessment {
+  const pub = publicQuiz({ title: a.title, questions: a.questions.map((q) => q.question) });
+  return { id: a.id, title: a.title, summary: a.summary, questions: pub.questions.map((q, i) => ({ ...q, track: a.questions[i].track, concept: a.questions[i].concept })) };
 }

@@ -1,0 +1,5 @@
+title: Forward diffusion quiz
+questions:
+  - {"type": "numeric", "prompt": "ᾱ_t = 0.25, x₀ = 4, ε = 0. What is x_t?", "answer": 2, "tolerance": 0.005, "explain_right": "√0.25 × 4 = 2.", "explain_wrong": "0.5 × 4 = 2."}
+  - {"type": "mc", "prompt": "Why are square roots used in the coefficients?", "options": ["So that the variance stays 1 for unit-variance inputs", "To make the image brighter", "To speed up sampling", "Because ᾱ is negative"], "answer": 0, "explain_right": "The squares of the two coefficients add to 1.", "explain_wrong": "√ᾱ² + √(1−ᾱ)² = 1."}
+  - {"type": "bug", "prompt": "Spot the bug: the signal is scaled by ᾱ instead of √ᾱ. Click the faulty line.", "lines": ["a = alpha_bars[t]", "return a * x0 + np.sqrt(1 - a) * noise"], "answer": 1, "explain_right": "Use np.sqrt(a) * x0.", "explain_wrong": "That line is fine. Look at the signal term."}

@@ -1,0 +1,8 @@
+id: numpy-for-data
+title: "NumPy for data"
+summary: "Cleaning and reshaping data with NumPy: standardising, grouping, filtering, encoding, imputing and ranking."
+order: 12
+modules:
+  - id: array-wrangling
+    title: Array wrangling
+    concepts: [standardise-columns, group-mean, iqr-filter, one-hot-encoding, impute-mean, rank-data]

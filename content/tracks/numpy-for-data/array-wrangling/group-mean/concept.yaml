@@ -1,0 +1,17 @@
+id: group-mean
+title: "Group means"
+track: numpy-for-data
+module: array-wrangling
+summary: "Average a measurement within each category at once, with no loop and no sorting."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: group_mean
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -274,3 +274,19 @@ New module `distances-and-projections` in the vectors-and-geometry track: pairwi
 ## Sprint 34: Transformers module 5
 
 New module `alignment-experts-decoding` in the Transformers and LLMs track: the DPO loss, top-k expert gating, a mixture-of-experts layer, the load-balancing loss, beam search and a warmup plus cosine learning-rate schedule. 136 concepts across eleven tracks.
+
+## Sprint 35: diffusion models
+
+New module `diffusion-models` in the deep-learning track: the noise schedule, the forward diffusion step, recovering the clean image, one DDPM step, one DDIM step and classifier-free guidance. 142 concepts across eleven tracks.
+
+## Sprint 36: NumPy for data
+
+New track `numpy-for-data` (module `array-wrangling`): standardising columns, group means, the IQR outlier rule, one-hot encoding, mean imputation and ranking with ties. 148 concepts across twelve tracks.
+
+## Sprint 37: untimed mock assessments
+
+New content type `content/assessments/<id>.yaml`: questions (multiple choice, numeric, spot-the-bug) drawn across concepts, each naming the concept it tests. Pages at `/learn/mocks` and `/learn/mocks/<id>`; the whole set is graded on the server in one request (`/api/assessment`), so answers never reach the browser before submitting. The results list the concepts to revisit. No timers. Three mocks ship: maths foundations, training and optimisation, and language and vision. The validator checks that every question names a real concept.
+
+## Sprint 38: Problems page
+
+`/problems` (from the "Explorer" artboard): a list of all 148 coding problems with a daily problem, search, track / difficulty / status filters (server-rendered, so links are shareable), paging, acceptance rate per problem, solved-by-difficulty counts and a "Pick one for me" button (`/problems/random`). Not yet built: streaks, XP card, Pro badges, tutor search and study lists.

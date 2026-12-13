@@ -1,0 +1,17 @@
+id: forward-diffusion
+title: "The forward diffusion step"
+track: deep-learning
+module: diffusion-models
+summary: "Jump straight to any noise level in one formula: a blend of the clean image and fresh random noise."
+prerequisites: ["noise-schedule"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: q_sample
+    difficulty: medium
+  - type: quiz
+    path: quiz
