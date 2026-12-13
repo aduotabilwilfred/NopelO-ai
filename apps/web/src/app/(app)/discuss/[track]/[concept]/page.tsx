@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
+import { EmptyState } from "@/components/EmptyState";
 import { DiscussSeo } from "./seo";
 import { NewThreadForm, ThreadCard } from "@/components/DiscussClient";
 import { loadCatalog } from "@/lib/content";
@@ -48,10 +49,7 @@ export default async function DiscussPage({ params, searchParams }: { params: Pa
       </div>
       {userId ? <NewThreadForm track={track} concept={concept} solved={solved} /> : <p className="muted" style={{ margin: 0 }}><Link href="/sign-in">Sign in</Link> to start a thread or reply.</p>}
       {threads.length === 0 ? (
-        <div className="card" style={{ padding: "40px 24px", textAlign: "center", display: "flex", flexDirection: "column", gap: 10, alignItems: "center" }}>
-          <strong style={{ fontSize: 18 }}>No discussion yet</strong>
-          <span className="muted" style={{ fontSize: 14 }}>Be the first to ask about this problem. Posts can’t include full solutions until you’ve solved it.</span>
-        </div>
+        <EmptyState icon="chat" tone="pink" title="No discussion yet">Be the first to ask about this problem. Posts can’t include full solutions until you’ve solved it.</EmptyState>
       ) : (
         threads.map((th) => (
           <ThreadCard key={th.id} id={th.id} author={th.author} mine={th.mine} title={th.title} body={th.body} when={ago(th.createdAt)} votes={th.votes} voted={th.voted} underReview={th.underReview} signedIn={Boolean(userId)}

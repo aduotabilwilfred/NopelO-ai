@@ -95,3 +95,13 @@ h3 {
 .pt tbody tr:last-child td { border-bottom: 0; }
 .pt tbody tr:hover { background: var(--sunk); }
 .pchip { padding: 7px 14px; font-size: 14px; font-weight: 600; text-decoration: none; min-height: 36px; }
+
+/* Loading skeletons. */
+.skel { background: linear-gradient(90deg, var(--sunk) 0%, var(--line) 50%, var(--sunk) 100%); background-size: 200% 100%; animation: skel 1.4s ease-in-out infinite; }
+@keyframes skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+:root[data-reduce-motion="1"] .skel { animation: none; }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+:root[data-reduce-motion="1"] .spin { animation: none; }

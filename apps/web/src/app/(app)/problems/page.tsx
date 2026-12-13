@@ -6,6 +6,7 @@ import { getActivity } from "@/lib/activity";
 import { getMastery, type Mastery } from "@/lib/progress";
 import { loadProblems } from "@/lib/problems";
 import { dailyPick, filterProblems, LEVEL_LABEL, PAGE_SIZE, paginate, parseFilters, queryOf, type Filters, type Level, type Problem, type Status } from "@/lib/problemsMath";
+import { EmptyState } from "@/components/EmptyState";
 import { xpFor } from "@/lib/progressMath";
 import { getStudyLists } from "@/lib/studyLists";
 
@@ -210,10 +211,12 @@ export default async function ProblemsPage({ searchParams }: { searchParams: Sea
 
         <div style={{ background: "var(--panel)", border: "2.5px solid var(--outline)", borderRadius: 24, overflow: "hidden" }}>
           {rows.length === 0 ? (
-            <div style={{ padding: "40px 24px", textAlign: "center", display: "flex", flexDirection: "column", gap: 12, alignItems: "center" }}>
-              <span style={{ fontWeight: 700, fontSize: 18 }}>No problems match these filters</span>
-              <span className="muted" style={{ fontSize: 14 }}>Try another difficulty or status.</span>
-              <Link href="/problems" className="btn btn-secondary">Clear filters</Link>
+            <div style={{ padding: 16 }}>
+              <EmptyState icon="search" tone="sun" title="No problems match" action={<Link href="/problems" className="btn btn-secondary">Clear filters</Link>}>
+                {[f.level && `${LEVEL_LABEL[f.level]}`, f.status && STATUSES.find((s) => s.value === f.status)?.label, f.track && `in ${open.find((t) => t.id === f.track)?.title}`, f.q && `matching “${f.q}”`].filter(Boolean).length > 0
+                  ? `Nothing is ${[f.level && `${LEVEL_LABEL[f.level]}`, f.status && STATUSES.find((s) => s.value === f.status)?.label, f.track && `in ${open.find((t) => t.id === f.track)?.title}`, f.q && `matching “${f.q}”`].filter(Boolean).join(" and ")} yet. Loosen a filter or pick another track.`
+                  : "Loosen a filter or pick another track."}
+              </EmptyState>
             </div>
           ) : (
             <div style={{ overflowX: "auto" }}>
