@@ -88,3 +88,10 @@ h3 {
 /* Pricing: two plan cards, stacked on narrow screens. */
 .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 960px; width: 100%; }
 @media (max-width: 760px) { .pricing-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Problems table (canvas class .pt). */
+.pt th { text-align: left; padding: 12px 16px; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--sunk); border-bottom: 1px solid var(--line); }
+.pt td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.pt tbody tr:last-child td { border-bottom: 0; }
+.pt tbody tr:hover { background: var(--sunk); }
+.pchip { padding: 7px 14px; font-size: 14px; font-weight: 600; text-decoration: none; min-height: 36px; }
