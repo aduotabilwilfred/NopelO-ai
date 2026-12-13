@@ -2,6 +2,7 @@ import "server-only";
 import { and, asc, desc, eq, gt, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { discussionReplies, discussionReports, discussionThreads, discussionVotes, submissions, users } from "@/db/schema";
+import type { HubRow } from "./discussHubMath";
 import { cleanBody, cleanTitle, displayName, isHidden, looksLikeSolution, POSTS_PER_HOUR, sortThreads } from "./discussMath";
 
 export type ReplyView = { id: string; author: string; mine: boolean; body: string; createdAt: Date; underReview: boolean };
@@ -143,4 +144,28 @@ export async function removePost(userId: string, targetId: string): Promise<Post
   if (t.length > 0) return { ok: true };
   const r = await db.delete(discussionReplies).where(and(eq(discussionReplies.id, targetId), eq(discussionReplies.userId, userId))).returning({ id: discussionReplies.id });
   return r.length > 0 ? { ok: true } : { ok: false, error: "not_found" };
+}
+
+/** Every visible thread across all concepts (newest 500), with reply and vote counts, for the Discuss hub. Threads reported enough times are hidden except from their author. */
+export async function hubRows(userId: string | null): Promise<HubRow[]> {
+  const db = getDb();
+  const threads = await db
+    .select({ id: discussionThreads.id, userId: discussionThreads.userId, track: discussionThreads.track, concept: discussionThreads.concept, title: discussionThreads.title, createdAt: discussionThreads.createdAt, name: users.name })
+    .from(discussionThreads)
+    .innerJoin(users, eq(users.id, discussionThreads.userId))
+    .orderBy(desc(discussionThreads.createdAt))
+    .limit(500);
+  if (threads.length === 0) return [];
+  const ids = threads.map((t) => t.id);
+  const [replies, votes, reports] = await Promise.all([
+    db.select({ id: discussionReplies.threadId, n: sql<number>`count(*)::int` }).from(discussionReplies).where(inArray(discussionReplies.threadId, ids)).groupBy(discussionReplies.threadId),
+    db.select({ id: discussionVotes.threadId, n: sql<number>`count(*)::int` }).from(discussionVotes).where(inArray(discussionVotes.threadId, ids)).groupBy(discussionVotes.threadId),
+    db.select({ id: discussionReports.targetId, n: sql<number>`count(*)::int` }).from(discussionReports).where(inArray(discussionReports.targetId, ids)).groupBy(discussionReports.targetId),
+  ]);
+  const r = new Map(replies.map((x) => [x.id, x.n]));
+  const v = new Map(votes.map((x) => [x.id, x.n]));
+  const rep = new Map(reports.map((x) => [x.id, x.n]));
+  return threads
+    .filter((t) => !isHidden(rep.get(t.id) ?? 0) || t.userId === userId)
+    .map((t) => ({ id: t.id, track: t.track, concept: t.concept, title: t.title, author: displayName(t.name), mine: t.userId === userId, createdAt: t.createdAt, votes: v.get(t.id) ?? 0, replies: r.get(t.id) ?? 0 }));
 }
