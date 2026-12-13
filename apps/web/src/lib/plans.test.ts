@@ -1,0 +1,24 @@
+import { describe, expect, it } from "vitest";
+import { accessFrom, amountInCents, extendUntil, isProTrackOrder } from "./plans";
+
+const now = new Date("2026-12-13T12:00:00Z");
+describe("plans", () => {
+  it("prices in cents", () => { expect(amountInCents("monthly")).toBe(1200); expect(amountInCents("yearly")).toBe(9600); expect(amountInCents("lifetime")).toBe(24900); });
+  it("starts from now when there is no access", () => expect(extendUntil("monthly", null, now)?.toISOString()).toBe("2027-01-13T12:00:00.000Z"));
+  it("adds on top of remaining time", () => {
+    const left = new Date("2026-12-20T12:00:00Z");
+    expect(extendUntil("monthly", left, now)?.toISOString()).toBe("2027-01-20T12:00:00.000Z");
+  });
+  it("ignores an end date in the past", () => expect(extendUntil("monthly", new Date("2026-01-01"), now)?.toISOString()).toBe("2027-01-13T12:00:00.000Z"));
+  it("lifetime has no end", () => expect(extendUntil("lifetime", null, now)).toBeNull());
+  it("access is off with no payments or expired ones", () => {
+    expect(accessFrom([], now).pro).toBe(false);
+    expect(accessFrom([{ plan: "monthly", accessUntil: new Date("2026-12-01") }], now).pro).toBe(false);
+  });
+  it("access is on until the latest end", () => {
+    const a = accessFrom([{ plan: "monthly", accessUntil: new Date("2026-12-20") }, { plan: "yearly", accessUntil: new Date("2027-12-01") }], now);
+    expect(a.pro).toBe(true); expect(a.until?.toISOString()).toBe("2027-12-01T00:00:00.000Z");
+  });
+  it("lifetime wins", () => expect(accessFrom([{ plan: "lifetime", accessUntil: null }], now)).toEqual({ pro: true, lifetime: true, until: null }));
+  it("tracks after the third are Pro", () => { expect(isProTrackOrder(3)).toBe(false); expect(isProTrackOrder(4)).toBe(true); });
+});

@@ -226,3 +226,24 @@ export const issueReports = pgTable(
   },
   (t) => [index("issue_reports_user_idx").on(t.userId, t.createdAt)],
 );
+
+/** One Pro payment attempt. `reference` is ours and unique; Paystack echoes it back. Only `paid` rows give access. */
+export const payments = pgTable(
+  "payments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    reference: text("reference").notNull().unique(),
+    plan: text("plan").notNull(),
+    amountCents: integer("amount_cents").notNull(),
+    currency: text("currency").notNull().default("USD"),
+    status: text("status").notNull().default("pending"),
+    /** When this payment's access ends; null for lifetime and for payments not yet settled. */
+    accessUntil: timestamp("access_until", { withTimezone: true }),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("payments_user_idx").on(t.userId, t.status)],
+);

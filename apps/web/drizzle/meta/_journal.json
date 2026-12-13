@@ -78,6 +78,13 @@
       "when": 1797169519158,
       "tag": "0010_issue_reports_detail",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797172684138,
+      "tag": "0011_payments",
+      "breakpoints": true
     }
   ]
 }

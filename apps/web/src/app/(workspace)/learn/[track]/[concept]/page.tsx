@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { CodeWorkspace } from "@/components/CodeWorkspace";
 import type { Trace } from "@/components/Scratchpad";
+import { Paywall } from "@/components/Paywall";
+import { isLocked } from "@/lib/gate";
 import { PhoneCodeGate } from "@/components/PhoneCodeGate";
 import { loadCatalog, loadCodeItem, loadShapes, loadSteps, STEP_PATH } from "@/lib/content";
 import { countThreads } from "@/lib/discuss";
@@ -21,6 +23,14 @@ export default async function ConceptPage({ params }: { params: Params }) {
   if (!item) notFound();
   const session = await auth();
   const signedIn = Boolean(session);
+  if (await isLocked(track, session?.user.id)) {
+    const cat = await loadCatalog();
+    return (
+      <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "var(--bg)" }}>
+        <Paywall title={item.concept.title} trackTitle={cat.find((t) => t.id === track)?.title ?? track} signedIn={signedIn} freeHref="/learn" />
+      </main>
+    );
+  }
   const [catalog, progress, history] = session
     ? await Promise.all([loadCatalog(), getProgress(session.user.id), getConceptSubmissions(session.user.id, track, concept)])
     : [await loadCatalog(), null, []];
