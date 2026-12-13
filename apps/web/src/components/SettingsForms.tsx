@@ -9,45 +9,44 @@ const initial: SettingsState = {};
 export function ProfileForm({ name, email, country, goal }: { name: string; email: string; country: string | null; goal: string | null }) {
   const [state, action, pending] = useActionState(saveProfileAction, initial);
   return (
-    <form action={action} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <form action={action} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
+        <label className="field">
+          <span className="lbl">Name</span>
+          <input className={`input${state.fieldErrors?.name ? " err" : ""}`} name="name" defaultValue={name} autoComplete="name" required maxLength={60} />
+          {state.fieldErrors?.name && <span role="alert" className="errtext">{state.fieldErrors.name}</span>}
+        </label>
+        <label className="field">
+          <span className="lbl">Email</span>
+          <input className="input" value={email} readOnly aria-describedby="email-note" />
+          <span id="email-note" className="help">It’s how you sign in, so it can’t be changed here yet.</span>
+        </label>
+        <label className="field">
+          <span className="lbl">Country</span>
+          <select className="input" name="country" defaultValue={country ?? ""}>
+            <option value="">Prefer not to say</option>
+            {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </label>
+      </div>
       <label className="field">
-        <span className="lbl">Name</span>
-        <input className={`input${state.fieldErrors?.name ? " err" : ""}`} name="name" defaultValue={name} autoComplete="name" required maxLength={60} />
-        {state.fieldErrors?.name && <span role="alert" style={{ color: "var(--danger)", fontSize: 14 }}>{state.fieldErrors.name}</span>}
-      </label>
-      <label className="field">
-        <span className="lbl">Email</span>
-        <input className="input" value={email} readOnly aria-describedby="email-note" />
-        <span id="email-note" className="muted" style={{ fontSize: 13 }}>Your email is how you sign in. It can’t be changed here yet.</span>
-      </label>
-      <label className="field">
-        <span className="lbl">Country</span>
-        <select className="input" name="country" defaultValue={country ?? ""}>
-          <option value="">Prefer not to say</option>
-          {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+        <span className="lbl">Goal</span>
+        <select className="input" name="goal" defaultValue={goal ?? ""} style={{ maxWidth: 360 }}>
+          <option value="">Not chosen yet</option>
+          {GOALS.map((g) => <option key={g.id} value={g.id}>{g.title}</option>)}
         </select>
+        <span className="help">Shapes your daily problem and recommendations.</span>
       </label>
-      <fieldset style={{ border: 0, margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-        <legend className="lbl" style={{ marginBottom: 6 }}>Goal</legend>
-        {GOALS.map((g) => (
-          <label key={g.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 14px", borderRadius: 14, border: "2px solid var(--line)", cursor: "pointer" }}>
-            <input type="radio" name="goal" value={g.id} defaultChecked={goal === g.id} />
-            <span>{g.title}</span>
-          </label>
-        ))}
-        <span className="muted" style={{ fontSize: 13 }}>Shapes your recommendations.</span>
-      </fieldset>
       <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
         <button type="submit" className="btn btn-primary" disabled={pending}>{pending ? "Saving…" : "Save profile"}</button>
         {state.ok && <span role="status" style={{ color: "var(--success)" }}>{state.ok}</span>}
-        {state.error && <span role="alert" style={{ color: "var(--danger)" }}>{state.error}</span>}
+        {state.error && <span role="alert" className="errtext">{state.error}</span>}
       </div>
     </form>
   );
 }
 
 type Theme = "dark" | "light" | "system";
-const seg = (on: boolean): React.CSSProperties => ({ padding: "8px 16px", borderRadius: 12, border: `2px solid ${on ? "var(--focus)" : "var(--line)"}`, background: on ? "var(--sunk)" : "var(--panel)", color: "var(--ink)", font: "600 15px 'Space Grotesk', sans-serif", cursor: "pointer" });
 
 function read(key: string, fallback: string) {
   try {
@@ -97,32 +96,35 @@ export function AppearanceForm() {
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <div role="group" aria-labelledby="theme-l">
-        <div id="theme-l" className="lbl">Theme</div>
-        <p className="muted" style={{ margin: "2px 0 8px", fontSize: 14 }}>Dark is the default. Light works on every screen.</p>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+    <div>
+      <SettingRow title="Theme" detail="Dark is the default. Light works on every screen.">
+        <div className="seg" role="group" aria-label="Theme">
           {(["dark", "light", "system"] as Theme[]).map((t) => (
-            <button key={t} type="button" aria-pressed={theme === t} onClick={() => pickTheme(t)} style={seg(theme === t)}>{t === "system" ? "Match system" : t === "dark" ? "Dark" : "Light"}</button>
+            <button key={t} type="button" aria-pressed={theme === t} onClick={() => pickTheme(t)}>{t === "system" ? "Match system" : t === "dark" ? "Dark" : "Light"}</button>
           ))}
         </div>
+      </SettingRow>
+      <SettingRow title="Code font size" detail="Editor and code blocks">
+        <select className="input" aria-label="Code font size" value={size} onChange={(e) => pickSize(e.target.value)} style={{ width: 120, height: 42 }}>
+          {["13", "14", "16"].map((s) => <option key={s} value={s}>{s} px</option>)}
+        </select>
+      </SettingRow>
+      <SettingRow title="Reduce motion" detail="Stops background animations and confetti. Quick feedback stays.">
+        <button type="button" className="toggle" role="switch" aria-checked={calm} aria-label="Reduce motion" onClick={() => pickCalm(!calm)} />
+      </SettingRow>
+    </div>
+  );
+}
+
+/** One line of a settings card: title and detail on the left, the control on the right. */
+export function SettingRow({ title, detail, children, first = false }: { title: string; detail: React.ReactNode; children: React.ReactNode; first?: boolean }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "14px 0", borderTop: first ? undefined : "1px solid var(--line)", flexWrap: "wrap" }}>
+      <div style={{ flex: "1 1 220px", display: "flex", flexDirection: "column", gap: 2 }}>
+        <strong style={{ fontSize: 15 }}>{title}</strong>
+        <span className="muted" style={{ fontSize: 14 }}>{detail}</span>
       </div>
-      <div role="group" aria-labelledby="size-l">
-        <div id="size-l" className="lbl">Code font size</div>
-        <p className="muted" style={{ margin: "2px 0 8px", fontSize: 14 }}>Editor and code blocks</p>
-        <div style={{ display: "flex", gap: 8 }}>
-          {["13", "14", "16"].map((s) => (
-            <button key={s} type="button" aria-pressed={size === s} onClick={() => pickSize(s)} style={seg(size === s)}>{s} px</button>
-          ))}
-        </div>
-      </div>
-      <label style={{ display: "flex", gap: 12, alignItems: "center", cursor: "pointer" }}>
-        <input type="checkbox" checked={calm} onChange={(e) => pickCalm(e.target.checked)} style={{ width: 20, height: 20 }} />
-        <span>
-          <strong>Reduce motion</strong>
-          <span className="muted" style={{ display: "block", fontSize: 14 }}>Stops background animations. Quick feedback stays.</span>
-        </span>
-      </label>
+      {children}
     </div>
   );
 }
@@ -130,19 +132,32 @@ export function AppearanceForm() {
 export function DeleteAccountForm() {
   const [state, action, pending] = useActionState(deleteAccountAction, initial);
   const [open, setOpen] = useState(false);
-  if (!open)
-    return <button type="button" className="btn btn-ghost" style={{ color: "var(--danger)" }} onClick={() => setOpen(true)}>Delete account</button>;
+  const trash = (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none" }}>
+      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+    </svg>
+  );
   return (
-    <form action={action} style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 380 }}>
-      <label className="field">
-        <span className="lbl">Type your password to confirm</span>
-        <input className="input" type="password" name="password" autoComplete="current-password" required />
-      </label>
-      {state.error && <span role="alert" style={{ color: "var(--danger)" }}>{state.error}</span>}
-      <div style={{ display: "flex", gap: 10 }}>
-        <button type="submit" className="btn btn-primary" disabled={pending} style={{ background: "var(--danger)" }}>{pending ? "Deleting…" : "Delete my account for good"}</button>
-        <button type="button" className="btn btn-ghost" onClick={() => setOpen(false)}>Cancel</button>
+    <div style={{ border: "2.5px solid var(--danger)", borderRadius: 20, padding: "18px 20px", display: "flex", alignItems: "center", gap: 16, background: "var(--danger-soft)", flexWrap: "wrap" }}>
+      <div style={{ flex: "1 1 260px", display: "flex", flexDirection: "column", gap: 4 }}>
+        <strong style={{ fontSize: 15 }}>Delete account</strong>
+        <span style={{ fontSize: 14, lineHeight: "20px" }}>Removes your progress and submissions for good. This can’t be undone.</span>
       </div>
-    </form>
+      {!open ? (
+        <button type="button" className="btn btn-danger btn-sm" onClick={() => setOpen(true)}>{trash}Delete account</button>
+      ) : (
+        <form action={action} style={{ display: "flex", flexDirection: "column", gap: 12, flex: "1 1 100%", maxWidth: 380 }}>
+          <label className="field">
+            <span className="lbl">Type your password to confirm</span>
+            <input className="input" type="password" name="password" autoComplete="current-password" required />
+          </label>
+          {state.error && <span role="alert" className="errtext">{state.error}</span>}
+          <div style={{ display: "flex", gap: 10 }}>
+            <button type="submit" className="btn btn-danger btn-sm" disabled={pending}>{trash}{pending ? "Deleting…" : "Delete my account for good"}</button>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setOpen(false)}>Cancel</button>
+          </div>
+        </form>
+      )}
+    </div>
   );
 }
