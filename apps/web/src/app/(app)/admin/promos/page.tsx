@@ -55,11 +55,11 @@ export default async function PromosPage() {
           <strong className="mono">{c.code}</strong>
           <span className="chip">{c.percentOff}% off</span>
           <span className="muted" style={{ fontSize: 14 }}>{c.uses}{c.maxUses !== null ? ` of ${c.maxUses}` : ""} used{c.expiresAt ? ` · ends ${c.expiresAt.toLocaleDateString("en-GB")}` : ""}{c.note ? ` · ${c.note}` : ""}</span>
-          {!c.active && <span className="chip">Off</span>}
-          <form action={toggle} style={{ marginLeft: "auto" }}>
+          <form action={toggle} style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8 }}>
             <input type="hidden" name="code" value={c.code} />
             <input type="hidden" name="to" value={c.active ? "off" : "on"} />
-            <button type="submit" className="btn btn-secondary btn-sm">{c.active ? "Turn off" : "Turn on"}</button>
+            <span className={`onoff-label ${c.active ? "on" : "off"}`} aria-hidden="true">{c.active ? "On" : "Off"}</span>
+            <button type="submit" role="switch" aria-checked={c.active} aria-label={`Code ${c.code} is ${c.active ? "on" : "off"}. Click to turn it ${c.active ? "off" : "on"}.`} className="toggle onoff" />
           </form>
         </article>
       ))}
