@@ -31,6 +31,7 @@ export function QuizExercise({
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [checked, setChecked] = useState<Checked | null>(null);
   const [finish, setFinish] = useState<Finish | null>(null);
+  const [gain, setGain] = useState<{ from: number; to: number; xp: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -78,6 +79,7 @@ export function QuizExercise({
       const filled = Array.from({ length: total }, (_, i) => answers[i] ?? null);
       const out = (await post({ kind: "quiz", track, concept, action: "finish", answers: filled })) as Finish & { moment?: Parameters<typeof announce>[0] };
       setFinish(out);
+      setGain(out.moment ? { from: out.moment.from, to: out.moment.to, xp: out.moment.xp } : null);
       announce(out.moment);
       setStep(total);
     } catch (e) {
@@ -207,6 +209,12 @@ export function QuizExercise({
               <span className="muted">correct</span>
             </div>
             <h2 style={{ margin: 0, fontSize: 22 }}>{finish.score * 4 >= finish.total * 3 ? "Nice work. This step is done." : "Close. Three quarters right finishes this step."}</h2>
+            {gain && (gain.xp > 0 || gain.to > gain.from) && (
+              <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                {gain.xp > 0 && <span className="chip">+{gain.xp} XP</span>}
+                {gain.to > gain.from && <span className="mono" style={{ fontSize: 14 }}>Mastery {gain.from}% → {gain.to}%</span>}
+              </div>
+            )}
             <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
               {quiz.questions.map((qq, i) => (
                 <li key={i} className="box" style={{ padding: "10px 14px", display: "flex", gap: 10, alignItems: "center", fontSize: 14 }}>

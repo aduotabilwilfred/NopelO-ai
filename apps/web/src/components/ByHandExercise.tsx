@@ -33,6 +33,7 @@ export function ByHandExercise({
 }) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [gain, setGain] = useState<{ from: number; to: number; xp: number } | null>(null);
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState("");
   const refs = useRef<Record<string, HTMLInputElement | null>>({});
@@ -54,6 +55,7 @@ export function ByHandExercise({
       if (res.status === 429) throw new Error("Slow down a little. Try again in a minute.");
       if (!res.ok) throw new Error("We could not check that just now. Please try again.");
       const out = (await res.json()) as Verdict & { moment?: Parameters<typeof announce>[0] };
+      setGain(out.moment ? { from: out.moment.from, to: out.moment.to, xp: out.moment.xp } : null);
       setVerdict(out);
       announce(out.moment);
     } catch (e) {
@@ -162,7 +164,11 @@ export function ByHandExercise({
           </section>
           {verdict?.solved ? (
             <section className="card pop" role="status" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10, background: "var(--success-soft)", borderColor: "var(--success)" }}>
-              <strong>All {verdict.total} cells right</strong>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+                <strong>All {verdict.total} cells right</strong>
+                {gain && gain.xp > 0 && <span className="chip" style={{ fontSize: 12 }}>+{gain.xp} XP</span>}
+              </div>
+              {gain && gain.to > gain.from && <span className="mono" style={{ fontSize: 13 }}>Mastery {gain.from}% → {gain.to}%</span>}
               <span style={{ fontSize: 14 }}>{signedIn ? "This step is saved." : <><Link href="/sign-up">Create an account</Link> to keep your progress.</>}</span>
               {nextHref && <Link href={nextHref} className="btn btn-primary btn-sm" style={{ alignSelf: "flex-start" }}>Next step</Link>}
             </section>
