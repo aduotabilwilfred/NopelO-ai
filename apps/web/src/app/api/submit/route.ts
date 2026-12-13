@@ -10,6 +10,8 @@ import { isLocked } from "@/lib/gate";
 import { fasterThan } from "@/lib/rank";
 import { momentSince, takeSnapshot } from "@/lib/moments";
 import { loadGradingTests } from "@/lib/gradingContent";
+import { getPeek } from "@/lib/editorial";
+import { inAssistedWindow } from "@/lib/assisted";
 
 const bodySchema = z.object({
   track: slugSchema,
@@ -53,6 +55,9 @@ export async function POST(request: Request) {
   }
 
   const passed = graded.results.filter((r) => r.passed).length;
+  // Opening the editorial early means a pass in the next 24 hours is recorded but does not count toward progress.
+  const peek = graded.status === "accepted" ? await getPeek(session.user.id, track, concept) : null;
+  const assisted = peek !== null && inAssistedWindow(peek, new Date());
   const [row] = await db
     .insert(submissions)
     .values({
@@ -60,7 +65,7 @@ export async function POST(request: Request) {
       track,
       concept,
       code,
-      status: graded.status,
+      status: assisted ? "accepted_assisted" : graded.status,
       passed,
       total: graded.results.length,
       runtimeMs: graded.runtime_ms,
@@ -73,7 +78,7 @@ export async function POST(request: Request) {
     .from(submissions)
     .where(and(eq(submissions.userId, session.user.id), eq(submissions.track, track), eq(submissions.concept, concept)));
   let faster: number | null = null;
-  if (graded.status === "accepted") {
+  if (graded.status === "accepted" && !assisted) {
     const peers = await db
       .select({ best: sql<number>`min(${submissions.runtimeMs})::int` })
       .from(submissions)
@@ -81,5 +86,5 @@ export async function POST(request: Request) {
       .groupBy(submissions.userId);
     faster = fasterThan(graded.runtime_ms, peers.map((p) => p.best));
   }
-  return NextResponse.json({ id: row.id, ...graded, passed, total: graded.results.length, moment, attempt, faster });
+  return NextResponse.json({ id: row.id, ...graded, passed, total: graded.results.length, moment, attempt, faster, assisted });
 }

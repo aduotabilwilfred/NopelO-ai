@@ -86,7 +86,7 @@ export function totalXp(catalog: CatalogTrack[], solved: Set<string>, mockXp = 0
   return xp;
 }
 
-export type PastSubmission = { id: string; status: string; passed: number; total: number; code: string; createdAt: Date };
+export type PastSubmission = { id: string; status: string; passed: number; total: number; runtimeMs: number; code: string; createdAt: Date };
 
 /** The learner's last attempts at one concept, newest first, with the code so they can restore it. */
 export async function getConceptSubmissions(userId: string, track: string, concept: string): Promise<PastSubmission[]> {
@@ -96,13 +96,14 @@ export async function getConceptSubmissions(userId: string, track: string, conce
       status: submissions.status,
       passed: submissions.passed,
       total: submissions.total,
+      runtimeMs: submissions.runtimeMs,
       code: submissions.code,
       createdAt: submissions.createdAt,
     })
     .from(submissions)
     .where(and(eq(submissions.userId, userId), eq(submissions.track, track), eq(submissions.concept, concept)))
     .orderBy(desc(submissions.createdAt))
-    .limit(5);
+    .limit(50);
 }
 
 export type StepKind = "explainer" | "derivation" | "by_hand" | "shape" | "code" | "quiz";

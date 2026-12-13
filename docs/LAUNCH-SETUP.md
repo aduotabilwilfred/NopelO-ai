@@ -41,4 +41,4 @@ Set `TUTOR_API_URL`, `TUTOR_API_KEY`, `TUTOR_MODEL` to switch the AI tutor on.
 - Certificates: issued when every concept in a Pro track is mastered while you have Pro; private until the learner makes the link public.
 - Free trial: one 7-day Pro trial per account, no card (started from a paywall or Settings). Promo codes: a moderator (an email in `ADMIN_EMAILS`) makes percentage-off codes at `/admin/promos` (max 90%, once per learner, optional use limit and end date). For a student discount, make a code such as STUDENT40 and give it out yourself.
 - Not built: student verification, refunds screen, subscription renewals.
-- Run migration 0013 (trial and promo codes) as well.
+- Run migrations 0013 (trial and promo codes) and 0014 (editorial peeks) as well.

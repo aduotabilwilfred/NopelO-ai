@@ -285,3 +285,18 @@ export const certificates = pgTable(
   },
   (t) => [uniqueIndex("certificates_user_track_idx").on(t.userId, t.track)],
 );
+
+/** The learner opened a problem's editorial before solving it. For 24 hours after, a passing submission is stored as assisted. */
+export const editorialPeeks = pgTable(
+  "editorial_peeks",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    track: text("track").notNull(),
+    concept: text("concept").notNull(),
+    openedAt: timestamp("opened_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("editorial_peeks_one_idx").on(t.userId, t.track, t.concept)],
+);
