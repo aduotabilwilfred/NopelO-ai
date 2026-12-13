@@ -2,6 +2,7 @@
 
 import type { TestResult } from "@nopelo/content-schema";
 import Link from "next/link";
+import { OfflineBanner } from "./OfflineBanner";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor";
@@ -52,6 +53,7 @@ type Props = {
   concept: string;
   signedIn: boolean;
   solved: boolean;
+  discussCount: number;
   history: PastAttempt[];
   title: string;
   summary: string;
@@ -62,7 +64,7 @@ type Props = {
   pitfalls: string[];
 };
 
-export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, signedIn, solved, history, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, signedIn, solved, discussCount, history, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
   const router = useRouter();
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
@@ -205,6 +207,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
         >
           {submitting ? "Grading…" : "Submit"}
         </button>
+        <Link href={`/discuss/${track}/${concept}`} className="btn btn-ghost btn-sm">Discuss ({discussCount})</Link>
         <ThemeToggle />
         {initials ? (
           <Link href="/dashboard" className="avatar" aria-label="Your dashboard" style={{ width: 36, height: 36 }}>
@@ -214,6 +217,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
           <Link href="/sign-in" className="btn btn-primary btn-sm">Sign in</Link>
         )}
       </header>
+      <OfflineBanner />
 
       <div className="grid min-h-0 flex-1 gap-2 p-2 lg:grid-cols-2">
         <section aria-label="Problem" className="flex min-h-[320px] min-w-0 flex-col overflow-hidden" style={{ background: "var(--panel)", border: "1px solid var(--line)", borderRadius: 16 }}>
@@ -319,8 +323,16 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
           <div style={{ flex: 1, overflowY: "auto", padding: 12, display: "flex", flexDirection: "column", gap: 12 }}>
             <CodeEditor value={code} onChange={setCode} label="Python code" />
             <p className="muted" style={{ margin: 0, fontSize: 12 }}>Tab indents. Press Esc, then Tab, to leave the editor. Your draft is saved in this browser.</p>
+            {status === "loading" && (
+              <div className="well" data-testid="python-loading" style={{ padding: "14px 16px", display: "flex", gap: 12, alignItems: "flex-start" }}>
+                <span aria-hidden="true" className="spin" style={{ width: 22, height: 22, borderRadius: 99, border: "3px solid var(--line)", borderTopColor: "var(--brand)", flex: "none", marginTop: 2 }} />
+                <span style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                  <strong style={{ fontSize: 15 }}>Starting Python in your browser…</strong>
+                  <span className="muted" style={{ fontSize: 13, lineHeight: "19px" }}>First time only. After this it’s cached, so the next exercise opens straight away, even on a slow connection. You can keep writing while it starts.</span>
+                </span>
+              </div>
+            )}
             <p role="status" className="muted" style={{ margin: 0, fontSize: 13 }}>
-              {status === "loading" && "Starting Python in your browser…"}
               {status === "ready" && "Python is ready."}
               {status === "error" && `Python could not start in this browser, so Run is unavailable. You can still Submit. ${statusDetail}`}
             </p>

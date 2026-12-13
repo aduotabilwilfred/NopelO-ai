@@ -5,13 +5,16 @@ import { useState } from "react";
 import type { PublicAssessment } from "@/lib/exercisePublic";
 import type { AssessmentAnswer, AssessmentVerdict } from "@/lib/assessmentGrading";
 
+type Recorded = { xp: number; credited: { track: string; concept: string }[] } | null;
+type Graded = AssessmentVerdict & { recorded?: Recorded };
+
 const KEYS = ["A", "B", "C", "D", "E", "F"];
 
 /** An untimed mock: every question on one page, in any order, graded together when the learner chooses. */
 export function MockAssessment({ mock, titles }: { mock: PublicAssessment; titles: Record<string, string> }) {
   const total = mock.questions.length;
   const [answers, setAnswers] = useState<AssessmentAnswer[]>(() => Array(total).fill(null));
-  const [verdict, setVerdict] = useState<AssessmentVerdict | null>(null);
+  const [verdict, setVerdict] = useState<Graded | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const answered = answers.filter((a) => a !== null && a !== "").length;
@@ -25,7 +28,7 @@ export function MockAssessment({ mock, titles }: { mock: PublicAssessment; title
     try {
       const res = await fetch("/api/assessment", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: mock.id, answers }) });
       if (!res.ok) throw new Error("We could not grade that just now. Please try again.");
-      setVerdict((await res.json()) as AssessmentVerdict);
+      setVerdict((await res.json()) as Graded);
       window.scrollTo({ top: 0 });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
@@ -51,6 +54,25 @@ export function MockAssessment({ mock, titles }: { mock: PublicAssessment; title
       {verdict && (
         <section role="status" className="card pop" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <h2 style={{ margin: 0, fontSize: 24 }} data-testid="mock-score">You scored {verdict.score} of {verdict.total}</h2>
+          {verdict.recorded === null && (
+            <p className="muted" style={{ margin: 0, fontSize: 14 }}><Link href="/sign-in">Sign in</Link> and a mock like this counts toward your mastery and XP.</p>
+          )}
+          {verdict.recorded && verdict.recorded.credited.length > 0 && (
+            <div data-testid="mock-credit" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <span className="fill f-sun" style={{ alignSelf: "flex-start" }}>+{verdict.recorded.xp} XP</span>
+              <p style={{ margin: 0, fontSize: 15 }}>
+                Full marks on {verdict.recorded.credited.length === 1 ? "one concept" : `${verdict.recorded.credited.length} concepts`}, so their quiz step now counts toward mastery:
+              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {verdict.recorded.credited.map((c) => (
+                  <Link key={`${c.track}/${c.concept}`} href={`/learn/${c.track}/${c.concept}/explain`} className="chip" style={{ textDecoration: "none" }}>{titles[`${c.track}/${c.concept}`] ?? c.concept}</Link>
+                ))}
+              </div>
+            </div>
+          )}
+          {verdict.recorded && verdict.recorded.credited.length === 0 && (
+            <p className="muted" style={{ margin: 0, fontSize: 14 }}>A concept counts toward mastery once every question on it is right. Nothing new was credited this time.</p>
+          )}
           {verdict.revisit.length === 0 ? (
             <p style={{ margin: 0 }}>Every answer was right. Try another mock, or move on to a new track.</p>
           ) : (

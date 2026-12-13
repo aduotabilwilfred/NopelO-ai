@@ -125,3 +125,83 @@ export const studyListItems = pgTable(
   },
   (t) => [primaryKey({ columns: [t.listId, t.track, t.concept] })],
 );
+
+/**
+ * The best result a learner has had on each concept inside a mock assessment (or the placement check).
+ * Full marks on a concept credit its quiz step and earn mock XP once. Retaking only ever raises the stored result.
+ */
+export const assessmentCredits = pgTable(
+  "assessment_credits",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    assessmentId: text("assessment_id").notNull(),
+    track: text("track").notNull(),
+    concept: text("concept").notNull(),
+    correct: integer("correct").notNull(),
+    asked: integer("asked").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.assessmentId, t.track, t.concept] })],
+);
+
+/** A question or note about one problem. Plain text only. */
+export const discussionThreads = pgTable(
+  "discussion_threads",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    track: text("track").notNull(),
+    concept: text("concept").notNull(),
+    title: text("title").notNull(),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("discussion_threads_problem_idx").on(t.track, t.concept, t.createdAt)],
+);
+
+export const discussionReplies = pgTable(
+  "discussion_replies",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    threadId: uuid("thread_id")
+      .notNull()
+      .references(() => discussionThreads.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("discussion_replies_thread_idx").on(t.threadId, t.createdAt)],
+);
+
+/** One upvote per learner per thread. */
+export const discussionVotes = pgTable(
+  "discussion_votes",
+  {
+    threadId: uuid("thread_id")
+      .notNull()
+      .references(() => discussionThreads.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+  },
+  (t) => [primaryKey({ columns: [t.threadId, t.userId] })],
+);
+
+/** A learner flags a thread or reply. Enough different reporters hide it until someone reviews it. `targetId` is a thread or reply id. */
+export const discussionReports = pgTable(
+  "discussion_reports",
+  {
+    targetId: uuid("target_id").notNull(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.targetId, t.userId] })],
+);

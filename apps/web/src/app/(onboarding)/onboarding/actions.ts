@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { getDb } from "@/db";
 import { users } from "@/db/schema";
 import { gradeAssessment, type AssessmentAnswer } from "@/lib/assessmentGrading";
+import { recordAssessment } from "@/lib/assessmentRecord";
 import { loadAssessment } from "@/lib/content";
 import { isGoal, placementOutcome } from "@/lib/placementMath";
 
@@ -35,6 +36,7 @@ export async function finishPlacementAction(answers: AssessmentAnswer[]) {
   if (!spec || !Array.isArray(answers) || answers.length !== spec.questions.length) redirect("/onboarding/placement");
   const clean = answers.map((a) => (typeof a === "number" && Number.isInteger(a) && a >= 0 && a < 50 ? a : null));
   const verdict = gradeAssessment(spec, clean);
+  await recordAssessment(id, spec.id, verdict);
   const outcome = placementOutcome(verdict.questions.map((q) => ({ track: q.track, correct: q.correct })));
   await getDb()
     .update(users)

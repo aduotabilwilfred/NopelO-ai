@@ -5,6 +5,7 @@ import { exerciseAttempts, submissions } from "@/db/schema";
 import { quizPassed } from "./exerciseGrading";
 import { acceptanceRate, averageMastery, conceptMastery, xpFor, type Difficulty, type StepName } from "./progressMath";
 import type { CatalogTrack } from "./content";
+import { getCredits } from "./assessmentRecord";
 
 export type RecentSubmission = {
   id: string;
@@ -24,13 +25,16 @@ export type Progress = {
   acceptedCount: number;
   acceptance: number | null;
   recent: RecentSubmission[];
+  /** XP from full marks in mock assessments and the placement check. */
+  mockXp: number;
 };
 
 export const conceptKey = (track: string, concept: string) => `${track}/${concept}`;
 
 export async function getProgress(userId: string): Promise<Progress> {
   const db = getDb();
-  const [solvedRows, totals, recent] = await Promise.all([
+  const [credits, solvedRows, totals, recent] = await Promise.all([
+    getCredits(userId),
     db
       .selectDistinct({ track: submissions.track, concept: submissions.concept })
       .from(submissions)
@@ -65,12 +69,13 @@ export async function getProgress(userId: string): Promise<Progress> {
     acceptedCount: accepted,
     acceptance: acceptanceRate(accepted, total),
     recent,
+    mockXp: credits.xp,
   };
 }
 
 /** XP from the catalog: each solved concept counts once, by its difficulty. */
-export function totalXp(catalog: CatalogTrack[], solved: Set<string>): number {
-  let xp = 0;
+export function totalXp(catalog: CatalogTrack[], solved: Set<string>, mockXp = 0): number {
+  let xp = mockXp;
   for (const track of catalog) {
     for (const mod of track.modules) {
       for (const concept of mod.concepts) {
@@ -105,7 +110,8 @@ export type StepKind = "explainer" | "by_hand" | "shape" | "code" | "quiz";
 /** Which steps of one concept the learner has finished. Code counts once a submission is accepted. */
 export async function getStepsDone(userId: string, track: string, concept: string): Promise<Record<StepKind, boolean>> {
   const db = getDb();
-  const [attempts, accepted] = await Promise.all([
+  const [credits, attempts, accepted] = await Promise.all([
+    getCredits(userId),
     db
       .select({ kind: exerciseAttempts.kind, score: exerciseAttempts.score, total: exerciseAttempts.total })
       .from(exerciseAttempts)
@@ -127,7 +133,7 @@ export async function getStepsDone(userId: string, track: string, concept: strin
     explainer: attempts.some((a) => a.kind === "explainer"),
     by_hand: attempts.some((a) => a.kind === "by_hand" && a.total > 0 && a.score === a.total),
     shape: attempts.some((a) => a.kind === "shape" && a.total > 0 && a.score === a.total),
-    quiz: attempts.some((a) => a.kind === "quiz" && quizPassed(a.score, a.total)),
+    quiz: attempts.some((a) => a.kind === "quiz" && quizPassed(a.score, a.total)) || credits.concepts.has(conceptKey(track, concept)),
     code: accepted.length > 0,
   };
 }
@@ -146,7 +152,8 @@ export type Mastery = {
 /** Mastery for every concept in the catalog from two queries, however many concepts there are. */
 export async function getMastery(userId: string, catalog: CatalogTrack[]): Promise<Mastery> {
   const db = getDb();
-  const [attempts, accepted] = await Promise.all([
+  const [credits, attempts, accepted] = await Promise.all([
+    getCredits(userId),
     db
       .select({ track: exerciseAttempts.track, concept: exerciseAttempts.concept, kind: exerciseAttempts.kind, score: exerciseAttempts.score, total: exerciseAttempts.total })
       .from(exerciseAttempts)
@@ -168,6 +175,11 @@ export async function getMastery(userId: string, catalog: CatalogTrack[]): Promi
     else if (a.kind === "quiz" && quizPassed(a.score, a.total)) mark(a.track, a.concept, "quiz");
   }
   for (const s of accepted) mark(s.track, s.concept, "code");
+  // Full marks on a concept in a mock or the placement check stands in for its quiz step.
+  for (const key of credits.concepts) {
+    const [track, concept] = key.split("/");
+    mark(track, concept, "quiz");
+  }
 
   const concepts = new Map<string, number>();
   const modules = new Map<string, number>();

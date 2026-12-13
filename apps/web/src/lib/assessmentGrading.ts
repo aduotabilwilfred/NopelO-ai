@@ -23,3 +23,29 @@ export function gradeAssessment(a: Assessment, answers: AssessmentAnswer[]): Ass
   }
   return { score: questions.filter((q) => q.correct).length, total: questions.length, questions, revisit: [...missed.values()] };
 }
+
+export type ConceptCredit = { track: string; concept: string; correct: number; asked: number };
+
+/** One row per concept: how many of its questions in this sitting were right. */
+export function creditsFromVerdict(v: AssessmentVerdict): ConceptCredit[] {
+  const by = new Map<string, ConceptCredit>();
+  for (const q of v.questions) {
+    const key = `${q.track}/${q.concept}`;
+    const row = by.get(key) ?? { track: q.track, concept: q.concept, correct: 0, asked: 0 };
+    row.asked += 1;
+    if (q.correct) row.correct += 1;
+    by.set(key, row);
+  }
+  return [...by.values()];
+}
+
+/** A concept counts only when every question asked about it was right. */
+export const fullMarks = (c: { correct: number; asked: number }): boolean => c.asked > 0 && c.correct === c.asked;
+
+/** The stored result is the better of old and new, so a worse retake never takes credit away. */
+export function betterCredit(old: { correct: number; asked: number } | undefined, next: { correct: number; asked: number }): { correct: number; asked: number } {
+  if (!old) return next;
+  if (fullMarks(old)) return old;
+  if (fullMarks(next)) return next;
+  return next.correct > old.correct ? next : old;
+}

@@ -6,6 +6,7 @@ import { loadProblems } from "@/lib/problems";
 import { getStudyList } from "@/lib/studyLists";
 import { itemKey } from "@/lib/studyListsMath";
 import { LEVEL_LABEL } from "@/lib/problemsMath";
+import { EmptyState } from "@/components/EmptyState";
 import { DeleteListButton, RemoveItemButton } from "@/components/ListActions";
 
 export const metadata: Metadata = { title: "Study list | NopelO" };
@@ -42,10 +43,8 @@ export default async function ListPage({ params }: { params: Promise<{ id: strin
       </div>
       <div style={{ background: "var(--panel)", border: "2.5px solid var(--outline)", borderRadius: 24, overflow: "hidden" }}>
         {rows.length === 0 ? (
-          <div style={{ padding: "40px 24px", textAlign: "center", display: "flex", flexDirection: "column", gap: 10, alignItems: "center" }}>
-            <strong style={{ fontSize: 18 }}>This list is empty</strong>
-            <span className="muted" style={{ fontSize: 14 }}>Open any concept and use Save to add it here.</span>
-            <Link href="/problems" className="btn btn-secondary">Browse problems</Link>
+          <div style={{ padding: 16 }}>
+            <EmptyState icon="list" tone="mint" title="This list is empty" action={<Link href="/problems" className="btn btn-secondary">Browse problems</Link>}>Open any concept and use Save to add it here.</EmptyState>
           </div>
         ) : (
           <div style={{ overflowX: "auto" }}>

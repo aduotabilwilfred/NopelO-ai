@@ -7,6 +7,9 @@ export function xpFor(difficulty: Difficulty): number {
   return difficulty ? XP_BY_DIFFICULTY[difficulty] : XP_BY_DIFFICULTY.easy;
 }
 
+/** XP for a concept answered with full marks inside a mock or the placement check. Once per assessment and concept, and far less than solving it in code. */
+export const MOCK_XP_PER_CONCEPT = 5;
+
 /** Share of submissions that were accepted, as a whole percentage. Null before the first submission. */
 export function acceptanceRate(accepted: number, total: number): number | null {
   if (total <= 0) return null;
