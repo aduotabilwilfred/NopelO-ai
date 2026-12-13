@@ -180,13 +180,13 @@ h3 {
 @keyframes draw-3{0%,78%{stroke-dashoffset:1}82%,100%{stroke-dashoffset:0}}
 @keyframes reg-tilt{0%,1.5%{transform:rotate(30.7deg)}3.2%{transform:rotate(-9deg)}5%{transform:rotate(6deg)}7%{transform:rotate(-3deg)}9%{transform:rotate(1.2deg)}11.2%,99.9%{transform:rotate(0)}100%{transform:rotate(30.7deg)}}
 .reg-fit{transform-box:view-box;transform-origin:310px 199px;animation:reg-tilt 41s linear infinite both}
-.bg-act .act-1 path{animation:draw-1 41s linear infinite both}
-.bg-act .act-2 path{animation:draw-2 41s linear infinite both}
-.bg-act .act-3 path{animation:draw-3 41s linear infinite both}
+.bg-act path:nth-of-type(1){animation:draw-1 41s linear infinite both}
+.bg-act path:nth-of-type(2){animation:draw-2 41s linear infinite both}
+.bg-act path:nth-of-type(3){animation:draw-3 41s linear infinite both}
 @media (prefers-reduced-motion: reduce){*:not(.bg-slide):not(.bg-slide *):not(.bg-slide){animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion: reduce) {
   .bg-reg { animation: none !important; opacity: 1; }
 }
 
 /* How strong each scene is at its peak. Thin line drawings need more than photos to read at all. Scale all of them with --backdrop-opacity. */
-.bg-reg{--o:.38}.bg-brain{--o:.26}.bg-nn{--o:.24}.bg-gd{--o:.14}.bg-act{--o:.4}.bg-tf{--o:.16}
+.bg-reg{--o:.38}.bg-brain{--o:.26}.bg-nn{--o:.24}.bg-gd{--o:.14}.bg-act{--o:.65}.bg-tf{--o:.16}
