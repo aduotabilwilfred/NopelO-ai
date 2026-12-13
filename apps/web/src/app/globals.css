@@ -84,3 +84,7 @@ h3 {
 /* By-hand: the grids on the left, progress on the right; stacked on narrow screens. */
 .byhand-grid { padding: 28px 32px 8px; max-width: 1240px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
 @media (max-width: 960px) { .byhand-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Pricing: two plan cards, stacked on narrow screens. */
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 960px; width: 100%; }
+@media (max-width: 760px) { .pricing-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -13,7 +13,7 @@ export default function NotFound() {
         <nav aria-label="Main" className="nav" style={{ display: "flex", gap: 2 }}>
           <Link href="/learn">Tracks</Link>
           <Link href="/problems">Problems</Link>
-          <Link href="/#pricing">Pricing</Link>
+          <Link href="/pricing">Pricing</Link>
         </nav>
         <span style={{ flex: 1 }} />
         <ThemeToggle />
