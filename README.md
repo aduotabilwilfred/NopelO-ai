@@ -282,3 +282,7 @@ New module `diffusion-models` in the deep-learning track: the noise schedule, th
 ## Sprint 36: NumPy for data
 
 New track `numpy-for-data` (module `array-wrangling`): standardising columns, group means, the IQR outlier rule, one-hot encoding, mean imputation and ranking with ties. 148 concepts across twelve tracks.
+
+## Sprint 37: untimed mock assessments
+
+New content type `content/assessments/<id>.yaml`: questions (multiple choice, numeric, spot-the-bug) drawn across concepts, each naming the concept it tests. Pages at `/learn/mocks` and `/learn/mocks/<id>`; the whole set is graded on the server in one request (`/api/assessment`), so answers never reach the browser before submitting. The results list the concepts to revisit. No timers. Three mocks ship: maths foundations, training and optimisation, and language and vision. The validator checks that every question names a real concept.

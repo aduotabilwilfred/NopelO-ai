@@ -1,0 +1,183 @@
+id: language-and-vision
+title: Transformers, language and vision check
+summary: Attention, LLM building blocks, text as numbers, images as arrays and reinforcement learning.
+order: 3
+questions:
+- track: transformers-and-llms
+  concept: tokens-and-bpe
+  question:
+    type: mc
+    prompt: What does byte-pair encoding merge at each step?
+    options:
+    - The two rarest tokens
+    - The most frequent pair of neighbouring tokens
+    - Any two random tokens
+    - Every pair at once
+    answer: 1
+    explain_right: Common pairs become single tokens, so frequent chunks cost one token.
+    explain_wrong: BPE picks the most frequent neighbouring pair, merges it and repeats.
+- track: transformers-and-llms
+  concept: self-attention
+  question:
+    type: mc
+    prompt: If you shuffle the order of the tokens, what happens to the output of plain self-attention
+      (no positions)?
+    options:
+    - It becomes random
+    - 'The output rows shuffle in the same way: it cannot tell the order'
+    - It becomes zero
+    - It doubles
+    answer: 1
+    explain_right: Self-attention has no sense of order, so positional information must be added separately.
+    explain_wrong: Plain attention treats the input as a set, so the outputs shuffle with the inputs.
+- track: transformers-and-llms
+  concept: feed-forward-and-gelu
+  question:
+    type: bug
+    prompt: 'Spot the bug: the activation belongs between the two layers, not after the second. Click
+      the faulty line.'
+    lines:
+    - 'def feed_forward(x, W1, b1, W2, b2):'
+    - '    return gelu((x @ W1 + b1) @ W2 + b2)'
+    answer: 1
+    explain_right: 'Use gelu(x @ W1 + b1) @ W2 + b2: the activation sits in the middle.'
+    explain_wrong: That line is fine. Look at where gelu is applied.
+- track: transformers-and-llms
+  concept: generating-text
+  question:
+    type: numeric
+    prompt: You call generate with n = 12. How many tokens does it return?
+    answer: 12
+    tolerance: 0.01
+    explain_right: The output holds exactly the n new tokens, not the start token.
+    explain_wrong: The start token is the prompt, not part of the output, so the length is exactly 12.
+- track: transformers-and-llms
+  concept: swiglu
+  question:
+    type: mc
+    prompt: What does the gate do in SwiGLU?
+    options:
+    - It scales each hidden feature before the down projection
+    - It normalises the input
+    - It removes the bias
+    - It applies the softmax
+    answer: 0
+    explain_right: The gate's output multiplies the up path element by element.
+    explain_wrong: It decides how much of each up feature passes through.
+- track: transformers-and-llms
+  concept: topk-gating
+  question:
+    type: numeric
+    prompt: A token has logits (0, 0, 0, 0) and k = 2. What weight does each chosen expert get?
+    answer: 0.5
+    tolerance: 0.005
+    explain_right: The softmax over two equal scores gives 0.5 each.
+    explain_wrong: 'Two equal logits share the weight: 0.5 each.'
+- track: natural-language-processing
+  concept: bag-of-words
+  question:
+    type: numeric
+    prompt: How many times does 'the' appear in 'The dog and the cat and THE bird'?
+    answer: 3
+    tolerance: 0.01
+    explain_right: The, the and THE all count after lowercasing.
+    explain_wrong: Three times, once the case is ignored.
+- track: natural-language-processing
+  concept: cosine-similarity
+  question:
+    type: mc
+    prompt: Why use cosine similarity rather than the raw dot product for documents?
+    options:
+    - It ignores how long the documents are
+    - It is always larger
+    - It needs no vectors
+    - It only works for tf-idf
+    answer: 0
+    explain_right: Dividing by the lengths compares directions.
+    explain_wrong: A long and a short document on one topic still point the same way.
+- track: natural-language-processing
+  concept: edit-distance
+  question:
+    type: bug
+    prompt: 'Spot the bug: the first row starts at zero, as if building a prefix from nothing were free.
+      Click the faulty line.'
+    lines:
+    - prev = [0] * (len(b) + 1)
+    - 'for i in range(1, len(a) + 1):'
+    - '    cur = [i] + [0] * len(b)'
+    answer: 0
+    explain_right: It should be list(range(len(b) + 1)).
+    explain_wrong: That line is fine. Look at the initial row.
+- track: computer-vision
+  concept: normalise-image
+  question:
+    type: mc
+    prompt: What is the channels-first shape of a 32 × 48 RGB image stored as (H, W, C)?
+    options:
+    - (3, 32, 48)
+    - (32, 48, 3)
+    - (48, 32, 3)
+    - (3, 48, 32)
+    answer: 0
+    explain_right: 'Channels move to the front: (C, H, W).'
+    explain_wrong: Channels first means (3, 32, 48).
+- track: computer-vision
+  concept: im2col
+  question:
+    type: bug
+    prompt: 'Spot the bug: the stride is ignored when cutting the patch. Click the faulty line.'
+    lines:
+    - 'for i in range(oh):'
+    - '    for j in range(ow):'
+    - '        patch = x[:, i:i + k, j:j + k]'
+    answer: 2
+    explain_right: 'Multiply by the stride: x[:, i*stride:i*stride+k, ...].'
+    explain_wrong: That line is fine. Look at how the patch is cut.
+- track: computer-vision
+  concept: non-max-suppression
+  question:
+    type: numeric
+    prompt: Three boxes have scores 0.9, 0.8, 0.7. Box 0 overlaps box 1 strongly (above the threshold),
+      box 2 is isolated. How many boxes does NMS keep?
+    answer: 2
+    tolerance: 0.005
+    explain_right: Box 0 is kept, box 1 is dropped, box 2 is kept.
+    explain_wrong: Boxes 0 and 2 are kept.
+- track: reinforcement-learning
+  concept: epsilon-greedy-bandit
+  question:
+    type: mc
+    prompt: Why use the running-average update q ← q + (r − q)/n?
+    options:
+    - It equals the average of all rewards without storing them
+    - It is always larger than the average
+    - It ignores old rewards
+    - It removes noise
+    answer: 0
+    explain_right: After n pulls it gives exactly the mean, using only q, n and the new reward.
+    explain_wrong: It is the mean, updated one reward at a time.
+- track: reinforcement-learning
+  concept: value-iteration
+  question:
+    type: bug
+    prompt: 'Spot the bug: the sweep takes the worst action instead of the best. Click the faulty line.'
+    lines:
+    - Q = R + gamma * np.einsum('ast,t->sa', P, V)
+    - V = Q.min(axis=1)
+    - policy = Q.argmax(axis=1)
+    answer: 1
+    explain_right: Use Q.max(axis=1).
+    explain_wrong: That line is fine. Look at how V is updated.
+- track: reinforcement-learning
+  concept: reinforce-gradient
+  question:
+    type: mc
+    prompt: What is ∇θ log π(a) for a softmax policy?
+    options:
+    - One-hot of a minus the probability vector
+    - The probability vector
+    - The one-hot of a
+    - Minus the logits
+    answer: 0
+    explain_right: e_a − π.
+    explain_wrong: It is e_a − π.

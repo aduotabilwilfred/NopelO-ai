@@ -20,6 +20,9 @@ export default async function LearnPage() {
     <main style={{ maxWidth: 1180, margin: "0 auto", padding: "32px 28px 64px" }}>
       <h1 style={{ margin: 0, fontSize: 32, lineHeight: "38px", fontWeight: 800 }}>Roadmap</h1>
       <p className="muted" style={{ margin: "6px 0 0", fontSize: 16 }}>Twelve tracks, from vectors to a small GPT, reinforcement learning, NLP, vision and data skills. Start at the top and work down.</p>
+      <p style={{ margin: "10px 0 0", fontSize: 15 }}>
+        Want to test yourself across tracks? Try the <Link href="/learn/mocks">mock assessments</Link>: untimed, with an explanation for every answer.
+      </p>
       <ol style={{ listStyle: "none", margin: "28px 0 0", padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: 20 }}>
         {catalog.map((track, i) => {
           const total = conceptCount(track);

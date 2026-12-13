@@ -78,6 +78,28 @@ def validate_item(code_dir: Path) -> list[str]:
     return problems
 
 
+def validate_assessments(content: Path) -> list[str]:
+    """Each mock question must name a concept that exists, and its quiz answer index must be in range."""
+    try:
+        import yaml
+    except ImportError:
+        return []
+    problems: list[str] = []
+    folder = content / "assessments"
+    if not folder.is_dir():
+        return problems
+    for f in sorted(folder.glob("*.yaml")):
+        spec = yaml.safe_load(f.read_text(encoding="utf-8"))
+        for i, item in enumerate(spec.get("questions", []), 1):
+            if not list((content / "tracks" / item["track"]).glob(f"*/{item['concept']}/concept.yaml")):
+                problems.append(f"{f.name}: question {i} names {item['track']}/{item['concept']}, which does not exist")
+            q = item["question"]
+            size = len(q.get("options", q.get("lines", [])))
+            if q["type"] != "numeric" and not 0 <= q["answer"] < size:
+                problems.append(f"{f.name}: question {i} has an answer index out of range")
+    return problems
+
+
 def main(argv: list[str]) -> int:
     roots = [Path(a).resolve() for a in argv] or [ROOT / "content"]
     code_dirs = sorted({p.parent for root in roots for p in root.rglob("solution.py")})
@@ -90,6 +112,7 @@ def main(argv: list[str]) -> int:
     for code_dir in code_dirs:
         problems.extend(validate_item(code_dir))
 
+    problems.extend(validate_assessments(ROOT / "content"))
     if problems:
         print("\nFAILED")
         for problem in problems:
