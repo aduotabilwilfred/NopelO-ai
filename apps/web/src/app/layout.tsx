@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { MomentHost } from "@/components/MomentHost";
 
 export const metadata: Metadata = {
   title: "NopelO: learn ML from scratch by building",
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="min-h-screen bg-bg text-ink">
         {children}
+        <MomentHost />
       </body>
     </html>
   );

@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { getDb } from "@/db";
 import { exerciseAttempts } from "@/db/schema";
 import { loadByHand, loadExplainer, loadQuiz, loadShapes } from "@/lib/content";
+import { momentSince, takeSnapshot } from "@/lib/moments";
 import { gradeByHand, gradeShapes, isCorrect } from "@/lib/exerciseGrading";
 
 /**
@@ -43,6 +44,9 @@ export async function POST(request: Request) {
       .where(and(eq(exerciseAttempts.userId, userId), gt(exerciseAttempts.createdAt, new Date(Date.now() - 60_000))));
     if (recent >= MAX_PER_MINUTE) return NextResponse.json({ error: "too_many_attempts" }, { status: 429 });
   }
+  const recordsSomething = body.kind !== "quiz" || body.action === "finish";
+  const before = userId && recordsSomething ? await takeSnapshot(userId) : null;
+  const moment = async () => (userId && before ? await momentSince(userId, before, body.track, body.concept) : null);
   const record = async (kind: "explainer" | "by_hand" | "shape" | "quiz", score: number, total: number) => {
     if (userId) await getDb().insert(exerciseAttempts).values({ userId, track: body.track, concept: body.concept, kind, score, total });
   };
@@ -57,7 +61,7 @@ export async function POST(request: Request) {
         .where(and(eq(exerciseAttempts.userId, userId), eq(exerciseAttempts.track, body.track), eq(exerciseAttempts.concept, body.concept), eq(exerciseAttempts.kind, "explainer")));
       if (seen === 0) await record("explainer", 1, 1);
     }
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, moment: await moment() });
   }
 
   if (body.kind === "shape") {
@@ -65,7 +69,7 @@ export async function POST(request: Request) {
     if (!spec) return NextResponse.json({ error: "not_found" }, { status: 404 });
     const verdict = gradeShapes(spec, body.answers);
     if (verdict.solved) await record("shape", verdict.correct, verdict.total);
-    return NextResponse.json(verdict);
+    return NextResponse.json({ ...verdict, moment: verdict.solved ? await moment() : null });
   }
 
   if (body.kind === "by_hand") {
@@ -73,7 +77,7 @@ export async function POST(request: Request) {
     if (!spec) return NextResponse.json({ error: "not_found" }, { status: 404 });
     const verdict = gradeByHand(spec, body.answers);
     if (verdict.solved) await record("by_hand", verdict.correct, verdict.total);
-    return NextResponse.json(verdict);
+    return NextResponse.json({ ...verdict, moment: verdict.solved ? await moment() : null });
   }
 
   const quiz = await loadQuiz(body.track, body.concept);
@@ -92,5 +96,5 @@ export async function POST(request: Request) {
   });
   const score = results.filter(Boolean).length;
   await record("quiz", score, quiz.questions.length);
-  return NextResponse.json({ results, score, total: quiz.questions.length });
+  return NextResponse.json({ results, score, total: quiz.questions.length, moment: await moment() });
 }

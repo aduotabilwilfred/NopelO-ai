@@ -29,7 +29,7 @@ export default async function SettingsPage() {
   const initials = profile.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
 
   return (
-    <main style={{ display: "grid", gridTemplateColumns: "240px minmax(0, 760px)", gap: 40, padding: "32px 28px 60px", justifyContent: "center" }}>
+    <main className="settings-grid" style={{ display: "grid", gridTemplateColumns: "240px minmax(0, 760px)", gap: 40, padding: "32px 28px 60px", justifyContent: "center" }}>
       <nav aria-label="Settings" style={{ display: "flex", flexDirection: "column", gap: 4, position: "sticky", top: 24, alignSelf: "start" }}>
         <h1 style={{ margin: "0 0 14px 14px", fontSize: 26 }}>Settings</h1>
         {SECTIONS.map((s, i) => (

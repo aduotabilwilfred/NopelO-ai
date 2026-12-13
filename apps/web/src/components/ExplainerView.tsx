@@ -1,5 +1,6 @@
 "use client";
 
+import { announce } from "./MomentHost";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { Explainer } from "@nopelo/content-schema";
@@ -41,11 +42,14 @@ export function ExplainerView({
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ kind: "explainer", track, concept }),
-    }).catch(() => undefined);
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((out) => announce(out?.moment))
+      .catch(() => undefined);
   }, [signedIn, track, concept]);
 
   return (
-    <div style={{ maxWidth: 980, margin: "0 auto", width: "100%", padding: "8px 28px 64px", display: "grid", gap: 28 }}>
+    <div className="m-pad" style={{ maxWidth: 980, margin: "0 auto", width: "100%", padding: "8px 28px 64px", display: "grid", gap: 28 }}>
       <span className="fill f-mint" style={{ justifySelf: "start" }}>
         See it · about {explainer.minutes} minutes, no score
       </span>

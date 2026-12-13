@@ -105,3 +105,35 @@ h3 {
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
 :root[data-reduce-motion="1"] .spin { animation: none; }
+
+/* ---- Phones (the canvas M-* screens): under 768px ---- */
+.bottom-nav { display: none; }
+@media (max-width: 767px) {
+  .m-hide { display: none !important; }
+  .app-header { flex-wrap: nowrap !important; padding: 10px 16px; gap: 10px; }
+  body { padding-bottom: 76px; overflow-x: hidden; }
+  .bottom-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--panel); border-top: 1px solid var(--line); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); justify-content: space-around; }
+  .bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 500; color: var(--muted); text-decoration: none; }
+  .bottom-nav a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+  .bn-pill { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 99px; }
+  .bottom-nav a[aria-current="page"] .bn-pill { background: var(--inv); color: var(--on-inv); }
+  /* Pages */
+  main { padding-left: 16px !important; padding-right: 16px !important; }
+  .concept-head { padding: 12px 16px 0 !important; }
+  .concept-head h1 { font-size: 24px !important; line-height: 30px !important; }
+  .concept-head { overflow: hidden; }
+  .concept-head .tabs { margin: 0 -16px !important; overflow: hidden; }
+  .concept-head .tab { flex: 1 1 0; justify-content: center; padding: 10px 4px; gap: 4px; font-size: 13px; min-width: 0; }
+  .concept-head .tab > svg:first-child { display: none; }
+  .concept-actions { flex: 1 1 100%; min-width: 0; flex-wrap: nowrap !important; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; width: calc(100% + 32px); }
+  .concept-actions > * { flex: none; }
+  .byhand-grid { padding: 16px 0 8px !important; }
+  .tabs { overflow-x: auto; }
+  .pt { font-size: 14px; }
+  .m-pad { padding-left: 16px !important; padding-right: 16px !important; }
+  .moment-toasts { left: 16px !important; right: 16px; bottom: 88px !important; }
+  .moment-toasts > div { width: 100% !important; }
+}
+.only-phone { display: none; }
+@media (max-width: 767px) { .only-phone { display: block; } }
+@media (max-width: 767px) { .settings-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 20px !important; padding: 16px 16px 40px !important; } .settings-grid nav { display: flex; overflow-x: auto; gap: 6px; } }

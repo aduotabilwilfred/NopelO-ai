@@ -1,5 +1,6 @@
 "use client";
 
+import { announce } from "./MomentHost";
 import Link from "next/link";
 import { Fragment, useRef, useState } from "react";
 import type { PublicShape } from "@/lib/exercisePublic";
@@ -50,7 +51,9 @@ export function ShapeExercise({
       });
       if (res.status === 429) throw new Error("Slow down a little. Try again in a minute.");
       if (!res.ok) throw new Error("We could not check that just now. Please try again.");
-      setVerdict((await res.json()) as Verdict);
+      const out = (await res.json()) as Verdict & { moment?: Parameters<typeof announce>[0] };
+      setVerdict(out);
+      announce(out.moment);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {

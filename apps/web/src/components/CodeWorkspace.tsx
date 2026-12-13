@@ -1,5 +1,6 @@
 "use client";
 
+import { announce } from "./MomentHost";
 import type { TestResult } from "@nopelo/content-schema";
 import Link from "next/link";
 import { OfflineBanner } from "./OfflineBanner";
@@ -146,7 +147,9 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
       if (response.status === 401) throw new Error("Sign in to submit your answer.");
       if (response.status === 429) throw new Error("Slow down a little. Try again in a minute.");
       if (!response.ok) throw new Error("We could not grade that just now. Please try again.");
-      setOutcome((await response.json()) as SubmitOutcome);
+      const out = (await response.json()) as SubmitOutcome & { moment?: Parameters<typeof announce>[0] };
+      setOutcome(out);
+      announce(out.moment);
       router.refresh(); // pulls in the updated solved state and attempt history
     } catch (err) {
       setOutcome(null);
