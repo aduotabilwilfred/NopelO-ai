@@ -209,7 +209,7 @@ export function ByHandExercise({
               {filled} of {blanks.length} cells filled. Press Enter in a cell, or Check, to see how you are doing.
             </section>
           )}
-          {revealed.some((r) => r.explain) && (
+          {revealed.some((r) => r.explain) && !(verdict?.solved && verdict.explanations && Object.keys(verdict.explanations).length > 0) && (
             <section aria-label="Why these cells" data-testid="revealed-why" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <strong style={{ fontSize: 14 }}>Why those values</strong>
               {revealed.filter((r) => r.explain).map((r) => (
