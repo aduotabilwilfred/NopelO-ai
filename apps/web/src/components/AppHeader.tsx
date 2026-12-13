@@ -6,6 +6,7 @@ import { getProgress, totalXp } from "@/lib/progress";
 import { loadCatalog, STEP_PATH } from "@/lib/content";
 import { HeaderSearch } from "./HeaderSearch";
 import { Logo } from "./Logo";
+import { BottomNav } from "./BottomNav";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -36,11 +37,12 @@ export async function AppHeader() {
     streak = activity.streak;
   }
   return (
+    <>
     <header className="app-header" style={{ flexWrap: "wrap" }}>
       <Logo />
-      <NavLinks />
+      <span className="m-hide" style={{ display: "contents" }}><NavLinks /></span>
       <span style={{ flex: 1 }} />
-      <HeaderSearch items={searchItems} />
+      <span className="m-hide" style={{ display: "contents" }}><HeaderSearch items={searchItems} /></span>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         {xp !== null && (
           <span className="statpill" title="Days in a row you practised" style={{ background: "var(--accent-soft)" }}>
@@ -49,7 +51,7 @@ export async function AppHeader() {
           </span>
         )}
         {xp !== null && (
-          <span className="statpill" title="Experience points">
+          <span className="statpill m-hide" title="Experience points">
             {star}
             {xp.toLocaleString("en")} XP
           </span>
@@ -60,10 +62,10 @@ export async function AppHeader() {
             <Link href="/dashboard" className="avatar" aria-label={`${session.user.name}, your dashboard`}>
               {initials(session.user.name ?? "")}
             </Link>
-            <Link href="/settings" className="btn btn-ghost btn-sm">
+            <Link href="/settings" className="btn btn-ghost btn-sm m-hide">
               Settings
             </Link>
-            <form action={signOutAction}>
+            <form action={signOutAction} className="m-hide">
               <button type="submit" className="btn btn-ghost btn-sm">
                 Sign out
               </button>
@@ -81,5 +83,7 @@ export async function AppHeader() {
         )}
       </div>
     </header>
+      {session && <BottomNav />}
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { CodeWorkspace } from "@/components/CodeWorkspace";
+import { PhoneCodeGate } from "@/components/PhoneCodeGate";
 import { loadCatalog, loadCodeItem, loadSteps } from "@/lib/content";
 import { countThreads } from "@/lib/discuss";
 import { conceptKey, getConceptSubmissions, getProgress, getStepsDone, totalXp } from "@/lib/progress";
@@ -31,6 +32,7 @@ export default async function ConceptPage({ params }: { params: Params }) {
     : null;
 
   return (
+    <PhoneCodeGate title={item.concept.title} track={track} concept={concept} signature={item.starter.split("\n").find((l) => l.startsWith("def "))?.replace(/:\s*$/, "") ?? item.concept.title} hasQuiz={steps.includes("quiz")}>
     <CodeWorkspace
       track={track}
       trackTitle={trackTitle}
@@ -52,5 +54,6 @@ export default async function ConceptPage({ params }: { params: Params }) {
       constraints={item.constraints}
       pitfalls={item.pitfalls}
     />
+    </PhoneCodeGate>
   );
 }

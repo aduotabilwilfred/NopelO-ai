@@ -49,7 +49,7 @@ export function ExplainerView({
   }, [signedIn, track, concept]);
 
   return (
-    <div style={{ maxWidth: 980, margin: "0 auto", width: "100%", padding: "8px 28px 64px", display: "grid", gap: 28 }}>
+    <div className="m-pad" style={{ maxWidth: 980, margin: "0 auto", width: "100%", padding: "8px 28px 64px", display: "grid", gap: 28 }}>
       <span className="fill f-mint" style={{ justifySelf: "start" }}>
         See it · about {explainer.minutes} minutes, no score
       </span>

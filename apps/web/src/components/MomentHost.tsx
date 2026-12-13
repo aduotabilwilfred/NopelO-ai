@@ -64,7 +64,7 @@ export function MomentHost() {
 
   return (
     <>
-      <div aria-live="polite" style={{ position: "fixed", left: 20, bottom: 20, display: "flex", flexDirection: "column", gap: 12, zIndex: 60, maxWidth: "calc(100vw - 40px)" }}>
+      <div aria-live="polite" className="moment-toasts" style={{ position: "fixed", left: 20, bottom: 20, display: "flex", flexDirection: "column", gap: 12, zIndex: 60, maxWidth: "calc(100vw - 40px)" }}>
         {toasts.map((t) => (
           <div key={t.id} role="status" data-testid="moment-toast" className="card rise" style={{ display: "flex", gap: 14, alignItems: "center", padding: "14px 16px", margin: 0, width: 360, maxWidth: "100%" }}>
             <span className={`tile ${t.kind === "xp" ? "f-sun" : "f-peach"}`} style={{ width: 44, height: 44, borderRadius: 14, flex: "none" }}>
