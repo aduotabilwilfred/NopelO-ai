@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeroDemo } from "@/components/HeroDemo";
+import { LandingBackdrop } from "@/components/LandingBackdrop";
 import { conceptCount, loadCatalog } from "@/lib/content";
 import { pluralise } from "@/lib/progressMath";
 
@@ -22,7 +23,8 @@ const STEPS = [
 export default async function Home() {
   const catalog = await loadCatalog();
   return (
-    <main>
+    <main style={{ position: "relative", isolation: "isolate" }}>
+      <LandingBackdrop />
       <section id="top" style={{ padding: "72px 48px 96px" }}>
         <div style={{ ...wrap, display: "flex", flexWrap: "wrap", gap: 56, alignItems: "center" }}>
           <div style={{ flex: "1 1 460px", minWidth: 0, display: "flex", flexDirection: "column", gap: 24 }}>
