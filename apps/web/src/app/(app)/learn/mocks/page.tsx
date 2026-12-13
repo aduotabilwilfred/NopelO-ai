@@ -6,7 +6,7 @@ import { pluralise } from "@/lib/progressMath";
 export const metadata: Metadata = { title: "Mock assessments | NopelO" };
 
 export default async function MocksPage() {
-  const mocks = await loadAssessments();
+  const mocks = (await loadAssessments()).filter((m) => !m.hidden);
   return (
     <main style={{ maxWidth: 860, margin: "0 auto", padding: "32px 28px 64px" }}>
       <p style={{ margin: 0, fontSize: 14 }}><Link href="/learn">Roadmap</Link></p>

@@ -36,6 +36,13 @@
       "when": 1797094198263,
       "tag": "0004_first_naoko",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797124404944,
+      "tag": "0005_profile_onboarding",
+      "breakpoints": true
     }
   ]
 }

@@ -14,6 +14,13 @@ export const users = pgTable(
     // Changes on every password reset. Sessions remember it, so a reset signs out older sessions.
     passwordChangedAt: timestamp("password_changed_at", { withTimezone: true }).notNull().defaultNow(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    // Profile and onboarding. All optional: a learner can skip setup and change these in Settings.
+    country: text("country"),
+    goal: text("goal"),
+    /** Track the placement check suggested starting with. */
+    startTrack: text("start_track"),
+    placementScore: integer("placement_score"),
+    onboardingDoneAt: timestamp("onboarding_done_at", { withTimezone: true }),
   },
   (t) => [index("users_created_at_idx").on(t.createdAt)],
 );

@@ -1,0 +1,113 @@
+id: placement
+title: Placement check
+summary: Eight questions, one per track, used to suggest where to start.
+order: 99
+hidden: true
+questions:
+- track: vectors-and-geometry
+  concept: cosine-similarity
+  question:
+    type: mc
+    prompt: What is the cosine similarity of (1, 0) and (0, 1)?
+    options:
+    - '1'
+    - '0'
+    - −1
+    - '0.5'
+    answer: 1
+    explain_right: Their dot product is 0, so the cosine is 0. They are at right angles.
+    explain_wrong: The dot product is 1 × 0 + 0 × 1 = 0, so the cosine is 0.
+- track: linear-algebra
+  concept: matrix-vector-product
+  question:
+    type: mc
+    prompt: A has shape (4, 3). What size of x can you multiply it by?
+    options:
+    - 4 entries
+    - 3 entries
+    - 12 entries
+    - Any size
+    answer: 1
+    explain_right: 'The columns of A must match the entries of x: 3.'
+    explain_wrong: A has 3 columns, so x needs 3 entries.
+- track: calculus
+  concept: exp-log-sigmoid
+  question:
+    type: mc
+    prompt: What is the derivative of e^(2x)?
+    options:
+    - e^(2x)
+    - 2e^(2x)
+    - 2x e^(2x)
+    - e^2
+    answer: 1
+    explain_right: 'Chain rule: e^(2x) times the inner slope 2.'
+    explain_wrong: The outer function is its own slope, and the chain rule multiplies by the inner derivative
+      2.
+- track: probability-and-statistics
+  concept: expectation-and-variance
+  question:
+    type: mc
+    prompt: Why is variance never negative?
+    options:
+    - It is a sum of squares weighted by probabilities
+    - It is divided by n
+    - It uses absolute values
+    - It is always rounded up
+    answer: 0
+    explain_right: Squares and probabilities are non-negative, so their weighted sum is too.
+    explain_wrong: Every term is a squared distance times a probability, so none can be negative.
+- track: optimisation
+  concept: minibatch-sgd
+  question:
+    type: mc
+    prompt: Why do we reshuffle the data before every epoch?
+    options:
+    - To make the data smaller
+    - So the batches differ each epoch and the steps do not follow the order of the data
+    - To remove duplicates
+    - To raise the learning rate
+    answer: 1
+    explain_right: A fixed order can bias the path, for example if the file is sorted by label.
+    explain_wrong: Reshuffling gives different batches each epoch and breaks any pattern in the order
+      of the file.
+- track: classical-machine-learning
+  concept: ridge-regression
+  question:
+    type: mc
+    prompt: What does increasing α do to the fitted weights?
+    options:
+    - It makes them larger
+    - It shrinks them towards zero
+    - It makes them exactly equal
+    - It changes only the intercept
+    answer: 1
+    explain_right: A bigger penalty makes large weights more expensive, so they shrink.
+    explain_wrong: The penalty grows with α, so the optimiser prefers smaller weights.
+- track: deep-learning
+  concept: weight-initialisation
+  question:
+    type: mc
+    prompt: What goes wrong if all the weights start at 0?
+    options:
+    - Every unit in a layer computes the same thing and gets the same gradient, so they never differ
+    - The loss is too large
+    - Nothing
+    - The network overfits
+    answer: 0
+    explain_right: Symmetry is never broken, so the units stay identical copies of each other.
+    explain_wrong: Identical weights give identical outputs and gradients, so units cannot specialise.
+- track: transformers-and-llms
+  concept: feed-forward-and-gelu
+  question:
+    type: mc
+    prompt: What would happen if you removed the activation function between the two linear layers?
+    options:
+    - Nothing
+    - The two layers would collapse into a single linear layer, so the extra depth would add no power
+    - The network would become faster and equally good
+    - The outputs would all be zero
+    answer: 1
+    explain_right: A product of two matrices is one matrix, so without a non-linearity the pair is only
+      linear.
+    explain_wrong: Two linear maps in a row are just one linear map.
