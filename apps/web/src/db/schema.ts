@@ -218,6 +218,10 @@ export const issueReports = pgTable(
     concept: text("concept").notNull(),
     step: text("step").notNull(),
     message: text("message").notNull(),
+    /** What kind of problem: test_wrong, unclear, typo, leaks_answer or other. */
+    category: text("category").notNull().default("other"),
+    /** The learner's code, only when they chose to include it. */
+    code: text("code"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("issue_reports_user_idx").on(t.userId, t.createdAt)],

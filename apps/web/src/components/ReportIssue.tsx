@@ -6,7 +6,17 @@ import { useEffect, useRef, useState } from "react";
 type Step = "explain" | "derivation" | "by hand" | "shapes" | "code" | "quiz";
 
 /** "Report an issue": a small dialog that tells us what is wrong with this step. */
-export function ReportIssue({ track, concept, step, signedIn }: { track: string; concept: string; step: Step; signedIn: boolean }) {
+const KINDS = [
+  { id: "test_wrong", label: "A test seems wrong", codeOnly: true },
+  { id: "unclear", label: "The statement is unclear" },
+  { id: "typo", label: "Typo or formatting" },
+  { id: "leaks_answer", label: "The hint or tutor gave away the answer" },
+  { id: "other", label: "Something else" },
+] as const;
+
+export function ReportIssue({ track, concept, step, signedIn, getCode }: { track: string; concept: string; step: Step; signedIn: boolean; getCode?: () => string }) {
+  const [kind, setKind] = useState<(typeof KINDS)[number]["id"]>(step === "code" ? "test_wrong" : "unclear");
+  const [withCode, setWithCode] = useState(true);
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -25,7 +35,7 @@ export function ReportIssue({ track, concept, step, signedIn }: { track: string;
     setState("sending");
     setError("");
     try {
-      const res = await fetch("/api/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ track, concept, step, message: text }) });
+      const res = await fetch("/api/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ track, concept, step, message: text, category: kind, ...(getCode && withCode ? { code: getCode().slice(0, 20000) } : {}) }) });
       if (res.status === 429) throw new Error("That is a lot of reports. Try again in an hour.");
       if (!res.ok) throw new Error("We could not send that. Please try again.");
       setState("sent");
@@ -57,8 +67,22 @@ export function ReportIssue({ track, concept, step, signedIn }: { track: string;
               </>
             ) : (
               <>
-                <p className="muted" style={{ margin: 0, fontSize: 14 }}>What is wrong with the {step} step? A wrong answer, a typo, an unclear sentence: anything helps.</p>
-                <textarea ref={area} className="input" rows={5} maxLength={1000} aria-label="What is wrong" value={text} onChange={(e) => setText(e.target.value)} style={{ resize: "vertical", height: "auto", padding: 12 }} />
+                <p className="muted" style={{ margin: 0, fontSize: 14 }}>What is wrong with the {step} step?</p>
+                <div role="radiogroup" aria-label="What kind of problem" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  {KINDS.filter((k) => !("codeOnly" in k) || step === "code").map((k) => (
+                    <label key={k.id} className="box" style={{ padding: "9px 12px", display: "flex", alignItems: "center", gap: 10, cursor: "pointer", fontSize: 14, borderColor: kind === k.id ? "var(--brand)" : undefined }}>
+                      <input type="radio" name="report-kind" checked={kind === k.id} onChange={() => setKind(k.id)} />
+                      {k.label}
+                    </label>
+                  ))}
+                </div>
+                <textarea ref={area} className="input" rows={4} maxLength={1000} aria-label="What is wrong" value={text} onChange={(e) => setText(e.target.value)} style={{ resize: "vertical", height: "auto", padding: 12 }} />
+                {getCode && (
+                  <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14 }}>
+                    <input type="checkbox" checked={withCode} onChange={(e) => setWithCode(e.target.checked)} />
+                    Include my code
+                  </label>
+                )}
                 {error && <p role="alert" className="errtext" style={{ margin: 0 }}>{error}</p>}
                 <div style={{ display: "flex", gap: 10, justifyContent: "flex-end" }}>
                   <button type="button" className="btn btn-ghost" onClick={() => setOpen(false)}>Cancel</button>

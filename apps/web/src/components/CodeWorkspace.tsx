@@ -6,6 +6,7 @@ import Link from "next/link";
 import { OfflineBanner } from "./OfflineBanner";
 import { Scratchpad, type Trace } from "./Scratchpad";
 import { useRouter } from "next/navigation";
+import { ReportIssue } from "./ReportIssue";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor";
 import { Logo } from "@/components/Logo";
@@ -215,6 +216,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
         </button>
         <button type="button" className="btn btn-ghost btn-sm" aria-expanded={padOpen} onClick={() => setPadOpen((o) => !o)}>Scratchpad</button>
         <Link href={`/discuss/${track}/${concept}`} className="btn btn-ghost btn-sm">Discuss ({discussCount})</Link>
+        <ReportIssue track={track} concept={concept} step="code" signedIn={signedIn} getCode={() => code} />
         <ThemeToggle />
         {initials ? (
           <Link href="/dashboard" className="avatar" aria-label="Your dashboard" style={{ width: 36, height: 36 }}>

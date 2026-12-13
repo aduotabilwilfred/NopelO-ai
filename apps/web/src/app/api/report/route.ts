@@ -11,6 +11,8 @@ const bodySchema = z.object({
   concept: slug,
   step: z.enum(["explain", "derivation", "by hand", "shapes", "code", "quiz"]),
   message: z.string().trim().min(5).max(1000),
+  category: z.enum(["test_wrong", "unclear", "typo", "leaks_answer", "other"]).default("other"),
+  code: z.string().max(20000).optional(),
 });
 const MAX_PER_HOUR = 10;
 
