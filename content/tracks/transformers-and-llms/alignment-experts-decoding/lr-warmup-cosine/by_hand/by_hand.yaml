@@ -1,7 +1,7 @@
 title: A schedule
 instructions: "max_lr = 1, min_lr = 0, warmup = 10 steps, total = 100 steps."
 grids:
-  - {"label": "lr at step 4", "caption": "(4 + 1) / 10", "rows": [[0.5]], "blank": true}
-  - {"label": "lr at step 10", "caption": "progress 0: the peak", "rows": [[1]], "blank": true}
-  - {"label": "lr at step 55", "caption": "progress 0.5: the midpoint", "rows": [[0.5]], "blank": true}
-  - {"label": "lr at step 100", "rows": [[0]], "blank": true}
+  - {"label": "lr at step 4", "caption": "(4 + 1) / 10", "rows": [[0.5]], "blank": true, "explain": "During warm-up the rate is max_lr × (step + 1) / warmup = 1 × 5 / 10 = 0.5."}
+  - {"label": "lr at step 10", "caption": "progress 0: the peak", "rows": [[1]], "blank": true, "explain": "Warm-up ends at step 10. The cosine's progress is 0, so the rate is at its peak: 1."}
+  - {"label": "lr at step 55", "caption": "progress 0.5: the midpoint", "rows": [[0.5]], "blank": true, "explain": "Progress is (55 − 10) / (100 − 10) = 0.5, and cos(π/2) = 0, so the rate is halfway between the limits: 0.5."}
+  - {"label": "lr at step 100", "rows": [[0]], "blank": true, "explain": "At or past the total number of steps the rate stays at its minimum: 0."}

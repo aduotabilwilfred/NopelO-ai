@@ -1,6 +1,6 @@
 title: Three rewards
 instructions: "The rewards are r = (1, 0, 4) and γ = 0.5."
 grids:
-  - {"label": "G₂, the return at the last step", "rows": [[4]], "blank": true}
-  - {"label": "G₁", "caption": "0 + 0.5 · 4", "rows": [[2]], "blank": true}
-  - {"label": "G₀", "caption": "1 + 0.5 · 2", "rows": [[2]], "blank": true}
+  - {"label": "G₂, the return at the last step", "rows": [[4]], "blank": true, "explain": "Nothing comes after the last step, so the return is just its reward: 4."}
+  - {"label": "G₁", "caption": "0 + 0.5 · 4", "rows": [[2]], "blank": true, "explain": "G₁ = r₁ + γ · G₂ = 0 + 0.5 · 4 = 2."}
+  - {"label": "G₀", "caption": "1 + 0.5 · 2", "rows": [[2]], "blank": true, "explain": "G₀ = r₀ + γ · G₁ = 1 + 0.5 · 2 = 2."}

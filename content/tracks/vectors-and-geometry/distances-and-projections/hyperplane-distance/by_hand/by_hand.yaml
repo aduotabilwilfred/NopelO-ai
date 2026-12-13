@@ -1,6 +1,6 @@
 title: A line in the plane
 instructions: "The boundary is 3x + 4y − 5 = 0, so w = (3, 4), b = −5 and ‖w‖ = 5."
 grids:
-  - {"label": "signed distance of (0, 0)", "caption": "(0 − 5) / 5: negative side", "rows": [[-1]], "blank": true}
-  - {"label": "signed distance of (3, 4)", "caption": "(25 − 5) / 5", "rows": [[4]], "blank": true}
-  - {"label": "signed distance of (1, 0.5)", "caption": "(5 − 5) / 5: on the boundary", "rows": [[0]], "blank": true}
+  - {"label": "signed distance of (0, 0)", "caption": "(0 − 5) / 5: negative side", "rows": [[-1]], "blank": true, "explain": "w·x + b = 3·0 + 4·0 − 5 = −5. Dividing by ‖w‖ = 5 gives −1: one unit away, on the negative side."}
+  - {"label": "signed distance of (3, 4)", "caption": "(25 − 5) / 5", "rows": [[4]], "blank": true, "explain": "w·x + b = 3·3 + 4·4 − 5 = 20. Dividing by 5 gives 4: four units away, on the positive side."}
+  - {"label": "signed distance of (1, 0.5)", "caption": "(5 − 5) / 5: on the boundary", "rows": [[0]], "blank": true, "explain": "w·x + b = 3·1 + 4·0.5 − 5 = 3 + 2 − 5 = 0. A distance of 0 means the point is exactly on the boundary."}

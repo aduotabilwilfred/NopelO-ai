@@ -1,6 +1,6 @@
 title: One more token
 instructions: "The cache holds one token with key 1 and value 2. A new token arrives with key 1 and value 4. The new query is 0, so both scores are 0."
 grids:
-  - {"label": "attention weights over the two tokens", "rows": [[0.5, 0.5]], "blank": true}
-  - {"label": "the output", "caption": "0.5·2 + 0.5·4", "rows": [[3]], "blank": true}
-  - {"label": "number of entries in the cache after this step", "rows": [[2]], "blank": true}
+  - {"label": "attention weights over the two tokens", "rows": [[0.5, 0.5]], "blank": true, "explain": ["The query is 0, so both scores are 0 and the softmax gives equal weight: 0.5.", "The second weight is also 0.5."]}
+  - {"label": "the output", "caption": "0.5·2 + 0.5·4", "rows": [[3]], "blank": true, "explain": "The weighted sum of the values 2 and 4 is 0.5 · 2 + 0.5 · 4 = 3."}
+  - {"label": "number of entries in the cache after this step", "rows": [[2]], "blank": true, "explain": "The cache keeps one key and value per token seen so far: the 1 old token plus the new one gives 2."}

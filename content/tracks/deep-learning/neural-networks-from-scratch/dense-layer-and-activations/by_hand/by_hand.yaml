@@ -1,6 +1,6 @@
 title: One example through one layer
 instructions: "The input is x = (1, −2), the weights are W = [[1, 2], [3, −1]] and the bias is b = (1, 0)."
 grids:
-  - {"label": "z = xW + b", "caption": "first unit: 1·1 + (−2)·3 + 1 = −4. Second: 1·2 + (−2)·(−1) + 0 = 4", "rows": [[-4, 4]], "blank": true}
-  - {"label": "after ReLU", "rows": [[0, 4]], "blank": true}
-  - {"label": "sigmoid of 0", "caption": "the midpoint of the S-curve", "rows": [[0.5]], "blank": true}
+  - {"label": "z = xW + b", "caption": "first unit: 1·1 + (−2)·3 + 1 = −4. Second: 1·2 + (−2)·(−1) + 0 = 4", "rows": [[-4, 4]], "blank": true, "explain": ["First unit: 1 · 1 + (−2) · 3 + 1 = 1 − 6 + 1 = −4.", "Second unit: 1 · 2 + (−2) · (−1) + 0 = 2 + 2 = 4."]}
+  - {"label": "after ReLU", "rows": [[0, 4]], "blank": true, "explain": ["ReLU turns negative values into 0, so −4 becomes 0.", "Positive values pass through unchanged, so 4 stays 4."]}
+  - {"label": "sigmoid of 0", "caption": "the midpoint of the S-curve", "rows": [[0.5]], "blank": true, "explain": "σ(0) = 1 / (1 + e⁰) = 1 / 2 = 0.5, the midpoint of the S-curve."}

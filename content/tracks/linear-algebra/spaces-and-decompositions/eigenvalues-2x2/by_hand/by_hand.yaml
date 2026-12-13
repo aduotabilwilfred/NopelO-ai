@@ -2,6 +2,6 @@ title: Use the trace and determinant
 instructions: "For A, the eigenvalues add up to the trace and multiply to the determinant. Find both, then the eigenvalues."
 grids:
   - {"label": "A", "rows": [[2, 1], [1, 2]]}
-  - {"label": "trace", "rows": [[4]], "blank": true}
-  - {"label": "det", "rows": [[3]], "blank": true}
-  - {"label": "λ", "caption": "larger, then smaller", "rows": [[3, 1]], "blank": true}
+  - {"label": "trace", "rows": [[4]], "blank": true, "explain": "The trace is the sum of the diagonal: 2 + 2 = 4, and it equals the sum of the eigenvalues."}
+  - {"label": "det", "rows": [[3]], "blank": true, "explain": "ad − bc = 2 · 2 − 1 · 1 = 3, and it equals the product of the eigenvalues."}
+  - {"label": "λ", "caption": "larger, then smaller", "rows": [[3, 1]], "blank": true, "explain": ["Two numbers with sum 4 and product 3 are 3 and 1. (Equivalently, they solve λ² − 4λ + 3 = 0.) The larger is 3.", "The smaller is 1. Check: 3 + 1 = 4 and 3 × 1 = 3."]}

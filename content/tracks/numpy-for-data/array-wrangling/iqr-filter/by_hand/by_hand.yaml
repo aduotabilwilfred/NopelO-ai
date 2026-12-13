@@ -1,6 +1,6 @@
 title: One big outlier
 instructions: "The data are 1, 2, 3, 4 and 100."
 grids:
-  - {"label": "Q1 and Q3", "rows": [[2, 4]], "blank": true}
-  - {"label": "the upper fence", "caption": "4 + 1.5 × 2", "rows": [[7]], "blank": true}
-  - {"label": "how many values are kept", "rows": [[4]], "blank": true}
+  - {"label": "Q1 and Q3", "rows": [[2, 4]], "blank": true, "explain": ["The 25th percentile of 1, 2, 3, 4, 100 is the second value: 2.", "The 75th percentile is the fourth value: 4."]}
+  - {"label": "the upper fence", "caption": "4 + 1.5 × 2", "rows": [[7]], "blank": true, "explain": "The IQR is 4 − 2 = 2, so the upper fence is Q3 + 1.5 × IQR = 4 + 3 = 7."}
+  - {"label": "how many values are kept", "rows": [[4]], "blank": true, "explain": "The lower fence is 2 − 3 = −1. Only 100 is outside the fences [−1, 7], so 1, 2, 3 and 4 are kept: 4."}

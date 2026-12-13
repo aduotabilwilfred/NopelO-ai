@@ -1,6 +1,6 @@
 title: Surprise by hand
 instructions: "Use natural logs: ln 0.5 = −0.693, ln 0.25 = −1.386 and ln 0.75 = −0.288. Reality is p = (0.5, 0.5)."
 grids:
-  - {"label": "H(p, p)", "caption": "the entropy of p: −(0.5 ln 0.5 + 0.5 ln 0.5)", "rows": [[0.693]], "blank": true}
-  - {"label": "H(p, q)", "caption": "q = (0.25, 0.75): −(0.5 ln 0.25 + 0.5 ln 0.75)", "rows": [[0.837]], "blank": true}
-  - {"label": "extra cost", "caption": "H(p, q) − H(p, p), never negative", "rows": [[0.144]], "blank": true}
+  - {"label": "H(p, p)", "caption": "the entropy of p: −(0.5 ln 0.5 + 0.5 ln 0.5)", "rows": [[0.693]], "blank": true, "explain": "−(0.5 ln 0.5 + 0.5 ln 0.5) = −(0.5 × −0.693 + 0.5 × −0.693) = 0.693. This is the entropy of a fair coin."}
+  - {"label": "H(p, q)", "caption": "q = (0.25, 0.75): −(0.5 ln 0.25 + 0.5 ln 0.75)", "rows": [[0.837]], "blank": true, "explain": "−(0.5 × −1.386 + 0.5 × −0.288) = 0.693 + 0.144 = 0.837. Using the wrong model q costs more than using the true p."}
+  - {"label": "extra cost", "caption": "H(p, q) − H(p, p), never negative", "rows": [[0.144]], "blank": true, "explain": "0.837 − 0.693 = 0.144. This extra cost is the KL divergence, and it is only 0 when q matches p exactly."}

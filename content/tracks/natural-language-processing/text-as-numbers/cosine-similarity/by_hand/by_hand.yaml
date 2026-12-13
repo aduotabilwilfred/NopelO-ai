@@ -1,6 +1,6 @@
 title: Two small documents
 instructions: "Document A is (1, 0) and document B is (1, 1)."
 grids:
-  - {"label": "the similarity of A with itself", "rows": [[1]], "blank": true}
-  - {"label": "the similarity of A with B", "caption": "(1·1 + 0·1) / (1 · √2)", "rows": [[0.707]], "blank": true}
-  - {"label": "the similarity of (2, 0) with (5, 0)", "caption": "same direction, different length", "rows": [[1]], "blank": true}
+  - {"label": "the similarity of A with itself", "rows": [[1]], "blank": true, "explain": "A vector points exactly the same way as itself: (1 · 1 + 0 · 0) / (1 · 1) = 1."}
+  - {"label": "the similarity of A with B", "caption": "(1·1 + 0·1) / (1 · √2)", "rows": [[0.707]], "blank": true, "explain": "The dot product is 1, and the lengths are 1 and √2, so 1 / √2 ≈ 0.707 (an angle of 45 degrees)."}
+  - {"label": "the similarity of (2, 0) with (5, 0)", "caption": "same direction, different length", "rows": [[1]], "blank": true, "explain": "The dot product is 10, and the lengths are 2 and 5, so 10 / 10 = 1. Cosine similarity ignores length and cares only about direction."}

@@ -3,6 +3,6 @@ instructions: "Work out the dot product, then multiply the two lengths, then div
 grids:
   - {label: a, rows: [[1, 2]]}
   - {label: b, rows: [[2, 1]]}
-  - {label: "a·b", caption: dot product, rows: [[4]], blank: true}
-  - {label: "‖a‖‖b‖", caption: product of lengths, rows: [[5]], blank: true}
-  - {label: cos, caption: similarity, rows: [[0.8]], blank: true}
+  - {label: "a·b", caption: dot product, rows: [[4]], blank: true, "explain": "Multiply matching entries and add: 1·2 + 2·1 = 4."}
+  - {label: "‖a‖‖b‖", caption: product of lengths, rows: [[5]], blank: true, "explain": "Each length is √5, so the product of the two lengths is √5 × √5 = 5."}
+  - {label: cos, caption: similarity, rows: [[0.8]], blank: true, "explain": "cos = (a·b) / (‖a‖‖b‖) = 4 / 5 = 0.8, fairly close to 1, so the vectors point in similar directions."}

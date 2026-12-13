@@ -1,6 +1,6 @@
 title: Cut the tail
 instructions: "The probabilities are 0.5, 0.3, 0.15 and 0.05."
 grids:
-  - {"label": "top-k = 2, renormalised", "caption": "0.5 / 0.8 and 0.3 / 0.8", "rows": [[0.625, 0.375]], "blank": true}
-  - {"label": "tokens kept by top-p = 0.9", "caption": "cumulative: 0.5, 0.8, 0.95 ≥ 0.9", "rows": [[3]], "blank": true}
-  - {"label": "first token's probability after top-p = 0.9", "caption": "0.5 / 0.95", "rows": [[0.526]], "blank": true}
+  - {"label": "top-k = 2, renormalised", "caption": "0.5 / 0.8 and 0.3 / 0.8", "rows": [[0.625, 0.375]], "blank": true, "explain": ["Top-k = 2 keeps the two likeliest, 0.5 and 0.3, which add up to 0.8. Dividing, 0.5 / 0.8 = 0.625.", "0.3 / 0.8 = 0.375."]}
+  - {"label": "tokens kept by top-p = 0.9", "caption": "cumulative: 0.5, 0.8, 0.95 ≥ 0.9", "rows": [[3]], "blank": true, "explain": "Add probabilities from the top until the total reaches 0.9: 0.5, then 0.8 (not yet), then 0.95 (at least 0.9). So 3 tokens are kept."}
+  - {"label": "first token's probability after top-p = 0.9", "caption": "0.5 / 0.95", "rows": [[0.526]], "blank": true, "explain": "The kept probabilities add up to 0.5 + 0.3 + 0.15 = 0.95, so dividing renormalises them: 0.5 / 0.95 ≈ 0.526."}

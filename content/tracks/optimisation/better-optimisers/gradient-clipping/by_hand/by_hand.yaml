@@ -1,6 +1,6 @@
 title: Clip a gradient
 instructions: "The gradient is (6, 8) and the limit is a max norm of 5."
 grids:
-  - {"label": "norm", "caption": "√(36 + 64)", "rows": [[10]], "blank": true}
-  - {"label": "scale factor", "caption": "5 / 10", "rows": [[0.5]], "blank": true}
-  - {"label": "clipped gradient", "rows": [[3, 4]], "blank": true}
+  - {"label": "norm", "caption": "√(36 + 64)", "rows": [[10]], "blank": true, "explain": "The length of (6, 8) is √(6² + 8²) = √100 = 10."}
+  - {"label": "scale factor", "caption": "5 / 10", "rows": [[0.5]], "blank": true, "explain": "The norm 10 is above the limit 5, so shrink by 5 / 10 = 0.5."}
+  - {"label": "clipped gradient", "rows": [[3, 4]], "blank": true, "explain": ["6 × 0.5 = 3.", "8 × 0.5 = 4. The clipped gradient (3, 4) has length 5, and it points the same way as before."]}

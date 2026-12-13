@@ -1,6 +1,6 @@
 title: Two vectors in the plane
 instructions: "v₁ = (3, 0) and v₂ = (1, 2)."
 grids:
-  - {"label": "q₁", "caption": "normalise v₁", "rows": [[1, 0]], "blank": true}
-  - {"label": "the leftover of v₂ after removing its projection on q₁", "caption": "(1, 2) − 1 × (1, 0)", "rows": [[0, 2]], "blank": true}
-  - {"label": "q₂", "rows": [[0, 1]], "blank": true}
+  - {"label": "q₁", "caption": "normalise v₁", "rows": [[1, 0]], "blank": true, "explain": "The length of v₁ = (3, 0) is 3, so q₁ = (3, 0) / 3 = (1, 0), which has length 1."}
+  - {"label": "the leftover of v₂ after removing its projection on q₁", "caption": "(1, 2) − 1 × (1, 0)", "rows": [[0, 2]], "blank": true, "explain": ["The part of v₂ along q₁ is (v₂·q₁) q₁ = 1 × (1, 0). Taking it away, 1 − 1 = 0 in the first entry.", "The second entry has nothing along q₁ to remove, so it stays 2."]}
+  - {"label": "q₂", "rows": [[0, 1]], "blank": true, "explain": "The leftover (0, 2) has length 2. Dividing by it gives q₂ = (0, 1), and q₁·q₂ = 0, so they are perpendicular."}

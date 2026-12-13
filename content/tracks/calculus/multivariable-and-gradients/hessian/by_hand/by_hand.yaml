@@ -1,5 +1,5 @@
 title: Second derivatives of a polynomial
 instructions: "The function is f(x, y) = x² + 3xy + 2y². Fill in the Hessian: second derivative with respect to x, the mixed term, and the second derivative with respect to y."
 grids:
-  - {"label": "H", "caption": "[[f_xx, f_xy], [f_yx, f_yy]]", "rows": [[2, 3], [3, 4]], "blank": true}
-  - {"label": "trace of H", "caption": "f_xx + f_yy", "rows": [[6]], "blank": true}
+  - {"label": "H", "caption": "[[f_xx, f_xy], [f_yx, f_yy]]", "rows": [[2, 3], [3, 4]], "blank": true, "explain": ["f_x = 2x + 3y, and its derivative with respect to x is 2.", "The derivative of f_x with respect to y is 3.", "f_y = 3x + 4y, and its derivative with respect to x is 3. It matches f_xy, as it always does for smooth functions.", "The derivative of f_y with respect to y is 4."]}
+  - {"label": "trace of H", "caption": "f_xx + f_yy", "rows": [[6]], "blank": true, "explain": "The trace is the sum of the diagonal: f_xx + f_yy = 2 + 4 = 6."}

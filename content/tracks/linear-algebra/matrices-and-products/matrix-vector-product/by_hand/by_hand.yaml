@@ -3,4 +3,4 @@ instructions: "Each entry of Ax is a row of A dotted with x. Work them out one a
 grids:
   - {"label": "A", "rows": [[1, 2], [3, 0], [-1, 4]]}
   - {"label": "x", "rows": [[5], [2]]}
-  - {"label": "Ax", "caption": "3 entries", "rows": [[9], [15], [3]], "blank": true}
+  - {"label": "Ax", "caption": "3 entries", "rows": [[9], [15], [3]], "blank": true, "explain": ["Row 1 with x: 1 · 5 + 2 · 2 = 5 + 4 = 9.", "Row 2 with x: 3 · 5 + 0 · 2 = 15.", "Row 3 with x: −1 · 5 + 4 · 2 = −5 + 8 = 3."]}

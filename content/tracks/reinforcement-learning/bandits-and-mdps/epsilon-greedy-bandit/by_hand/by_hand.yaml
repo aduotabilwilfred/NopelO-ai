@@ -1,6 +1,6 @@
 title: Running averages
 instructions: "Arm 1 pays 5 on its first pull and 1 on its second. Find the estimate after each."
 grids:
-  - {"label": "estimate after the first pull", "caption": "0 + (5 − 0)/1", "rows": [[5]], "blank": true}
-  - {"label": "estimate after the second pull", "caption": "5 + (1 − 5)/2, the same as the average of 5 and 1", "rows": [[3]], "blank": true}
-  - {"label": "with ε = 0.1 and u = 0.05, the algorithm", "caption": "0 for exploit, 1 for explore", "rows": [[1]], "blank": true}
+  - {"label": "estimate after the first pull", "caption": "0 + (5 − 0)/1", "rows": [[5]], "blank": true, "explain": "The estimate moves from 0 towards the reward by 1 / n = 1 of the gap: 0 + (5 − 0) / 1 = 5."}
+  - {"label": "estimate after the second pull", "caption": "5 + (1 − 5)/2, the same as the average of 5 and 1", "rows": [[3]], "blank": true, "explain": "The second pull is n = 2, so the estimate moves half-way to the new reward: 5 + (1 − 5) / 2 = 3, which is the plain average of 5 and 1."}
+  - {"label": "with ε = 0.1 and u = 0.05, the algorithm", "caption": "0 for exploit, 1 for explore", "rows": [[1]], "blank": true, "explain": "u = 0.05 is below ε = 0.1, so the algorithm explores and picks a random arm: 1. (It would exploit, with 0, if u were at least ε.)"}

@@ -1,7 +1,7 @@
 title: Score three predictions
 instructions: "The truth is 3, 5, 7 and the model predicted 2, 5, 9."
 grids:
-  - {"label": "errors (prediction − truth)", "rows": [[-1, 0, 2]], "blank": true}
-  - {"label": "MSE", "caption": "(1 + 0 + 4) / 3", "rows": [[1.667]], "blank": true}
-  - {"label": "MAE", "caption": "(1 + 0 + 2) / 3", "rows": [[1]], "blank": true}
-  - {"label": "R²", "caption": "1 − 5 / 8, since the mean is 5 and Σ(y − ȳ)² = 8", "rows": [[0.375]], "blank": true}
+  - {"label": "errors (prediction − truth)", "rows": [[-1, 0, 2]], "blank": true, "explain": ["2 − 3 = −1.", "5 − 5 = 0.", "9 − 7 = 2."]}
+  - {"label": "MSE", "caption": "(1 + 0 + 4) / 3", "rows": [[1.667]], "blank": true, "explain": "The mean of the squared errors: (1 + 0 + 4) / 3 ≈ 1.667."}
+  - {"label": "MAE", "caption": "(1 + 0 + 2) / 3", "rows": [[1]], "blank": true, "explain": "The mean of the absolute errors: (1 + 0 + 2) / 3 = 1."}
+  - {"label": "R²", "caption": "1 − 5 / 8, since the mean is 5 and Σ(y − ȳ)² = 8", "rows": [[0.375]], "blank": true, "explain": "The model's squared error is 5, and the spread of the truth around its mean 5 is (−2)² + 0² + 2² = 8. R² = 1 − 5 / 8 = 0.375."}

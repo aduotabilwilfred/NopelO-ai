@@ -1,6 +1,6 @@
 title: Two documents
 instructions: "Counts: document 0 has [2, 0] and document 1 has [1, 1] (two words). Smoothed idf with N = 2."
 grids:
-  - {"label": "idf of the two words", "caption": "word 0 is in both documents (df = 2), word 1 in one (df = 1): ln(3/3) + 1 and ln(3/2) + 1", "rows": [[1, 1.405]], "blank": true}
-  - {"label": "tf of document 1", "rows": [[0.5, 0.5]], "blank": true}
-  - {"label": "the TF-IDF row of document 1", "rows": [[0.5, 0.703]], "blank": true}
+  - {"label": "idf of the two words", "caption": "word 0 is in both documents (df = 2), word 1 in one (df = 1): ln(3/3) + 1 and ln(3/2) + 1", "rows": [[1, 1.405]], "blank": true, "explain": ["Word 0 appears in both documents (df = 2): ln(3 / 3) + 1 = 0 + 1 = 1.", "Word 1 appears in only one (df = 1): ln(3 / 2) + 1 ≈ 0.405 + 1 = 1.405. Rarer words get a bigger weight."]}
+  - {"label": "tf of document 1", "rows": [[0.5, 0.5]], "blank": true, "explain": ["Document 1 has 2 words in total, so each is half: 1 / 2 = 0.5.", "1 / 2 = 0.5."]}
+  - {"label": "the TF-IDF row of document 1", "rows": [[0.5, 0.703]], "blank": true, "explain": ["0.5 × 1 = 0.5.", "0.5 × 1.405 ≈ 0.703. The rarer word now counts for more than the common one."]}

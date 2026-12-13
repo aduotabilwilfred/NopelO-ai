@@ -2,5 +2,5 @@ title: Build AᵀA
 instructions: "Work out AᵀA for this diagonal matrix, then take the square roots of its eigenvalues (they sit on its diagonal)."
 grids:
   - {"label": "A", "rows": [[3, 0], [0, -2]]}
-  - {"label": "AᵀA", "rows": [[9, 0], [0, 4]], "blank": true}
-  - {"label": "σ", "caption": "larger, then smaller", "rows": [[3, 2]], "blank": true}
+  - {"label": "AᵀA", "rows": [[9, 0], [0, 4]], "blank": true, "explain": ["The first diagonal entry of AᵀA is 3² = 9. (A is diagonal, so AᵀA is too.)", "Off the diagonal the entries are 0.", "Off the diagonal the entries are 0.", "The second diagonal entry is (−2)² = 4. The sign disappears when you square."]}
+  - {"label": "σ", "caption": "larger, then smaller", "rows": [[3, 2]], "blank": true, "explain": ["The larger singular value is the square root of the larger eigenvalue: √9 = 3.", "The smaller is √4 = 2. Singular values are never negative, even though A has a −2."]}

@@ -1,6 +1,6 @@
 title: Guidance scale
 instructions: "The unconditional noise prediction is 1 and the conditional prediction is 3 (one pixel)."
 grids:
-  - {"label": "w = 0", "rows": [[1]], "blank": true}
-  - {"label": "w = 1", "rows": [[3]], "blank": true}
-  - {"label": "w = 4", "caption": "1 + 4 × (3 − 1)", "rows": [[9]], "blank": true}
+  - {"label": "w = 0", "rows": [[1]], "blank": true, "explain": "With w = 0 the formula is 1 + 0 × (3 − 1) = 1: you get the unconditional prediction, ignoring the prompt."}
+  - {"label": "w = 1", "rows": [[3]], "blank": true, "explain": "With w = 1 it is 1 + 1 × (3 − 1) = 3: exactly the conditional prediction."}
+  - {"label": "w = 4", "caption": "1 + 4 × (3 − 1)", "rows": [[9]], "blank": true, "explain": "With w = 4 it is 1 + 4 × (3 − 1) = 1 + 8 = 9. Values above 1 push the prediction past the conditional one, so the image follows the prompt more strongly."}

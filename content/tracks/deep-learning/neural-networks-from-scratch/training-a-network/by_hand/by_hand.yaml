@@ -1,6 +1,6 @@
 title: One update
 instructions: "A single example has prediction 3 and target 1, so the error is 2. The hidden unit that feeds the output has value h = 1, and the learning rate is 0.1."
 grids:
-  - {"label": "the loss for this example", "caption": "(3 − 1)²", "rows": [[4]], "blank": true}
-  - {"label": "gradient of the loss with respect to the prediction", "caption": "2 · (3 − 1) / 1", "rows": [[4]], "blank": true}
-  - {"label": "how far the output weight moves", "caption": "lr · (dpred · h) = 0.1 · 4 · 1, in the downhill direction", "rows": [[0.4]], "blank": true}
+  - {"label": "the loss for this example", "caption": "(3 − 1)²", "rows": [[4]], "blank": true, "explain": "The squared error is (prediction − target)² = (3 − 1)² = 4."}
+  - {"label": "gradient of the loss with respect to the prediction", "caption": "2 · (3 − 1) / 1", "rows": [[4]], "blank": true, "explain": "The slope of (p − t)² with respect to p is 2 · (p − t) = 2 · 2 = 4, divided by the number of examples, which is 1."}
+  - {"label": "how far the output weight moves", "caption": "lr · (dpred · h) = 0.1 · 4 · 1, in the downhill direction", "rows": [[0.4]], "blank": true, "explain": "The weight's gradient is dpred × h = 4 × 1 = 4. The step is lr × 4 = 0.1 × 4 = 0.4, and the weight moves down by that much, because the gradient is positive."}

@@ -3,6 +3,6 @@ instructions: "The columns are x = 1, 2, 3, 4 and y = 2, 1, 4, 3. Both have mean
 grids:
   - {"label": "centred x", "rows": [[-1.5, -0.5, 0.5, 1.5]]}
   - {"label": "centred y", "rows": [[-0.5, -1.5, 1.5, 0.5]]}
-  - {"label": "Σ dx · dy", "rows": [[3]], "blank": true}
-  - {"label": "Σ dx²", "rows": [[5]], "blank": true}
-  - {"label": "correlation", "caption": "Σ dx·dy / (√Σ dx² · √Σ dy²), and Σ dy² is also 5", "rows": [[0.6]], "blank": true}
+  - {"label": "Σ dx · dy", "rows": [[3]], "blank": true, "explain": "Multiply the centred values pair by pair: (−1.5)(−0.5) + (−0.5)(−1.5) + (0.5)(1.5) + (1.5)(0.5) = 0.75 × 4 = 3."}
+  - {"label": "Σ dx²", "rows": [[5]], "blank": true, "explain": "Square the centred x values: 2.25 + 0.25 + 0.25 + 2.25 = 5."}
+  - {"label": "correlation", "caption": "Σ dx·dy / (√Σ dx² · √Σ dy²), and Σ dy² is also 5", "rows": [[0.6]], "blank": true, "explain": "3 / (√5 × √5) = 3 / 5 = 0.6. A positive value below 1 means x and y tend to rise together, but not perfectly."}

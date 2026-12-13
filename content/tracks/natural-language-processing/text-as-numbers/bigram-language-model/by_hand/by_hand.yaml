@@ -1,5 +1,5 @@
 title: Counts to probabilities
 instructions: "The text is the ids (0, 1, 0, 1, 1) with V = 2 words and α = 1."
 grids:
-  - {"label": "the bigram counts (row = previous word)", "caption": "pairs: (0,1), (1,0), (0,1), (1,1)", "rows": [[0, 2], [1, 1]], "blank": true}
-  - {"label": "the smoothed probabilities P(next | previous)", "caption": "(count + 1) / (row total + 2)", "rows": [[0.25, 0.75], [0.5, 0.5]], "blank": true}
+  - {"label": "the bigram counts (row = previous word)", "caption": "pairs: (0,1), (1,0), (0,1), (1,1)", "rows": [[0, 2], [1, 1]], "blank": true, "explain": ["Word 0 is never followed by 0: 0.", "Word 0 is followed by 1 twice, in (0,1) and (0,1): 2.", "Word 1 is followed by 0 once, in (1,0): 1.", "Word 1 is followed by 1 once, in (1,1): 1."]}
+  - {"label": "the smoothed probabilities P(next | previous)", "caption": "(count + 1) / (row total + 2)", "rows": [[0.25, 0.75], [0.5, 0.5]], "blank": true, "explain": ["Row 0: (0 + 1) / (2 + 2) = 0.25.", "Row 0: (2 + 1) / (2 + 2) = 0.75.", "Row 1: (1 + 1) / (2 + 2) = 0.5.", "Row 1: (1 + 1) / (2 + 2) = 0.5."]}

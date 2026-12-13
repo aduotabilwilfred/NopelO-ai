@@ -2,6 +2,6 @@ title: Weights for two tokens
 instructions: "Two tokens with identity maps, so Q = K = V = I. Each score is 1/√2 = 0.707 on the diagonal and 0 elsewhere. e^0.707 = 2.028."
 grids:
   - {"label": "scores of token 0", "rows": [[0.707, 0]]}
-  - {"label": "sum of the exponentials", "caption": "2.028 + 1", "rows": [[3.028]], "blank": true}
-  - {"label": "weight of token 0 on itself", "caption": "2.028 / 3.028", "rows": [[0.67]], "blank": true}
-  - {"label": "weight of token 0 on token 1", "rows": [[0.33]], "blank": true}
+  - {"label": "sum of the exponentials", "caption": "2.028 + 1", "rows": [[3.028]], "blank": true, "explain": "e^0.707 = 2.028 for the score on itself, and e⁰ = 1 for the other token: 2.028 + 1 = 3.028."}
+  - {"label": "weight of token 0 on itself", "caption": "2.028 / 3.028", "rows": [[0.67]], "blank": true, "explain": "The softmax weight is the exponential divided by the sum: 2.028 / 3.028 ≈ 0.67."}
+  - {"label": "weight of token 0 on token 1", "rows": [[0.33]], "blank": true, "explain": "1 / 3.028 ≈ 0.33. The two weights add up to 1."}

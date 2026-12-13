@@ -1,7 +1,7 @@
 title: Scale factors
 instructions: "Work out the standard deviation each scheme multiplies the standard-normal draws by."
 grids:
-  - {"label": "He with fan_in = 2", "caption": "√(2 / 2)", "rows": [[1]], "blank": true}
-  - {"label": "Xavier with fan_in = 3 and fan_out = 5", "caption": "√(2 / 8)", "rows": [[0.5]], "blank": true}
-  - {"label": "LeCun with fan_in = 4", "caption": "√(1 / 4)", "rows": [[0.5]], "blank": true}
-  - {"label": "a draw of z = 2 under He with fan_in = 8", "caption": "2 · √(2 / 8)", "rows": [[1]], "blank": true}
+  - {"label": "He with fan_in = 2", "caption": "√(2 / 2)", "rows": [[1]], "blank": true, "explain": "He scales by √(2 / fan_in) = √(2 / 2) = 1."}
+  - {"label": "Xavier with fan_in = 3 and fan_out = 5", "caption": "√(2 / 8)", "rows": [[0.5]], "blank": true, "explain": "Xavier uses both sizes: √(2 / (3 + 5)) = √0.25 = 0.5."}
+  - {"label": "LeCun with fan_in = 4", "caption": "√(1 / 4)", "rows": [[0.5]], "blank": true, "explain": "LeCun scales by √(1 / fan_in) = √(1 / 4) = 0.5."}
+  - {"label": "a draw of z = 2 under He with fan_in = 8", "caption": "2 · √(2 / 8)", "rows": [[1]], "blank": true, "explain": "The He scale is √(2 / 8) = 0.5, and the draw is multiplied by it: 2 × 0.5 = 1."}

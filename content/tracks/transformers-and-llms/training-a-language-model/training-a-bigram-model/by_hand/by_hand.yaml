@@ -1,7 +1,7 @@
 title: One training step
 instructions: "The text is 0 1, a single pair with x = 0 and y = 1, over a vocabulary of 2 tokens. W starts as zeros and the learning rate is 1."
 grids:
-  - {"label": "softmax of row 0", "rows": [[0.5, 0.5]], "blank": true}
-  - {"label": "gradient of row 0", "caption": "softmax minus one-hot(1)", "rows": [[0.5, -0.5]], "blank": true}
-  - {"label": "row 0 after one step", "caption": "0 − 1 × grad", "rows": [[-0.5, 0.5]], "blank": true}
-  - {"label": "new probability of token 1 after the step", "caption": "e^0.5 / (e^0.5 + e^−0.5)", "rows": [[0.731]], "blank": true}
+  - {"label": "softmax of row 0", "rows": [[0.5, 0.5]], "blank": true, "explain": ["With W = 0, both scores are equal, so each probability is 0.5.", "Both probabilities are 0.5."]}
+  - {"label": "gradient of row 0", "caption": "softmax minus one-hot(1)", "rows": [[0.5, -0.5]], "blank": true, "explain": ["The gradient is the softmax minus the one-hot of the right answer (token 1): 0.5 − 0 = 0.5.", "0.5 − 1 = −0.5."]}
+  - {"label": "row 0 after one step", "caption": "0 − 1 × grad", "rows": [[-0.5, 0.5]], "blank": true, "explain": ["0 − 1 × 0.5 = −0.5, so the score for token 0 goes down.", "0 − 1 × (−0.5) = 0.5, so the score for token 1 goes up."]}
+  - {"label": "new probability of token 1 after the step", "caption": "e^0.5 / (e^0.5 + e^−0.5)", "rows": [[0.731]], "blank": true, "explain": "The scores are now (−0.5, 0.5), so the probability of token 1 is e^0.5 / (e^0.5 + e^−0.5) = 1.649 / 2.117 ≈ 0.731, up from 0.5."}

@@ -1,7 +1,7 @@
 title: Count the outcomes
 instructions: "A model made 3 true positives, 1 false positive, 2 false negatives and 4 true negatives (10 predictions in all)."
 grids:
-  - {"label": "precision", "caption": "3 / (3 + 1)", "rows": [[0.75]], "blank": true}
-  - {"label": "recall", "caption": "3 / (3 + 2)", "rows": [[0.6]], "blank": true}
-  - {"label": "F1", "caption": "2 × 0.75 × 0.6 / 1.35", "rows": [[0.667]], "blank": true}
-  - {"label": "accuracy", "caption": "(3 + 4) / 10", "rows": [[0.7]], "blank": true}
+  - {"label": "precision", "caption": "3 / (3 + 1)", "rows": [[0.75]], "blank": true, "explain": "Of the 4 predicted positives, 3 were right: 3 / (3 + 1) = 0.75."}
+  - {"label": "recall", "caption": "3 / (3 + 2)", "rows": [[0.6]], "blank": true, "explain": "Of the 5 real positives, 3 were found: 3 / (3 + 2) = 0.6."}
+  - {"label": "F1", "caption": "2 × 0.75 × 0.6 / 1.35", "rows": [[0.667]], "blank": true, "explain": "The harmonic mean of precision and recall: 2 × 0.75 × 0.6 / (0.75 + 0.6) = 0.9 / 1.35 ≈ 0.667."}
+  - {"label": "accuracy", "caption": "(3 + 4) / 10", "rows": [[0.7]], "blank": true, "explain": "The correct predictions are the true positives and true negatives: (3 + 4) / 10 = 0.7."}

@@ -3,4 +3,4 @@ instructions: "Fill in AB. Each entry is one row of A dotted with one column of 
 grids:
   - {"label": "A", "rows": [[1, 2], [3, 4]]}
   - {"label": "B", "rows": [[0, 1], [1, 0]]}
-  - {"label": "AB", "caption": "2 by 2", "rows": [[2, 1], [4, 3]], "blank": true}
+  - {"label": "AB", "caption": "2 by 2", "rows": [[2, 1], [4, 3]], "blank": true, "explain": ["Row 1 of A with column 1 of B: 1 · 0 + 2 · 1 = 2.", "Row 1 of A with column 2 of B: 1 · 1 + 2 · 0 = 1.", "Row 2 of A with column 1 of B: 3 · 0 + 4 · 1 = 4.", "Row 2 of A with column 2 of B: 3 · 1 + 4 · 0 = 3."]}

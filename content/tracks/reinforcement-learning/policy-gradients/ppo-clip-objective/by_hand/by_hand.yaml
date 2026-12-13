@@ -1,7 +1,7 @@
 title: Four cases
 instructions: "ε = 0.2. Compute min(r·A, clip(r)·A) for each case."
 grids:
-  - {"label": "r = 1.5, A = 2", "caption": "min(3, 1.2 × 2)", "rows": [[2.4]], "blank": true}
-  - {"label": "r = 1.5, A = −2", "caption": "min(−3, 1.2 × −2)", "rows": [[-3]], "blank": true}
-  - {"label": "r = 0.5, A = 2", "caption": "min(1, 0.8 × 2)", "rows": [[1]], "blank": true}
-  - {"label": "r = 0.5, A = −2", "caption": "min(−1, 0.8 × −2)", "rows": [[-1.6]], "blank": true}
+  - {"label": "r = 1.5, A = 2", "caption": "min(3, 1.2 × 2)", "rows": [[2.4]], "blank": true, "explain": "The ratio 1.5 is above the limit 1.2, so the clipped version is 1.2 × 2 = 2.4. The smaller of 3 and 2.4 is 2.4: there is no extra reward for pushing the ratio past 1.2."}
+  - {"label": "r = 1.5, A = −2", "caption": "min(−3, 1.2 × −2)", "rows": [[-3]], "blank": true, "explain": "With a negative advantage, 1.5 × (−2) = −3 and the clipped 1.2 × (−2) = −2.4. The smaller is −3, so the penalty is kept in full."}
+  - {"label": "r = 0.5, A = 2", "caption": "min(1, 0.8 × 2)", "rows": [[1]], "blank": true, "explain": "The ratio 0.5 is below 0.8, so the clipped version is 0.8 × 2 = 1.6. The smaller of 1 and 1.6 is 1."}
+  - {"label": "r = 0.5, A = −2", "caption": "min(−1, 0.8 × −2)", "rows": [[-1.6]], "blank": true, "explain": "Here 0.5 × (−2) = −1 and the clipped 0.8 × (−2) = −1.6. The smaller is −1.6."}

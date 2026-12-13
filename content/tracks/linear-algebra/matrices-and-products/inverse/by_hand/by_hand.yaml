@@ -2,5 +2,5 @@ title: Use the recipe
 instructions: "First find the determinant of A. Then fill in the inverse: swap 4 and 6, flip the signs of 7 and 2, and divide by the determinant."
 grids:
   - {"label": "A", "rows": [[4, 7], [2, 6]]}
-  - {"label": "det A", "rows": [[10]], "blank": true}
-  - {"label": "A⁻¹", "caption": "decimals are fine", "rows": [[0.6, -0.7], [-0.2, 0.4]], "blank": true}
+  - {"label": "det A", "rows": [[10]], "blank": true, "explain": "ad − bc = 4 · 6 − 7 · 2 = 24 − 14 = 10."}
+  - {"label": "A⁻¹", "caption": "decimals are fine", "rows": [[0.6, -0.7], [-0.2, 0.4]], "blank": true, "explain": ["Swap the diagonal entries 4 and 6, so the top left becomes 6. Divide by the determinant: 6 / 10 = 0.6.", "Flip the sign of 7 to get −7, then divide by 10: −0.7.", "Flip the sign of 2 to get −2, then divide by 10: −0.2.", "The bottom right becomes 4, and 4 / 10 = 0.4."]}

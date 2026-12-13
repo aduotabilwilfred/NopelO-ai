@@ -1,5 +1,5 @@
 title: Undoing the blend
 instructions: "ᾱ_t = 0.64 (so √ᾱ = 0.8 and √(1 − ᾱ) = 0.6), and x_t = 1.4 with predicted noise ε̂ = 1."
 grids:
-  - {"label": "x_t minus the noise part", "caption": "1.4 − 0.6 × 1", "rows": [[0.8]], "blank": true}
-  - {"label": "the estimated clean pixel", "caption": "0.8 / 0.8", "rows": [[1]], "blank": true}
+  - {"label": "x_t minus the noise part", "caption": "1.4 − 0.6 × 1", "rows": [[0.8]], "blank": true, "explain": "The noise part of x_t is √(1 − ᾱ) × ε̂ = 0.6 × 1 = 0.6, so x_t minus the noise part is 1.4 − 0.6 = 0.8."}
+  - {"label": "the estimated clean pixel", "caption": "0.8 / 0.8", "rows": [[1]], "blank": true, "explain": "What is left is the scaled signal. Dividing by √ᾱ = 0.8 undoes the scaling: 0.8 / 0.8 = 1."}

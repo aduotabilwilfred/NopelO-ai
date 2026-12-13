@@ -1,6 +1,6 @@
-import { byHandSchema, quizQuestionSchema, shapeSchema } from "@nopelo/content-schema";
+import { byHandSchema, cellExplanation, quizQuestionSchema, shapeSchema } from "@nopelo/content-schema";
 import { describe, expect, it } from "vitest";
-import { cellKey, gradeByHand, gradeShapes, isCorrect, parseNumber, quizPassed } from "./exerciseGrading";
+import { byHandExplanations, cellKey, gradeByHand, gradeShapes, isCorrect, parseNumber, quizPassed } from "./exerciseGrading";
 
 const spec = byHandSchema.parse({
   title: "t",
@@ -92,5 +92,31 @@ describe("gradeShapes", () => {
   it("accepts whole numbers only and solves when every step is right", () => {
     expect(gradeShapes(puzzle, { "1_0": "2.5", "1_1": "4", "2_0": "4", "2_1": "2" }).steps["1"].correct).toBe(false);
     expect(gradeShapes(puzzle, { "1_0": "2.0", "1_1": " 4 ", "2_0": "4", "2_1": "2" }).solved).toBe(true);
+  });
+});
+
+describe("by-hand explanations", () => {
+  const grid = (explain?: string | string[]) => ({ title: "t", instructions: "i", grids: [{ label: "a", rows: [[1]] }, { label: "p", rows: [[8, 9], [10, 11]], blank: true, explain }] });
+
+  it("uses one string for every cell, or one string per cell row by row", () => {
+    const one = byHandSchema.parse(grid("because"));
+    expect(cellExplanation(one.grids[1], 1, 0)).toBe("because");
+    const many = byHandSchema.parse(grid(["a", "b", "c", "d"]));
+    expect(cellExplanation(many.grids[1], 0, 1)).toBe("b");
+    expect(cellExplanation(many.grids[1], 1, 0)).toBe("c");
+    expect(cellExplanation(byHandSchema.parse(grid()).grids[1], 0, 0)).toBeNull();
+  });
+
+  it("rejects a list of the wrong length and an explanation on a given grid", () => {
+    expect(byHandSchema.safeParse(grid(["a", "b"])).success).toBe(false);
+    const given = grid("x");
+    given.grids[0] = { label: "a", rows: [[1]], explain: "x" } as never;
+    expect(byHandSchema.safeParse(given).success).toBe(false);
+  });
+
+  it("collects explanations by cell key", () => {
+    const spec2 = byHandSchema.parse(grid(["a", "b", "c", "d"]));
+    expect(byHandExplanations(spec2)).toEqual({ "1:0:0": "a", "1:0:1": "b", "1:1:0": "c", "1:1:1": "d" });
+    expect(byHandExplanations(byHandSchema.parse(grid()))).toEqual({});
   });
 });

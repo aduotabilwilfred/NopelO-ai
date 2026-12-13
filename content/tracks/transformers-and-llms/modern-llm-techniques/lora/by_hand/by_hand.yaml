@@ -1,6 +1,6 @@
 title: How much smaller?
 instructions: "A layer has d_in = d_out = 4 and the LoRA rank is r = 1. Also take α = 16 and r = 8 for the scale."
 grids:
-  - {"label": "parameters in the full weight matrix", "rows": [[16]], "blank": true}
-  - {"label": "trainable LoRA parameters r·(d_in + d_out)", "rows": [[8]], "blank": true}
-  - {"label": "the scale α / r for α = 16 and r = 8", "rows": [[2]], "blank": true}
+  - {"label": "parameters in the full weight matrix", "rows": [[16]], "blank": true, "explain": "The full matrix has d_in × d_out = 4 × 4 = 16 numbers."}
+  - {"label": "trainable LoRA parameters r·(d_in + d_out)", "rows": [[8]], "blank": true, "explain": "LoRA trains two thin matrices, 4 × 1 and 1 × 4: r · (d_in + d_out) = 1 · 8 = 8 numbers."}
+  - {"label": "the scale α / r for α = 16 and r = 8", "rows": [[2]], "blank": true, "explain": "The update is scaled by α / r = 16 / 8 = 2."}

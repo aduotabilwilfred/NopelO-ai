@@ -1,7 +1,7 @@
 title: Shrink one weight
 instructions: "The data are x = −1, 0, 1 and y = −2, 0, 2. Then Σx² = 2 and Σxy = 4, and the intercept is 0."
 grids:
-  - {"label": "slope with α = 0", "caption": "4 / 2", "rows": [[2]], "blank": true}
-  - {"label": "slope with α = 2", "caption": "4 / (2 + 2)", "rows": [[1]], "blank": true}
-  - {"label": "slope with α = 6", "caption": "4 / (2 + 6)", "rows": [[0.5]], "blank": true}
-  - {"label": "intercept with any α", "caption": "the intercept is not penalised, and the mean of y is 0", "rows": [[0]], "blank": true}
+  - {"label": "slope with α = 0", "caption": "4 / 2", "rows": [[2]], "blank": true, "explain": "With no penalty, slope = Σxy / Σx² = 4 / 2 = 2."}
+  - {"label": "slope with α = 2", "caption": "4 / (2 + 2)", "rows": [[1]], "blank": true, "explain": "The penalty α is added to the bottom: 4 / (2 + 2) = 1. The slope shrinks towards 0."}
+  - {"label": "slope with α = 6", "caption": "4 / (2 + 6)", "rows": [[0.5]], "blank": true, "explain": "4 / (2 + 6) = 0.5. A bigger α shrinks it further."}
+  - {"label": "intercept with any α", "caption": "the intercept is not penalised, and the mean of y is 0", "rows": [[0]], "blank": true, "explain": "The intercept is not penalised, and with the mean of y equal to 0 and the mean of x equal to 0 it stays 0 whatever α is."}

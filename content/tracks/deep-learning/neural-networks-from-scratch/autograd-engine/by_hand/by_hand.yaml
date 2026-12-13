@@ -1,6 +1,6 @@
 title: One expression, backwards
 instructions: "With a = 2 and b = −3, evaluate c = a·b + a and find the gradients."
 grids:
-  - {"label": "the value of c", "caption": "2·(−3) + 2", "rows": [[-4]], "blank": true}
-  - {"label": "∂c/∂a", "caption": "a appears twice: through the product (gives b) and directly (gives 1)", "rows": [[-2]], "blank": true}
-  - {"label": "∂c/∂b", "caption": "only the product uses b, and it contributes a", "rows": [[2]], "blank": true}
+  - {"label": "the value of c", "caption": "2·(−3) + 2", "rows": [[-4]], "blank": true, "explain": "c = a · b + a = 2 · (−3) + 2 = −6 + 2 = −4."}
+  - {"label": "∂c/∂a", "caption": "a appears twice: through the product (gives b) and directly (gives 1)", "rows": [[-2]], "blank": true, "explain": "a feeds c along two routes, and the gradients add. Through the product the slope is b = −3, and directly it is 1: −3 + 1 = −2."}
+  - {"label": "∂c/∂b", "caption": "only the product uses b, and it contributes a", "rows": [[2]], "blank": true, "explain": "b only feeds the product, and the slope of a · b with respect to b is a = 2."}
