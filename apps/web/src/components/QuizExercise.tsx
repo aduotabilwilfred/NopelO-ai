@@ -1,5 +1,6 @@
 "use client";
 
+import { announce } from "./MomentHost";
 import Link from "next/link";
 import { useState } from "react";
 import type { PublicQuiz } from "@/lib/exercisePublic";
@@ -75,7 +76,9 @@ export function QuizExercise({
     setError("");
     try {
       const filled = Array.from({ length: total }, (_, i) => answers[i] ?? null);
-      setFinish((await post({ kind: "quiz", track, concept, action: "finish", answers: filled })) as Finish);
+      const out = (await post({ kind: "quiz", track, concept, action: "finish", answers: filled })) as Finish & { moment?: Parameters<typeof announce>[0] };
+      setFinish(out);
+      announce(out.moment);
       setStep(total);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");

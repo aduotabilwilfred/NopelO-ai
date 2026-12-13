@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { getDb } from "@/db";
 import { submissions } from "@/db/schema";
 import { GraderUnavailableError, gradeSubmission } from "@/lib/grader";
+import { momentSince, takeSnapshot } from "@/lib/moments";
 import { loadGradingTests } from "@/lib/gradingContent";
 
 const bodySchema = z.object({
@@ -36,6 +37,7 @@ export async function POST(request: Request) {
   const tests = await loadGradingTests(track, concept);
   if (!tests) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
+  const before = await takeSnapshot(session.user.id);
   let graded;
   try {
     graded = await gradeSubmission(code, tests);
@@ -62,5 +64,6 @@ export async function POST(request: Request) {
     })
     .returning({ id: submissions.id });
 
-  return NextResponse.json({ id: row.id, ...graded, passed, total: graded.results.length });
+  const moment = await momentSince(session.user.id, before, track, concept);
+  return NextResponse.json({ id: row.id, ...graded, passed, total: graded.results.length, moment });
 }

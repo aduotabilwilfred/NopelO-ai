@@ -1,5 +1,6 @@
 "use client";
 
+import { announce } from "./MomentHost";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { Explainer } from "@nopelo/content-schema";
@@ -41,7 +42,10 @@ export function ExplainerView({
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ kind: "explainer", track, concept }),
-    }).catch(() => undefined);
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((out) => announce(out?.moment))
+      .catch(() => undefined);
   }, [signedIn, track, concept]);
 
   return (
