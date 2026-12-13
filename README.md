@@ -286,3 +286,7 @@ New track `numpy-for-data` (module `array-wrangling`): standardising columns, gr
 ## Sprint 37: untimed mock assessments
 
 New content type `content/assessments/<id>.yaml`: questions (multiple choice, numeric, spot-the-bug) drawn across concepts, each naming the concept it tests. Pages at `/learn/mocks` and `/learn/mocks/<id>`; the whole set is graded on the server in one request (`/api/assessment`), so answers never reach the browser before submitting. The results list the concepts to revisit. No timers. Three mocks ship: maths foundations, training and optimisation, and language and vision. The validator checks that every question names a real concept.
+
+## Sprint 38: Problems page
+
+`/problems` (from the "Explorer" artboard): a list of all 148 coding problems with a daily problem, search, track / difficulty / status filters (server-rendered, so links are shareable), paging, acceptance rate per problem, solved-by-difficulty counts and a "Pick one for me" button (`/problems/random`). Not yet built: streaks, XP card, Pro badges, tutor search and study lists.
