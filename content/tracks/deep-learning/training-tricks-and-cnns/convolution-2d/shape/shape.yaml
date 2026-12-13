@@ -1,0 +1,15 @@
+title: "Follow the shapes through a tiny CNN"
+instructions: "A 28 by 28 grayscale image goes through two 3 by 3 convolutions (no padding, stride 1) and a 2 by 2 max pool, then a dense layer. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "conv", "color": "sky", "rule": "a k by k kernel with no padding turns (h, w) into (h - k + 1, w - k + 1)"}
+  - {"op": "pool", "color": "mint", "rule": "a 2 by 2 pool with stride 2 halves each side, rounding down"}
+  - {"op": "flatten", "color": "grape", "rule": "flattening lists every number in one row: the product of the sizes"}
+  - {"op": "matmul", "color": "sun", "rule": "(a,) @ (a, c) gives (c,)"}
+steps:
+  - {"code": "img", "comment": "one grayscale image", "op": "conv", "shape": [28, 28], "given": true}
+  - {"code": "conv(img, k3x3)", "comment": "a 3 by 3 kernel slides over the image", "op": "conv", "shape": [26, 26], "explain": "28 - 3 + 1 = 26 on each side: (26, 26)."}
+  - {"code": "maxpool(a, 2)", "comment": "keep the biggest of each 2 by 2 block", "op": "pool", "shape": [13, 13], "explain": "26 / 2 = 13 on each side: (13, 13)."}
+  - {"code": "conv(b, k3x3)", "comment": "a second 3 by 3 convolution", "op": "conv", "shape": [11, 11], "explain": "13 - 3 + 1 = 11 on each side: (11, 11)."}
+  - {"code": "c.flatten()", "comment": "all numbers in one list", "op": "flatten", "shape": [121], "explain": "11 × 11 = 121 numbers in one list: (121,)."}
+  - {"code": "Wd", "comment": "121 inputs to 10 classes", "op": "matmul", "shape": [121, 10], "given": true}
+  - {"code": "c.flatten() @ Wd", "comment": "one score per class", "op": "matmul", "shape": [10], "explain": "(121,) @ (121, 10) gives (10,): one score for each of the 10 classes."}

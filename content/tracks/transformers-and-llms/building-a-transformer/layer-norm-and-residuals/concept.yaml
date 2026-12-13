@@ -9,6 +9,8 @@ items:
     path: explainer
   - type: by_hand
     path: by_hand
+  - type: shape
+    path: shape
   - type: code
     path: code
     entry: layer_norm

@@ -11,6 +11,8 @@ items:
     path: derivation
   - type: by_hand
     path: by_hand
+  - type: shape
+    path: shape
   - type: code
     path: code
     entry: dense_forward

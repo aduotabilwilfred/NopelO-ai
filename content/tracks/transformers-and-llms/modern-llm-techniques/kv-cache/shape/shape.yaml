@@ -1,0 +1,16 @@
+title: "Follow the shapes through one decoding step with a cache"
+instructions: "A model is generating text. It has already processed 10 tokens and kept their keys and values (the cache). Each vector has 64 numbers. Now one new token arrives. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "concat", "color": "mint", "rule": "joining (a, d) and (b, d) along the first axis gives (a + b, d)"}
+  - {"op": "matmul", "color": "sun", "rule": "(a, b) @ (b, c) gives (a, c)"}
+  - {"op": "transpose", "color": "sky", "rule": "swaps the axes: (a, b) becomes (b, a)"}
+  - {"op": "softmax", "color": "grape", "rule": "softmax keeps the shape"}
+steps:
+  - {"code": "q", "comment": "the new token's query", "op": "matmul", "shape": [1, 64], "given": true}
+  - {"code": "K_cache", "comment": "keys of the 10 earlier tokens", "op": "matmul", "shape": [10, 64], "given": true}
+  - {"code": "k_new", "comment": "the new token's key", "op": "matmul", "shape": [1, 64], "given": true}
+  - {"code": "K = np.concatenate([K_cache, k_new])", "comment": "add the new key to the cache", "op": "concat", "shape": [11, 64], "explain": "10 + 1 = 11 rows of 64: (11, 64)."}
+  - {"code": "K.T", "comment": "keys transposed", "op": "transpose", "shape": [64, 11], "explain": "(11, 64) transposed is (64, 11)."}
+  - {"code": "S = q @ K.T", "comment": "the new token against all 11 keys", "op": "matmul", "shape": [1, 11], "explain": "(1, 64) @ (64, 11) gives (1, 11): one score per token seen so far."}
+  - {"code": "W = softmax(S / 8)", "comment": "weights", "op": "softmax", "shape": [1, 11], "explain": "Softmax keeps the shape: (1, 11)."}
+  - {"code": "W @ V", "comment": "the new token's output", "op": "matmul", "shape": [1, 64], "explain": "(1, 11) @ (11, 64) gives (1, 64): one output vector, so the cache means we never recompute the 10 earlier tokens."}

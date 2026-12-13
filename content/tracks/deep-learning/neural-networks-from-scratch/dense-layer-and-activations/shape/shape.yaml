@@ -1,0 +1,16 @@
+title: "Follow the shapes through a small network"
+instructions: "A batch of 32 images, each flattened to 784 pixels, goes through a hidden layer of 128 units and then 10 output classes. Type the shape after each step. A vector with n entries has shape (n,), so type one box."
+rules:
+  - {"op": "matmul", "color": "sun", "rule": "(a, b) @ (b, c) gives (a, c)"}
+  - {"op": "add", "color": "sky", "rule": "adding a (c,) bias to an (a, c) result adds it to every row: the shape stays (a, c)"}
+  - {"op": "relu", "color": "mint", "rule": "an activation works on each number alone, so the shape stays the same"}
+  - {"op": "reduce", "color": "grape", "rule": "taking argmax or sum along an axis removes that axis"}
+steps:
+  - {"code": "X", "comment": "32 images of 784 pixels", "op": "matmul", "shape": [32, 784], "given": true}
+  - {"code": "W1", "comment": "784 inputs to 128 hidden units", "op": "matmul", "shape": [784, 128], "given": true}
+  - {"code": "Z1 = X @ W1", "comment": "one row of 128 numbers per image", "op": "matmul", "shape": [32, 128], "explain": "(32, 784) @ (784, 128): the 784s match and the result is (32, 128)."}
+  - {"code": "Z1 + b1", "comment": "b1 has shape (128,)", "op": "add", "shape": [32, 128], "explain": "The bias (128,) is added to each of the 32 rows. The shape stays (32, 128)."}
+  - {"code": "H = np.maximum(0, Z1 + b1)", "comment": "ReLU", "op": "relu", "shape": [32, 128], "explain": "ReLU acts on every number on its own: (32, 128)."}
+  - {"code": "W2", "comment": "128 hidden units to 10 classes", "op": "matmul", "shape": [128, 10], "given": true}
+  - {"code": "Z2 = H @ W2", "comment": "one score per class, per image", "op": "matmul", "shape": [32, 10], "explain": "(32, 128) @ (128, 10) gives (32, 10)."}
+  - {"code": "Z2.argmax(axis=1)", "comment": "the best class for each image", "op": "reduce", "shape": [32], "explain": "argmax over axis 1 removes the class axis, leaving one number per image: (32,)."}
