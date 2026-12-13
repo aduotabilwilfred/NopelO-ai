@@ -1,0 +1,6 @@
+title: Two of three experts
+instructions: "A token has router logits (2, 1, 0) and k = 2."
+grids:
+  - {"label": "the experts that are kept (their numbers, from 0)", "rows": [[0, 1]], "blank": true}
+  - {"label": "the final weights of the three experts", "caption": "softmax over (2, 1), and 0 for expert 2", "rows": [[0.73, 0.27, 0]], "blank": true}
+  - {"label": "the weights if k = 1", "rows": [[1, 0, 0]], "blank": true}

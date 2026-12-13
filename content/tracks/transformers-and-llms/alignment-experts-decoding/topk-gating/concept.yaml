@@ -1,0 +1,17 @@
+id: topk-gating
+title: "Top-k expert gating"
+track: transformers-and-llms
+module: alignment-experts-decoding
+summary: "Route each token to its k best experts and weight them with a softmax over just those k scores."
+prerequisites: ["softmax-and-temperature"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: topk_gate
+    difficulty: medium
+  - type: quiz
+    path: quiz

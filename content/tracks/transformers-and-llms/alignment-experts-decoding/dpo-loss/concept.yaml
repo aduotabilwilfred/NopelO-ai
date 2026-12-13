@@ -1,0 +1,17 @@
+id: dpo-loss
+title: "Direct preference optimisation loss"
+track: transformers-and-llms
+module: alignment-experts-decoding
+summary: "Teach a model to prefer the chosen answer over the rejected one, without training a separate reward model."
+prerequisites: ["lm-loss-and-perplexity"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: dpo_loss
+    difficulty: hard
+  - type: quiz
+    path: quiz

@@ -270,3 +270,7 @@ New module `policy-gradients` in the reinforcement-learning track: TD(0) update,
 ## Sprint 33: geometry, module 2
 
 New module `distances-and-projections` in the vectors-and-geometry track: pairwise Euclidean distances, Minkowski distance, projection, the angle between vectors, signed distance to a hyperplane and Gram-Schmidt. 130 concepts across eleven tracks.
+
+## Sprint 34: Transformers module 5
+
+New module `alignment-experts-decoding` in the Transformers and LLMs track: the DPO loss, top-k expert gating, a mixture-of-experts layer, the load-balancing loss, beam search and a warmup plus cosine learning-rate schedule. 136 concepts across eleven tracks.

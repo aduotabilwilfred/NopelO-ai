@@ -1,0 +1,17 @@
+id: beam-search
+title: "Beam search"
+track: transformers-and-llms
+module: alignment-experts-decoding
+summary: "Generate text by keeping the few best partial sequences at every step, instead of committing to the single best next word."
+prerequisites: ["generating-text"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: beam_search
+    difficulty: hard
+  - type: quiz
+    path: quiz

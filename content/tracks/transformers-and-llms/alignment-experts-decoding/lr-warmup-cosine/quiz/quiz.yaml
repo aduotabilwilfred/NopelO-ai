@@ -1,0 +1,5 @@
+title: Learning-rate schedule quiz
+questions:
+  - {"type": "numeric", "prompt": "max_lr = 0.001 and warmup = 100 steps. What is the learning rate at step 49 (the 50th step)?", "answer": 0.0005, "tolerance": 1e-05, "explain_right": "(49 + 1) / 100 × 0.001 = 0.0005.", "explain_wrong": "Halfway through warmup: 0.0005."}
+  - {"type": "mc", "prompt": "What is the learning rate exactly halfway through the cosine phase, with min_lr = 0?", "options": ["Half of max_lr", "A quarter of max_lr", "max_lr", "min_lr"], "answer": 0, "explain_right": "cos(π/2) = 0, so lr = ½ max_lr.", "explain_wrong": "The midpoint of the cosine is the average of peak and floor."}
+  - {"type": "bug", "prompt": "Spot the bug: after the last step the cosine is allowed to carry on, so the rate climbs back up. Click the faulty line.", "lines": ["if step < warmup:", "    return max_lr * (step + 1) / warmup", "progress = (step - warmup) / (total - warmup)"], "answer": 2, "explain_right": "Return min_lr once step >= total, before computing progress.", "explain_wrong": "That line is fine. The missing piece is after the warmup."}

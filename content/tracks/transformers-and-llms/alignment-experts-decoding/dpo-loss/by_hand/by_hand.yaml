@@ -1,0 +1,6 @@
+title: One preference pair
+instructions: "β = 1. The policy gives the chosen reply 2 more log-probability than the reference, and the rejected reply no change."
+grids:
+  - {"label": "the margin", "rows": [[2]], "blank": true}
+  - {"label": "the loss log(1 + e^−2)", "rows": [[0.13]], "blank": true}
+  - {"label": "the loss when the margin is 0", "caption": "log 2", "rows": [[0.69]], "blank": true}

@@ -1,0 +1,5 @@
+title: Gating quiz
+questions:
+  - {"type": "numeric", "prompt": "A token has logits (0, 0, 0, 0) and k = 2. What weight does each chosen expert get?", "answer": 0.5, "tolerance": 0.005, "explain_right": "The softmax over two equal scores gives 0.5 each.", "explain_wrong": "Two equal logits share the weight: 0.5 each."}
+  - {"type": "mc", "prompt": "Why use a softmax over only the k chosen scores?", "options": ["So the weights are positive and sum to 1", "To make unchosen experts bigger", "To skip the router", "To increase k"], "answer": 0, "explain_right": "Masking after a full softmax would leave a total below 1.", "explain_wrong": "It gives weights that add up to 1."}
+  - {"type": "bug", "prompt": "Spot the bug: the weights are taken from a softmax over all experts, so they no longer sum to 1. Click the faulty line.", "lines": ["idx = np.argsort(-logits, axis=1)[:, :k]", "weights = np.take_along_axis(softmax(logits), idx, axis=1)"], "answer": 1, "explain_right": "Softmax over the k kept logits only.", "explain_wrong": "That line is fine. Look at what the softmax is taken over."}
