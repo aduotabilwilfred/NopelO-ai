@@ -184,8 +184,16 @@ h3 {
 .bg-act path:nth-of-type(2){animation:draw-2 41s linear infinite both}
 .bg-act path:nth-of-type(3){animation:draw-3 41s linear infinite both}
 @media (prefers-reduced-motion: reduce){*:not(.bg-slide):not(.bg-slide *):not(.bg-slide){animation:none!important;transition:none!important}}
+/* Reduced motion: stop everything that moves, but keep the slow, gentle crossfade between scenes (as on the design canvas),
+   so the page is never a single frozen picture. Drawn curves are shown complete. */
 @media (prefers-reduced-motion: reduce) {
-  .bg-reg { animation: none !important; opacity: 1; }
+  .bg-reg { animation: bg-reg 41s linear infinite both !important; }
+  .bg-brain { animation: bg-brain 41s linear infinite both !important; }
+  .bg-nn { animation: bg-nn 41s linear infinite both !important; }
+  .bg-gd { animation: bg-gd 41s linear infinite both !important; }
+  .bg-act { animation: bg-act 41s linear infinite both !important; }
+  .bg-tf { animation: bg-tf 41s linear infinite both !important; }
+  .bg-act path { stroke-dashoffset: 0; }
 }
 
 /* How strong each scene is at its peak. Thin line drawings need more than photos to read at all. Scale all of them with --backdrop-opacity. */
