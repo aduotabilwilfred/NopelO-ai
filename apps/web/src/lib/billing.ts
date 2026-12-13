@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { payments, users } from "@/db/schema";
 import { sendEmail } from "./email";
@@ -71,4 +71,12 @@ async function sendReceipt(userId: string, plan: PlanId, reference: string): Pro
   } catch (e) {
     console.error("receipt email failed:", e instanceof Error ? e.message : e);
   }
+}
+
+export type PaymentRow = { reference: string; plan: PlanId; amountCents: number; currency: string; paidAt: Date; accessUntil: Date | null };
+
+/** The learner's settled payments, newest first, for the billing page. */
+export async function paymentHistory(userId: string): Promise<PaymentRow[]> {
+  const rows = await getDb().select().from(payments).where(and(eq(payments.userId, userId), eq(payments.status, "paid"))).orderBy(desc(payments.paidAt));
+  return rows.filter((r) => isPlanId(r.plan) && r.paidAt).map((r) => ({ reference: r.reference, plan: r.plan as PlanId, amountCents: r.amountCents, currency: r.currency, paidAt: r.paidAt!, accessUntil: r.accessUntil }));
 }

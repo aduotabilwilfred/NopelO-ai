@@ -31,3 +31,9 @@ export function accessFrom(paid: { plan: PlanId; accessUntil: Date | null }[], n
 /** Tracks from the fourth on need Pro (the same rule the roadmap labels use). */
 export const FREE_TRACK_COUNT = 3;
 export const isProTrackOrder = (order: number) => order > FREE_TRACK_COUNT;
+
+/** Whole days of Pro left, rounded up; null for lifetime or no access. */
+export function daysLeft(until: Date | null, now: Date): number | null {
+  if (!until || until.getTime() <= now.getTime()) return null;
+  return Math.ceil((until.getTime() - now.getTime()) / 86_400_000);
+}
