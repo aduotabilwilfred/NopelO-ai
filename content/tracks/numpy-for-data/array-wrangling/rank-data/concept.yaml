@@ -1,0 +1,17 @@
+id: rank-data
+title: "Ranking with ties"
+track: numpy-for-data
+module: array-wrangling
+summary: "Replace each value by its position in the sorted order, giving tied values the average of their positions."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: rank_data
+    difficulty: medium
+  - type: quiz
+    path: quiz

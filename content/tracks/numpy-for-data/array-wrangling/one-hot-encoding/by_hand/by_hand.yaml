@@ -1,0 +1,5 @@
+title: Three labels
+instructions: "The labels are 2, 0 and 1, with 3 classes."
+grids:
+  - {"label": "the one-hot matrix", "rows": [[0, 0, 1], [1, 0, 0], [0, 1, 0]], "blank": true}
+  - {"label": "the sum of each row", "rows": [[1, 1, 1]], "blank": true}

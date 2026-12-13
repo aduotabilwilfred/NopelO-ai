@@ -278,3 +278,7 @@ New module `alignment-experts-decoding` in the Transformers and LLMs track: the 
 ## Sprint 35: diffusion models
 
 New module `diffusion-models` in the deep-learning track: the noise schedule, the forward diffusion step, recovering the clean image, one DDPM step, one DDIM step and classifier-free guidance. 142 concepts across eleven tracks.
+
+## Sprint 36: NumPy for data
+
+New track `numpy-for-data` (module `array-wrangling`): standardising columns, group means, the IQR outlier rule, one-hot encoding, mean imputation and ranking with ties. 148 concepts across twelve tracks.

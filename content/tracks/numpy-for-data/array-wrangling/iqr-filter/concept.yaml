@@ -1,0 +1,17 @@
+id: iqr-filter
+title: "Removing outliers (the IQR rule)"
+track: numpy-for-data
+module: array-wrangling
+summary: "Use boolean masks and quartiles to drop values that are far outside the bulk of the data."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: iqr_filter
+    difficulty: medium
+  - type: quiz
+    path: quiz

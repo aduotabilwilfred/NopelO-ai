@@ -1,0 +1,17 @@
+id: one-hot-encoding
+title: "One-hot encoding"
+track: numpy-for-data
+module: array-wrangling
+summary: "Turn class numbers into rows of zeros with a single 1, using fancy indexing instead of a loop."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: one_hot
+    difficulty: easy
+  - type: quiz
+    path: quiz

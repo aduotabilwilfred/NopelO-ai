@@ -1,0 +1,6 @@
+title: Two columns
+instructions: "X has rows (1, 10) and (3, 10)."
+grids:
+  - {"label": "the column means", "rows": [[2, 10]], "blank": true}
+  - {"label": "the column standard deviations", "caption": "the second column is constant", "rows": [[1, 0]], "blank": true}
+  - {"label": "the standardised first row", "caption": "(1 − 2)/1 and 0 for the constant column", "rows": [[-1, 0]], "blank": true}

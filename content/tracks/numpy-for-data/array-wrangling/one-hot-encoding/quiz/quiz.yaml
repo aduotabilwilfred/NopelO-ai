@@ -1,0 +1,5 @@
+title: One-hot quiz
+questions:
+  - {"type": "numeric", "prompt": "How many columns does the one-hot matrix of 100 labels from 10 classes have?", "answer": 10, "tolerance": 0.005, "explain_right": "One column per class.", "explain_wrong": "C = 10 columns."}
+  - {"type": "mc", "prompt": "Why not feed the class numbers 0, 1, 2 straight into a model?", "options": ["It would treat class 2 as twice class 1", "Integers are not supported", "It would be slower", "The classes would be sorted"], "answer": 0, "explain_right": "The numbers would imply an order and a scale that do not exist.", "explain_wrong": "The numbers would suggest a meaningless ordering."}
+  - {"type": "bug", "prompt": "Spot the bug: rows and columns are mixed up. Click the faulty line.", "lines": ["out = np.zeros((N, C))", "out[labels, np.arange(N)] = 1.0"], "answer": 1, "explain_right": "Rows are examples: out[np.arange(N), labels].", "explain_wrong": "That line is fine. Look at the assignment."}
