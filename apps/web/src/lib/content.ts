@@ -5,6 +5,7 @@ import { parse } from "yaml";
 import { constraintsOf, humaniseMistake } from "./progressMath";
 import {
   assessmentSchema,
+  studyListSchema,
   byHandSchema,
   conceptSchema,
   explainerSchema,
@@ -13,6 +14,7 @@ import {
   slugSchema,
   trackSchema,
   type Assessment,
+  type StudyListSpec,
   type ByHand,
   type Concept,
   type Explainer,
@@ -221,4 +223,20 @@ export async function loadAssessments(): Promise<Assessment[]> {
 export async function loadAssessment(id: string): Promise<Assessment | null> {
   if (!slugSchema.safeParse(id).success) return null;
   return (await loadAssessments()).find((a) => a.id === id) ?? null;
+}
+
+const STUDY_LIST_ROOT = path.resolve(CONTENT_ROOT, "../study-lists");
+
+/** The curated study lists, in order. Concepts that no longer exist are dropped quietly so a rename never breaks the page. */
+export async function loadStudyLists(): Promise<StudyListSpec[]> {
+  let files: string[] = [];
+  try {
+    files = (await readdir(/*turbopackIgnore: true*/ STUDY_LIST_ROOT)).filter((f) => f.endsWith(".yaml"));
+  } catch {
+    return [];
+  }
+  const all = await Promise.all(
+    files.map(async (f) => studyListSchema.parse(parse(await readFile(path.join(/*turbopackIgnore: true*/ STUDY_LIST_ROOT, f), "utf8")))),
+  );
+  return all.sort((a, b) => a.order - b.order);
 }

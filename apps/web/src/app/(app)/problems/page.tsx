@@ -7,6 +7,7 @@ import { getMastery, type Mastery } from "@/lib/progress";
 import { loadProblems } from "@/lib/problems";
 import { dailyPick, filterProblems, LEVEL_LABEL, PAGE_SIZE, paginate, parseFilters, queryOf, type Filters, type Level, type Problem, type Status } from "@/lib/problemsMath";
 import { xpFor } from "@/lib/progressMath";
+import { getStudyLists } from "@/lib/studyLists";
 
 export const metadata: Metadata = { title: "Problems | NopelO" };
 
@@ -76,10 +77,11 @@ function upNext(catalog: CatalogTrack[], mastery: Mastery): { track: CatalogTrac
 export default async function ProblemsPage({ searchParams }: { searchParams: Search }) {
   const [session, catalog] = await Promise.all([auth(), loadCatalog()]);
   const userId = session?.user.id ?? null;
-  const [all, activity, mastery] = await Promise.all([
+  const [all, activity, mastery, lists] = await Promise.all([
     loadProblems(userId),
     userId ? getActivity(userId) : Promise.resolve(null),
     userId ? getMastery(userId, catalog) : Promise.resolve(null),
+    getStudyLists(userId),
   ]);
   const open = catalog.filter((t) => all.some((p) => p.track === t.id));
   const f = parseFilters(await searchParams, open.map((t) => t.id));
@@ -339,6 +341,20 @@ export default async function ProblemsPage({ searchParams }: { searchParams: Sea
             </Link>
           </section>
         )}
+
+        <section className="card" aria-labelledby="lists-h" style={{ padding: 20, display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
+            <h2 id="lists-h" style={{ margin: 0, fontSize: 18, lineHeight: "24px", fontWeight: 700 }}>Study lists</h2>
+            <Link href="/lists" style={{ fontSize: 13, fontWeight: 700 }}>All lists</Link>
+          </div>
+          {lists.slice(0, 5).map((l) => (
+            <Link key={l.id} href={`/lists/${l.id}`} className="lift" style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 8px", borderRadius: 12, color: "var(--ink)", textDecoration: "none" }}>
+              <span className={`tile f-${l.color}`} style={{ width: 32, height: 32, borderRadius: 10 }}><Icon size={16} stroke="#1a1a2e"><path d="M4 6h16M4 12h16M4 18h10" /></Icon></span>
+              <span style={{ flex: 1, fontSize: 15, fontWeight: 500 }}>{l.title}</span>
+              <span className="mono muted" style={{ fontSize: 12 }}>{l.items.length}</span>
+            </Link>
+          ))}
+        </section>
       </aside>
     </main>
   );
