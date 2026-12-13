@@ -3,7 +3,7 @@ import { auth } from "@/auth";
 import { CodeWorkspace } from "@/components/CodeWorkspace";
 import type { Trace } from "@/components/Scratchpad";
 import { PhoneCodeGate } from "@/components/PhoneCodeGate";
-import { loadCatalog, loadCodeItem, loadShapes, loadSteps } from "@/lib/content";
+import { loadCatalog, loadCodeItem, loadShapes, loadSteps, STEP_PATH } from "@/lib/content";
 import { countThreads } from "@/lib/discuss";
 import { conceptKey, getConceptSubmissions, getProgress, getStepsDone, totalXp } from "@/lib/progress";
 
@@ -33,6 +33,11 @@ export default async function ConceptPage({ params }: { params: Params }) {
     : stepsDone?.shape
       ? { state: "ready", steps: shapes.steps.map((s) => ({ code: s.code, op: s.op, shape: s.shape, comment: s.comment })) }
       : { state: "locked", reason: session ? "solve" : "signin" };
+  const flat = (catalog.find((t) => t.id === track)?.modules ?? []).flatMap((m) => m.concepts);
+  const at = flat.findIndex((c) => c.id === concept);
+  const hrefOf = (c: (typeof flat)[number] | undefined) => (c ? `/learn/${track}/${c.id}${STEP_PATH[c.firstStep]}` : null);
+  const prevHref = hrefOf(flat[at - 1]);
+  const nextHref = hrefOf(flat[at + 1]);
   const trackTitle = catalog.find((t) => t.id === track)?.title ?? track;
   const name = session?.user.name ?? "";
   const initials = session
@@ -50,6 +55,10 @@ export default async function ConceptPage({ params }: { params: Params }) {
       initials={initials}
       xp={progress ? totalXp(catalog, progress.solved, progress.mockXp) : null}
       concept={concept}
+      prevHref={prevHref}
+      nextHref={nextHref}
+      hasQuiz={steps.includes("quiz")}
+      quizDone={Boolean(stepsDone?.quiz)}
       discussCount={discussCount}
       trace={trace}
       signedIn={signedIn}

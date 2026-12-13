@@ -1,4 +1,4 @@
-import { and, eq, gt, sql } from "drizzle-orm";
+import { and, eq, gt, ne, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { slugSchema } from "@nopelo/content-schema";
@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { getDb } from "@/db";
 import { submissions } from "@/db/schema";
 import { GraderUnavailableError, gradeSubmission } from "@/lib/grader";
+import { fasterThan } from "@/lib/rank";
 import { momentSince, takeSnapshot } from "@/lib/moments";
 import { loadGradingTests } from "@/lib/gradingContent";
 
@@ -65,5 +66,18 @@ export async function POST(request: Request) {
     .returning({ id: submissions.id });
 
   const moment = await momentSince(session.user.id, before, track, concept);
-  return NextResponse.json({ id: row.id, ...graded, passed, total: graded.results.length, moment });
+  const [{ attempt }] = await db
+    .select({ attempt: sql<number>`count(*)::int` })
+    .from(submissions)
+    .where(and(eq(submissions.userId, session.user.id), eq(submissions.track, track), eq(submissions.concept, concept)));
+  let faster: number | null = null;
+  if (graded.status === "accepted") {
+    const peers = await db
+      .select({ best: sql<number>`min(${submissions.runtimeMs})::int` })
+      .from(submissions)
+      .where(and(eq(submissions.track, track), eq(submissions.concept, concept), eq(submissions.status, "accepted"), ne(submissions.userId, session.user.id)))
+      .groupBy(submissions.userId);
+    faster = fasterThan(graded.runtime_ms, peers.map((p) => p.best));
+  }
+  return NextResponse.json({ id: row.id, ...graded, passed, total: graded.results.length, moment, attempt, faster });
 }

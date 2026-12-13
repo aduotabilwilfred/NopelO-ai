@@ -26,7 +26,8 @@ const bodySchema = z.union([
   z.object({ ...base, kind: z.literal("explainer") }),
   z.object({ ...base, kind: z.literal("derivation"), action: z.literal("check"), answers: z.record(z.string().max(3), z.string().max(200)).refine((a) => Object.keys(a).length <= 12) }),
   z.object({ ...base, kind: z.literal("derivation"), action: z.literal("hint"), line: z.number().int().min(0).max(30), n: z.number().int().min(0).max(2) }),
-  z.object({ ...base, kind: z.literal("by_hand"), answers: z.record(z.string().max(12), answerText).refine((a) => Object.keys(a).length <= 64) }),
+  z.object({ ...base, kind: z.literal("by_hand"), answers: z.record(z.string().max(12), answerText).refine((a) => Object.keys(a).length <= 64), assisted: z.boolean().optional() }),
+  z.object({ ...base, kind: z.literal("by_hand_reveal"), cell: z.string().regex(/^\d{1,2}:\d{1,2}:\d{1,2}$/) }),
   z.object({ ...base, kind: z.literal("quiz"), action: z.literal("check"), question: z.number().int().min(0).max(11), answer: z.union([z.number().int().min(0).max(50), answerText]) }),
   z.object({ ...base, kind: z.literal("quiz"), action: z.literal("finish"), answers: z.array(z.union([z.number().int().min(0).max(50), answerText, z.null()])).min(1).max(12) }),
 ]);
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
       .where(and(eq(exerciseAttempts.userId, userId), gt(exerciseAttempts.createdAt, new Date(Date.now() - 60_000))));
     if (recent >= MAX_PER_MINUTE) return NextResponse.json({ error: "too_many_attempts" }, { status: 429 });
   }
-  const recordsSomething = (body.kind !== "quiz" && !(body.kind === "derivation" && body.action === "hint")) || (body.kind === "quiz" && body.action === "finish");
+  const recordsSomething = (body.kind !== "quiz" && body.kind !== "by_hand_reveal" && !(body.kind === "derivation" && body.action === "hint")) || (body.kind === "quiz" && body.action === "finish");
   const before = userId && recordsSomething ? await takeSnapshot(userId) : null;
   const moment = async () => (userId && before ? await momentSince(userId, before, body.track, body.concept) : null);
   const record = async (kind: "explainer" | "derivation" | "by_hand" | "shape" | "quiz", score: number, total: number) => {
@@ -87,12 +88,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ ...verdict, moment: verdict.solved ? await moment() : null });
   }
 
+  if (body.kind === "by_hand_reveal") {
+    const spec = await loadByHand(body.track, body.concept);
+    const [g, r, c] = body.cell.split(":").map(Number);
+    const value = spec?.grids[g]?.blank ? spec.grids[g].rows[r]?.[c] : undefined;
+    if (value === undefined) return NextResponse.json({ error: "not_found" }, { status: 404 });
+    return NextResponse.json({ value });
+  }
+
   if (body.kind === "by_hand") {
     const spec = await loadByHand(body.track, body.concept);
     if (!spec) return NextResponse.json({ error: "not_found" }, { status: 404 });
     const verdict = gradeByHand(spec, body.answers);
-    if (verdict.solved) await record("by_hand", verdict.correct, verdict.total);
-    return NextResponse.json({ ...verdict, moment: verdict.solved ? await moment() : null });
+    // A grid finished with revealed cells is practice, not proof: it does not count toward mastery.
+    const counts = verdict.solved && !body.assisted;
+    if (counts) await record("by_hand", verdict.correct, verdict.total);
+    return NextResponse.json({ ...verdict, assisted: Boolean(body.assisted), moment: counts ? await moment() : null });
   }
 
   const quiz = await loadQuiz(body.track, body.concept);

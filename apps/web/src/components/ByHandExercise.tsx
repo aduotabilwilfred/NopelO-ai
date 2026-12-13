@@ -33,7 +33,9 @@ export function ByHandExercise({
 }) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [gain, setGain] = useState<{ from: number; to: number; xp: number } | null>(null);
   const [checking, setChecking] = useState(false);
+  const [assisted, setAssisted] = useState(false);
   const [error, setError] = useState("");
   const refs = useRef<Record<string, HTMLInputElement | null>>({});
 
@@ -49,11 +51,12 @@ export function ByHandExercise({
       const res = await fetch("/api/exercise", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ kind: "by_hand", track, concept, answers: values }),
+        body: JSON.stringify({ kind: "by_hand", track, concept, answers: values, assisted }),
       });
       if (res.status === 429) throw new Error("Slow down a little. Try again in a minute.");
       if (!res.ok) throw new Error("We could not check that just now. Please try again.");
       const out = (await res.json()) as Verdict & { moment?: Parameters<typeof announce>[0] };
+      setGain(out.moment ? { from: out.moment.from, to: out.moment.to, xp: out.moment.xp } : null);
       setVerdict(out);
       announce(out.moment);
     } catch (e) {
@@ -62,6 +65,30 @@ export function ByHandExercise({
       setChecking(false);
     }
   }
+
+  /** Where a cell is, in words a learner can find: "a⊙b, products, row 1 column 3". */
+  function cellName(key: string) {
+    const [gi, r, c] = key.split(":").map(Number);
+    const g = exercise.grids[gi];
+    const one = g.shape[0] === 1 ? `entry ${c + 1}` : g.shape[1] === 1 ? `entry ${r + 1}` : `row ${r + 1}, column ${c + 1}`;
+    return `${g.label}, ${one}`;
+  }
+
+  async function reveal(key: string) {
+    setError("");
+    try {
+      const res = await fetch("/api/exercise", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "by_hand_reveal", track, concept, cell: key }) });
+      if (!res.ok) throw new Error("We could not reveal that cell just now.");
+      const out = (await res.json()) as { value: number };
+      setAssisted(true);
+      setValues((prev) => ({ ...prev, [key]: String(out.value) }));
+      setVerdict(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong.");
+    }
+  }
+
+  const wrongKeys = verdict && !verdict.solved ? Object.keys(verdict.cells).filter((k) => verdict.cells[k].filled && !verdict.cells[k].correct) : [];
 
   function onKeyDown(e: React.KeyboardEvent, key: string) {
     if (e.key === "Enter") {
@@ -162,8 +189,12 @@ export function ByHandExercise({
           </section>
           {verdict?.solved ? (
             <section className="card pop" role="status" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10, background: "var(--success-soft)", borderColor: "var(--success)" }}>
-              <strong>All {verdict.total} cells right</strong>
-              <span style={{ fontSize: 14 }}>{signedIn ? "This step is saved." : <><Link href="/sign-up">Create an account</Link> to keep your progress.</>}</span>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+                <strong>All {verdict.total} cells right</strong>
+                {gain && gain.xp > 0 && <span className="chip" style={{ fontSize: 12 }}>+{gain.xp} XP</span>}
+              </div>
+              {gain && gain.to > gain.from && <span className="mono" style={{ fontSize: 13 }}>Mastery {gain.from}% → {gain.to}%</span>}
+              <span style={{ fontSize: 14 }}>{assisted ? "Solved with revealed cells, so it is practice and does not count toward mastery. Reload the page and solve it unaided to earn it." : signedIn ? "This step is saved." : <><Link href="/sign-up">Create an account</Link> to keep your progress.</>}</span>
               {nextHref && <Link href={nextHref} className="btn btn-primary btn-sm" style={{ alignSelf: "flex-start" }}>Next step</Link>}
             </section>
           ) : verdict ? (
@@ -173,6 +204,17 @@ export function ByHandExercise({
           ) : (
             <section className="well muted" style={{ padding: "12px 16px", fontSize: 14, lineHeight: "20px" }}>
               {filled} of {blanks.length} cells filled. Press Enter in a cell, or Check, to see how you are doing.
+            </section>
+          )}
+          {wrongKeys.length > 0 && (
+            <section aria-label="Cells to fix" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <strong style={{ fontSize: 14 }}>{wrongKeys.length} {wrongKeys.length === 1 ? "cell" : "cells"} to fix</strong>
+              {wrongKeys.map((k) => (
+                <div key={k} className="box" style={{ padding: "10px 12px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, fontSize: 14, borderColor: "var(--danger)" }}>
+                  <span>{cellName(k)}</span>
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={() => void reveal(k)}>Reveal</button>
+                </div>
+              ))}
             </section>
           )}
         </aside>

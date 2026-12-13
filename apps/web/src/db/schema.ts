@@ -205,3 +205,24 @@ export const discussionReports = pgTable(
   },
   (t) => [primaryKey({ columns: [t.targetId, t.userId] })],
 );
+
+/** "Report an issue" from a concept page: what was wrong, where. Signed-in learners only, so reports can be rate limited and followed up. */
+export const issueReports = pgTable(
+  "issue_reports",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    track: text("track").notNull(),
+    concept: text("concept").notNull(),
+    step: text("step").notNull(),
+    message: text("message").notNull(),
+    /** What kind of problem: test_wrong, unclear, typo, leaks_answer or other. */
+    category: text("category").notNull().default("other"),
+    /** The learner's code, only when they chose to include it. */
+    code: text("code"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("issue_reports_user_idx").on(t.userId, t.createdAt)],
+);

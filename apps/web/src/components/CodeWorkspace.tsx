@@ -6,6 +6,7 @@ import Link from "next/link";
 import { OfflineBanner } from "./OfflineBanner";
 import { Scratchpad, type Trace } from "./Scratchpad";
 import { useRouter } from "next/navigation";
+import { ReportIssue } from "./ReportIssue";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor";
 import { Logo } from "@/components/Logo";
@@ -27,6 +28,9 @@ type SubmitOutcome = {
   passed: number;
   total: number;
   runtime_ms: number;
+  attempt?: number;
+  faster?: number | null;
+  moment?: { from: number; to: number; xp: number; streak: number | null; nextConcept: { id: string; title: string } | null } | null;
   results: { name: string; passed: boolean; check_type: string; message: string | null }[];
 };
 
@@ -41,6 +45,7 @@ const STATUS_TEXT: Record<SubmitStatus, string> = {
 
 export type PastAttempt = { id: string; status: string; passed: number; total: number; code: string; createdAt: string };
 
+const ordinal = (n: number) => { const v = n % 100; return `${n}${["th", "st", "nd", "rd"][(v - 20) % 10] || ["th", "st", "nd", "rd"][v] || "th"}`; };
 const draftKey = (track: string, concept: string) => `nopelo-draft:${track}/${concept}`;
 const formatWhen = (iso: string) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
 
@@ -53,6 +58,10 @@ type Props = {
   initials: string | null;
   xp: number | null;
   concept: string;
+  prevHref: string | null;
+  nextHref: string | null;
+  hasQuiz: boolean;
+  quizDone: boolean;
   signedIn: boolean;
   solved: boolean;
   discussCount: number;
@@ -67,7 +76,7 @@ type Props = {
   pitfalls: string[];
 };
 
-export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, signedIn, solved, discussCount, trace, history, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, discussCount, trace, history, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
   const router = useRouter();
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
@@ -187,6 +196,10 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
           <span className="muted">/</span>
           <span style={{ fontWeight: 700 }} aria-current="page">{title}</span>
         </nav>
+        <span style={{ display: "flex", gap: 2 }}>
+          {prevHref ? <Link href={prevHref} aria-label="Previous concept" className="btn btn-ghost btn-icon btn-sm">‹</Link> : <span className="btn btn-ghost btn-icon btn-sm" aria-hidden="true" style={{ opacity: 0.3 }}>‹</span>}
+          {nextHref ? <Link href={nextHref} aria-label="Next concept" className="btn btn-ghost btn-icon btn-sm">›</Link> : <span className="btn btn-ghost btn-icon btn-sm" aria-hidden="true" style={{ opacity: 0.3 }}>›</span>}
+        </span>
         <span style={{ flex: 1 }} />
         {steps.length > 1 && (
           <div className="hidden md:block">
@@ -215,6 +228,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
         </button>
         <button type="button" className="btn btn-ghost btn-sm" aria-expanded={padOpen} onClick={() => setPadOpen((o) => !o)}>Scratchpad</button>
         <Link href={`/discuss/${track}/${concept}`} className="btn btn-ghost btn-sm">Discuss ({discussCount})</Link>
+        <ReportIssue track={track} concept={concept} step="code" signedIn={signedIn} getCode={() => code} />
         <ThemeToggle />
         {initials ? (
           <Link href="/dashboard" className="avatar" aria-label="Your dashboard" style={{ width: 36, height: 36 }}>
@@ -365,7 +379,17 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
                   borderRadius: 16,
                 }}
               >
-                <h2 style={{ margin: 0, fontSize: 18 }}>{STATUS_TEXT[outcome.status]}</h2>
+                <h2 style={{ margin: 0, fontSize: 18 }}>
+                  {outcome.status === "accepted" && outcome.attempt ? `Accepted on your ${ordinal(outcome.attempt)} ${outcome.attempt === 1 ? "try" : "try"}` : STATUS_TEXT[outcome.status]}
+                </h2>
+                {outcome.status === "accepted" && (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0 0" }}>
+                    {outcome.moment && outcome.moment.to > outcome.moment.from && <span className="chip mono" style={{ fontSize: 12 }}>Mastery {outcome.moment.from}% → {outcome.moment.to}%</span>}
+                    {outcome.moment && outcome.moment.xp > 0 && <span className="chip" style={{ fontSize: 12 }}>+{outcome.moment.xp} XP</span>}
+                    {typeof outcome.faster === "number" && <span className="chip" style={{ fontSize: 12 }}>Faster than {outcome.faster}%</span>}
+                    {outcome.moment?.streak && <span className="chip" style={{ fontSize: 12 }}>Streak {outcome.moment.streak} days</span>}
+                  </div>
+                )}
                 <p style={{ margin: "2px 0 0", fontSize: 14 }}>
                   {outcome.passed} of {outcome.total} tests pass
                   {outcome.status === "accepted" && ` · ${outcome.runtime_ms} ms`}
@@ -378,6 +402,13 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
                     </li>
                   ))}
                 </ul>
+                {outcome.status === "accepted" && (hasQuiz && !quizDone ? (
+                  <Link href={`/learn/${track}/${concept}/quiz`} className="btn btn-primary btn-sm" style={{ marginTop: 10 }}>Next: take the quiz</Link>
+                ) : outcome.moment?.nextConcept ? (
+                  <Link href={`/learn/${track}/${outcome.moment.nextConcept.id}`} className="btn btn-primary btn-sm" style={{ marginTop: 10 }}>Next: {outcome.moment.nextConcept.title}</Link>
+                ) : nextHref ? (
+                  <Link href={nextHref} className="btn btn-primary btn-sm" style={{ marginTop: 10 }}>Next concept</Link>
+                ) : null)}
                 <p className="muted" style={{ margin: "8px 0 0", fontSize: 12 }}>Some tests are hidden, so you cannot code to them.</p>
               </div>
             )}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { searchItems, type SearchItem } from "@/lib/searchIndex";
 
 /** Find a concept by name from any page. Enter with nothing highlighted searches the Problems list. */
@@ -30,6 +30,13 @@ export function HeaderSearch({ items }: { items: SearchItem[] }) {
       else if (q.trim()) go(`/problems?q=${encodeURIComponent(q.trim())}`);
     }
   }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); box.current?.focus(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const showList = open && q.trim().length > 0;
 
   return (
@@ -52,6 +59,7 @@ export function HeaderSearch({ items }: { items: SearchItem[] }) {
         className="input"
         style={{ minHeight: 40, paddingLeft: 36, fontSize: 14, width: "100%" }}
       />
+      {!q && !open && <kbd className="mono m-hide" aria-hidden="true" style={{ position: "absolute", right: 10, top: 10, fontSize: 11, color: "var(--muted)", border: "1px solid var(--line)", borderRadius: 6, padding: "1px 6px", pointerEvents: "none" }}>Ctrl K</kbd>}
       {showList && (
         <ul id={`${id}-list`} role="listbox" className="pop" style={{ position: "absolute", top: 46, left: 0, right: 0, zIndex: 70, margin: 0, padding: 6, listStyle: "none", background: "var(--panel)", border: "2.5px solid var(--outline)", borderRadius: 16, minWidth: 280 }}>
           {hits.length === 0 && <li className="muted" style={{ padding: "8px 10px", fontSize: 14 }}>No concept matches. Press Enter to search problems.</li>}
