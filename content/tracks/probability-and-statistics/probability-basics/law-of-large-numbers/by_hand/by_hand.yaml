@@ -2,4 +2,4 @@ title: Follow a running mean
 instructions: "The samples are 4, 2, 6, 0. After each one, write the average of everything seen so far."
 grids:
   - {"label": "samples", "rows": [[4, 2, 6, 0]]}
-  - {"label": "running mean", "caption": "4/1, 6/2, 12/3, 12/4", "rows": [[4, 3, 4, 3]], "blank": true}
+  - {"label": "running mean", "caption": "4/1, 6/2, 12/3, 12/4", "rows": [[4, 3, 4, 3]], "blank": true, "explain": ["After one sample the mean is 4 / 1 = 4.", "After two samples it is (4 + 2) / 2 = 3.", "After three it is (4 + 2 + 6) / 3 = 12 / 3 = 4.", "After four it is (4 + 2 + 6 + 0) / 4 = 12 / 4 = 3. The average wobbles at first and settles as more samples arrive."]}

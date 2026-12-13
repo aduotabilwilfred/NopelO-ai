@@ -1,6 +1,6 @@
 title: One draw
 instructions: "Row of scores [2, 0] for the current token."
 grids:
-  - {"label": "probability of token 0 at temperature 1", "caption": "e² / (e² + 1)", "rows": [[0.881]], "blank": true}
-  - {"label": "probability of token 0 at temperature 0.5", "caption": "scores become [4, 0]: e⁴ / (e⁴ + 1)", "rows": [[0.982]], "blank": true}
-  - {"label": "tokens in the output for n = 5", "rows": [[5]], "blank": true}
+  - {"label": "probability of token 0 at temperature 1", "caption": "e² / (e² + 1)", "rows": [[0.881]], "blank": true, "explain": "The softmax of [2, 0] gives token 0 the probability e² / (e² + e⁰) = 7.389 / 8.389 ≈ 0.881."}
+  - {"label": "probability of token 0 at temperature 0.5", "caption": "scores become [4, 0]: e⁴ / (e⁴ + 1)", "rows": [[0.982]], "blank": true, "explain": "A temperature of 0.5 doubles the scores to [4, 0]: e⁴ / (e⁴ + 1) = 54.6 / 55.6 ≈ 0.982. Lower temperature makes the favourite more certain."}
+  - {"label": "tokens in the output for n = 5", "rows": [[5]], "blank": true, "explain": "One token is generated per step, so 5 steps give 5 tokens. The start token is not included."}

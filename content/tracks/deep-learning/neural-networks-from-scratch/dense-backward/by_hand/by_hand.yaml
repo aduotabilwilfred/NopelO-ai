@@ -1,6 +1,6 @@
 title: Gradients of a linear layer
 instructions: "X = [[1, 2], [3, 4]], W = [[3], [4]] and the gradient arriving at the output is dout = [[1], [2]]."
 grids:
-  - {"label": "dX = dout·Wᵀ", "rows": [[3, 4], [6, 8]], "blank": true}
-  - {"label": "dW = Xᵀ·dout", "caption": "first weight: 1·1 + 3·2. Second: 2·1 + 4·2", "rows": [[7], [10]], "blank": true}
-  - {"label": "db", "caption": "the sum of dout down the batch", "rows": [[3]], "blank": true}
+  - {"label": "dX = dout·Wᵀ", "rows": [[3, 4], [6, 8]], "blank": true, "explain": ["dout of 1 times W's first entry 3: 1 · 3 = 3.", "dout of 1 times W's second entry 4: 1 · 4 = 4.", "dout of 2 times 3: 2 · 3 = 6.", "dout of 2 times 4: 2 · 4 = 8."]}
+  - {"label": "dW = Xᵀ·dout", "caption": "first weight: 1·1 + 3·2. Second: 2·1 + 4·2", "rows": [[7], [10]], "blank": true, "explain": ["Each input feature, summed over the batch and weighted by dout: 1 · 1 + 3 · 2 = 7.", "The second feature: 2 · 1 + 4 · 2 = 10."]}
+  - {"label": "db", "caption": "the sum of dout down the batch", "rows": [[3]], "blank": true, "explain": "The bias was added to every example, so its gradient is the sum of dout down the batch: 1 + 2 = 3."}

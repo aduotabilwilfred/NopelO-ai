@@ -1,6 +1,6 @@
 title: Position zero
 instructions: "At position 0 every angle is 0. Remember sin 0 = 0 and cos 0 = 1."
 grids:
-  - {"label": "PE[0] for d = 4", "caption": "sin, cos, sin, cos", "rows": [[0, 1, 0, 1]], "blank": true}
-  - {"label": "PE[0, 6] for d = 8", "caption": "even index: sine", "rows": [[0]], "blank": true}
-  - {"label": "PE[0, 7] for d = 8", "caption": "odd index: cosine", "rows": [[1]], "blank": true}
+  - {"label": "PE[0] for d = 4", "caption": "sin, cos, sin, cos", "rows": [[0, 1, 0, 1]], "blank": true, "explain": ["sin 0 = 0 (even index: sine).", "cos 0 = 1 (odd index: cosine).", "sin 0 = 0 for the second pair.", "cos 0 = 1 for the second pair."]}
+  - {"label": "PE[0, 6] for d = 8", "caption": "even index: sine", "rows": [[0]], "blank": true, "explain": "Index 6 is even, so it holds a sine. At position 0 the angle is 0 and sin 0 = 0."}
+  - {"label": "PE[0, 7] for d = 8", "caption": "odd index: cosine", "rows": [[1]], "blank": true, "explain": "Index 7 is odd, so it holds a cosine. cos 0 = 1."}

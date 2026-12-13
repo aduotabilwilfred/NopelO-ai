@@ -1,6 +1,6 @@
 title: One pixel row
 instructions: "A grey image has two pixels, 0 and 255, with mean 0.5 and std 0.5."
 grids:
-  - {"label": "the scaled pixel values", "rows": [[0, 1]], "blank": true}
-  - {"label": "the normalised values", "caption": "(0 − 0.5) / 0.5 and (1 − 0.5) / 0.5", "rows": [[-1, 1]], "blank": true}
-  - {"label": "the output shape (channels, height, width) of a 4 × 5 RGB image", "rows": [[3, 4, 5]], "blank": true}
+  - {"label": "the scaled pixel values", "rows": [[0, 1]], "blank": true, "explain": ["0 / 255 = 0.", "255 / 255 = 1."]}
+  - {"label": "the normalised values", "caption": "(0 − 0.5) / 0.5 and (1 − 0.5) / 0.5", "rows": [[-1, 1]], "blank": true, "explain": ["(0 − 0.5) / 0.5 = −1.", "(1 − 0.5) / 0.5 = 1."]}
+  - {"label": "the output shape (channels, height, width) of a 4 × 5 RGB image", "rows": [[3, 4, 5]], "blank": true, "explain": ["An RGB image has 3 channels, and channels come first.", "Then the height, 4.", "Then the width, 5."]}

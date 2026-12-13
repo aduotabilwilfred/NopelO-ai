@@ -1,7 +1,7 @@
 title: Fit three points
 instructions: "The points are (0, 1), (1, 3) and (2, 5): they lie exactly on one line."
 grids:
-  - {"label": "slope", "caption": "rise over run between any two points", "rows": [[2]], "blank": true}
-  - {"label": "intercept", "caption": "the value at x = 0", "rows": [[1]], "blank": true}
-  - {"label": "prediction at x = 3", "caption": "1 + 2 × 3", "rows": [[7]], "blank": true}
-  - {"label": "numbers in the design matrix [1 | X] for 3 samples and 2 features", "caption": "3 rows × 3 columns", "rows": [[9]], "blank": true}
+  - {"label": "slope", "caption": "rise over run between any two points", "rows": [[2]], "blank": true, "explain": "From (0, 1) to (1, 3) the line rises 2 for a run of 1, so the slope is 2."}
+  - {"label": "intercept", "caption": "the value at x = 0", "rows": [[1]], "blank": true, "explain": "The intercept is the value where x = 0, which is the first point's y: 1."}
+  - {"label": "prediction at x = 3", "caption": "1 + 2 × 3", "rows": [[7]], "blank": true, "explain": "intercept + slope × x = 1 + 2 × 3 = 7."}
+  - {"label": "numbers in the design matrix [1 | X] for 3 samples and 2 features", "caption": "3 rows × 3 columns", "rows": [[9]], "blank": true, "explain": "The design matrix has a column of ones plus one column per feature: 3 rows × (1 + 2) = 3 columns, so 9 numbers."}

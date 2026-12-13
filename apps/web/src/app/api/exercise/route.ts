@@ -1,7 +1,7 @@
 import { and, eq, gt, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { slugSchema } from "@nopelo/content-schema";
+import { cellExplanation, slugSchema } from "@nopelo/content-schema";
 import { isLocked } from "@/lib/gate";
 import { auth } from "@/auth";
 import { getDb } from "@/db";
@@ -9,7 +9,7 @@ import { exerciseAttempts } from "@/db/schema";
 import { loadByHand, loadDerivation, loadExplainer, loadQuiz, loadShapes } from "@/lib/content";
 import { momentSince, takeSnapshot } from "@/lib/moments";
 import { gradeDerivation, hintFor } from "@/lib/derivationGrade";
-import { gradeByHand, gradeShapes, isCorrect } from "@/lib/exerciseGrading";
+import { byHandExplanations, gradeByHand, gradeShapes, isCorrect } from "@/lib/exerciseGrading";
 
 /**
  * Grades by-hand grids and quiz answers on the server, so the answers never reach the browser.
@@ -96,7 +96,8 @@ export async function POST(request: Request) {
     const [g, r, c] = body.cell.split(":").map(Number);
     const value = spec?.grids[g]?.blank ? spec.grids[g].rows[r]?.[c] : undefined;
     if (value === undefined) return NextResponse.json({ error: "not_found" }, { status: 404 });
-    return NextResponse.json({ value });
+    const explain = cellExplanation(spec!.grids[g], r, c);
+    return NextResponse.json({ value, ...(explain ? { explain } : {}) });
   }
 
   if (body.kind === "by_hand") {
@@ -106,7 +107,7 @@ export async function POST(request: Request) {
     // A grid finished with revealed cells is practice, not proof: it does not count toward mastery.
     const counts = verdict.solved && !body.assisted;
     if (counts) await record("by_hand", verdict.correct, verdict.total);
-    return NextResponse.json({ ...verdict, assisted: Boolean(body.assisted), moment: counts ? await moment() : null });
+    return NextResponse.json({ ...verdict, ...(verdict.solved ? { explanations: byHandExplanations(spec) } : {}), assisted: Boolean(body.assisted), moment: counts ? await moment() : null });
   }
 
   const quiz = await loadQuiz(body.track, body.concept);

@@ -1,5 +1,5 @@
 title: A table with two holes
 instructions: "The table has rows (1, ?), (3, 4) and (?, 8), where ? is missing."
 grids:
-  - {"label": "the mean of each column over the observed entries", "caption": "(1 + 3)/2 and (4 + 8)/2", "rows": [[2, 6]], "blank": true}
-  - {"label": "the filled table", "caption": "? in column 0 becomes 2, ? in column 1 becomes 6", "rows": [[1, 6], [3, 4], [2, 8]], "blank": true}
+  - {"label": "the mean of each column over the observed entries", "caption": "(1 + 3)/2 and (4 + 8)/2", "rows": [[2, 6]], "blank": true, "explain": ["Column 0 has the observed values 1 and 3 (the ? is ignored): (1 + 3) / 2 = 2.", "Column 1 has 4 and 8: (4 + 8) / 2 = 6."]}
+  - {"label": "the filled table", "caption": "? in column 0 becomes 2, ? in column 1 becomes 6", "rows": [[1, 6], [3, 4], [2, 8]], "blank": true, "explain": ["Row 1 has an observed 1 in column 0, which is left unchanged.", "The missing value in column 1 becomes that column's mean, 6.", "The observed 3 is kept.", "The observed 4 is kept.", "The missing value in column 0 becomes that column's mean, 2.", "The observed 8 is kept."]}

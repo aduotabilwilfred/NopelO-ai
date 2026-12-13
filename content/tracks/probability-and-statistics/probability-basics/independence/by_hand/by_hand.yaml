@@ -2,6 +2,6 @@ title: Test a table for independence
 instructions: "The joint table gives P(A = a and B = b). Work out the marginal probabilities, multiply two of them, and compare with the table entry."
 grids:
   - {"label": "joint", "rows": [[0.12, 0.18], [0.28, 0.42]]}
-  - {"label": "P(A = 0)", "caption": "top row total", "rows": [[0.3]], "blank": true}
-  - {"label": "P(B = 0)", "caption": "left column total", "rows": [[0.4]], "blank": true}
-  - {"label": "P(A = 0) · P(B = 0)", "caption": "equals the top-left entry, so independent", "rows": [[0.12]], "blank": true}
+  - {"label": "P(A = 0)", "caption": "top row total", "rows": [[0.3]], "blank": true, "explain": "P(A = 0) is the total of the top row: 0.12 + 0.18 = 0.3."}
+  - {"label": "P(B = 0)", "caption": "left column total", "rows": [[0.4]], "blank": true, "explain": "P(B = 0) is the total of the left column: 0.12 + 0.28 = 0.4."}
+  - {"label": "P(A = 0) · P(B = 0)", "caption": "equals the top-left entry, so independent", "rows": [[0.12]], "blank": true, "explain": "0.3 × 0.4 = 0.12, which equals the top-left entry of the table. When the joint probability equals the product of the marginals, the events are independent."}

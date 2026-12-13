@@ -1,6 +1,6 @@
 title: Read the schedule
 instructions: "The rate decays with a cosine from lr_max = 1 to lr_min = 0 over 100 steps. cos(0) = 1, cos(π/2) = 0 and cos(π) = −1."
 grids:
-  - {"label": "lr at step 0", "caption": "0.5 × (1 + cos 0)", "rows": [[1]], "blank": true}
-  - {"label": "lr at step 50", "caption": "0.5 × (1 + cos(π/2))", "rows": [[0.5]], "blank": true}
-  - {"label": "lr at step 100", "caption": "0.5 × (1 + cos π)", "rows": [[0]], "blank": true}
+  - {"label": "lr at step 0", "caption": "0.5 × (1 + cos 0)", "rows": [[1]], "blank": true, "explain": "At step 0 the cosine is cos 0 = 1, so lr = 0.5 × (1 + 1) = 1, the maximum."}
+  - {"label": "lr at step 50", "caption": "0.5 × (1 + cos(π/2))", "rows": [[0.5]], "blank": true, "explain": "Halfway through, cos(π/2) = 0, so lr = 0.5 × (1 + 0) = 0.5."}
+  - {"label": "lr at step 100", "caption": "0.5 × (1 + cos π)", "rows": [[0]], "blank": true, "explain": "At the end cos π = −1, so lr = 0.5 × (1 − 1) = 0, the minimum."}

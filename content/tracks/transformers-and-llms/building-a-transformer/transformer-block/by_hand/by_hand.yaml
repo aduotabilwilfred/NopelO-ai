@@ -1,6 +1,6 @@
 title: Follow the residual stream
 instructions: "One token has the vector (1, 2). Attention adds (0.5, 0.5) and then the feed-forward layer adds (−1, 1). Ignore the norms."
 grids:
-  - {"label": "after the attention step", "caption": "x + attention", "rows": [[1.5, 2.5]], "blank": true}
-  - {"label": "block output", "caption": "after the feed-forward step", "rows": [[0.5, 3.5]], "blank": true}
-  - {"label": "LayerNorms in one block", "rows": [[2]], "blank": true}
+  - {"label": "after the attention step", "caption": "x + attention", "rows": [[1.5, 2.5]], "blank": true, "explain": ["The residual adds the attention output to the input: 1 + 0.5 = 1.5.", "2 + 0.5 = 2.5."]}
+  - {"label": "block output", "caption": "after the feed-forward step", "rows": [[0.5, 3.5]], "blank": true, "explain": ["The feed-forward output is added the same way: 1.5 + (−1) = 0.5.", "2.5 + 1 = 3.5."]}
+  - {"label": "LayerNorms in one block", "rows": [[2]], "blank": true, "explain": "A pre-norm block has one LayerNorm before attention and one before the feed-forward network: 2."}

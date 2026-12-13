@@ -1,6 +1,6 @@
 title: Compute by weighting
 instructions: "X takes the values 1, 2, 3 with probabilities 0.5, 0.3, 0.2. Weight each value by its probability."
 grids:
-  - {"label": "E[X]", "caption": "1·0.5 + 2·0.3 + 3·0.2", "rows": [[1.7]], "blank": true}
-  - {"label": "E[X²]", "caption": "1·0.5 + 4·0.3 + 9·0.2", "rows": [[3.5]], "blank": true}
-  - {"label": "Var(X)", "caption": "E[X²] − E[X]²", "rows": [[0.61]], "blank": true}
+  - {"label": "E[X]", "caption": "1·0.5 + 2·0.3 + 3·0.2", "rows": [[1.7]], "blank": true, "explain": "Weight each value by its probability: 1 · 0.5 + 2 · 0.3 + 3 · 0.2 = 0.5 + 0.6 + 0.6 = 1.7."}
+  - {"label": "E[X²]", "caption": "1·0.5 + 4·0.3 + 9·0.2", "rows": [[3.5]], "blank": true, "explain": "Square each value first, then weight: 1 · 0.5 + 4 · 0.3 + 9 · 0.2 = 0.5 + 1.2 + 1.8 = 3.5."}
+  - {"label": "Var(X)", "caption": "E[X²] − E[X]²", "rows": [[0.61]], "blank": true, "explain": "Var(X) = E[X²] − E[X]² = 3.5 − 1.7² = 3.5 − 2.89 = 0.61."}

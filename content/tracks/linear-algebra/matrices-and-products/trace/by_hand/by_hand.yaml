@@ -2,5 +2,5 @@ title: Add the diagonal
 instructions: "Type the diagonal entries of A, then their sum, which is the trace."
 grids:
   - {"label": "A", "rows": [[4, 1, 0], [2, -3, 5], [7, 8, 6]]}
-  - {"label": "diag", "caption": "top left to bottom right", "rows": [[4, -3, 6]], "blank": true}
-  - {"label": "tr(A)", "rows": [[7]], "blank": true}
+  - {"label": "diag", "caption": "top left to bottom right", "rows": [[4, -3, 6]], "blank": true, "explain": ["The first diagonal entry is row 1, column 1: 4.", "The second is row 2, column 2: −3.", "The third is row 3, column 3: 6."]}
+  - {"label": "tr(A)", "rows": [[7]], "blank": true, "explain": "The trace is the sum of the diagonal: 4 + (−3) + 6 = 7."}

@@ -1,6 +1,6 @@
 title: Two of three experts
 instructions: "A token has router logits (2, 1, 0) and k = 2."
 grids:
-  - {"label": "the experts that are kept (their numbers, from 0)", "rows": [[0, 1]], "blank": true}
-  - {"label": "the final weights of the three experts", "caption": "softmax over (2, 1), and 0 for expert 2", "rows": [[0.73, 0.27, 0]], "blank": true}
-  - {"label": "the weights if k = 1", "rows": [[1, 0, 0]], "blank": true}
+  - {"label": "the experts that are kept (their numbers, from 0)", "rows": [[0, 1]], "blank": true, "explain": ["The largest logit is 2, which belongs to expert 0.", "The second largest is 1, which belongs to expert 1. Expert 2 (logit 0) is dropped."]}
+  - {"label": "the final weights of the three experts", "caption": "softmax over (2, 1), and 0 for expert 2", "rows": [[0.73, 0.27, 0]], "blank": true, "explain": ["Softmax over (2, 1): e² / (e² + e¹) = 0.731 ≈ 0.73.", "e¹ / (e² + e¹) = 0.269 ≈ 0.27.", "The dropped expert gets exactly 0."]}
+  - {"label": "the weights if k = 1", "rows": [[1, 0, 0]], "blank": true, "explain": ["With k = 1 only the largest logit is kept, and a softmax over a single value is 1.", "The other experts get 0.", "The other experts get 0."]}

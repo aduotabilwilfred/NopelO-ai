@@ -1,6 +1,6 @@
 title: Two rounds by hand
 instructions: "The points are 0, 2, 10, 12 (one feature) and k = 2. The centroids start on the first two points, 0 and 2."
 grids:
-  - {"label": "centroids after round 1", "caption": "0 goes to centroid 1; 2, 10 and 12 go to centroid 2, whose mean is 8", "rows": [[0, 8]], "blank": true}
-  - {"label": "centroids after round 2", "caption": "now 0 and 2 are nearest to the first centroid, and 10 and 12 to the second", "rows": [[1, 11]], "blank": true}
-  - {"label": "inertia after round 2", "caption": "each point is 1 away from its centroid: 1 + 1 + 1 + 1", "rows": [[4]], "blank": true}
+  - {"label": "centroids after round 1", "caption": "0 goes to centroid 1; 2, 10 and 12 go to centroid 2, whose mean is 8", "rows": [[0, 8]], "blank": true, "explain": ["The centroids start at 0 and 2. The point 0 is nearest to the first centroid, so it stays alone and the first centroid remains 0.", "The points 2, 10 and 12 are nearest to the second centroid. Their mean is (2 + 10 + 12) / 3 = 8."]}
+  - {"label": "centroids after round 2", "caption": "now 0 and 2 are nearest to the first centroid, and 10 and 12 to the second", "rows": [[1, 11]], "blank": true, "explain": ["With centroids 0 and 8, the points 0 and 2 are nearer to 0 (2 is 2 away from 0 but 6 away from 8). Their mean is 1.", "The points 10 and 12 are nearer to 8. Their mean is 11."]}
+  - {"label": "inertia after round 2", "caption": "each point is 1 away from its centroid: 1 + 1 + 1 + 1", "rows": [[4]], "blank": true, "explain": "Each point is exactly 1 away from its centroid (0 and 2 from 1, 10 and 12 from 11), so the sum of squared distances is 1 + 1 + 1 + 1 = 4."}

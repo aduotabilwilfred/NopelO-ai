@@ -1,6 +1,6 @@
 title: Common angles
 instructions: "Give the angle in radians (round to 2 decimals)."
 grids:
-  - {"label": "(1, 0) and (0, 1)", "rows": [[1.57]], "blank": true}
-  - {"label": "(1, 0) and (1, 1)", "caption": "cos = 0.707", "rows": [[0.79]], "blank": true}
-  - {"label": "(1, 0) and (−1, 0)", "rows": [[3.14]], "blank": true}
+  - {"label": "(1, 0) and (0, 1)", "rows": [[1.57]], "blank": true, "explain": "cos θ = (a·b) / (‖a‖‖b‖) = 0 / 1 = 0. The angle whose cosine is 0 is a right angle, π/2 ≈ 1.57."}
+  - {"label": "(1, 0) and (1, 1)", "caption": "cos = 0.707", "rows": [[0.79]], "blank": true, "explain": "The cosine is 0.707, and the angle with that cosine is π/4 ≈ 0.79 (45 degrees)."}
+  - {"label": "(1, 0) and (−1, 0)", "rows": [[3.14]], "blank": true, "explain": "a·b = −1, and both lengths are 1, so cos θ = −1. The vectors point opposite ways, which is the angle π ≈ 3.14."}

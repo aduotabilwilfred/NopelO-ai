@@ -1,6 +1,6 @@
 title: Two steps by hand
 instructions: "Minimise f(x) = x², whose slope is 2x. Start at x = 3 with a learning rate of 0.1. Each step is x − 0.1 · 2x."
 grids:
-  - {"label": "x after step 1", "caption": "3 − 0.1 × 6", "rows": [[2.4]], "blank": true}
-  - {"label": "x after step 2", "caption": "2.4 − 0.1 × 4.8", "rows": [[1.92]], "blank": true}
-  - {"label": "slope at that point", "caption": "2 × 1.92", "rows": [[3.84]], "blank": true}
+  - {"label": "x after step 1", "caption": "3 − 0.1 × 6", "rows": [[2.4]], "blank": true, "explain": "The slope at 3 is 2 × 3 = 6, so x = 3 − 0.1 × 6 = 2.4."}
+  - {"label": "x after step 2", "caption": "2.4 − 0.1 × 4.8", "rows": [[1.92]], "blank": true, "explain": "The slope at 2.4 is 4.8, so x = 2.4 − 0.1 × 4.8 = 1.92."}
+  - {"label": "slope at that point", "caption": "2 × 1.92", "rows": [[3.84]], "blank": true, "explain": "2 × 1.92 = 3.84. The slope is getting smaller as x approaches the minimum at 0, so the steps shrink too."}

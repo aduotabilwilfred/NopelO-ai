@@ -1,6 +1,6 @@
 title: Count the heads
 instructions: "A model has width d = 64 and 8 heads, and reads a sentence of 10 tokens."
 grids:
-  - {"label": "width of each head", "caption": "64 / 8", "rows": [[8]], "blank": true}
-  - {"label": "numbers in the split tensor (8 × 10 × 8)", "rows": [[640]], "blank": true}
-  - {"label": "numbers in the original (10 × 64)", "caption": "splitting only rearranges, it adds nothing", "rows": [[640]], "blank": true}
+  - {"label": "width of each head", "caption": "64 / 8", "rows": [[8]], "blank": true, "explain": "The width is shared equally between the heads: 64 / 8 = 8 per head."}
+  - {"label": "numbers in the split tensor (8 × 10 × 8)", "rows": [[640]], "blank": true, "explain": "8 heads × 10 tokens × 8 features per head = 640."}
+  - {"label": "numbers in the original (10 × 64)", "caption": "splitting only rearranges, it adds nothing", "rows": [[640]], "blank": true, "explain": "10 tokens × 64 features = 640. Splitting into heads only rearranges the numbers."}

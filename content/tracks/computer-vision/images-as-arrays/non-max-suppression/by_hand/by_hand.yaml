@@ -1,6 +1,6 @@
 title: Three boxes
 instructions: "Boxes 0 and 1 overlap with IoU 0.68, box 2 is far away. Scores are 0.9, 0.8 and 0.7, threshold 0.5."
 grids:
-  - {"label": "the best box (kept first)", "caption": "index of the highest score", "rows": [[0]], "blank": true}
-  - {"label": "is box 1 suppressed? (1 = yes, 0 = no)", "caption": "0.68 > 0.5", "rows": [[1]], "blank": true}
-  - {"label": "the number of boxes kept", "rows": [[2]], "blank": true}
+  - {"label": "the best box (kept first)", "caption": "index of the highest score", "rows": [[0]], "blank": true, "explain": "The best score is 0.9, which belongs to box 0, so it is kept first."}
+  - {"label": "is box 1 suppressed? (1 = yes, 0 = no)", "caption": "0.68 > 0.5", "rows": [[1]], "blank": true, "explain": "Box 1 overlaps the kept box 0 with IoU 0.68, which is above the threshold 0.5, so it is a duplicate and is suppressed: 1."}
+  - {"label": "the number of boxes kept", "rows": [[2]], "blank": true, "explain": "Box 0 is kept, box 1 is suppressed, and box 2 is far away (IoU 0), so it is kept as well: 2 boxes."}

@@ -1,6 +1,6 @@
 title: The last step
 instructions: "With t = 0, β₀ = 0.19, x_t = 1.8 and predicted noise ε̂ = 0. Then ᾱ₀ = α₀ = 0.81, so √α₀ = 0.9."
 grids:
-  - {"label": "the mean (x_t / √α₀ when ε̂ = 0)", "rows": [[2]], "blank": true}
-  - {"label": "the fresh noise added at t = 0", "caption": "none at the last step", "rows": [[0]], "blank": true}
-  - {"label": "x_{t−1} when ε̂ = 0 and z = 1", "rows": [[2]], "blank": true}
+  - {"label": "the mean (x_t / √α₀ when ε̂ = 0)", "rows": [[2]], "blank": true, "explain": "mean = (x_t − coefficient × ε̂) / √α₀. With ε̂ = 0 this is 1.8 / 0.9 = 2."}
+  - {"label": "the fresh noise added at t = 0", "caption": "none at the last step", "rows": [[0]], "blank": true, "explain": "At t = 0 the last step produces the finished image, so no random noise is added: 0."}
+  - {"label": "x_{t−1} when ε̂ = 0 and z = 1", "rows": [[2]], "blank": true, "explain": "At t = 0 the noise term is left out, so z = 1 changes nothing. The result is the mean, 2."}

@@ -1,6 +1,6 @@
 title: Check the multiplier
 instructions: "For f = ½ h x² each step multiplies x by (1 − lr · h). Take h = 4."
 grids:
-  - {"label": "multiplier at lr = 0.1", "caption": "1 − 0.4", "rows": [[0.6]], "blank": true}
-  - {"label": "multiplier at lr = 0.25", "caption": "lands on the minimum", "rows": [[0]], "blank": true}
-  - {"label": "largest stable lr", "caption": "2 / h", "rows": [[0.5]], "blank": true}
+  - {"label": "multiplier at lr = 0.1", "caption": "1 − 0.4", "rows": [[0.6]], "blank": true, "explain": "1 − lr × h = 1 − 0.1 × 4 = 0.6. Each step keeps 60% of x, so it shrinks steadily."}
+  - {"label": "multiplier at lr = 0.25", "caption": "lands on the minimum", "rows": [[0]], "blank": true, "explain": "1 − 0.25 × 4 = 0. The very first step lands exactly on the minimum."}
+  - {"label": "largest stable lr", "caption": "2 / h", "rows": [[0.5]], "blank": true, "explain": "The multiplier must stay between −1 and 1, which means lr × h < 2, so lr < 2 / h = 2 / 4 = 0.5. At exactly 0.5 the multiplier is −1 and x just flips sign forever."}

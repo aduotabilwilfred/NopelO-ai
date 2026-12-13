@@ -1,6 +1,6 @@
 title: A step with zero predicted noise
 instructions: "ᾱ = (0.9, 0.64), t = 1, x_t = 0.8 and ε̂ = 0."
 grids:
-  - {"label": "the estimated x̂₀", "caption": "0.8 / √0.64", "rows": [[1]], "blank": true}
-  - {"label": "the output x_{t−1}", "caption": "√0.9 × 1 + 0", "rows": [[0.95]], "blank": true}
-  - {"label": "the output if t = 0 and x_t = 0.8, with ᾱ₀ = 0.64", "caption": "the previous level is 1: just x̂₀", "rows": [[1]], "blank": true}
+  - {"label": "the estimated x̂₀", "caption": "0.8 / √0.64", "rows": [[1]], "blank": true, "explain": "x̂₀ = (x_t − √(1 − ᾱ) ε̂) / √ᾱ = (0.8 − 0) / √0.64 = 0.8 / 0.8 = 1."}
+  - {"label": "the output x_{t−1}", "caption": "√0.9 × 1 + 0", "rows": [[0.95]], "blank": true, "explain": "The previous level is ᾱ₀ = 0.9, so the output is √0.9 × x̂₀ + √(1 − 0.9) × ε̂ = 0.9487 × 1 + 0 ≈ 0.95."}
+  - {"label": "the output if t = 0 and x_t = 0.8, with ᾱ₀ = 0.64", "caption": "the previous level is 1: just x̂₀", "rows": [[1]], "blank": true, "explain": "At t = 0 there is no earlier level, so ᾱ_prev = 1 and the output is just x̂₀ = 0.8 / √0.64 = 1."}

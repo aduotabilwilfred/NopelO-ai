@@ -1,6 +1,6 @@
 title: Greedy against beam
 instructions: "Tokens 0, 1, 2. From 0: token 1 has probability 0.59 and token 2 has 0.40. From 1 the best next token has probability 0.34, from 2 it is 0.9."
 grids:
-  - {"label": "the probability of the greedy path 0 → 1 → best", "caption": "0.59 × 0.34", "rows": [[0.2]], "blank": true}
-  - {"label": "the probability of the path 0 → 2 → best", "caption": "0.40 × 0.90", "rows": [[0.36]], "blank": true}
-  - {"label": "the first token chosen after 0 by a beam of width 2", "rows": [[2]], "blank": true}
+  - {"label": "the probability of the greedy path 0 → 1 → best", "caption": "0.59 × 0.34", "rows": [[0.2]], "blank": true, "explain": "Greedy decoding takes the likeliest first token, 1 (0.59), then its best follower (0.34): 0.59 × 0.34 ≈ 0.20."}
+  - {"label": "the probability of the path 0 → 2 → best", "caption": "0.40 × 0.90", "rows": [[0.36]], "blank": true, "explain": "The other first token, 2 (0.40), leads to a much better follower (0.90): 0.40 × 0.90 = 0.36, which beats 0.20."}
+  - {"label": "the first token chosen after 0 by a beam of width 2", "rows": [[2]], "blank": true, "explain": "A beam of width 2 keeps both first tokens alive, so it is not trapped by the greedy choice. After the second step the best path is 0 → 2 → …, so the first token it settles on is 2."}

@@ -2,6 +2,6 @@ title: Look up rows
 instructions: "The embedding matrix has 3 rows. Row 0 is (1, 0), row 1 is (0, 1) and row 2 is (2, 3)."
 grids:
   - {"label": "E", "rows": [[1, 0], [0, 1], [2, 3]]}
-  - {"label": "embedding of token 2", "rows": [[2, 3]], "blank": true}
-  - {"label": "sum of the embeddings of tokens 0 and 2", "rows": [[3, 3]], "blank": true}
-  - {"label": "number of values for 5 tokens with d = 4", "caption": "5 × 4", "rows": [[20]], "blank": true}
+  - {"label": "embedding of token 2", "rows": [[2, 3]], "blank": true, "explain": "An embedding is a table lookup: token 2 is row 2, which is (2, 3)."}
+  - {"label": "sum of the embeddings of tokens 0 and 2", "rows": [[3, 3]], "blank": true, "explain": ["Row 0 is (1, 0) and row 2 is (2, 3). The first entry is 1 + 2 = 3.", "The second entry is 0 + 3 = 3."]}
+  - {"label": "number of values for 5 tokens with d = 4", "caption": "5 × 4", "rows": [[20]], "blank": true, "explain": "Each token becomes a vector of d = 4 numbers, so 5 tokens give 5 × 4 = 20 numbers."}

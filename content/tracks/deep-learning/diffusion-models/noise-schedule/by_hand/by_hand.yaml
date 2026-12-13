@@ -1,5 +1,5 @@
 title: Three steps
 instructions: "T = 3 with β running from 0.1 to 0.3, so β = (0.1, 0.2, 0.3)."
 grids:
-  - {"label": "α = 1 − β", "rows": [[0.9, 0.8, 0.7]], "blank": true}
-  - {"label": "ᾱ, the running product", "caption": "0.9, 0.9 × 0.8, 0.72 × 0.7", "rows": [[0.9, 0.72, 0.5]], "blank": true}
+  - {"label": "α = 1 − β", "rows": [[0.9, 0.8, 0.7]], "blank": true, "explain": ["1 − 0.1 = 0.9.", "1 − 0.2 = 0.8.", "1 − 0.3 = 0.7."]}
+  - {"label": "ᾱ, the running product", "caption": "0.9, 0.9 × 0.8, 0.72 × 0.7", "rows": [[0.9, 0.72, 0.5]], "blank": true, "explain": ["The first running product is just α₀ = 0.9.", "0.9 × 0.8 = 0.72.", "0.72 × 0.7 = 0.504, which rounds to 0.5. The signal left shrinks at every step."]}

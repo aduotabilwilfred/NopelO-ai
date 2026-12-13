@@ -1,7 +1,7 @@
 title: Close in on a value
 instructions: "The function is f(x) = (x² − 1) / (x − 1). It cannot be evaluated at x = 1, but you can get close from both sides. Fill in the table, then the limit."
 grids:
-  - {"label": "f(0.9)", "rows": [[1.9]], "blank": true}
-  - {"label": "f(0.99)", "rows": [[1.99]], "blank": true}
-  - {"label": "f(1.01)", "rows": [[2.01]], "blank": true}
-  - {"label": "limit at 1", "caption": "the value both sides head for", "rows": [[2]], "blank": true}
+  - {"label": "f(0.9)", "rows": [[1.9]], "blank": true, "explain": "f(0.9) = (0.81 − 1) / (0.9 − 1) = −0.19 / −0.1 = 1.9."}
+  - {"label": "f(0.99)", "rows": [[1.99]], "blank": true, "explain": "f(0.99) = (0.9801 − 1) / (0.99 − 1) = −0.0199 / −0.01 = 1.99."}
+  - {"label": "f(1.01)", "rows": [[2.01]], "blank": true, "explain": "f(1.01) = (1.0201 − 1) / (1.01 − 1) = 0.0201 / 0.01 = 2.01."}
+  - {"label": "limit at 1", "caption": "the value both sides head for", "rows": [[2]], "blank": true, "explain": "Since x² − 1 = (x − 1)(x + 1), the function equals x + 1 everywhere except x = 1. Both sides head for 2."}

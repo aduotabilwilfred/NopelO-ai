@@ -1,6 +1,6 @@
 title: Shapes and parameters
 instructions: "A model with vocabulary 50 and width 16 reads 6 tokens."
 grids:
-  - {"label": "numbers in the embedding table", "caption": "50 × 16", "rows": [[800]], "blank": true}
-  - {"label": "numbers in an untied output matrix we are saving", "caption": "another 16 × 50", "rows": [[800]], "blank": true}
-  - {"label": "numbers in the logits for the sentence", "caption": "6 positions × 50 tokens", "rows": [[300]], "blank": true}
+  - {"label": "numbers in the embedding table", "caption": "50 × 16", "rows": [[800]], "blank": true, "explain": "One row of 16 numbers for each of the 50 tokens: 50 × 16 = 800."}
+  - {"label": "numbers in an untied output matrix we are saving", "caption": "another 16 × 50", "rows": [[800]], "blank": true, "explain": "A separate output matrix would be 16 × 50 = 800 more numbers. The model saves these by reusing the embedding table, called weight tying."}
+  - {"label": "numbers in the logits for the sentence", "caption": "6 positions × 50 tokens", "rows": [[300]], "blank": true, "explain": "Each of the 6 positions has a score for every one of the 50 tokens: 6 × 50 = 300."}

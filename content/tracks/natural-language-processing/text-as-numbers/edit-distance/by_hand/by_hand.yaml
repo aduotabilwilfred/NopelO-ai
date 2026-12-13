@@ -1,6 +1,6 @@
 title: kitten to sitting
 instructions: "Count the edits: kitten → sitten (substitute k→s) → sittin (substitute e→i) → sitting (insert g)."
 grids:
-  - {"label": "edit_distance('kitten', 'sitting')", "rows": [[3]], "blank": true}
-  - {"label": "edit_distance('', 'abc')", "caption": "three insertions", "rows": [[3]], "blank": true}
-  - {"label": "edit_distance('flaw', 'lawn')", "caption": "delete f, insert n", "rows": [[2]], "blank": true}
+  - {"label": "edit_distance('kitten', 'sitting')", "rows": [[3]], "blank": true, "explain": "One substitution (k → s), another (e → i) and one insertion (g): 3 edits."}
+  - {"label": "edit_distance('', 'abc')", "caption": "three insertions", "rows": [[3]], "blank": true, "explain": "Turning an empty string into 'abc' needs one insertion per letter: 3."}
+  - {"label": "edit_distance('flaw', 'lawn')", "caption": "delete f, insert n", "rows": [[2]], "blank": true, "explain": "Delete the f from 'flaw' to get 'law', then insert an n to get 'lawn': 2 edits."}

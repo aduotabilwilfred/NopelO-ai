@@ -1,6 +1,6 @@
 title: Three points on a line
 instructions: "The points are (1, 2), (3, 4) and (5, 6). They lie exactly on a straight line."
 grids:
-  - {"label": "covariance matrix of the centred data (n − 1 = 2)", "caption": "centred points are (−2, −2), (0, 0), (2, 2)", "rows": [[4, 4], [4, 4]], "blank": true}
-  - {"label": "eigenvalues, largest first", "caption": "the variance along the line, and the variance across it", "rows": [[8, 0]], "blank": true}
-  - {"label": "share of variance kept by the first component", "caption": "8 / (8 + 0)", "rows": [[1]], "blank": true}
+  - {"label": "covariance matrix of the centred data (n − 1 = 2)", "caption": "centred points are (−2, −2), (0, 0), (2, 2)", "rows": [[4, 4], [4, 4]], "blank": true, "explain": ["Σ dx² / (n − 1) = (4 + 0 + 4) / 2 = 4.", "Σ dx · dy / 2 = (4 + 0 + 4) / 2 = 4.", "The matrix is symmetric, so this equals the previous entry: 4.", "Σ dy² / 2 = (4 + 0 + 4) / 2 = 4."]}
+  - {"label": "eigenvalues, largest first", "caption": "the variance along the line, and the variance across it", "rows": [[8, 0]], "blank": true, "explain": ["All the variation is along the line, and the eigenvalues add up to the trace 4 + 4 = 8, so the first is 8.", "The points have no spread across the line, so the second eigenvalue is 0."]}
+  - {"label": "share of variance kept by the first component", "caption": "8 / (8 + 0)", "rows": [[1]], "blank": true, "explain": "The first component holds 8 of a total variance 8 + 0 = 8, which is 1 (100%). One number per point is enough to describe these points."}

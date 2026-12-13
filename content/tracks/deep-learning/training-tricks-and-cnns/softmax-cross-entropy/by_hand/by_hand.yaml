@@ -1,6 +1,6 @@
 title: Two equal scores
 instructions: "One example has logits (0, 0) and the correct class is 0."
 grids:
-  - {"label": "the probabilities", "rows": [[0.5, 0.5]], "blank": true}
-  - {"label": "the loss, −ln(0.5)", "rows": [[0.693]], "blank": true}
-  - {"label": "the gradient with respect to the logits", "caption": "probabilities minus the one-hot target (1, 0)", "rows": [[-0.5, 0.5]], "blank": true}
+  - {"label": "the probabilities", "rows": [[0.5, 0.5]], "blank": true, "explain": ["Equal logits give equal probabilities: e⁰ / (e⁰ + e⁰) = 0.5.", "The same for the second class: 0.5."]}
+  - {"label": "the loss, −ln(0.5)", "rows": [[0.693]], "blank": true, "explain": "The loss is minus the log of the probability given to the correct class: −ln(0.5) ≈ 0.693."}
+  - {"label": "the gradient with respect to the logits", "caption": "probabilities minus the one-hot target (1, 0)", "rows": [[-0.5, 0.5]], "blank": true, "explain": ["For the correct class: 0.5 − 1 = −0.5. A negative gradient means its logit should go up.", "For the wrong class: 0.5 − 0 = 0.5, so its logit should go down."]}

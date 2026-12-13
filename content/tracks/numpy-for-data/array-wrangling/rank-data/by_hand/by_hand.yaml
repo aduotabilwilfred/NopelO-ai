@@ -2,5 +2,5 @@ title: Ties
 instructions: "The data are 10, 20, 20, 30."
 grids:
   - {"label": "the positions in sorted order", "rows": [[1, 2, 3, 4]]}
-  - {"label": "the ranks", "caption": "the two 20s share positions 2 and 3", "rows": [[1, 2.5, 2.5, 4]], "blank": true}
-  - {"label": "the sum of the ranks", "rows": [[10]], "blank": true}
+  - {"label": "the ranks", "caption": "the two 20s share positions 2 and 3", "rows": [[1, 2.5, 2.5, 4]], "blank": true, "explain": ["The smallest value, 10, takes position 1.", "The two 20s share positions 2 and 3, so each gets the average, (2 + 3) / 2 = 2.5.", "The same shared rank: 2.5.", "The largest value, 30, takes position 4."]}
+  - {"label": "the sum of the ranks", "rows": [[10]], "blank": true, "explain": "1 + 2.5 + 2.5 + 4 = 10, the same as 1 + 2 + 3 + 4. Averaging ties does not change the total."}

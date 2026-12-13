@@ -1,6 +1,6 @@
 title: Two tokens, two experts
 instructions: "The router probabilities are (0.9, 0.1) and (0.6, 0.4)."
 grids:
-  - {"label": "f, the share of tokens whose top choice is each expert", "rows": [[1, 0]], "blank": true}
-  - {"label": "P, the mean probability of each expert", "rows": [[0.75, 0.25]], "blank": true}
-  - {"label": "the loss E × Σ f·P", "caption": "2 × (1 × 0.75 + 0 × 0.25)", "rows": [[1.5]], "blank": true}
+  - {"label": "f, the share of tokens whose top choice is each expert", "rows": [[1, 0]], "blank": true, "explain": ["Both tokens have their largest probability on expert 0 (0.9 and 0.6): 2 / 2 = 1.", "No token picks expert 1: 0 / 2 = 0."]}
+  - {"label": "P, the mean probability of each expert", "rows": [[0.75, 0.25]], "blank": true, "explain": ["The mean probability of expert 0 is (0.9 + 0.6) / 2 = 0.75.", "The mean probability of expert 1 is (0.1 + 0.4) / 2 = 0.25."]}
+  - {"label": "the loss E × Σ f·P", "caption": "2 × (1 × 0.75 + 0 × 0.25)", "rows": [[1.5]], "blank": true, "explain": "E × Σ f · P = 2 × (1 × 0.75 + 0 × 0.25) = 1.5. A perfectly balanced router would score 1, so 1.5 flags that expert 0 is overloaded."}

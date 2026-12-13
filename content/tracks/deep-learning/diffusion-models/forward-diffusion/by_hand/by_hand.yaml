@@ -1,7 +1,7 @@
 title: A tiny image
 instructions: "One pixel x₀ = 1, noise ε = 0, and ᾱ_t = 0.64."
 grids:
-  - {"label": "√ᾱ_t", "rows": [[0.8]], "blank": true}
-  - {"label": "√(1 − ᾱ_t)", "rows": [[0.6]], "blank": true}
-  - {"label": "x_t for x₀ = 1, ε = 0", "rows": [[0.8]], "blank": true}
-  - {"label": "x_t for x₀ = 0, ε = 1", "rows": [[0.6]], "blank": true}
+  - {"label": "√ᾱ_t", "rows": [[0.8]], "blank": true, "explain": "√0.64 = 0.8, the share of the original signal that is left."}
+  - {"label": "√(1 − ᾱ_t)", "rows": [[0.6]], "blank": true, "explain": "1 − 0.64 = 0.36, and √0.36 = 0.6, the share of noise."}
+  - {"label": "x_t for x₀ = 1, ε = 0", "rows": [[0.8]], "blank": true, "explain": "x_t = 0.8 × 1 + 0.6 × 0 = 0.8."}
+  - {"label": "x_t for x₀ = 0, ε = 1", "rows": [[0.6]], "blank": true, "explain": "x_t = 0.8 × 0 + 0.6 × 1 = 0.6. With no signal, only the noise is left."}

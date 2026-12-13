@@ -2,5 +2,5 @@ title: Spot the wrong gradient
 instructions: "f(x, y) = x² + y². A student claims the gradient is (2x, y). At (1, 2) work out the true gradient and the difference between the claim and the truth."
 grids:
   - {"label": "claim", "caption": "(2x, y) at (1, 2)", "rows": [[2, 2]]}
-  - {"label": "true ∇f", "caption": "(2x, 2y) at (1, 2)", "rows": [[2, 4]], "blank": true}
-  - {"label": "claim − true", "rows": [[0, -2]], "blank": true}
+  - {"label": "true ∇f", "caption": "(2x, 2y) at (1, 2)", "rows": [[2, 4]], "blank": true, "explain": ["The true ∂f/∂x is 2x, which is 2 at x = 1.", "The true ∂f/∂y is 2y, which is 4 at y = 2."]}
+  - {"label": "claim − true", "rows": [[0, -2]], "blank": true, "explain": ["2 − 2 = 0: the first entry of the claim is right.", "2 − 4 = −2: the second entry is wrong, because the derivative of y² is 2y, not y."]}

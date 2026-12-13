@@ -1,7 +1,7 @@
 title: Two momentum steps
 instructions: "Minimise f(x) = x² (slope 2x) from x = 1 with lr = 0.1 and β = 0.5. The velocity starts at 0."
 grids:
-  - {"label": "step 1: v", "caption": "0.5 × 0 + 2", "rows": [[2]], "blank": true}
-  - {"label": "step 1: x", "caption": "1 − 0.1 × 2", "rows": [[0.8]], "blank": true}
-  - {"label": "step 2: v", "caption": "0.5 × 2 + 1.6", "rows": [[2.6]], "blank": true}
-  - {"label": "step 2: x", "caption": "0.8 − 0.1 × 2.6", "rows": [[0.54]], "blank": true}
+  - {"label": "step 1: v", "caption": "0.5 × 0 + 2", "rows": [[2]], "blank": true, "explain": "v = β · v + gradient. The slope at x = 1 is 2x = 2, so v = 0.5 × 0 + 2 = 2."}
+  - {"label": "step 1: x", "caption": "1 − 0.1 × 2", "rows": [[0.8]], "blank": true, "explain": "x = x − lr × v = 1 − 0.1 × 2 = 0.8."}
+  - {"label": "step 2: v", "caption": "0.5 × 2 + 1.6", "rows": [[2.6]], "blank": true, "explain": "The slope at x = 0.8 is 2 × 0.8 = 1.6. The old velocity carries on at half strength: v = 0.5 × 2 + 1.6 = 2.6."}
+  - {"label": "step 2: x", "caption": "0.8 − 0.1 × 2.6", "rows": [[0.54]], "blank": true, "explain": "x = 0.8 − 0.1 × 2.6 = 0.54. Without momentum this step would have been smaller (0.8 − 0.16 = 0.64)."}

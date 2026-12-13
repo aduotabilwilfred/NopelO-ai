@@ -2,4 +2,4 @@ title: Write the identity
 instructions: "Fill in the 3 by 3 identity matrix: a 1 where the row number equals the column number, and a 0 everywhere else."
 grids:
   - {"label": "shape", "caption": "it is square", "rows": [[3, 3]]}
-  - {"label": "I₃", "rows": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "blank": true}
+  - {"label": "I₃", "rows": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "blank": true, "explain": "The identity has a 1 wherever the row number equals the column number (the diagonal, from top left to bottom right), and a 0 everywhere else. Multiplying by it leaves any matrix unchanged."}

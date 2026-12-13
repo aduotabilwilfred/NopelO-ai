@@ -1,7 +1,7 @@
 title: Split the error
 instructions: "Two models are trained on different samples. For one test point the truth is 4, and the models predict 1 and 3."
 grids:
-  - {"label": "average prediction", "rows": [[2]], "blank": true}
-  - {"label": "bias²", "caption": "(2 − 4)²", "rows": [[4]], "blank": true}
-  - {"label": "variance", "caption": "((1 − 2)² + (3 − 2)²) / 2", "rows": [[1]], "blank": true}
-  - {"label": "mean squared error", "caption": "((1 − 4)² + (3 − 4)²) / 2, which is bias² + variance", "rows": [[5]], "blank": true}
+  - {"label": "average prediction", "rows": [[2]], "blank": true, "explain": "(1 + 3) / 2 = 2."}
+  - {"label": "bias²", "caption": "(2 − 4)²", "rows": [[4]], "blank": true, "explain": "The average prediction is 2 but the truth is 4. Bias is how far the average is from the truth, so bias² = (2 − 4)² = 4."}
+  - {"label": "variance", "caption": "((1 − 2)² + (3 − 2)²) / 2", "rows": [[1]], "blank": true, "explain": "Variance is how much the models disagree with their own average: ((1 − 2)² + (3 − 2)²) / 2 = (1 + 1) / 2 = 1."}
+  - {"label": "mean squared error", "caption": "((1 − 4)² + (3 − 4)²) / 2, which is bias² + variance", "rows": [[5]], "blank": true, "explain": "((1 − 4)² + (3 − 4)²) / 2 = (9 + 1) / 2 = 5, which equals bias² + variance = 4 + 1."}

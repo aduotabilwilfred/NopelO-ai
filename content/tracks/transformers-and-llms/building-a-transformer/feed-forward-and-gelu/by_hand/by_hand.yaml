@@ -1,7 +1,7 @@
 title: Count the shapes
 instructions: "The model width is d = 8 and the hidden layer is 4 times wider."
 grids:
-  - {"label": "hidden width", "caption": "4 × 8", "rows": [[32]], "blank": true}
-  - {"label": "numbers in W₁ (8 × 32)", "rows": [[256]], "blank": true}
-  - {"label": "all parameters: W₁, b₁, W₂, b₂", "caption": "256 + 32 + 256 + 8", "rows": [[552]], "blank": true}
-  - {"label": "GELU(0)", "rows": [[0]], "blank": true}
+  - {"label": "hidden width", "caption": "4 × 8", "rows": [[32]], "blank": true, "explain": "The hidden layer is 4 times the model width: 4 × 8 = 32."}
+  - {"label": "numbers in W₁ (8 × 32)", "rows": [[256]], "blank": true, "explain": "W₁ maps 8 inputs to 32 hidden units, so it holds 8 × 32 = 256 numbers."}
+  - {"label": "all parameters: W₁, b₁, W₂, b₂", "caption": "256 + 32 + 256 + 8", "rows": [[552]], "blank": true, "explain": "W₁ has 256, b₁ has 32 (one per hidden unit), W₂ has 32 × 8 = 256, and b₂ has 8: 256 + 32 + 256 + 8 = 552."}
+  - {"label": "GELU(0)", "rows": [[0]], "blank": true, "explain": "GELU(x) = 0.5 · x · (1 + tanh(…)). At x = 0 the factor x makes the whole expression 0."}

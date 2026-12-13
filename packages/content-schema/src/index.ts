@@ -79,7 +79,19 @@ export const byHandGridSchema = z.object({
   caption: z.string().optional(),
   rows: z.array(z.array(z.number()).min(1)).min(1),
   blank: z.boolean().default(false),
+  /**
+   * Why the blanks have the values they do. A single string covers every cell of the grid; a list holds one
+   * string per cell, row by row. Shown only after a learner reveals a cell, or has solved the grid.
+   */
+  explain: z.union([z.string().min(1), z.array(z.string().min(1)).min(1)]).optional(),
 });
+
+/** The explanation of one cell of a grid, or null when the grid has none. */
+export function cellExplanation(grid: { rows: number[][]; explain?: string | string[] }, row: number, col: number): string | null {
+  if (grid.explain === undefined) return null;
+  if (typeof grid.explain === "string") return grid.explain;
+  return grid.explain[row * grid.rows[0].length + col] ?? null;
+}
 
 export const byHandSchema = z
   .object({
@@ -93,7 +105,15 @@ export const byHandSchema = z
   .refine((e) => e.grids.every((g) => g.rows.every((r) => r.length === g.rows[0].length)), {
     message: "every row in a grid must be the same length",
     path: ["grids"],
-  });
+  })
+  .refine((e) => e.grids.every((g) => g.explain === undefined || g.blank), {
+    message: "only a grid of blanks can have an explanation",
+    path: ["grids"],
+  })
+  .refine(
+    (e) => e.grids.every((g) => g.explain === undefined || typeof g.explain === "string" || g.explain.length === g.rows.length * g.rows[0].length),
+    { message: "a list of explanations needs exactly one entry per cell", path: ["grids"] },
+  );
 
 /**
  * Derivation (`derivation/derivation.yaml`): a worked derivation as numbered lines. Given lines are shown; blank lines

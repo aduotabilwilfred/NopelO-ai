@@ -2,6 +2,6 @@ title: Cross, then subtract
 instructions: "For a 2 by 2 matrix the determinant is ad − bc. Work out both."
 grids:
   - {"label": "A", "rows": [[3, 1], [2, 4]]}
-  - {"label": "det A", "rows": [[10]], "blank": true}
+  - {"label": "det A", "rows": [[10]], "blank": true, "explain": "For [[a, b], [c, d]] the determinant is ad − bc. Here 3 · 4 − 1 · 2 = 12 − 2 = 10."}
   - {"label": "B", "rows": [[2, 4], [1, 2]]}
-  - {"label": "det B", "caption": "what does this mean?", "rows": [[0]], "blank": true}
+  - {"label": "det B", "caption": "what does this mean?", "rows": [[0]], "blank": true, "explain": "2 · 2 − 4 · 1 = 4 − 4 = 0. A zero determinant means the matrix squashes the plane onto a line, so it has no inverse. Here the second row is half the first."}

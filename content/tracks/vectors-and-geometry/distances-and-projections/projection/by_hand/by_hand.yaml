@@ -1,6 +1,6 @@
 title: Shadow on the x-axis
 instructions: "Project a = (3, 4) onto b = (2, 0)."
 grids:
-  - {"label": "a · b and b · b", "rows": [[6, 4]], "blank": true}
-  - {"label": "the projection", "caption": "(6 / 4) × (2, 0)", "rows": [[3, 0]], "blank": true}
-  - {"label": "the perpendicular remainder a − proj", "rows": [[0, 4]], "blank": true}
+  - {"label": "a · b and b · b", "rows": [[6, 4]], "blank": true, "explain": ["a·b = 3·2 + 4·0 = 6.", "b·b = 2·2 + 0·0 = 4."]}
+  - {"label": "the projection", "caption": "(6 / 4) × (2, 0)", "rows": [[3, 0]], "blank": true, "explain": ["The scale is (a·b) / (b·b) = 6 / 4 = 1.5, and 1.5 × 2 = 3.", "1.5 × 0 = 0, so the projection is (3, 0)."]}
+  - {"label": "the perpendicular remainder a − proj", "rows": [[0, 4]], "blank": true, "explain": ["a − proj = 3 − 3 = 0.", "4 − 0 = 4. The remainder (0, 4) is perpendicular to b = (2, 0), as it should be."]}

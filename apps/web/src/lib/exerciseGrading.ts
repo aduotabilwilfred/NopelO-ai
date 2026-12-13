@@ -1,4 +1,4 @@
-import type { ByHand, QuizQuestion, ShapePuzzle } from "@nopelo/content-schema";
+import { cellExplanation, type ByHand, type QuizQuestion, type ShapePuzzle } from "@nopelo/content-schema";
 
 /** Pure grading for by-hand grids and quiz questions. No file or database access, so it is easy to test. */
 
@@ -40,6 +40,21 @@ export function gradeByHand(spec: ByHand, answers: Record<string, string>): ByHa
     );
   });
   return { cells, correct, total, solved: total > 0 && correct === total };
+}
+
+/** Every cell's explanation by cell key, for the cells that have one. Sent only once the grid is solved. */
+export function byHandExplanations(spec: ByHand): Record<string, string> {
+  const out: Record<string, string> = {};
+  spec.grids.forEach((grid, g) => {
+    if (!grid.blank) return;
+    grid.rows.forEach((row, r) =>
+      row.forEach((_, c) => {
+        const text = cellExplanation(grid, r, c);
+        if (text) out[cellKey(g, r, c)] = text;
+      }),
+    );
+  });
+  return out;
 }
 
 /** `answer` is an option or line index for mc and bug questions, and typed text for numeric ones. */

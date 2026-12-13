@@ -1,6 +1,6 @@
 title: Merge a pair
 instructions: "The token ids are 1 2 3 1 2 4 1 2. Merge the pair (1, 2) into a new token 9."
 grids:
-  - {"label": "times (1, 2) appears", "rows": [[3]], "blank": true}
-  - {"label": "length after the merge", "caption": "8 − 3", "rows": [[5]], "blank": true}
-  - {"label": "length of 2 2 2 2 2 after merging (2, 2)", "caption": "merges are left to right and do not overlap: (2 2) (2 2) 2", "rows": [[3]], "blank": true}
+  - {"label": "times (1, 2) appears", "rows": [[3]], "blank": true, "explain": "Reading 1 2 3 1 2 4 1 2, the pair (1, 2) sits at positions 0–1, 3–4 and 6–7: 3 times."}
+  - {"label": "length after the merge", "caption": "8 − 3", "rows": [[5]], "blank": true, "explain": "Each merge replaces two tokens by one, so the list loses 3 tokens: 8 − 3 = 5."}
+  - {"label": "length of 2 2 2 2 2 after merging (2, 2)", "caption": "merges are left to right and do not overlap: (2 2) (2 2) 2", "rows": [[3]], "blank": true, "explain": "Scanning from the left, the first two 2s merge, then the next two, leaving one 2 alone: [new, new, 2], which has 3 tokens."}

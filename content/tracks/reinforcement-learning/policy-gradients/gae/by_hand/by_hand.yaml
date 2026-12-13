@@ -1,5 +1,5 @@
 title: Two steps
 instructions: "Rewards (1, 1), values (0.5, 0.5), last_value 0, γ = 1 and λ = 0.5."
 grids:
-  - {"label": "the TD errors δ", "caption": "δ₀ = 1 + 0.5 − 0.5, δ₁ = 1 + 0 − 0.5", "rows": [[1, 0.5]], "blank": true}
-  - {"label": "the advantages A", "caption": "A₁ = δ₁, then A₀ = δ₀ + 0.5 × A₁", "rows": [[1.25, 0.5]], "blank": true}
+  - {"label": "the TD errors δ", "caption": "δ₀ = 1 + 0.5 − 0.5, δ₁ = 1 + 0 − 0.5", "rows": [[1, 0.5]], "blank": true, "explain": ["δ₀ = r₀ + γ · V(s₁) − V(s₀) = 1 + 0.5 − 0.5 = 1.", "δ₁ = r₁ + γ · last_value − V(s₁) = 1 + 0 − 0.5 = 0.5."]}
+  - {"label": "the advantages A", "caption": "A₁ = δ₁, then A₀ = δ₀ + 0.5 × A₁", "rows": [[1.25, 0.5]], "blank": true, "explain": ["A₁ = δ₁ = 0.5, since nothing comes after it. A₀ = δ₀ + γ λ A₁ = 1 + 0.5 × 0.5 = 1.25.", "This is the last step, so A₁ = δ₁ = 0.5."]}

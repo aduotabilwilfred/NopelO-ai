@@ -2,6 +2,6 @@ title: A 3 × 3 image, 2 × 2 patches
 instructions: "The image is the numbers 0 to 8 in reading order. Write the four patches as columns."
 grids:
   - {"label": "the image", "rows": [[0, 1, 2], [3, 4, 5], [6, 7, 8]]}
-  - {"label": "the first patch (top-left), flattened", "rows": [[0, 1, 3, 4]], "blank": true}
-  - {"label": "the second patch (top-right), flattened", "rows": [[1, 2, 4, 5]], "blank": true}
-  - {"label": "the number of columns", "caption": "two positions across, two down", "rows": [[4]], "blank": true}
+  - {"label": "the first patch (top-left), flattened", "rows": [[0, 1, 3, 4]], "blank": true, "explain": "The top-left 2 × 2 window holds rows 0 and 1, columns 0 and 1: 0, 1 in the first row and 3, 4 in the second. Flattened in reading order: 0, 1, 3, 4."}
+  - {"label": "the second patch (top-right), flattened", "rows": [[1, 2, 4, 5]], "blank": true, "explain": "One step right: columns 1 and 2 of rows 0 and 1, which are 1, 2 and 4, 5. Flattened: 1, 2, 4, 5."}
+  - {"label": "the number of columns", "caption": "two positions across, two down", "rows": [[4]], "blank": true, "explain": "A 2 × 2 window on a 3 × 3 image has 2 positions across and 2 down, so 2 × 2 = 4 columns."}

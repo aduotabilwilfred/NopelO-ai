@@ -1,6 +1,6 @@
 title: Count the allowed positions
 instructions: "A sentence has 4 tokens, so the mask is a 4 × 4 table. Token i may attend to tokens 0 … i."
 grids:
-  - {"label": "allowed entries in the 4 × 4 table", "caption": "1 + 2 + 3 + 4", "rows": [[10]], "blank": true}
-  - {"label": "weight of token 0 on itself", "rows": [[1]], "blank": true}
-  - {"label": "weights of token 1 over all four tokens, if its two allowed scores are equal", "rows": [[0.5, 0.5, 0, 0]], "blank": true}
+  - {"label": "allowed entries in the 4 × 4 table", "caption": "1 + 2 + 3 + 4", "rows": [[10]], "blank": true, "explain": "Token 0 may see 1 token, token 1 sees 2, token 2 sees 3, and token 3 sees 4: 1 + 2 + 3 + 4 = 10. The other 6 entries (above the diagonal) are masked."}
+  - {"label": "weight of token 0 on itself", "rows": [[1]], "blank": true, "explain": "Token 0 can only see itself, so all of its weight goes to token 0: 1."}
+  - {"label": "weights of token 1 over all four tokens, if its two allowed scores are equal", "rows": [[0.5, 0.5, 0, 0]], "blank": true, "explain": ["The two allowed scores are equal, so each gets half: 0.5.", "The second allowed token gets the other half: 0.5.", "Token 2 is in the future, so its score is −∞ and its weight is exactly 0.", "The same goes for token 3: 0."]}

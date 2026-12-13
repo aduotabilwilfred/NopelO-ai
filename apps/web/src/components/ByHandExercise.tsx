@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import type { PublicByHand } from "@/lib/exercisePublic";
 
-type Verdict = { cells: Record<string, { filled: boolean; correct: boolean }>; correct: number; total: number; solved: boolean };
+type Verdict = { cells: Record<string, { filled: boolean; correct: boolean }>; correct: number; total: number; solved: boolean; explanations?: Record<string, string> };
 
 const okMark = (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--success)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -37,6 +37,8 @@ export function ByHandExercise({
   const [checking, setChecking] = useState(false);
   const [assisted, setAssisted] = useState(false);
   const [error, setError] = useState("");
+  /** Revealed cells, in the order they were revealed, with why each has its value (when the exercise says). */
+  const [revealed, setRevealed] = useState<{ key: string; explain: string | null }[]>([]);
   const refs = useRef<Record<string, HTMLInputElement | null>>({});
 
   const blanks: string[] = [];
@@ -79,8 +81,9 @@ export function ByHandExercise({
     try {
       const res = await fetch("/api/exercise", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "by_hand_reveal", track, concept, cell: key }) });
       if (!res.ok) throw new Error("We could not reveal that cell just now.");
-      const out = (await res.json()) as { value: number };
+      const out = (await res.json()) as { value: number; explain?: string };
       setAssisted(true);
+      setRevealed((prev) => [...prev.filter((r) => r.key !== key), { key, explain: out.explain ?? null }]);
       setValues((prev) => ({ ...prev, [key]: String(out.value) }));
       setVerdict(null);
     } catch (e) {
@@ -205,6 +208,30 @@ export function ByHandExercise({
             <section className="well muted" style={{ padding: "12px 16px", fontSize: 14, lineHeight: "20px" }}>
               {filled} of {blanks.length} cells filled. Press Enter in a cell, or Check, to see how you are doing.
             </section>
+          )}
+          {revealed.some((r) => r.explain) && (
+            <section aria-label="Why these cells" data-testid="revealed-why" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <strong style={{ fontSize: 14 }}>Why those values</strong>
+              {revealed.filter((r) => r.explain).map((r) => (
+                <div key={r.key} className="box" style={{ padding: "10px 12px", fontSize: 14, lineHeight: "20px" }}>
+                  <span className="muted" style={{ display: "block", fontSize: 13 }}>{cellName(r.key)}</span>
+                  {r.explain}
+                </div>
+              ))}
+            </section>
+          )}
+          {verdict?.solved && verdict.explanations && Object.keys(verdict.explanations).length > 0 && (
+            <details className="box" data-testid="solved-why" style={{ padding: "10px 12px", fontSize: 14, lineHeight: "20px" }}>
+              <summary style={{ cursor: "pointer", fontWeight: 600 }}>How each cell works</summary>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 8 }}>
+                {Object.entries(verdict.explanations).map(([k, text]) => (
+                  <div key={k}>
+                    <span className="muted" style={{ display: "block", fontSize: 13 }}>{cellName(k)}</span>
+                    {text}
+                  </div>
+                ))}
+              </div>
+            </details>
           )}
           {wrongKeys.length > 0 && (
             <section aria-label="Cells to fix" style={{ display: "flex", flexDirection: "column", gap: 8 }}>

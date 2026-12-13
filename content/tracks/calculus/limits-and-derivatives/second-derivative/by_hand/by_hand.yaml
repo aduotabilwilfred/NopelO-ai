@@ -1,6 +1,6 @@
 title: Differentiate twice
 instructions: "The function is f(x) = x³. Its derivative is 3x², and the derivative of that is 6x. Evaluate each."
 grids:
-  - {"label": "f′(2)", "caption": "3x² at x = 2", "rows": [[12]], "blank": true}
-  - {"label": "f″(2)", "caption": "6x at x = 2", "rows": [[12]], "blank": true}
-  - {"label": "f″(−1)", "caption": "6x at x = −1", "rows": [[-6]], "blank": true}
+  - {"label": "f′(2)", "caption": "3x² at x = 2", "rows": [[12]], "blank": true, "explain": "f′(x) = 3x², so f′(2) = 3 · 4 = 12."}
+  - {"label": "f″(2)", "caption": "6x at x = 2", "rows": [[12]], "blank": true, "explain": "f″(x) = 6x, so f″(2) = 12."}
+  - {"label": "f″(−1)", "caption": "6x at x = −1", "rows": [[-6]], "blank": true, "explain": "f″(−1) = 6 · (−1) = −6. A negative second derivative means the curve bends downwards there."}

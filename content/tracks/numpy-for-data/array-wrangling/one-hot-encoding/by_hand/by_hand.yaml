@@ -1,5 +1,5 @@
 title: Three labels
 instructions: "The labels are 2, 0 and 1, with 3 classes."
 grids:
-  - {"label": "the one-hot matrix", "rows": [[0, 0, 1], [1, 0, 0], [0, 1, 0]], "blank": true}
-  - {"label": "the sum of each row", "rows": [[1, 1, 1]], "blank": true}
+  - {"label": "the one-hot matrix", "rows": [[0, 0, 1], [1, 0, 0], [0, 1, 0]], "blank": true, "explain": ["Row 1, label 2: column 0 is 0.", "Row 1, label 2: column 1 is 0.", "Row 1, label 2: column 2 gets the 1.", "Row 2, label 0: column 0 gets the 1.", "Row 2, label 0: column 1 is 0.", "Row 2, label 0: column 2 is 0.", "Row 3, label 1: column 0 is 0.", "Row 3, label 1: column 1 gets the 1.", "Row 3, label 1: column 2 is 0."]}
+  - {"label": "the sum of each row", "rows": [[1, 1, 1]], "blank": true, "explain": "Each row has exactly one 1 and the rest 0, so every row sums to 1. This is why a one-hot encoding behaves like a probability distribution that is certain."}
