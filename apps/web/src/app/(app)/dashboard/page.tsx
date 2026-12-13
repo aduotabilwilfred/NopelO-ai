@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { Ring } from "@/components/Ring";
 import { conceptCount, loadCatalog, STEP_PATH } from "@/lib/content";
 import { conceptKey, getMastery, getProgress, totalXp } from "@/lib/progress";
+import { getProfile } from "@/lib/profile";
 
 const STATUS_LABEL: Record<string, string> = {
   accepted: "Accepted",
@@ -32,7 +33,7 @@ export default async function DashboardPage() {
   if (!session) redirect("/sign-in");
 
   const catalog = await loadCatalog();
-  const [progress, mastery] = await Promise.all([getProgress(session.user.id), getMastery(session.user.id, catalog)]);
+  const [progress, mastery, profile] = await Promise.all([getProgress(session.user.id), getMastery(session.user.id, catalog), getProfile(session.user.id)]);
   const all = catalog.flatMap((t) => t.modules.flatMap((m) => m.concepts.map((c) => ({ track: t, concept: c }))));
   const next = all.find(({ track, concept }) => !progress.solved.has(conceptKey(track.id, concept.id)));
   const titleOf = new Map(all.map(({ track, concept }) => [conceptKey(track.id, concept.id), concept.title]));
@@ -50,6 +51,16 @@ export default async function DashboardPage() {
   return (
     <main style={{ maxWidth: 1180, margin: "0 auto", padding: "32px 28px 64px", display: "flex", flexDirection: "column", gap: 24 }}>
       <h1 style={{ margin: 0, fontSize: 32, lineHeight: "38px", fontWeight: 800 }}>Hi, {first}.</h1>
+
+      {profile && !profile.onboardingDone && (
+        <section className="card" aria-label="Set up" style={{ padding: 20, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
+          <div style={{ flex: "1 1 320px" }}>
+            <strong style={{ fontSize: 18 }}>Not sure where to start?</strong>
+            <p className="muted" style={{ margin: "4px 0 0" }}>Take the 8-question placement check and we’ll suggest a track. There’s no clock, and you can skip any question.</p>
+          </div>
+          <Link href="/onboarding" className="btn btn-primary">Placement check</Link>
+        </section>
+      )}
 
       <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16 }}>
         {stats.map((s) => (

@@ -47,6 +47,9 @@ export async function AppHeader() {
             <Link href="/dashboard" className="avatar" aria-label={`${session.user.name}, your dashboard`}>
               {initials(session.user.name ?? "")}
             </Link>
+            <Link href="/settings" className="btn btn-ghost btn-sm">
+              Settings
+            </Link>
             <form action={signOutAction}>
               <button type="submit" className="btn btn-ghost btn-sm">
                 Sign out

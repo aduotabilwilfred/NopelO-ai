@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint so a saved light theme does not flash dark.
-const themeInit = `try{var t=localStorage.getItem("nopelo-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+const themeInit = `try{var d=document.documentElement,l=localStorage,t=l.getItem("nopelo-theme");if(t==="light"||t==="dark")d.dataset.theme=t;var s=l.getItem("nopelo-code-size");if(s==="13"||s==="14"||s==="16")d.dataset.codeSize=s;if(l.getItem("nopelo-reduce-motion")==="1")d.dataset.reduceMotion="1"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

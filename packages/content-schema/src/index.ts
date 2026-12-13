@@ -324,6 +324,8 @@ export const assessmentSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
   order: z.number().int().positive(),
+  /** Hidden assessments are used by the app itself (the placement check) and are not listed with the mocks. */
+  hidden: z.boolean().default(false),
   questions: z
     .array(z.object({ track: slug, concept: slug, question: quizQuestionSchema }))
     .min(3)

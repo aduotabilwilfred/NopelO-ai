@@ -290,3 +290,9 @@ New content type `content/assessments/<id>.yaml`: questions (multiple choice, nu
 ## Sprint 38: Problems page
 
 `/problems` (from the "Explorer" artboard): a list of all 148 coding problems with a daily problem, search, track / difficulty / status filters (server-rendered, so links are shareable), paging, acceptance rate per problem, solved-by-difficulty counts and a "Pick one for me" button (`/problems/random`). Not yet built: streaks, XP card, Pro badges, tutor search and study lists.
+
+## Sprint 39: Settings and onboarding
+
+- `/settings` (from the "Settings" artboard): profile (name, country, goal), plan note, appearance (theme, code size, reduced motion, kept in this browser), data export as JSON, and account deletion confirmed by password. Notifications, billing actions and the student discount are not built: they need email and payments.
+- `/onboarding`, `/onboarding/placement`, `/onboarding/result`: goal, an 8-question untimed placement check (`content/assessments/placement.yaml`, hidden from the mocks list) and a suggested starting track. Nothing is marked as done. The dashboard offers the check until setup is finished or skipped.
+- Migration `0005_profile_onboarding` adds optional profile columns to `users`.

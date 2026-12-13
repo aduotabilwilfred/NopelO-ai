@@ -61,3 +61,11 @@ h2,
 h3 {
   font-weight: 800;
 }
+
+
+/* Settings > Appearance: code size and reduced motion, set from the root layout script. */
+[data-code-size="13"] { --code-size: 13px; }
+[data-code-size="14"] { --code-size: 14px; }
+[data-code-size="16"] { --code-size: 16px; }
+[data-code-size] .cm-editor, [data-code-size] .code { font-size: var(--code-size) !important; }
+[data-reduce-motion] *, [data-reduce-motion] *::before, [data-reduce-motion] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
