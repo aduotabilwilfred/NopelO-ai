@@ -4,6 +4,7 @@ import { announce } from "./MomentHost";
 import type { TestResult } from "@nopelo/content-schema";
 import Link from "next/link";
 import { OfflineBanner } from "./OfflineBanner";
+import { Scratchpad, type Trace } from "./Scratchpad";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor";
@@ -55,6 +56,7 @@ type Props = {
   signedIn: boolean;
   solved: boolean;
   discussCount: number;
+  trace: Trace;
   history: PastAttempt[];
   title: string;
   summary: string;
@@ -65,7 +67,7 @@ type Props = {
   pitfalls: string[];
 };
 
-export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, signedIn, solved, discussCount, history, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, signedIn, solved, discussCount, trace, history, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
   const router = useRouter();
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
@@ -77,6 +79,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
   const [outcome, setOutcome] = useState<SubmitOutcome | null>(null);
   const [submitError, setSubmitError] = useState("");
   const [runFails, setRunFails] = useState(0);
+  const [padOpen, setPadOpen] = useState(false);
   const runner = useRef<PythonRunner | null>(null);
 
   useEffect(() => {
@@ -210,6 +213,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
         >
           {submitting ? "Grading…" : "Submit"}
         </button>
+        <button type="button" className="btn btn-ghost btn-sm" aria-expanded={padOpen} onClick={() => setPadOpen((o) => !o)}>Scratchpad</button>
         <Link href={`/discuss/${track}/${concept}`} className="btn btn-ghost btn-sm">Discuss ({discussCount})</Link>
         <ThemeToggle />
         {initials ? (
@@ -221,6 +225,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
         )}
       </header>
       <OfflineBanner />
+      <Scratchpad open={padOpen} onClose={() => setPadOpen(false)} results={results} trace={trace} track={track} concept={concept} />
 
       <div className="grid min-h-0 flex-1 gap-2 p-2 lg:grid-cols-2">
         <section aria-label="Problem" className="flex min-h-[320px] min-w-0 flex-col overflow-hidden" style={{ background: "var(--panel)", border: "1px solid var(--line)", borderRadius: 16 }}>
