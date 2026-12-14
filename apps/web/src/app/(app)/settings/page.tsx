@@ -7,6 +7,9 @@ import { getProfile } from "@/lib/profile";
 import { TrialButton } from "@/components/TrialButton";
 import { getAccess, lastPaymentFailed, paymentHistory, trialEligible } from "@/lib/billing";
 import { PLANS, daysLeft } from "@/lib/plans";
+import { StudentForm } from "@/components/StudentForm";
+import { studentStatus } from "@/lib/student";
+import { STUDENT_PERCENT } from "@/lib/studentMath";
 
 export const metadata: Metadata = { title: "Settings | NopelO" };
 
@@ -29,7 +32,7 @@ export default async function SettingsPage() {
   if (!session) redirect("/sign-in");
   const profile = await getProfile(session.user.id);
   if (!profile) redirect("/sign-in");
-  const [access, history, canTrial, failedLast] = await Promise.all([getAccess(session.user.id), paymentHistory(session.user.id), trialEligible(session.user.id), lastPaymentFailed(session.user.id)]);
+  const [access, history, canTrial, failedLast, student] = await Promise.all([getAccess(session.user.id), paymentHistory(session.user.id), trialEligible(session.user.id), lastPaymentFailed(session.user.id), studentStatus(session.user.id)]);
   const left = daysLeft(access.until, new Date());
   const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const initials = profile.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
@@ -112,7 +115,14 @@ export default async function SettingsPage() {
           <SettingRow title="Payment method" detail="Entered on Paystack’s page each time you pay. We never see or keep card details.">
             <span className="muted" style={{ fontSize: 13 }}>Nothing stored</span>
           </SettingRow>
-          <SettingRow title="Promo or student code" detail="Have a code? Enter it at checkout.">
+          {!access.lifetime && (
+            <div>
+              <h3 style={{ margin: "0 0 4px", fontSize: 16 }}>Student discount</h3>
+              <p className="muted" style={{ margin: "0 0 10px", fontSize: 14 }}>Confirm a school email and monthly and annual Pro cost {STUDENT_PERCENT}% less for a year. It applies by itself at checkout.</p>
+              <StudentForm percent={STUDENT_PERCENT} active={student.active} until={student.validUntil ? fmt(student.validUntil) : null} pendingEmail={student.pendingEmail} />
+            </div>
+          )}
+          <SettingRow title="Promo code" detail="Have a code? Enter it at checkout.">
             <Link href="/checkout?plan=yearly" className="btn btn-secondary btn-sm">Go to checkout</Link>
           </SettingRow>
         </section>

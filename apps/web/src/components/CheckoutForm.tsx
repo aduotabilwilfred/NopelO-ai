@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { PLANS, type PlanId } from "@/lib/plans";
+import { studentDiscountCents, studentPlanEligible } from "@/lib/studentMath";
 
 const ORDER: PlanId[] = ["monthly", "yearly", "lifetime"];
 
 /** Pick a plan and go to Paystack's hosted page. Card and mobile money details are entered there, never on NopelO. */
-export function CheckoutForm({ initial, email }: { initial: PlanId; email: string }) {
+export function CheckoutForm({ initial, email, studentPercent = null }: { initial: PlanId; email: string; studentPercent?: number | null }) {
   const [plan, setPlan] = useState<PlanId>(initial);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -15,7 +16,8 @@ export function CheckoutForm({ initial, email }: { initial: PlanId; email: strin
   const [promo, setPromo] = useState<{ code: string; plan: PlanId; percentOff: number; amountCents: number } | null>(null);
   const [promoMsg, setPromoMsg] = useState("");
   const applied = promo && promo.plan === plan ? promo : null;
-  const due = applied ? applied.amountCents : p0(plan);
+  const studentOn = studentPercent !== null && !applied && studentPlanEligible(plan);
+  const due = applied ? applied.amountCents : studentOn ? studentDiscountCents(p0(plan)) : p0(plan);
   const p = PLANS[plan];
   function p0(id: PlanId) { return PLANS[id].usd * 100; }
   const money = (c: number) => `$${(c / 100).toFixed(2)}`;
@@ -81,6 +83,12 @@ export function CheckoutForm({ initial, email }: { initial: PlanId; email: strin
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14 }} data-testid="promo-applied">
             <span>Code {applied.code} · {applied.percentOff}% off</span>
             <strong>−{money(p0(plan) - applied.amountCents)}</strong>
+          </div>
+        )}
+        {studentOn && (
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14 }} data-testid="student-applied">
+            <span>Student price · {studentPercent}% off</span>
+            <strong>−{money(p0(plan) - due)}</strong>
           </div>
         )}
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18, borderTop: "1px solid var(--line)", paddingTop: 14 }}>

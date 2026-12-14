@@ -4,6 +4,8 @@ import { auth } from "@/auth";
 import { CheckoutForm } from "@/components/CheckoutForm";
 import { getAccess } from "@/lib/billing";
 import { isPlanId } from "@/lib/plans";
+import { studentStatus } from "@/lib/student";
+import { STUDENT_PERCENT } from "@/lib/studentMath";
 
 export const metadata = { title: "Checkout | NopelO", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -22,5 +24,6 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
       </main>
     );
   }
-  return <CheckoutForm initial={isPlanId(plan) ? plan : "yearly"} email={session.user.email} />;
+  const student = await studentStatus(session.user.id);
+  return <CheckoutForm initial={isPlanId(plan) ? plan : "yearly"} email={session.user.email} studentPercent={student.active ? STUDENT_PERCENT : null} />;
 }
