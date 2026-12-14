@@ -50,3 +50,27 @@ describe("promo maths", () => {
     expect(normalizeCode(5)).toBeNull();
   });
 });
+
+import { REFUND_WINDOW_DAYS, refundWindowEnds, renewalReminderDue, withinRefundWindow } from "./plans";
+
+describe("refund window", () => {
+  const paid = new Date("2026-03-01T12:00:00Z");
+  it("is 14 days from the payment, inclusive", () => {
+    expect(REFUND_WINDOW_DAYS).toBe(14);
+    expect(refundWindowEnds(paid).toISOString()).toBe("2026-03-15T12:00:00.000Z");
+    expect(withinRefundWindow(paid, new Date("2026-03-15T12:00:00Z"))).toBe(true);
+    expect(withinRefundWindow(paid, new Date("2026-03-15T12:00:01Z"))).toBe(false);
+  });
+});
+
+describe("renewal reminder", () => {
+  const now = new Date("2026-03-10T00:00:00Z");
+  const inDays = (d: number) => new Date(now.getTime() + d * 86_400_000);
+  it("is due only in the last three days before access ends", () => {
+    expect(renewalReminderDue(inDays(3), now)).toBe(true);
+    expect(renewalReminderDue(inDays(1), now)).toBe(true);
+    expect(renewalReminderDue(inDays(3.01), now)).toBe(false);
+    expect(renewalReminderDue(inDays(-1), now)).toBe(false);
+    expect(renewalReminderDue(null, now)).toBe(false);
+  });
+});

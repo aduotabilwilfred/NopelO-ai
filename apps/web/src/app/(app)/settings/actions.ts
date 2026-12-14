@@ -39,3 +39,11 @@ export async function deleteAccountAction(_prev: SettingsState, formData: FormDa
   await signOut({ redirectTo: "/" });
   return {};
 }
+
+export async function requestRefundAction(formData: FormData): Promise<void> {
+  const session = await auth();
+  if (!session) return;
+  const { requestRefund } = await import("@/lib/refunds");
+  await requestRefund(session.user.id, String(formData.get("payment") ?? ""), String(formData.get("reason") ?? ""));
+  revalidatePath("/settings");
+}

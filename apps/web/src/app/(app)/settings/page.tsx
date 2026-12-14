@@ -5,8 +5,9 @@ import { auth } from "@/auth";
 import { AppearanceForm, DeleteAccountForm, ProfileForm, SettingRow } from "@/components/SettingsForms";
 import { getProfile } from "@/lib/profile";
 import { TrialButton } from "@/components/TrialButton";
-import { getAccess, paymentHistory, trialEligible } from "@/lib/billing";
-import { PLANS, daysLeft } from "@/lib/plans";
+import { getAccess, lastPaymentFailed, paymentHistory, trialEligible } from "@/lib/billing";
+import { PLANS, REFUND_WINDOW_DAYS, daysLeft, refundWindowEnds, withinRefundWindow } from "@/lib/plans";
+import { requestRefundAction } from "./actions";
 
 export const metadata: Metadata = { title: "Settings | NopelO" };
 
@@ -29,7 +30,8 @@ export default async function SettingsPage() {
   if (!session) redirect("/sign-in");
   const profile = await getProfile(session.user.id);
   if (!profile) redirect("/sign-in");
-  const [access, history, canTrial] = await Promise.all([getAccess(session.user.id), paymentHistory(session.user.id), trialEligible(session.user.id)]);
+  const [access, history, canTrial, failedLast] = await Promise.all([getAccess(session.user.id), paymentHistory(session.user.id), trialEligible(session.user.id), lastPaymentFailed(session.user.id)]);
+  const now = new Date();
   const left = daysLeft(access.until, new Date());
   const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const initials = profile.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
@@ -85,6 +87,9 @@ export default async function SettingsPage() {
               </Link>
             )}
           </div>
+          {failedLast && !access.lifetime && (
+            <p className="well errtext" role="status" data-testid="payment-failed" style={{ margin: 0, padding: "12px 16px", fontSize: 14 }}>Your last payment did not go through, so you were not charged. You can try again with the same or another card or wallet.</p>
+          )}
           {access.pro && !access.lifetime && (
             <p className="muted" style={{ margin: 0, fontSize: 14 }}>Paying early adds time on top of what is left. Or <Link href="/checkout?plan=lifetime">go lifetime for $249</Link>.</p>
           )}
@@ -101,6 +106,21 @@ export default async function SettingsPage() {
                     <span className="muted">{fmt(h.paidAt)}</span>
                     {h.promoCode && <span className="chip">{h.promoCode}</span>}
                     <span className="mono muted" style={{ marginLeft: "auto", fontSize: 12 }}>{h.reference}</span>
+                    {h.status === "refunded" && <span className="fill f-sun" data-testid="refunded-chip" style={{ flexBasis: "100%", width: "fit-content" }}>Refunded</span>}
+                    {h.status === "paid" && h.refund?.status === "requested" && <span className="muted" data-testid="refund-pending" style={{ flexBasis: "100%" }}>Refund requested. We will email you when it is decided.</span>}
+                    {h.status === "paid" && h.refund?.status === "failed" && <span className="muted" data-testid="refund-pending" style={{ flexBasis: "100%" }}>Refund requested. It is taking longer than usual; we are on it.</span>}
+                    {h.status === "paid" && h.refund?.status === "declined" && <span className="muted" data-testid="refund-declined" style={{ flexBasis: "100%" }}>Refund not approved{h.refund.note ? `: ${h.refund.note}` : "."}</span>}
+                    {h.status === "paid" && !h.refund && withinRefundWindow(h.paidAt, now) && (
+                      <details style={{ flexBasis: "100%" }} data-testid="refund-form">
+                        <summary style={{ cursor: "pointer", fontWeight: 600 }}>Ask for a refund (until {fmt(refundWindowEnds(h.paidAt))})</summary>
+                        <form action={requestRefundAction} style={{ display: "grid", gap: 8, marginTop: 8 }}>
+                          <input type="hidden" name="payment" value={h.id} />
+                          <label className="field"><span className="lbl">What went wrong? (optional)</span><textarea className="input" name="reason" rows={2} maxLength={500} /></label>
+                          <p className="muted" style={{ margin: 0, fontSize: 13 }}>Within {REFUND_WINDOW_DAYS} days you get the full amount back. Pro from this payment ends when it is refunded.</p>
+                          <button type="submit" className="btn btn-secondary btn-sm" style={{ justifySelf: "start" }}>Request refund</button>
+                        </form>
+                      </details>
+                    )}
                   </li>
                 ))}
               </ul>
