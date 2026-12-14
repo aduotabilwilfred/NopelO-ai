@@ -1,0 +1,5 @@
+title: "Hash three points"
+instructions: "Two planes: p0 = (1, 0) and p1 = (0, 1). The code is bit0 + 2 x bit1, where a bit is 1 when the dot product is above 0."
+grids:
+  - {"label": "codes of (2, -1), (-1, 3), (1, 1)", "caption": "check each point against p0 and p1", "rows": [[1, 2, 3]], "blank": true, "explain": ["(2, -1): p0 gives 2 > 0 so bit0 = 1; p1 gives -1 so bit1 = 0. Code 1.", "(-1, 3): p0 gives -1 so bit0 = 0; p1 gives 3 so bit1 = 1. Code 2.", "(1, 1): both are positive, so 1 + 2 = 3."]}
+  - {"label": "codes of (0, 5) and (-2, -2)", "rows": [[2, 0]], "blank": true, "explain": ["(0, 5): p0 gives exactly 0, which is not above 0, so bit0 = 0; p1 gives 5, so bit1 = 1. Code 2.", "(-2, -2): both dot products are negative, so code 0."]}

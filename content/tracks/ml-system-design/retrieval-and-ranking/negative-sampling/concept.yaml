@@ -1,0 +1,17 @@
+id: negative-sampling
+title: "Negative sampling"
+track: ml-system-design
+module: retrieval-and-ranking
+summary: "Draw items the user did not interact with as training negatives, without accidentally picking a known positive."
+prerequisites: ["two-tower-scoring"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: sample_negatives
+    difficulty: medium
+  - type: quiz
+    path: quiz

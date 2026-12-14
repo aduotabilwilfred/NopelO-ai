@@ -1,0 +1,17 @@
+id: two-tower-scoring
+title: "Two-tower scoring and in-batch softmax"
+track: ml-system-design
+module: retrieval-and-ranking
+summary: "Train a user tower and an item tower so a matching pair scores higher than every other item in the batch."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: in_batch_softmax_loss
+    difficulty: medium
+  - type: quiz
+    path: quiz

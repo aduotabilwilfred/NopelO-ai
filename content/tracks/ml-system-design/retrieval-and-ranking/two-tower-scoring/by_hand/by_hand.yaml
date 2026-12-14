@@ -1,0 +1,6 @@
+title: "A batch of two"
+instructions: "Users U = [[1, 0], [0, 1]] and items V = [[1, 0], [0, 1]]. Temperature 1. Pair i matches item i."
+grids:
+  - {"label": "logits U V^T", "rows": [[1, 0], [0, 1]], "blank": true, "explain": ["User 0 with item 0: 1 x 1 + 0 x 0 = 1.", "User 0 with item 1: 1 x 0 + 0 x 1 = 0.", "User 1 with item 0: 0.", "User 1 with item 1: 1."]}
+  - {"label": "softmax probability of the right item, for each row", "caption": "e / (e + 1)", "rows": [[0.731, 0.731]], "blank": true, "explain": ["Row 0: e^1 / (e^1 + e^0) = 2.718 / 3.718 = 0.731.", "Row 1 is the same by symmetry: 0.731."]}
+  - {"label": "loss", "caption": "the mean of -ln of those probabilities", "rows": [[0.313]], "blank": true, "explain": ["-ln(0.731) = 0.313 for both rows, so the mean is 0.313."]}

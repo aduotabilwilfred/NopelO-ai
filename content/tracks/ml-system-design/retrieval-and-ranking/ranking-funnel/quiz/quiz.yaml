@@ -1,0 +1,6 @@
+title: "The candidate-to-ranking funnel quiz"
+questions:
+  - {"type": "numeric", "prompt": "Stage 1 scores 1,000,000 items at 0.0005 ms each. How many ms does stage 1 take?", "answer": 500, "tolerance": 0.5, "explain_right": "1,000,000 x 0.0005 = 500 ms.", "explain_wrong": "n x cost = 1,000,000 x 0.0005 = 500 ms."}
+  - {"type": "numeric", "prompt": "Stage 1 keeps 200, stage 2 scores them at 0.1 ms each. How many ms does stage 2 take?", "answer": 20, "tolerance": 0.01, "explain_right": "200 x 0.1 = 20 ms.", "explain_wrong": "Stage 2 scores only the 200 survivors: 200 x 0.1 = 20."}
+  - {"type": "mc", "prompt": "Stage 1 drops a relevant item. What happens to it?", "options": ["No later stage can bring it back", "The final model finds it", "It returns in stage 2", "It is cached"], "answer": 0, "explain_right": "Later stages only see survivors, so early recall caps final quality.", "explain_wrong": "Dropped items are never scored again."}
+  - {"type": "bug", "prompt": "Spot the bug: the funnel looks as slow as scoring everything. Click the faulty line.", "lines": ["for keep, c in zip(keeps, costs):", "    total += n0 * c", "    n = min(n, keep)"], "answer": 1, "explain_right": "Each stage scores only the current n, not the original n0.", "explain_wrong": "Look at how many items each stage is charged for."}

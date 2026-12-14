@@ -1,0 +1,6 @@
+title: "Three-stage funnel"
+instructions: "10,000 candidates. Stage 1 scores everything at 0.001 ms each and keeps 500. Stage 2 scores those at 0.02 ms each and keeps 50. Stage 3 scores those at 0.5 ms each and keeps 10."
+grids:
+  - {"label": "time per stage in ms", "caption": "n x cost for each stage", "rows": [[10, 10, 25]], "blank": true, "explain": ["Stage 1 scores 10,000 items: 10,000 x 0.001 = 10 ms.", "Stage 2 scores 500 items: 500 x 0.02 = 10 ms.", "Stage 3 scores 50 items: 50 x 0.5 = 25 ms."]}
+  - {"label": "total ms and items returned", "rows": [[45, 10]], "blank": true, "explain": ["10 + 10 + 25 = 45 ms.", "The last stage keeps 10 items."]}
+  - {"label": "ms to run only the stage 3 model on all 10,000", "rows": [[5000]], "blank": true, "explain": ["10,000 x 0.5 = 5000 ms: more than 100 times slower than the funnel."]}
