@@ -8,6 +8,7 @@ import { PhoneCodeGate } from "@/components/PhoneCodeGate";
 import { loadCatalog, loadCodeItem, loadShapes, loadSteps, STEP_PATH } from "@/lib/content";
 import { countThreads } from "@/lib/discuss";
 import { getPeek, hasPassed, loadEditorial } from "@/lib/editorial";
+import { getHintKeys } from "@/lib/hints";
 import { inAssistedWindow } from "@/lib/assisted";
 import { conceptKey, getConceptSubmissions, getProgress, getStepsDone, totalXp } from "@/lib/progress";
 
@@ -69,7 +70,7 @@ export default async function ConceptPage({ params }: { params: Params }) {
       stepsDone={stepsDone}
       difficulty={catalog.find((t) => t.id === track)?.modules.flatMap((m) => m.concepts).find((c) => c.id === concept)?.difficulty ?? null}
       initials={initials}
-      xp={progress ? totalXp(catalog, progress.solved, progress.mockXp) : null}
+      xp={progress ? totalXp(catalog, progress.solved, progress.mockXp, progress.hintCost) : null}
       concept={concept}
       prevHref={prevHref}
       nextHref={nextHref}
@@ -81,6 +82,7 @@ export default async function ConceptPage({ params }: { params: Params }) {
       solved={progress ? progress.solved.has(conceptKey(track, concept)) : false}
       history={history.map((h) => ({ ...h, createdAt: h.createdAt.toISOString() }))}
       editorial={editorial}
+      hintsUsed={session?.user?.id ? await getHintKeys(session.user.id, track, concept) : []}
       assistedActive={assistedActive}
       title={item.concept.title}
       summary={item.concept.summary}

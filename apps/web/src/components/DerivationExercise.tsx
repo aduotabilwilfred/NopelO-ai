@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { HINT_XP_COST } from "@/lib/progressMath";
 import { useRef, useState } from "react";
 import { announce } from "./MomentHost";
 import { MathView } from "./MathView";
@@ -35,6 +37,8 @@ export function DerivationExercise({ track, concept, exercise, signedIn, nextHre
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState("");
+  const router = useRouter();
+  const [spent, setSpent] = useState(0);
   const [hints, setHints] = useState<Record<number, string[]>>({});
   const [focus, setFocus] = useState<number | null>(null);
   const refs = useRef<Record<number, HTMLInputElement | null>>({});
@@ -69,8 +73,10 @@ export function DerivationExercise({ track, concept, exercise, signedIn, nextHre
   async function hint() {
     setError("");
     try {
-      const out = (await post({ action: "hint", line: activeBlank, n: shown.length })) as { hint: string };
+      const out = (await post({ action: "hint", line: activeBlank, n: shown.length })) as { hint: string; charged?: number };
       setHints((h) => ({ ...h, [activeBlank]: [...(h[activeBlank] ?? []), out.hint] }));
+      setSpent(out.charged ?? 0);
+      if (out.charged) router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     }
@@ -153,11 +159,12 @@ export function DerivationExercise({ track, concept, exercise, signedIn, nextHre
         </ol>
 
         {error && <p role="alert" className="errtext" style={{ margin: 0 }}>{error}</p>}
+        {spent > 0 && <p role="status" className="muted" data-testid="hint-spent" style={{ margin: 0, fontSize: 14 }}>That hint cost {spent} XP.</p>}
 
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
           <button type="button" className="btn btn-accent" disabled={checking || filled === 0} onClick={() => void check()}>{checking ? "Checking…" : "Check"}</button>
           <button type="button" className="btn btn-secondary" disabled={shown.length >= totalHints} onClick={() => void hint()}>
-            {totalHints === 0 ? "No hints" : shown.length >= totalHints ? `All ${totalHints} hints shown` : `Hint ${shown.length + 1} of ${totalHints}`}
+            {totalHints === 0 ? "No hints" : shown.length >= totalHints ? `All ${totalHints} hints shown` : `Hint ${shown.length + 1} of ${totalHints} (−${HINT_XP_COST} XP)`}
           </button>
         </div>
       </div>
@@ -185,7 +192,7 @@ export function DerivationExercise({ track, concept, exercise, signedIn, nextHre
           </section>
         )}
         <section className="well muted" style={{ padding: "12px 16px", fontSize: 14, lineHeight: "20px" }}>
-          {filled} of {blanks.length} lines filled. Press Enter in a line to check. Hints are free.
+          {filled} of {blanks.length} lines filled. Press Enter in a line to check. Each hint costs 2 XP, once, and nothing after you have solved this.
         </section>
       </aside>
     </div>

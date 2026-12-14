@@ -33,7 +33,7 @@ export async function AppHeader() {
   let streak = 0;
   if (session) {
     const [catalog, progress, activity] = await Promise.all([Promise.resolve(catalogAll), getProgress(session.user.id), getActivity(session.user.id)]);
-    xp = totalXp(catalog, progress.solved, progress.mockXp);
+    xp = totalXp(catalog, progress.solved, progress.mockXp, progress.hintCost);
     streak = activity.streak;
   }
   return (

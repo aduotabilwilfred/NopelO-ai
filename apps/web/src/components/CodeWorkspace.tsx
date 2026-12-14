@@ -17,7 +17,7 @@ import { CodeEditor } from "@/components/CodeEditor";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { StepTabs, type Step } from "@/components/StepTabs";
-import { hintLevelsOpen } from "@/lib/progressMath";
+import { HINT_XP_COST, hintLevelsOpen } from "@/lib/progressMath";
 import { PythonRunner, type RunnerStatus } from "@/lib/pythonRunner";
 
 type SubmitStatus =
@@ -69,6 +69,8 @@ type Props = {
   quizDone: boolean;
   signedIn: boolean;
   solved: boolean;
+  /** Hint keys already opened, such as "code:2". */
+  hintsUsed: string[];
   discussCount: number;
   trace: Trace;
   history: PastAttempt[];
@@ -83,8 +85,30 @@ type Props = {
   pitfalls: string[];
 };
 
-export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, discussCount, trace, history, editorial, assistedActive, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, hintsUsed, discussCount, trace, history, editorial, assistedActive, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
   const router = useRouter();
+  const [opened, setOpened] = useState<Set<string>>(() => new Set(hintsUsed));
+  const hintFree = solved || !signedIn;
+  async function openHint(n: 2 | 3) {
+    if (signedIn) {
+      try {
+        const r = await fetch("/api/hint", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ track, concept, key: `code:${n}` }) });
+        const out = (await r.json()) as { charged?: number };
+        if (out.charged) router.refresh();
+      } catch {
+        // A network blip should not lock the hint away; it just shows.
+      }
+    }
+    setOpened((o) => new Set(o).add(`code:${n}`));
+  }
+  const gate = (n: 2 | 3) => (
+    <section className="well" data-testid={`hint-${n}-gate`} style={{ margin: 0, padding: "12px 14px", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+      <span style={{ fontSize: 14 }}>Level {n} is open.</span>
+      <button type="button" className="btn btn-secondary" data-testid={`hint-${n}-open`} onClick={() => void openHint(n)}>
+        {hintFree ? "Show hint" : `Show hint (−${HINT_XP_COST} XP)`}
+      </button>
+    </section>
+  );
   const [code, setCode] = useState(starter);
   const [status, setStatus] = useState<RunnerStatus>("loading");
   const [statusDetail, setStatusDetail] = useState("");
@@ -278,7 +302,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
             ) : tab === "hints" ? (
               <div data-testid="hints" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <p className="muted" style={{ margin: 0, fontSize: 14, lineHeight: "22px" }}>
-                  Hints open up as you try. Run your code or Submit, and the next level unlocks if it does not pass yet. Nothing here shows the answer.
+                  Hints open up as you try. Run your code or Submit, and the next level unlocks if it does not pass yet. Level 1 is free. Levels 2 and 3 cost 2 XP each, once, and cost nothing after you have solved the problem. Nothing here shows the answer.
                 </p>
                 <section className="box" data-testid="hint-1" style={{ padding: "14px 16px" }}>
                   <h2 style={{ margin: 0, fontSize: 15 }}>Level 1 · Re-read the rules</h2>
@@ -290,7 +314,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
                     <p style={{ margin: "8px 0 0", fontSize: 14 }}>Run the sample tests and compare the Expected and Got lines for the first one that fails.</p>
                   )}
                 </section>
-                {levels >= 2 ? (
+                {levels >= 2 && opened.has("code:2") ? (
                   <section className="box" data-testid="hint-2" style={{ padding: "14px 16px" }}>
                     <h2 style={{ margin: 0, fontSize: 15 }}>Level 2 · Mistakes the tests are built to catch</h2>
                     {pitfalls.length > 0 ? (
@@ -301,10 +325,12 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
                       <p style={{ margin: "8px 0 0", fontSize: 14 }}>Check the edge cases first: empty or single-element input, and values at the limits.</p>
                     )}
                   </section>
+                ) : levels >= 2 ? (
+                  gate(2)
                 ) : (
                   <p className="well muted" data-testid="hint-2-locked" style={{ margin: 0, padding: "12px 14px", fontSize: 14 }}>Level 2 opens after your first attempt that does not pass.</p>
                 )}
-                {levels >= 3 ? (
+                {levels >= 3 && opened.has("code:3") ? (
                   <section className="box" data-testid="hint-3" style={{ padding: "14px 16px" }}>
                     <h2 style={{ margin: 0, fontSize: 15 }}>Level 3 · Go back to the lesson</h2>
                     <p style={{ margin: "8px 0 0", fontSize: 14, lineHeight: "22px" }}>
@@ -319,6 +345,8 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
                       {lessonLinks.length > 0 && "."}
                     </p>
                   </section>
+                ) : levels >= 3 ? (
+                  gate(3)
                 ) : (
                   <p className="well muted" data-testid="hint-3-locked" style={{ margin: 0, padding: "12px 14px", fontSize: 14 }}>Level 3 opens after your second attempt that does not pass.</p>
                 )}

@@ -300,3 +300,23 @@ export const editorialPeeks = pgTable(
   },
   (t) => [uniqueIndex("editorial_peeks_one_idx").on(t.userId, t.track, t.concept)],
 );
+
+/**
+ * Hints a learner has opened. Each costs XP once (cost is 0 when the concept was already solved, since XP is earned once).
+ * hint_key looks like "code:2", "code:3" or "derivation:<line>:<n>".
+ */
+export const hintUses = pgTable(
+  "hint_uses",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    track: text("track").notNull(),
+    concept: text("concept").notNull(),
+    hintKey: text("hint_key").notNull(),
+    cost: integer("cost").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("hint_uses_one_idx").on(t.userId, t.track, t.concept, t.hintKey)],
+);
