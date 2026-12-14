@@ -43,7 +43,7 @@ After this, work through `docs/LAUNCH-CHECKLIST.md` and the **/admin/health** pa
 - Certificates: issued when every concept in a Pro track is mastered while you have Pro; private until the learner makes the link public.
 - Free trial: one 7-day Pro trial per account, no card (started from a paywall or Settings). Promo codes: a moderator (an email in `ADMIN_EMAILS`) makes percentage-off codes at `/admin/promos` (max 90%, once per learner, optional use limit and end date). For a student discount, make a code such as STUDENT40 and give it out yourself.
 - Renewals: Pro does not charge again by itself (learners are never billed without choosing to pay). Instead a daily job emails anyone whose Pro ends within 3 days, once per end date. Set `CRON_SECRET` on Render, then add a Render Cron Job that runs daily: `curl -fsS -X POST -H "authorization: Bearer $CRON_SECRET" https://nopelo.ai/api/cron/renewals`. A checkout that fails or is abandoned is marked failed and the learner sees a "try again" note in Settings.
-- Refunds: a learner can ask for a full refund within 14 days of paying (Settings > Plan and billing). A moderator approves or declines at `/admin/refunds`. Approving calls Paystack's refund API, marks the payment refunded, ends the Pro time it bought and emails the learner. If Paystack refuses, the request stays open with a Retry button. Promo-code use counts are not reduced on a refund.
+- Refunds: Pro payments are final and non-refundable. There is no refund screen. If you ever choose to refund someone as a goodwill gesture, do it in the Paystack dashboard and tell the learner; their Pro time stays until you change it by hand.
 - Not built: student verification.
-- Run migration 0016 (refund requests and renewal notices) as well.
+- Run migration 0016 (renewal notices) as well.
 - Run migrations 0013 (trial and promo codes) and 0014 (editorial peeks) as well.

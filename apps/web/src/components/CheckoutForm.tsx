@@ -54,7 +54,7 @@ export function CheckoutForm({ initial, email }: { initial: PlanId; email: strin
         </p>
         <p className="muted" style={{ margin: 0, fontSize: 14 }}>Receipt goes to {email}.</p>
         <div className="well" style={{ padding: 14, fontSize: 14, lineHeight: "21px" }}>
-          Each payment buys a fixed period of Pro. It does not renew by itself, so nothing is charged again unless you pay again. Paying early adds time on top of what is left.
+          Each payment buys a fixed period of Pro. It does not renew by itself, so nothing is charged again unless you pay again. Paying early adds time on top of what is left. All payments are final and non-refundable.
         </div>
       </section>
       <section className="card" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>

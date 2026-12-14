@@ -45,7 +45,3 @@ export function validSignature(rawBody: string, signature: string | null): boole
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-/** Asks Paystack to return a whole charge to the learner's card or wallet. Paystack finishes it later and says so on `refund.processed`. */
-export async function createRefund(reference: string): Promise<{ status: string }> {
-  return call<{ status: string }>("/refund", { method: "POST", body: JSON.stringify({ transaction: reference }) });
-}

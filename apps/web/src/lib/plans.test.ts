@@ -51,17 +51,7 @@ describe("promo maths", () => {
   });
 });
 
-import { REFUND_WINDOW_DAYS, refundWindowEnds, renewalReminderDue, withinRefundWindow } from "./plans";
-
-describe("refund window", () => {
-  const paid = new Date("2026-03-01T12:00:00Z");
-  it("is 14 days from the payment, inclusive", () => {
-    expect(REFUND_WINDOW_DAYS).toBe(14);
-    expect(refundWindowEnds(paid).toISOString()).toBe("2026-03-15T12:00:00.000Z");
-    expect(withinRefundWindow(paid, new Date("2026-03-15T12:00:00Z"))).toBe(true);
-    expect(withinRefundWindow(paid, new Date("2026-03-15T12:00:01Z"))).toBe(false);
-  });
-});
+import { renewalReminderDue } from "./plans";
 
 describe("renewal reminder", () => {
   const now = new Date("2026-03-10T00:00:00Z");

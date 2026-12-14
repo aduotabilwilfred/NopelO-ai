@@ -321,28 +321,6 @@ export const hintUses = pgTable(
   (t) => [uniqueIndex("hint_uses_one_idx").on(t.userId, t.track, t.concept, t.hintKey)],
 );
 
-/** A learner's request to get a payment back. `status`: requested, refunded, declined or failed (Paystack refused; a moderator can retry). */
-export const refundRequests = pgTable(
-  "refund_requests",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    paymentId: uuid("payment_id")
-      .notNull()
-      .references(() => payments.id, { onDelete: "cascade" }),
-    userId: uuid("user_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    reason: text("reason").notNull(),
-    status: text("status").notNull().default("requested"),
-    /** What the moderator tells the learner when declining, or any note on a refund. */
-    note: text("note"),
-    handledBy: text("handled_by"),
-    handledAt: timestamp("handled_at", { withTimezone: true }),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  },
-  (t) => [uniqueIndex("refund_requests_one_per_payment_idx").on(t.paymentId), index("refund_requests_status_idx").on(t.status, t.createdAt)],
-);
-
 /** One "your Pro ends soon" email per learner per end date, so the reminder job can run as often as it likes. */
 export const renewalNotices = pgTable(
   "renewal_notices",

@@ -20,8 +20,6 @@ Use `sk_test_` keys and Paystack's test cards. Set the webhook shown on `/admin/
 - [ ] Pay again before the first period ends. The new time is added on top.
 - [ ] Buy lifetime. Pro has no end date.
 - [ ] Apply a promo code. The price drops by the right percentage, and the same learner cannot use it twice.
-- [ ] In Settings, ask for a refund on a recent payment. At `/admin/refunds` approve it: the payment shows Refunded, Pro from it ends, and the learner gets an email. Check the refund appears in the Paystack dashboard.
-- [ ] Decline a second request with a reason. The learner sees the reason in Settings.
 - [ ] Run the renewal job by hand with `CRON_SECRET` for a learner whose Pro ends in 2 days. One email arrives, and running it again sends nothing.
 - [ ] Only now: swap in `sk_live_`, buy the cheapest plan yourself, then refund it in the Paystack dashboard.
 

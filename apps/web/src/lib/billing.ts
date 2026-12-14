@@ -1,8 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
+import { and, desc, eq, ne, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { payments, promoCodes, refundRequests, users } from "@/db/schema";
+import { payments, promoCodes, users } from "@/db/schema";
 import { sendEmail } from "./email";
 import { PLANS, TRIAL_DAYS, TRIAL_PLAN, accessFrom, amountInCents, extendUntil, isPlanId, type Access, type PlanId } from "./plans";
 import { checkPromo, type PromoCheck } from "./promo";
@@ -111,25 +111,19 @@ async function sendReceipt(userId: string, plan: PlanId, reference: string, amou
     await sendEmail({
       to: u.email,
       subject: "Your NopelO Pro receipt",
-      text: [`Hi ${u.name},`, "", `Thank you. NopelO Pro (${p.label}) is on. We charged $${(amountCents / 100).toFixed(2)} USD.`, `Reference: ${reference}`, "", "Each payment buys a fixed period and does not renew by itself. If you change your mind, you can ask for a full refund within 14 days from Settings > Plan and billing.", "", "Questions? Reply to this email."].join("\n"),
+      text: [`Hi ${u.name},`, "", `Thank you. NopelO Pro (${p.label}) is on. We charged $${(amountCents / 100).toFixed(2)} USD.`, `Reference: ${reference}`, "", "Each payment buys a fixed period and does not renew by itself. All payments are final and non-refundable.", "", "Questions? Reply to this email."].join("\n"),
     });
   } catch (e) {
     console.error("receipt email failed:", e instanceof Error ? e.message : e);
   }
 }
 
-export type RefundState = { status: string; note: string | null };
-export type PaymentRow = { id: string; reference: string; plan: PlanId; amountCents: number; currency: string; status: "paid" | "refunded"; paidAt: Date; accessUntil: Date | null; promoCode: string | null; refund: RefundState | null };
+export type PaymentRow = { reference: string; plan: PlanId; amountCents: number; currency: string; paidAt: Date; accessUntil: Date | null; promoCode: string | null };
 
-/** The learner's settled payments (including refunded ones), newest first, for the billing page. */
+/** The learner's settled payments, newest first, for the billing page. */
 export async function paymentHistory(userId: string): Promise<PaymentRow[]> {
-  const db = getDb();
-  const rows = await db.select().from(payments).where(and(eq(payments.userId, userId), inArray(payments.status, ["paid", "refunded"]))).orderBy(desc(payments.paidAt));
-  const reqs = await db.select({ paymentId: refundRequests.paymentId, status: refundRequests.status, note: refundRequests.note }).from(refundRequests).where(eq(refundRequests.userId, userId));
-  const byPayment = new Map(reqs.map((r) => [r.paymentId, { status: r.status, note: r.note }]));
-  return rows
-    .filter((r) => isPlanId(r.plan) && r.paidAt)
-    .map((r) => ({ id: r.id, reference: r.reference, plan: r.plan as PlanId, amountCents: r.amountCents, currency: r.currency, status: r.status as "paid" | "refunded", paidAt: r.paidAt!, accessUntil: r.accessUntil, promoCode: r.promoCode, refund: byPayment.get(r.id) ?? null }));
+  const rows = await getDb().select().from(payments).where(and(eq(payments.userId, userId), eq(payments.status, "paid"))).orderBy(desc(payments.paidAt));
+  return rows.filter((r) => isPlanId(r.plan) && r.paidAt).map((r) => ({ reference: r.reference, plan: r.plan as PlanId, amountCents: r.amountCents, currency: r.currency, paidAt: r.paidAt!, accessUntil: r.accessUntil, promoCode: r.promoCode }));
 }
 
 /** True when the learner's most recent checkout failed or was abandoned and nothing has been paid since. Drives a "try again" note. */
