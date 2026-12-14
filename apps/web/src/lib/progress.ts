@@ -1,9 +1,9 @@
 import "server-only";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { exerciseAttempts, submissions } from "@/db/schema";
+import { exerciseAttempts, hintUses, submissions } from "@/db/schema";
 import { quizPassed } from "./exerciseGrading";
-import { acceptanceRate, averageMastery, conceptMastery, xpFor, type Difficulty, type StepName } from "./progressMath";
+import { acceptanceRate, averageMastery, conceptMastery, xpAfterHints, xpFor, type Difficulty, type StepName } from "./progressMath";
 import type { CatalogTrack } from "./content";
 import { getCredits } from "./assessmentRecord";
 
@@ -27,13 +27,15 @@ export type Progress = {
   recent: RecentSubmission[];
   /** XP from full marks in mock assessments and the placement check. */
   mockXp: number;
+  /** Total XP spent on hints. */
+  hintCost: number;
 };
 
 export const conceptKey = (track: string, concept: string) => `${track}/${concept}`;
 
 export async function getProgress(userId: string): Promise<Progress> {
   const db = getDb();
-  const [credits, solvedRows, totals, recent] = await Promise.all([
+  const [credits, solvedRows, totals, recent, hintRows] = await Promise.all([
     getCredits(userId),
     db
       .selectDistinct({ track: submissions.track, concept: submissions.concept })
@@ -61,6 +63,7 @@ export async function getProgress(userId: string): Promise<Progress> {
       .where(eq(submissions.userId, userId))
       .orderBy(desc(submissions.createdAt))
       .limit(8),
+    db.select({ cost: sql<number>`coalesce(sum(${hintUses.cost}), 0)::int` }).from(hintUses).where(eq(hintUses.userId, userId)),
   ]);
   const { total, accepted } = totals[0];
   return {
@@ -70,11 +73,12 @@ export async function getProgress(userId: string): Promise<Progress> {
     acceptance: acceptanceRate(accepted, total),
     recent,
     mockXp: credits.xp,
+    hintCost: hintRows[0]?.cost ?? 0,
   };
 }
 
 /** XP from the catalog: each solved concept counts once, by its difficulty. */
-export function totalXp(catalog: CatalogTrack[], solved: Set<string>, mockXp = 0): number {
+export function totalXp(catalog: CatalogTrack[], solved: Set<string>, mockXp = 0, hintCost = 0): number {
   let xp = mockXp;
   for (const track of catalog) {
     for (const mod of track.modules) {
@@ -83,7 +87,7 @@ export function totalXp(catalog: CatalogTrack[], solved: Set<string>, mockXp = 0
       }
     }
   }
-  return xp;
+  return xpAfterHints(xp, hintCost);
 }
 
 export type PastSubmission = { id: string; status: string; passed: number; total: number; runtimeMs: number; code: string; createdAt: Date };

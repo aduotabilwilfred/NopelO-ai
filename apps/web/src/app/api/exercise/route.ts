@@ -9,6 +9,7 @@ import { exerciseAttempts } from "@/db/schema";
 import { loadByHand, loadDerivation, loadExplainer, loadQuiz, loadShapes } from "@/lib/content";
 import { momentSince, takeSnapshot } from "@/lib/moments";
 import { gradeDerivation, hintFor } from "@/lib/derivationGrade";
+import { recordHintUse } from "@/lib/hints";
 import { byHandExplanations, gradeByHand, gradeShapes, isCorrect } from "@/lib/exerciseGrading";
 
 /**
@@ -84,7 +85,9 @@ export async function POST(request: Request) {
     if (!spec) return NextResponse.json({ error: "not_found" }, { status: 404 });
     if (body.action === "hint") {
       const hint = hintFor(spec, body.line, body.n);
-      return hint ? NextResponse.json({ hint }) : NextResponse.json({ error: "not_found" }, { status: 404 });
+      if (!hint) return NextResponse.json({ error: "not_found" }, { status: 404 });
+      const use = userId ? await recordHintUse(userId, body.track, body.concept, `derivation:${body.line}:${body.n}`) : null;
+      return NextResponse.json({ hint, charged: use?.charged ?? 0 });
     }
     const verdict = gradeDerivation(spec, body.answers);
     if (verdict.solved) await record("derivation", verdict.correct, verdict.total);

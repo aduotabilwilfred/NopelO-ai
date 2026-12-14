@@ -70,3 +70,19 @@ export function constraintsOf(statement: string): string[] {
   }
   return out;
 }
+
+/** Opening a hint costs this much XP, once per hint. Taking away XP never drops the total below zero. */
+export const HINT_XP_COST = 2;
+
+/** A hint that costs XP: code levels 2 and 3, or one derivation hint (line, number). Level 1 of the code hints is free. */
+export const HINT_KEY = /^(code:[23]|derivation:\d{1,2}:[0-2])$/;
+
+/** XP charged for opening a hint. Nothing once the concept is already solved, because its XP is already earned. */
+export function hintCostFor(alreadySolved: boolean): number {
+  return alreadySolved ? 0 : HINT_XP_COST;
+}
+
+/** Earned XP less hint costs, never below zero. */
+export function xpAfterHints(earned: number, hintCost: number): number {
+  return Math.max(0, earned - Math.max(0, hintCost));
+}

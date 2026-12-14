@@ -9,7 +9,7 @@ import { buildMoment, type Moment, type Snapshot } from "./momentsMath";
 export async function takeSnapshot(userId: string): Promise<Snapshot> {
   const catalog = await loadCatalog();
   const [mastery, progress, activity] = await Promise.all([getMastery(userId, catalog), getProgress(userId), getActivity(userId)]);
-  return { mastery: mastery.concepts, xp: totalXp(catalog, progress.solved, progress.mockXp), streak: activity.streak };
+  return { mastery: mastery.concepts, xp: totalXp(catalog, progress.solved, progress.mockXp, progress.hintCost), streak: activity.streak };
 }
 
 /** What changed for the learner since `before`, or null when nothing worth telling. */

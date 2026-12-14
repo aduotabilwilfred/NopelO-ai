@@ -59,3 +59,23 @@ describe("hints", () => {
     expect(constraintsOf("no section here")).toEqual([]);
   });
 });
+
+import { HINT_KEY, HINT_XP_COST, hintCostFor, xpAfterHints } from "./progressMath";
+
+describe("hint costs", () => {
+  it("is 2 XP, and free once the concept is solved", () => {
+    expect(HINT_XP_COST).toBe(2);
+    expect(hintCostFor(false)).toBe(2);
+    expect(hintCostFor(true)).toBe(0);
+  });
+  it("never takes the total below zero", () => {
+    expect(xpAfterHints(30, 4)).toBe(26);
+    expect(xpAfterHints(1, 6)).toBe(0);
+    expect(xpAfterHints(0, 2)).toBe(0);
+    expect(xpAfterHints(10, -5)).toBe(10);
+  });
+  it("accepts only real hint keys", () => {
+    for (const ok of ["code:2", "code:3", "derivation:0:0", "derivation:12:2"]) expect(HINT_KEY.test(ok)).toBe(true);
+    for (const bad of ["code:1", "code:4", "derivation:1:3", "derivation:x:1", "../etc", "code:2;drop"]) expect(HINT_KEY.test(bad)).toBe(false);
+  });
+});
