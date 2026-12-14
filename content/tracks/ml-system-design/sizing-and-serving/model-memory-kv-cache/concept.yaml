@@ -1,0 +1,17 @@
+id: model-memory-kv-cache
+title: "Model memory and KV cache"
+track: ml-system-design
+module: sizing-and-serving
+summary: "Estimate the GPU memory a language model needs: weights from parameter count and precision, plus a KV cache that grows with tokens and batch size."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: serving_memory_gb
+    difficulty: medium
+  - type: quiz
+    path: quiz

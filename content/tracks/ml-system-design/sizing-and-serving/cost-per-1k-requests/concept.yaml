@@ -1,0 +1,17 @@
+id: cost-per-1k-requests
+title: "Cost per 1,000 requests"
+track: ml-system-design
+module: sizing-and-serving
+summary: "Turn a GPU's hourly price, its throughput and how busy it really is into the cost of serving 1,000 requests."
+prerequisites: ["little-law-replicas"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: cost_per_1k
+    difficulty: easy
+  - type: quiz
+    path: quiz

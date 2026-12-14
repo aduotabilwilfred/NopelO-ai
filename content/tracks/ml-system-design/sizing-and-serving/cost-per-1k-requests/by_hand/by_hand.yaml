@@ -1,0 +1,5 @@
+title: "Price a request"
+instructions: "One GPU costs $2.50 per hour and serves 20 requests per second at its best. It is busy 50% of the time."
+grids:
+  - {"label": "requests per hour, dollars per 1,000 requests", "caption": "20 x 3600 x 0.5; then 2.50 / 36 (in thousands)", "rows": [[36000, 0.0694]], "blank": true, "explain": ["20 x 3600 = 72,000 at full speed, half of that is 36,000.", "$2.50 / 36 thousand requests = $0.0694 per 1,000."]}
+  - {"label": "if utilisation falls to 25%: requests per hour, dollars per 1,000", "rows": [[18000, 0.139]], "blank": true, "explain": ["72,000 x 0.25 = 18,000.", "$2.50 / 18 = $0.139. Half the utilisation, double the price."]}

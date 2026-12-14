@@ -296,3 +296,7 @@ New content type `content/assessments/<id>.yaml`: questions (multiple choice, nu
 - `/settings` (from the "Settings" artboard): profile (name, country, goal), plan note, appearance (theme, code size, reduced motion, kept in this browser), data export as JSON, and account deletion confirmed by password. Notifications, billing actions and the student discount are not built: they need email and payments.
 - `/onboarding`, `/onboarding/placement`, `/onboarding/result`: goal, an 8-question untimed placement check (`content/assessments/placement.yaml`, hidden from the mocks list) and a suggested starting track. Nothing is marked as done. The dashboard offers the check until setup is finished or skipped.
 - Migration `0005_profile_onboarding` adds optional profile columns to `users`.
+
+## Sprint 91: ML system design track (module 1)
+
+New Pro track `ml-system-design` (track 13), module `sizing-and-serving`, six concepts, each with explainer, by-hand grid, graded code and quiz: QPS and replica count (Little's law), model memory and KV cache, latency percentiles and fan-out tail, dynamic batching, cache hit rate with an LRU, and cost per 1,000 requests. Content only: no migration. Modules 2 (retrieval and ranking) and 3 (data and evaluation in production) are planned next.

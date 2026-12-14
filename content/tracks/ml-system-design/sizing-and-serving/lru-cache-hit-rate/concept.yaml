@@ -1,0 +1,17 @@
+id: lru-cache-hit-rate
+title: "Cache hit rate with an LRU"
+track: ml-system-design
+module: sizing-and-serving
+summary: "Simulate a least-recently-used cache to see how capacity and request patterns decide the hit rate, and how much load a cache removes."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: lru_hit_rate
+    difficulty: medium
+  - type: quiz
+    path: quiz

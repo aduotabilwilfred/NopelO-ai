@@ -1,0 +1,5 @@
+title: "From one backend to five"
+instructions: "Ten calls took [10, 12, 11, 200, 13, 12, 11, 10, 14, 300] ms. Slow means over 100 ms. A request fans out to 5 backends."
+grids:
+  - {"label": "slow fraction p, all-fast probability, request-slow probability", "caption": "2 of 10; then (1 - p)^5; then 1 minus that", "rows": [[0.2, 0.328, 0.672]], "blank": true, "explain": ["2 of the 10 calls (200 and 300) are over 100 ms: 2 / 10 = 0.2.", "All 5 calls must be fast: 0.8^5 = 0.32768, about 0.328.", "1 - 0.328 = 0.672. A request is slow two times out of three."]}
+  - {"label": "p = 0.01 and 100 backends: all-fast probability, request-slow probability", "rows": [[0.366, 0.634]], "blank": true, "explain": ["0.99^100 is about 0.366.", "1 - 0.366 = 0.634. One call in a hundred being slow makes most requests slow."]}
