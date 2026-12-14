@@ -50,3 +50,4 @@ If "network closed" is Broken, learner code can reach the internet: stop and fix
 - [ ] `AUTH_URL` is `https://nopelo.ai`. Migrations 0006 to 0014 have run on the production database.
 - [ ] Landing page images: confirm you have the right to use the brain network, loss surface and transformer figures.
 - [ ] Back up the database once, then restore the backup somewhere to prove it works.
+- [ ] Make a certificate public, paste its link into WhatsApp or X: a card with the name and track appears. Download the PDF and open it in a phone PDF viewer and on a computer.
