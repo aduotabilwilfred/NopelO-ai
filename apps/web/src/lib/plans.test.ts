@@ -50,3 +50,17 @@ describe("promo maths", () => {
     expect(normalizeCode(5)).toBeNull();
   });
 });
+
+import { renewalReminderDue } from "./plans";
+
+describe("renewal reminder", () => {
+  const now = new Date("2026-03-10T00:00:00Z");
+  const inDays = (d: number) => new Date(now.getTime() + d * 86_400_000);
+  it("is due only in the last three days before access ends", () => {
+    expect(renewalReminderDue(inDays(3), now)).toBe(true);
+    expect(renewalReminderDue(inDays(1), now)).toBe(true);
+    expect(renewalReminderDue(inDays(3.01), now)).toBe(false);
+    expect(renewalReminderDue(inDays(-1), now)).toBe(false);
+    expect(renewalReminderDue(null, now)).toBe(false);
+  });
+});

@@ -320,3 +320,16 @@ export const hintUses = pgTable(
   },
   (t) => [uniqueIndex("hint_uses_one_idx").on(t.userId, t.track, t.concept, t.hintKey)],
 );
+
+/** One "your Pro ends soon" email per learner per end date, so the reminder job can run as often as it likes. */
+export const renewalNotices = pgTable(
+  "renewal_notices",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    accessUntil: timestamp("access_until", { withTimezone: true }).notNull(),
+    sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("renewal_notices_one_idx").on(t.userId, t.accessUntil)],
+);

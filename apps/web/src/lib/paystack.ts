@@ -44,3 +44,4 @@ export function validSignature(rawBody: string, signature: string | null): boole
   const b = Buffer.from(signature);
   return a.length === b.length && timingSafeEqual(a, b);
 }
+

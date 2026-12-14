@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, ne, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { payments, promoCodes, users } from "@/db/schema";
 import { sendEmail } from "./email";
@@ -75,8 +75,15 @@ export async function settlePayment(reference: string): Promise<Settled> {
   if (!row || !isPlanId(row.plan)) return "unknown";
   if (row.status === "paid") return "already";
   const tx = await verifyTransaction(reference);
-  if (tx.status !== "success") return tx.status === "failed" || tx.status === "abandoned" ? "failed" : "pending";
-  if (tx.amount !== row.amountCents || tx.currency !== row.currency) return "failed";
+  if (tx.status !== "success") {
+    if (tx.status !== "failed" && tx.status !== "abandoned") return "pending";
+    await db.update(payments).set({ status: "failed" }).where(and(eq(payments.id, row.id), eq(payments.status, "pending")));
+    return "failed";
+  }
+  if (tx.amount !== row.amountCents || tx.currency !== row.currency) {
+    await db.update(payments).set({ status: "failed" }).where(and(eq(payments.id, row.id), eq(payments.status, "pending")));
+    return "failed";
+  }
 
   return db.transaction(async (db2) => {
     const prior = await db2.select({ plan: payments.plan, accessUntil: payments.accessUntil }).from(payments).where(and(eq(payments.userId, row.userId), eq(payments.status, "paid")));
@@ -104,7 +111,7 @@ async function sendReceipt(userId: string, plan: PlanId, reference: string, amou
     await sendEmail({
       to: u.email,
       subject: "Your NopelO Pro receipt",
-      text: [`Hi ${u.name},`, "", `Thank you. NopelO Pro (${p.label}) is on. We charged $${(amountCents / 100).toFixed(2)} USD.`, `Reference: ${reference}`, "", "Each payment buys a fixed period and does not renew by itself.", "", "Questions? Reply to this email."].join("\n"),
+      text: [`Hi ${u.name},`, "", `Thank you. NopelO Pro (${p.label}) is on. We charged $${(amountCents / 100).toFixed(2)} USD.`, `Reference: ${reference}`, "", "Each payment buys a fixed period and does not renew by itself. All payments are final and non-refundable.", "", "Questions? Reply to this email."].join("\n"),
     });
   } catch (e) {
     console.error("receipt email failed:", e instanceof Error ? e.message : e);
@@ -117,4 +124,10 @@ export type PaymentRow = { reference: string; plan: PlanId; amountCents: number;
 export async function paymentHistory(userId: string): Promise<PaymentRow[]> {
   const rows = await getDb().select().from(payments).where(and(eq(payments.userId, userId), eq(payments.status, "paid"))).orderBy(desc(payments.paidAt));
   return rows.filter((r) => isPlanId(r.plan) && r.paidAt).map((r) => ({ reference: r.reference, plan: r.plan as PlanId, amountCents: r.amountCents, currency: r.currency, paidAt: r.paidAt!, accessUntil: r.accessUntil, promoCode: r.promoCode }));
+}
+
+/** True when the learner's most recent checkout failed or was abandoned and nothing has been paid since. Drives a "try again" note. */
+export async function lastPaymentFailed(userId: string): Promise<boolean> {
+  const [latest] = await getDb().select({ status: payments.status, plan: payments.plan, createdAt: payments.createdAt }).from(payments).where(and(eq(payments.userId, userId), ne(payments.plan, TRIAL_PLAN))).orderBy(desc(payments.createdAt)).limit(1);
+  return Boolean(latest && latest.status === "failed" && Date.now() - latest.createdAt.getTime() < 7 * 86_400_000);
 }

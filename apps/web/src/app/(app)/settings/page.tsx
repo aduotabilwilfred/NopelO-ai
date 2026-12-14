@@ -5,7 +5,7 @@ import { auth } from "@/auth";
 import { AppearanceForm, DeleteAccountForm, ProfileForm, SettingRow } from "@/components/SettingsForms";
 import { getProfile } from "@/lib/profile";
 import { TrialButton } from "@/components/TrialButton";
-import { getAccess, paymentHistory, trialEligible } from "@/lib/billing";
+import { getAccess, lastPaymentFailed, paymentHistory, trialEligible } from "@/lib/billing";
 import { PLANS, daysLeft } from "@/lib/plans";
 
 export const metadata: Metadata = { title: "Settings | NopelO" };
@@ -29,7 +29,7 @@ export default async function SettingsPage() {
   if (!session) redirect("/sign-in");
   const profile = await getProfile(session.user.id);
   if (!profile) redirect("/sign-in");
-  const [access, history, canTrial] = await Promise.all([getAccess(session.user.id), paymentHistory(session.user.id), trialEligible(session.user.id)]);
+  const [access, history, canTrial, failedLast] = await Promise.all([getAccess(session.user.id), paymentHistory(session.user.id), trialEligible(session.user.id), lastPaymentFailed(session.user.id)]);
   const left = daysLeft(access.until, new Date());
   const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const initials = profile.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
@@ -85,8 +85,11 @@ export default async function SettingsPage() {
               </Link>
             )}
           </div>
+          {failedLast && !access.lifetime && (
+            <p className="well errtext" role="status" data-testid="payment-failed" style={{ margin: 0, padding: "12px 16px", fontSize: 14 }}>Your last payment did not go through, so you were not charged. You can try again with the same or another card or wallet.</p>
+          )}
           {access.pro && !access.lifetime && (
-            <p className="muted" style={{ margin: 0, fontSize: 14 }}>Paying early adds time on top of what is left. Or <Link href="/checkout?plan=lifetime">go lifetime for $249</Link>.</p>
+            <p className="muted" style={{ margin: 0, fontSize: 14 }}>Paying early adds time on top of what is left. Payments are final and non-refundable. Or <Link href="/checkout?plan=lifetime">go lifetime for $249</Link>.</p>
           )}
           <div>
             <h3 style={{ margin: "0 0 8px", fontSize: 16 }}>Receipts</h3>

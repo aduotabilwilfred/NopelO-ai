@@ -56,3 +56,12 @@ export function normalizeCode(raw: unknown): string | null {
   const c = raw.trim().toUpperCase();
   return /^[A-Z0-9_-]{3,24}$/.test(c) ? c : null;
 }
+
+/** The reminder goes out when this many days or fewer of Pro are left. */
+export const RENEWAL_REMINDER_DAYS = 3;
+
+export function renewalReminderDue(until: Date | null, now: Date): boolean {
+  if (!until) return false;
+  const left = until.getTime() - now.getTime();
+  return left > 0 && left <= RENEWAL_REMINDER_DAYS * 86_400_000;
+}
