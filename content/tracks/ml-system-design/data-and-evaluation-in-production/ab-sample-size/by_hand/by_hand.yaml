@@ -1,0 +1,5 @@
+title: "How many users?"
+instructions: "Baseline rate 10%. You want to detect a lift to 12% (d = 0.02) with z_a = 1.96 and z_b = 0.84."
+grids:
+  - {"label": "variance sum, (z_a + z_b)^2, users per arm", "caption": "0.1 x 0.9 + 0.12 x 0.88; then 2.8 squared; then multiply and divide by d^2", "rows": [[0.1956, 7.84, 3833.76]], "blank": true, "explain": ["0.1 x 0.9 = 0.09 and 0.12 x 0.88 = 0.1056. Sum: 0.1956.", "1.96 + 0.84 = 2.8, and 2.8 squared is 7.84.", "7.84 x 0.1956 / 0.0004 = 3833.76. Round up to 3,834 per arm."]}
+  - {"label": "users per arm after rounding up, and for both arms together", "rows": [[3834, 7668]], "blank": true, "explain": ["You cannot recruit a fraction of a user: round 3833.76 up to 3,834.", "Two arms: 2 x 3,834 = 7,668 users in total."]}

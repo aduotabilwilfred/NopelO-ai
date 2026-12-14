@@ -1,0 +1,17 @@
+id: drift-psi
+title: "Drift score with PSI"
+track: ml-system-design
+module: data-and-evaluation-in-production
+summary: "Summarise how far a feature's current distribution has moved from a reference using the population stability index."
+prerequisites: ["train-serve-skew"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: psi
+    difficulty: medium
+  - type: quiz
+    path: quiz

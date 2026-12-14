@@ -1,0 +1,17 @@
+id: metric-monitoring
+title: "Online metric monitoring"
+track: ml-system-design
+module: data-and-evaluation-in-production
+summary: "Watch a metric over time against a smoothed baseline and raise an alert at the first value that jumps too far from it."
+prerequisites: ["drift-psi"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: ewma_alert
+    difficulty: hard
+  - type: quiz
+    path: quiz

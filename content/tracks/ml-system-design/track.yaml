@@ -1,6 +1,6 @@
 id: ml-system-design
 title: "ML system design"
-summary: "Size, serve and measure ML systems: capacity, memory, latency, batching, caching, retrieval and ranking, as small graded NumPy problems."
+summary: "Size, serve and measure ML systems: capacity, memory, latency, batching, caching, retrieval and ranking, data and evaluation in production, as small graded NumPy problems."
 order: 13
 modules:
   - id: sizing-and-serving
@@ -9,3 +9,6 @@ modules:
   - id: retrieval-and-ranking
     title: Retrieval and ranking
     concepts: ["top-k-retrieval", "hyperplane-hashing", "two-tower-scoring", "ndcg-at-k", "ranking-funnel", "negative-sampling"]
+  - id: data-and-evaluation-in-production
+    title: Data and evaluation in production
+    concepts: ["train-serve-skew", "drift-psi", "ab-sample-size", "calibration-error", "feature-hashing", "metric-monitoring"]

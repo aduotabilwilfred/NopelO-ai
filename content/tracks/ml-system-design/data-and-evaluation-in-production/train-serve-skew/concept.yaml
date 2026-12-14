@@ -1,0 +1,17 @@
+id: train-serve-skew
+title: "Train-serve skew"
+track: ml-system-design
+module: data-and-evaluation-in-production
+summary: "Compare each feature's distribution at training time and at serving time, to catch pipelines that feed the model different data than it learned from."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: feature_skew
+    difficulty: easy
+  - type: quiz
+    path: quiz

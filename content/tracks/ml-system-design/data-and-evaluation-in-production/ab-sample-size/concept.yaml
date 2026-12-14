@@ -1,0 +1,17 @@
+id: ab-sample-size
+title: "A/B test sample size"
+track: ml-system-design
+module: data-and-evaluation-in-production
+summary: "Work out how many users each arm of an A/B test needs before a small lift in a rate can be told apart from noise."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: sample_size_per_arm
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -1,0 +1,17 @@
+id: calibration-error
+title: "Calibration error"
+track: ml-system-design
+module: data-and-evaluation-in-production
+summary: "Check whether predicted probabilities mean what they say: of the cases scored 0.8, do about 80% turn out positive?"
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: expected_calibration_error
+    difficulty: medium
+  - type: quiz
+    path: quiz
