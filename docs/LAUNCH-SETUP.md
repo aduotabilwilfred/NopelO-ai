@@ -4,8 +4,9 @@ The code for the grader, email and checkout is in the repo and tested against fa
 These steps connect it to the real services. Do them in order.
 
 ## 1. Database (Render)
-Run `pnpm --filter ./apps/web db:migrate` against the production database. Migrations 0006 to 0011 are new
-(study lists, mock credit, discuss, issue reports, payments).
+Run `pnpm --filter ./apps/web db:migrate` against the production database. Run every migration up to 0018 (study lists, mock credit,
+discuss, issue reports, payments, trial and promo codes, editorial peeks, hint charges, renewal notices, student
+verifications, saved tutor chats).
 
 ## 2. Grader (Modal)
 1. Create a Modal account, then `pip install modal && modal setup`.
@@ -31,13 +32,17 @@ Run `pnpm --filter ./apps/web db:migrate` against the production database. Migra
 ## 5. Moderation
 Set `ADMIN_EMAILS=you@example.com` on Render, then open `/admin/discuss`.
 
-## 6. Tutor (optional)
+## 6. Renewal reminders (Render Cron Job)
+Set `CRON_SECRET` on Render (a long random string), then add a daily Cron Job running:
+`curl -fsS -X POST -H "authorization: Bearer $CRON_SECRET" https://nopelo.ai/api/cron/renewals`
+
+## 7. Tutor (optional)
 Set `TUTOR_API_URL`, `TUTOR_API_KEY`, `TUTOR_MODEL` to switch the AI tutor on.
 
 After this, work through `docs/LAUNCH-CHECKLIST.md` and the **/admin/health** page, which test each service for real.
 
 ## How Pro works today
-- Tracks 4 to 12 are Pro. Their explainers are free; by-hand, shapes, derivation, code and quiz need Pro.
+- Tracks 4 to 13 are Pro. Their explainers are free; by-hand, shapes, derivation, code and quiz need Pro.
 - Each payment buys a fixed period: monthly 31 days, annual 366 days, lifetime forever. It does not renew by
   itself (no Paystack subscription plans yet). Paying early adds time.
 - Certificates: each has a Download PDF button (A4, names with accents print correctly) and a share image that shows when a public link is posted. Private certificates never produce a named share image. The visual redesign is still to come. Issued when every concept in a Pro track is mastered while you have Pro; private until the learner makes the link public.
