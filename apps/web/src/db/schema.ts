@@ -333,3 +333,23 @@ export const renewalNotices = pgTable(
   },
   (t) => [uniqueIndex("renewal_notices_one_idx").on(t.userId, t.accessUntil)],
 );
+
+/** A learner's proof of being a student: a school email that they confirmed by link. One row per learner. */
+export const studentVerifications = pgTable(
+  "student_verifications",
+  {
+    userId: uuid("user_id")
+      .primaryKey()
+      .references(() => users.id, { onDelete: "cascade" }),
+    schoolEmail: text("school_email").notNull(),
+    tokenHash: text("token_hash").notNull().unique(),
+    /** The confirmation link works until this time. */
+    linkExpiresAt: timestamp("link_expires_at", { withTimezone: true }).notNull(),
+    verifiedAt: timestamp("verified_at", { withTimezone: true }),
+    /** The student discount applies until this time; the learner confirms again after it. */
+    validUntil: timestamp("valid_until", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  // one school address cannot give the discount to several accounts
+  (t) => [uniqueIndex("student_verified_email_idx").on(t.schoolEmail).where(sql`${t.verifiedAt} is not null`)],
+);

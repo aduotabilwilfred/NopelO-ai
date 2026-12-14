@@ -6,6 +6,11 @@ import { payments, promoCodes, users } from "@/db/schema";
 import { sendEmail } from "./email";
 import { PLANS, TRIAL_DAYS, TRIAL_PLAN, accessFrom, amountInCents, extendUntil, isPlanId, type Access, type PlanId } from "./plans";
 import { checkPromo, type PromoCheck } from "./promo";
+import { studentStatus } from "./student";
+import { studentDiscountCents, studentPlanEligible, trialEligibleFrom } from "./studentMath";
+
+/** Stored as the promo code on payments that got the student price. It is not a real code, so no code use is counted. */
+export const STUDENT_CODE = "STUDENT-VERIFIED";
 import { initializeTransaction, verifyTransaction } from "./paystack";
 
 export async function getAccess(userId: string | null | undefined): Promise<Access> {
@@ -21,8 +26,7 @@ const isAccessRow = (r: { plan: string; accessUntil: Date | null }): r is Access
 export async function trialEligible(userId: string | null | undefined): Promise<boolean> {
   if (!userId) return false;
   const rows = await getDb().select({ plan: payments.plan, status: payments.status }).from(payments).where(eq(payments.userId, userId));
-  if (rows.some((r) => r.plan === TRIAL_PLAN)) return false;
-  return !rows.some((r) => r.status === "paid");
+  return trialEligibleFrom(rows);
 }
 
 /** Starts the 7-day trial with no card. Returns false if the learner is not eligible. */
@@ -57,6 +61,9 @@ export async function startCheckout(user: { id: string; email: string }, plan: P
     if (!c.ok) throw new PromoError(c.reason);
     amountCents = c.amountCents;
     promoCode = c.code;
+  } else if (studentPlanEligible(plan) && (await studentStatus(user.id)).active) {
+    amountCents = studentDiscountCents(amountCents);
+    promoCode = STUDENT_CODE;
   }
   await getDb().insert(payments).values({ userId: user.id, reference, plan, amountCents, currency: "USD", promoCode });
   const tx = await initializeTransaction({ email: user.email, amountCents, currency: "USD", reference, callbackUrl: `${siteUrl()}/checkout/success?reference=${reference}`, plan });
