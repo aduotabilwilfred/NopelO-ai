@@ -58,7 +58,7 @@ export default async function Home() {
         <div style={{ ...wrap, display: "flex", flexDirection: "column", gap: 40 }}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 16 }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <h2 style={h2}>Twelve tracks, from vectors to reinforcement learning, NLP, vision and data skills</h2>
+              <h2 style={h2}>Thirteen tracks, from vectors to reinforcement learning, NLP, vision, data skills and ML system design</h2>
               <p className="muted" style={{ margin: 0, fontSize: 18, lineHeight: "28px", maxWidth: 640 }}>
                 Each track builds on the one before. New concepts are added as they are written and tested.
               </p>
@@ -124,7 +124,7 @@ export default async function Home() {
                 </div>
               </div>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
-                {["Tracks 1–3 in full: Vectors, Linear algebra, Calculus", "Every visual explainer, in all twelve tracks", "Progress, XP and submission history"].map((t) => (
+                {["Tracks 1–3 in full: Vectors, Linear algebra, Calculus", "Every visual explainer, in all thirteen tracks", "Progress, XP and submission history"].map((t) => (
                   <li key={t} style={{ display: "flex", gap: 10 }}>{check}<span>{t}</span></li>
                 ))}
               </ul>
@@ -140,7 +140,7 @@ export default async function Home() {
                 <p className="muted" style={{ margin: "4px 0 0", fontSize: 14 }}>or $96 a year, or $249 once.</p>
               </div>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
-                {["All twelve tracks, including Transformers and LLMs", "Editorials and solutions", "AI tutor on every exercise"].map((t) => (
+                {["All thirteen tracks, including Transformers and LLMs", "Editorials and solutions", "AI tutor on every exercise"].map((t) => (
                   <li key={t} style={{ display: "flex", gap: 10 }}>{check}<span>{t}</span></li>
                 ))}
               </ul>

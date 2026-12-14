@@ -1,0 +1,6 @@
+title: "Close the batches"
+instructions: "Requests arrive at t = 0, 1, 2, 10, 11 seconds. A batch closes when it holds 3 requests or 5 seconds after its first request."
+grids:
+  - {"label": "batch sizes", "caption": "the first three arrive together, the last two are alone", "rows": [[3, 2]], "blank": true, "explain": ["Requests at 0, 1 and 2 fill the batch of 3.", "Requests at 10 and 11 start a new batch; nothing else arrives before it times out, so it holds 2."]}
+  - {"label": "wait of each request", "caption": "batch 1 closes at t = 2, batch 2 closes at t = 15", "rows": [[2, 1, 0, 5, 4]], "blank": true, "explain": ["Request at 0 waits until the batch is full at t = 2: 2 s.", "Request at 1 waits 2 - 1 = 1 s.", "Request at 2 completes the batch and waits 0 s.", "Batch 2 times out at 10 + 5 = 15, so the request at 10 waits 5 s.", "The request at 11 waits 15 - 11 = 4 s."]}
+  - {"label": "mean wait", "rows": [[2.4]], "blank": true, "explain": ["(2 + 1 + 0 + 5 + 4) / 5 = 12 / 5 = 2.4 s."]}

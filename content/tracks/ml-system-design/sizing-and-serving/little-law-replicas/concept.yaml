@@ -1,0 +1,17 @@
+id: little-law-replicas
+title: "QPS and replica count"
+track: ml-system-design
+module: sizing-and-serving
+summary: "Turn traffic and latency into requests in flight (Little's law), then into the number of replicas to run with headroom."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: replicas_needed
+    difficulty: easy
+  - type: quiz
+    path: quiz

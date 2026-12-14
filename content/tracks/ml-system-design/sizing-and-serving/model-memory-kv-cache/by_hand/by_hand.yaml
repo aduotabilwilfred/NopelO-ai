@@ -1,0 +1,5 @@
+title: "Fit a 7B model"
+instructions: "A 7B model in 16-bit (2 bytes). It has 32 layers, 8 KV heads, head dimension 128, and the cache uses 2 bytes. Use 1 GB = 10^9 bytes."
+grids:
+  - {"label": "weights GB, KV KB per token, KV GB for one 4096-token sequence", "caption": "7e9 x 2; then 2 x 32 x 8 x 128 x 2 bytes; then x 4096", "rows": [[14, 131.072, 0.537]], "blank": true, "explain": ["7 billion x 2 bytes = 14 billion bytes = 14 GB.", "2 x 32 x 8 x 128 x 2 = 131,072 bytes, about 131 KB for every token.", "131,072 x 4096 = 536,870,912 bytes, about 0.537 GB per sequence."]}
+  - {"label": "KV GB for a batch of 16", "rows": [[8.59]], "blank": true, "explain": ["16 x 0.537 = 8.59 GB, more than half the size of the weights."]}

@@ -1,0 +1,17 @@
+id: latency-tail-fanout
+title: "Latency percentiles and the fan-out tail"
+track: ml-system-design
+module: sizing-and-serving
+summary: "Measure how often one call is slow, then see how fan-out to many backends makes almost every request wait on a slow one."
+prerequisites: ["little-law-replicas"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: slow_fraction
+    difficulty: medium
+  - type: quiz
+    path: quiz

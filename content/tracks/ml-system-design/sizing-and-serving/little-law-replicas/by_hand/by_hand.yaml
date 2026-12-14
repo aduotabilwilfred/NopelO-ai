@@ -1,0 +1,5 @@
+title: "How many replicas?"
+instructions: "Traffic is 150 requests per second, each takes 0.2 s. A replica handles 8 at once and we plan for 75% utilisation."
+grids:
+  - {"label": "in flight, usable per replica, replicas", "caption": "150 x 0.2, then 8 x 0.75, then divide and round up", "rows": [[30, 6, 5]], "blank": true, "explain": ["Little's law: 150 x 0.2 = 30 requests in flight.", "Plan for 75% of 8: 8 x 0.75 = 6 requests per replica.", "30 / 6 = 5 exactly, so 5 replicas."]}
+  - {"label": "if latency doubles to 0.4 s: in flight, replicas", "rows": [[60, 10]], "blank": true, "explain": ["150 x 0.4 = 60 requests in flight.", "60 / 6 = 10 replicas. Slower responses double the fleet."]}

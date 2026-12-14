@@ -1,0 +1,17 @@
+id: dynamic-batching
+title: "Dynamic batching"
+track: ml-system-design
+module: sizing-and-serving
+summary: "Group requests into batches that close when full or when the oldest has waited too long, and measure the waiting this adds."
+prerequisites: ["little-law-replicas"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: batch_wait_stats
+    difficulty: hard
+  - type: quiz
+    path: quiz
