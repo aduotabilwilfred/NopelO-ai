@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { ASK_TUTOR_EVENT } from "@/lib/searchIndex";
 
 type Msg = { role: "user" | "assistant"; content: string };
 type Step = "explain" | "derivation" | "by hand" | "shapes" | "code" | "quiz";
@@ -19,7 +20,7 @@ const icon = (d: string, size = 18, stroke = "currentColor") => (
 const SPARK = "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z";
 
 /** A button in the concept header that opens the tutor drawer: hints and questions, never the answer. */
-export function TutorPanel({ track, concept, step, signedIn, shortcut = false }: { track: string; concept: string; step: Step; signedIn: boolean; shortcut?: boolean }) {
+export function TutorPanel({ track, concept, step, signedIn, shortcut = false, searchBox = false }: { track: string; concept: string; step: Step; signedIn: boolean; shortcut?: boolean; searchBox?: boolean }) {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
@@ -29,13 +30,24 @@ export function TutorPanel({ track, concept, step, signedIn, shortcut = false }:
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (!shortcut) return;
+    if (!shortcut || searchBox) return;
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setOpen(true); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [shortcut]);
+  }, [shortcut, searchBox]);
+  const sendRef = useRef<(c: string) => Promise<void>>(async () => {});
+  useEffect(() => {
+    if (!shortcut && !searchBox) return;
+    const onAsk = (e: Event) => {
+      const text = (e as CustomEvent<{ text?: string }>).detail?.text;
+      setOpen(true);
+      if (text) void sendRef.current(text);
+    };
+    window.addEventListener(ASK_TUTOR_EVENT, onAsk);
+    return () => window.removeEventListener(ASK_TUTOR_EVENT, onAsk);
+  }, [shortcut, searchBox]);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, busy, note]);
   useEffect(() => {
     if (!open) return;
@@ -65,10 +77,11 @@ export function TutorPanel({ track, concept, step, signedIn, shortcut = false }:
     }
   }
 
+  sendRef.current = send;
   return (
     <>
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
-        {icon(SPARK, 16)}Ask the tutor{shortcut && <kbd className="mono m-hide" aria-hidden="true" style={{ fontSize: 11, color: "var(--muted)", border: "1px solid var(--line)", borderRadius: 6, padding: "0 5px" }}>Ctrl K</kbd>}
+        {icon(SPARK, 16)}Ask the tutor{shortcut && !searchBox && <kbd className="mono m-hide" aria-hidden="true" style={{ fontSize: 11, color: "var(--muted)", border: "1px solid var(--line)", borderRadius: 6, padding: "0 5px" }}>Ctrl K</kbd>}
       </button>
       {open && (
         <aside role="dialog" aria-label="AI tutor" style={{ position: "fixed", top: 0, right: 0, bottom: 0, width: "min(360px, 100vw)", zIndex: 60, borderLeft: "2.5px solid var(--outline)", background: "var(--panel)", display: "flex", flexDirection: "column", boxShadow: "-8px 0 24px rgba(0,0,0,.25)" }}>

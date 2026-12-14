@@ -3,7 +3,7 @@ import { auth } from "@/auth";
 import { signOutAction } from "@/auth/actions";
 import { getActivity } from "@/lib/activity";
 import { getProgress, totalXp } from "@/lib/progress";
-import { loadCatalog, STEP_PATH } from "@/lib/content";
+import { loadCatalog, searchItemsFromCatalog } from "@/lib/content";
 import { HeaderSearch } from "./HeaderSearch";
 import { Logo } from "./Logo";
 import { BottomNav } from "./BottomNav";
@@ -28,7 +28,7 @@ function initials(name: string) {
 export async function AppHeader() {
   const session = await auth();
   const catalogAll = await loadCatalog();
-  const searchItems = catalogAll.flatMap((t) => t.modules.flatMap((m) => m.concepts.map((c) => ({ title: c.title, track: t.title, href: `/learn/${t.id}/${c.id}${STEP_PATH[c.firstStep]}` }))));
+  const searchItems = searchItemsFromCatalog(catalogAll);
   let xp: number | null = null;
   let streak = 0;
   if (session) {
