@@ -1,0 +1,6 @@
+title: "Train-serve skew quiz"
+questions:
+  - {"type": "numeric", "prompt": "A feature has training mean 50 and std 10. In serving its mean is 65. What is the skew?", "answer": 1.5, "tolerance": 0.01, "explain_right": "|65 - 50| / 10 = 1.5.", "explain_wrong": "Skew = 15 / 10 = 1.5 training standard deviations."}
+  - {"type": "numeric", "prompt": "Training std is 4 and serving mean equals training mean. What is the skew?", "answer": 0, "tolerance": 0, "explain_right": "Equal means give 0.", "explain_wrong": "The means match, so the difference is 0."}
+  - {"type": "mc", "prompt": "Which is a classic cause of train-serve skew?", "options": ["A feature computed by different code in training and serving", "A larger GPU", "More replicas", "A shorter prompt"], "answer": 0, "explain_right": "Two implementations of one feature drift apart.", "explain_wrong": "Skew comes from the data pipeline, not from hardware or replica count."}
+  - {"type": "bug", "prompt": "Spot the bug: the skew looks tiny even for a badly shifted feature. Click the faulty line.", "lines": ["diff = np.abs(serve.mean(0) - train.mean(0))", "return diff / serve.std(0)"], "answer": 1, "explain_right": "Scale by the training std; the serving std is the thing that may have changed.", "explain_wrong": "The difference is right. Check which std divides it."}

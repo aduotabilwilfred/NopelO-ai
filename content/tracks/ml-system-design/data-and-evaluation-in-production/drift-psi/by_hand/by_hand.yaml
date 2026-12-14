@@ -1,0 +1,5 @@
+title: "Two bins"
+instructions: "The reference splits 50 / 50 into two bins. In production, 70% of values land in bin 0 and 30% in bin 1."
+grids:
+  - {"label": "term for bin 0 and bin 1", "caption": "(a - e) x ln(a / e)", "rows": [[0.067, 0.102]], "blank": true, "explain": ["(0.7 - 0.5) x ln(0.7 / 0.5) = 0.2 x 0.3365 = 0.067.", "(0.3 - 0.5) x ln(0.3 / 0.5) = -0.2 x -0.5108 = 0.102. Both terms are positive."]}
+  - {"label": "PSI", "rows": [[0.17]], "blank": true, "explain": ["0.067 + 0.102 = 0.169, about 0.17: in the watch range of 0.1 to 0.25."]}

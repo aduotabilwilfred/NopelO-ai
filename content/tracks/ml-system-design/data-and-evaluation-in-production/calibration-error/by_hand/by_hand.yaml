@@ -1,0 +1,5 @@
+title: "Two bins"
+instructions: "Probabilities [0.1, 0.2, 0.8, 0.9, 0.7] with outcomes [0, 0, 1, 1, 0]. Use 2 equal bins: [0, 0.5) and [0.5, 1]."
+grids:
+  - {"label": "gap in bin 0 and in bin 1", "caption": "| mean probability - positive rate |", "rows": [[0.15, 0.133]], "blank": true, "explain": ["Bin 0 holds 0.1 and 0.2: mean 0.15. Both are negatives: rate 0. Gap 0.15.", "Bin 1 holds 0.8, 0.9, 0.7: mean 0.8. Two of three are positive: rate 0.667. Gap 0.133."]}
+  - {"label": "ECE", "caption": "weight each gap by bin size / 5", "rows": [[0.14]], "blank": true, "explain": ["(2 x 0.15 + 3 x 0.1333) / 5 = 0.7 / 5 = 0.14."]}

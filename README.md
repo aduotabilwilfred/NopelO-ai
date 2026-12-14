@@ -304,3 +304,7 @@ New Pro track `ml-system-design` (track 13), module `sizing-and-serving`, six co
 ## Sprint 92: ML system design, module 2
 
 Module `retrieval-and-ranking` added to `ml-system-design`: top-k retrieval, approximate search with random hyperplanes, two-tower scoring with an in-batch softmax, recall and NDCG at k, the candidate-to-ranking funnel, and negative sampling. Content only, no migration.
+
+## Sprint 93: ML system design, module 3
+
+Module `data-and-evaluation-in-production` added, which completes the track at 18 concepts: train-serve skew, drift score with PSI, A/B test sample size, calibration error (ECE), feature hashing (FNV-1a), and online metric monitoring with an EWMA alert. Content only, no migration.

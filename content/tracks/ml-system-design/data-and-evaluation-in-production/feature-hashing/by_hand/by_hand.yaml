@@ -1,0 +1,5 @@
+title: "Fill the buckets"
+instructions: "There are 4 buckets. Four tokens hash to buckets 2, 0, 2, 1 (in that order). Count them."
+grids:
+  - {"label": "counts per bucket 0 to 3", "caption": "two tokens collide in bucket 2", "rows": [[1, 1, 2, 0]], "blank": true, "explain": ["One token (the second) lands in bucket 0.", "One token (the fourth) lands in bucket 1.", "Two tokens land in bucket 2: a collision, so the count is 2.", "No token lands in bucket 3."]}
+  - {"label": "the total of all counts", "rows": [[4]], "blank": true, "explain": ["Hashing never loses a token: the counts always add up to the number of tokens, 4."]}

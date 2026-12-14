@@ -1,0 +1,6 @@
+title: "Small lifts need big samples"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "Small lifts need big samples", "paragraphs": ["An A/B test compares a baseline rate p1 (say a 10% click rate) with a variant. To detect a lift to p2 = p1 + d with a 5% false-alarm rate and 80% power, each arm needs about n = (z_a + z_b)^2 x (p1(1 - p1) + p2(1 - p2)) / d^2 users.", "For a two-sided 5% test z_a = 1.96, and for 80% power z_b = 0.84, so (z_a + z_b)^2 = 7.84. Halving the lift you want to detect multiplies n by four, because d is squared. Always round up: 3,833.76 users means 3,834."], "formula": "n per arm = ceil( (z_a + z_b)^2 x (p1(1 - p1) + p2(1 - p2)) / (p2 - p1)^2 )"}
+  - {"type": "facts", "heading": "Details", "intro": "Keep in mind:", "items": [{"title": "Inverse square", "detail": "a lift half the size needs four times the users."}, {"title": "Peeking", "detail": "stopping the moment p < 0.05 inflates false alarms; fix n in advance."}, {"title": "Rates near 0", "detail": "rare events (tiny p) need more users for the same relative lift."}]}
+  - {"type": "code", "heading": "In NumPy", "code": "import numpy as np\np1, d = 0.10, 0.02\np2 = p1 + d\nvar = p1*(1-p1) + p2*(1-p2)                  # 0.1956\nn = (1.96 + 0.84)**2 * var / d**2           # 3833.76\nint(np.ceil(n))                              # 3834"}

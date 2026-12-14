@@ -1,0 +1,6 @@
+title: "Find the alert"
+instructions: "Values [10, 10, 11, 10, 15]. Alpha 0.5, threshold 3. The baseline starts at 10 (the first value)."
+grids:
+  - {"label": "baseline after each of the first four values", "caption": "ewma_t = 0.5 x_t + 0.5 ewma_(t-1)", "rows": [[10, 10, 10.5, 10.25]], "blank": true, "explain": ["The baseline starts at the first value: 10.", "0.5 x 10 + 0.5 x 10 = 10.", "0.5 x 11 + 0.5 x 10 = 10.5.", "0.5 x 10 + 0.5 x 10.5 = 10.25."]}
+  - {"label": "gap |x_t - baseline before it| for t = 1 to 4", "rows": [[0, 1, 0.5, 4.75]], "blank": true, "explain": ["|10 - 10| = 0.", "|11 - 10| = 1.", "|10 - 10.5| = 0.5.", "|15 - 10.25| = 4.75, larger than the threshold 3."]}
+  - {"label": "index of the first alert", "rows": [[4]], "blank": true, "explain": ["The first gap over 3 is at index 4 (value 15)."]}

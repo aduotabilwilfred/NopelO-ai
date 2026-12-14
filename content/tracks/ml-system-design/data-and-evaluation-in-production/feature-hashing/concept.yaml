@@ -1,0 +1,17 @@
+id: feature-hashing
+title: "Feature hashing"
+track: ml-system-design
+module: data-and-evaluation-in-production
+summary: "Map any number of distinct tokens into a fixed-size count vector with a stable hash, so no vocabulary has to be stored."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: hash_features
+    difficulty: medium
+  - type: quiz
+    path: quiz
