@@ -1,0 +1,17 @@
+id: hyperplane-hashing
+title: "Approximate search with random hyperplanes"
+track: ml-system-design
+module: retrieval-and-ranking
+summary: "Hash vectors into buckets by which side of random hyperplanes they fall on, so similar vectors share a bucket and search checks only that bucket."
+prerequisites: ["top-k-retrieval"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: hash_codes
+    difficulty: medium
+  - type: quiz
+    path: quiz

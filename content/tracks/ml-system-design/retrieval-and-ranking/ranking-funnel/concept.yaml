@@ -1,0 +1,17 @@
+id: ranking-funnel
+title: "The candidate-to-ranking funnel"
+track: ml-system-design
+module: retrieval-and-ranking
+summary: "Cut a huge catalogue down in stages, cheap models first and expensive ones last, and add up the latency of each stage."
+prerequisites: ["top-k-retrieval"]
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: funnel_cost_ms
+    difficulty: easy
+  - type: quiz
+    path: quiz

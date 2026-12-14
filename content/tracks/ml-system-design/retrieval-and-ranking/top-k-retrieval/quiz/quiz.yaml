@@ -1,0 +1,6 @@
+title: "Top-k retrieval quiz"
+questions:
+  - {"type": "numeric", "prompt": "A catalogue has 1,000,000 items and you want the top 10. How many items are returned?", "answer": 10, "tolerance": 0, "explain_right": "Only k items are returned.", "explain_wrong": "You return k = 10 items, however big the catalogue is."}
+  - {"type": "numeric", "prompt": "Scores [5, 1, 5, 3]. What is the index of the second result when ties go to the lower index?", "answer": 2, "tolerance": 0, "explain_right": "Index 0 and 2 tie at 5; 0 is first, so 2 is second.", "explain_wrong": "The two 5s are items 0 and 2. Item 0 first, item 2 second."}
+  - {"type": "mc", "prompt": "Why fix a tie-break rule?", "options": ["Results are the same on every run and every replica", "It makes the search faster", "It improves accuracy", "It reduces memory"], "answer": 0, "explain_right": "Stable results make debugging and caching reliable.", "explain_wrong": "A tie rule does not change speed or accuracy; it makes output repeatable."}
+  - {"type": "bug", "prompt": "Spot the bug: the worst items are returned. Click the faulty line.", "lines": ["order = np.argsort(scores)", "return order[:k]"], "answer": 0, "explain_right": "argsort is ascending. Sort -scores to put the best first.", "explain_wrong": "Slicing is fine. Look at the sort order."}

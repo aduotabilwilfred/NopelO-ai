@@ -1,0 +1,17 @@
+id: ndcg-at-k
+title: "Recall and NDCG at k"
+track: ml-system-design
+module: retrieval-and-ranking
+summary: "Score a ranked list so that putting the most relevant items near the top earns more than putting them lower down."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: ndcg_at_k
+    difficulty: medium
+  - type: quiz
+    path: quiz

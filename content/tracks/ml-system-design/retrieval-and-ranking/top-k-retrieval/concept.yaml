@@ -1,0 +1,17 @@
+id: top-k-retrieval
+title: "Top-k retrieval"
+track: ml-system-design
+module: retrieval-and-ranking
+summary: "Pick the k best-scoring items from a catalogue, in order, with a fixed rule for ties."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: by_hand
+    path: by_hand
+  - type: code
+    path: code
+    entry: top_k
+    difficulty: easy
+  - type: quiz
+    path: quiz

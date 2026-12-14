@@ -1,0 +1,5 @@
+title: "How often does a random draw hit a positive?"
+instructions: "A catalogue has 1,000 items. A user has 50 known positives."
+grids:
+  - {"label": "items you may sample, chance a uniform draw from all 1,000 is a positive", "rows": [[950, 0.05]], "blank": true, "explain": ["1000 - 50 = 950 items are allowed.", "50 / 1000 = 0.05."]}
+  - {"label": "expected positives among 100 draws that ignore the rule", "rows": [[5]], "blank": true, "explain": ["100 x 0.05 = 5 wrong negatives. Excluding positives removes them."]}

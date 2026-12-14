@@ -300,3 +300,7 @@ New content type `content/assessments/<id>.yaml`: questions (multiple choice, nu
 ## Sprint 91: ML system design track (module 1)
 
 New Pro track `ml-system-design` (track 13), module `sizing-and-serving`, six concepts, each with explainer, by-hand grid, graded code and quiz: QPS and replica count (Little's law), model memory and KV cache, latency percentiles and fan-out tail, dynamic batching, cache hit rate with an LRU, and cost per 1,000 requests. Content only: no migration. Modules 2 (retrieval and ranking) and 3 (data and evaluation in production) are planned next.
+
+## Sprint 92: ML system design, module 2
+
+Module `retrieval-and-ranking` added to `ml-system-design`: top-k retrieval, approximate search with random hyperplanes, two-tower scoring with an in-batch softmax, recall and NDCG at k, the candidate-to-ranking funnel, and negative sampling. Content only, no migration.
