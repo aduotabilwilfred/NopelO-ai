@@ -46,5 +46,6 @@ After this, work through `docs/LAUNCH-CHECKLIST.md` and the **/admin/health** pa
 - Refunds: Pro payments are final and non-refundable. There is no refund screen. If you ever choose to refund someone as a goodwill gesture, do it in the Paystack dashboard and tell the learner; their Pro time stays until you change it by hand.
 - Student discount: a learner confirms a school email in Settings > Plan and billing (a link is emailed to that address). Addresses ending in `.edu`, `.edu.xx` or `.ac.xx` are accepted, plus any domain you list in `STUDENT_EMAIL_DOMAINS` (comma separated, for schools that use something else). Verified students pay 40% less on monthly and annual Pro (not lifetime) for 365 days, applied automatically at checkout; a promo code, if entered, replaces it. One school address works for one account.
 - A free trial is never offered to anyone who has paid (including lifetime owners) or has had one.
-- Run migrations 0015 (hint charges), 0016 (renewal notices) and 0017 (student verifications) as well.
+- Run migrations 0015 (hint charges), 0016 (renewal notices), 0017 (student verifications) and 0018 (saved tutor chats) as well.
+- Tutor chats are saved per learner per concept (newest 60 kept), shown again when the tutor drawer opens, included in Settings > Your data, deleted with the account, and cleared by the learner with Clear chat.
 - Run migrations 0013 (trial and promo codes) and 0014 (editorial peeks) as well.

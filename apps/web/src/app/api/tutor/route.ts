@@ -3,6 +3,7 @@ import { z } from "zod";
 import { slugSchema } from "@nopelo/content-schema";
 import { auth } from "@/auth";
 import { loadCatalog } from "@/lib/content";
+import { saveExchange } from "@/lib/tutorChats";
 import { cleanMessages, makeLimiter, MAX_CHARS, systemPrompt } from "@/lib/tutorPrompt";
 
 /**
@@ -52,6 +53,14 @@ export async function POST(request: Request) {
     const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
     const reply = data.choices?.[0]?.message?.content?.trim().slice(0, MAX_CHARS * 2);
     if (!reply) return NextResponse.json({ error: "upstream" }, { status: 502 });
+    const asked = messages[messages.length - 1];
+    if (asked?.role === "user") {
+      try {
+        await saveExchange(session.user.id, parsed.data.track, parsed.data.concept, asked.content, reply);
+      } catch (e) {
+        console.error("tutor chat not saved:", e instanceof Error ? e.message : e); // the answer still reaches the learner
+      }
+    }
     return NextResponse.json({ reply });
   } catch {
     return NextResponse.json({ error: "upstream" }, { status: 502 });

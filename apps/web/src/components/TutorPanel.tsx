@@ -26,6 +26,7 @@ export function TutorPanel({ track, concept, step, signedIn, shortcut = false, s
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
+  const [loaded, setLoaded] = useState(false);
   const end = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
@@ -49,6 +50,15 @@ export function TutorPanel({ track, concept, step, signedIn, shortcut = false, s
     return () => window.removeEventListener(ASK_TUTOR_EVENT, onAsk);
   }, [shortcut, searchBox]);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, busy, note]);
+  useEffect(() => {
+    // Bring back the saved chat the first time the drawer opens on this concept.
+    if (!open || loaded || !signedIn) return;
+    setLoaded(true);
+    fetch(`/api/tutor/history?track=${encodeURIComponent(track)}&concept=${encodeURIComponent(concept)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { messages?: Msg[] } | null) => { if (d?.messages?.length) setMsgs((cur) => (cur.length ? cur : d.messages!)); })
+      .catch(() => {});
+  }, [open, loaded, signedIn, track, concept]);
   useEffect(() => {
     if (!open) return;
     input.current?.focus();
@@ -78,6 +88,16 @@ export function TutorPanel({ track, concept, step, signedIn, shortcut = false, s
   }
 
   sendRef.current = send;
+  async function clearChat() {
+    setMsgs([]);
+    setNote("");
+    try {
+      await fetch("/api/tutor/history", { method: "DELETE", headers: { "content-type": "application/json" }, body: JSON.stringify({ track, concept }) });
+    } catch {
+      // The drawer is already empty; the saved copy goes next time.
+    }
+  }
+
   return (
     <>
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
@@ -89,8 +109,9 @@ export function TutorPanel({ track, concept, step, signedIn, shortcut = false, s
             <span className="tile f-grape" style={{ width: 36, height: 36, borderRadius: 12 }}>{icon(SPARK, 18, "#1a1a2e")}</span>
             <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
               <strong style={{ fontSize: 15 }}>Tutor</strong>
-              <span className="muted" style={{ fontSize: 12 }}>Hints and questions, never the answer</span>
+              <span className="muted" style={{ fontSize: 12 }}>Hints and questions, never the answer. Saved on this concept.</span>
             </div>
+            {msgs.length > 0 && <button type="button" className="btn btn-ghost btn-sm" data-testid="tutor-clear" onClick={() => void clearChat()}>Clear chat</button>}
             <button type="button" className="btn btn-ghost btn-sm btn-icon" aria-label="Close tutor" onClick={() => setOpen(false)}>{icon("M6 6l12 12M18 6L6 18")}</button>
           </div>
           <div aria-live="polite" style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: 16, display: "flex", flexDirection: "column", gap: 12, background: "var(--sunk)" }}>

@@ -353,3 +353,20 @@ export const studentVerifications = pgTable(
   // one school address cannot give the discount to several accounts
   (t) => [uniqueIndex("student_verified_email_idx").on(t.schoolEmail).where(sql`${t.verifiedAt} is not null`)],
 );
+
+/** What a learner and the tutor said about one concept, so the chat is still there next time. The newest 60 per concept are kept. */
+export const tutorMessages = pgTable(
+  "tutor_messages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    track: text("track").notNull(),
+    concept: text("concept").notNull(),
+    role: text("role").notNull(),
+    content: text("content").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("tutor_messages_user_concept_idx").on(t.userId, t.track, t.concept, t.createdAt)],
+);
