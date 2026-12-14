@@ -5,7 +5,7 @@ import type { Trace } from "@/components/Scratchpad";
 import { Paywall } from "@/components/Paywall";
 import { isLocked } from "@/lib/gate";
 import { PhoneCodeGate } from "@/components/PhoneCodeGate";
-import { loadCatalog, loadCodeItem, loadShapes, loadSteps, STEP_PATH } from "@/lib/content";
+import { loadCatalog, loadCodeItem, loadShapes, loadSteps, STEP_PATH, searchItemsFromCatalog } from "@/lib/content";
 import { countThreads } from "@/lib/discuss";
 import { getPeek, hasPassed, loadEditorial } from "@/lib/editorial";
 import { getHintKeys } from "@/lib/hints";
@@ -82,6 +82,7 @@ export default async function ConceptPage({ params }: { params: Params }) {
       solved={progress ? progress.solved.has(conceptKey(track, concept)) : false}
       history={history.map((h) => ({ ...h, createdAt: h.createdAt.toISOString() }))}
       editorial={editorial}
+      searchItems={searchItemsFromCatalog(catalog)}
       hintsUsed={session?.user?.id ? await getHintKeys(session.user.id, track, concept) : []}
       assistedActive={assistedActive}
       title={item.concept.title}

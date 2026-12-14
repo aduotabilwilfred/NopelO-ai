@@ -11,6 +11,8 @@ import { OfflineBanner } from "./OfflineBanner";
 import { Scratchpad, type Trace } from "./Scratchpad";
 import { useRouter } from "next/navigation";
 import { TutorPanel } from "./TutorPanel";
+import { HeaderSearch } from "./HeaderSearch";
+import type { SearchItem } from "@/lib/searchIndex";
 import { ReportIssue } from "./ReportIssue";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor";
@@ -71,6 +73,8 @@ type Props = {
   solved: boolean;
   /** Hint keys already opened, such as "code:2". */
   hintsUsed: string[];
+  /** Every concept, for the header search box. */
+  searchItems: SearchItem[];
   discussCount: number;
   trace: Trace;
   history: PastAttempt[];
@@ -85,7 +89,7 @@ type Props = {
   pitfalls: string[];
 };
 
-export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, hintsUsed, discussCount, trace, history, editorial, assistedActive, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, hintsUsed, searchItems, discussCount, trace, history, editorial, assistedActive, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
   const router = useRouter();
   const [opened, setOpened] = useState<Set<string>>(() => new Set(hintsUsed));
   const hintFree = solved || !signedIn;
@@ -232,6 +236,8 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
           {nextHref ? <Link href={nextHref} aria-label="Next concept" className="btn btn-ghost btn-icon btn-sm">›</Link> : <span className="btn btn-ghost btn-icon btn-sm" aria-hidden="true" style={{ opacity: 0.3 }}>›</span>}
         </span>
         <span style={{ flex: 1 }} />
+        <span className="m-hide" style={{ display: "contents" }}><HeaderSearch items={searchItems} askTutor /></span>
+        <span style={{ flex: 1 }} />
         {steps.length > 1 && (
           <div className="hidden md:block">
             <StepTabs track={track} concept={concept} steps={steps} active="code" done={stepsDone} />
@@ -245,7 +251,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
             {xp.toLocaleString("en")} XP
           </span>
         )}
-        <TutorPanel track={track} concept={concept} step="code" signedIn={signedIn} shortcut />
+        <TutorPanel track={track} concept={concept} step="code" signedIn={signedIn} searchBox />
         <button type="button" onClick={run} disabled={status !== "ready" || running} className="btn btn-secondary btn-sm">
           {running ? "Running…" : "Run"}
         </button>
@@ -258,7 +264,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
         >
           {submitting ? "Grading…" : "Submit"}
         </button>
-        <button type="button" className="btn btn-ghost btn-sm" aria-expanded={padOpen} onClick={() => setPadOpen((o) => !o)}>Scratchpad</button>
+        <button type="button" className="btn btn-ghost btn-sm" aria-expanded={padOpen} onClick={() => setPadOpen((o) => !o)}>Visualize</button>
         <Link href={`/discuss/${track}/${concept}`} className="btn btn-ghost btn-sm">Discuss ({discussCount})</Link>
         <ReportIssue track={track} concept={concept} step="code" signedIn={signedIn} getCode={() => code} />
         <ThemeToggle />

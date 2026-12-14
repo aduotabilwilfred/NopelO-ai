@@ -246,3 +246,8 @@ export async function loadStudyLists(): Promise<StudyListSpec[]> {
   );
   return all.sort((a, b) => a.order - b.order);
 }
+
+/** One search entry per concept, linking to its first step. Used by the header search on every page. */
+export function searchItemsFromCatalog(catalog: Awaited<ReturnType<typeof loadCatalog>>): { title: string; track: string; href: string }[] {
+  return catalog.flatMap((t) => t.modules.flatMap((m) => m.concepts.map((c) => ({ title: c.title, track: t.title, href: `/learn/${t.id}/${c.id}${STEP_PATH[c.firstStep]}` }))));
+}
