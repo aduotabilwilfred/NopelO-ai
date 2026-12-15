@@ -112,7 +112,7 @@ export function MockAssessment({ mock, titles }: { mock: PublicAssessment; title
                       aria-pressed={answers[i] === j}
                       disabled={locked}
                       onClick={() => set(i, j)}
-                      style={{ display: "flex", gap: 12, width: "100%", padding: "10px 14px", borderRadius: 14, border: `2.5px solid ${answers[i] === j ? "var(--focus)" : "var(--line)"}`, background: answers[i] === j ? "var(--sunk)" : "var(--panel)", color: "var(--ink)", font: "500 15px 'Space Grotesk', sans-serif", textAlign: "left", cursor: locked ? "default" : "pointer" }}
+                      style={{ display: "flex", gap: 12, width: "100%", padding: "10px 14px", borderRadius: 14, border: `2.5px solid ${answers[i] === j ? "var(--focus)" : "var(--line)"}`, background: answers[i] === j ? "var(--sunk)" : "var(--panel)", color: "var(--ink)", font: "500 15px 'Raleway', sans-serif", textAlign: "left", cursor: locked ? "default" : "pointer" }}
                     >
                       <span className="mono muted">{KEYS[j]}</span>
                       <span style={{ flex: 1 }}>{o}</span>
