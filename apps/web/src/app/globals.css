@@ -28,7 +28,7 @@
   --color-peach: var(--peach);
   --shadow-hard: var(--hard);
   --shadow-float: var(--float);
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Raleway", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -36,6 +36,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-variant-numeric: lining-nums;
 }
 
 a {

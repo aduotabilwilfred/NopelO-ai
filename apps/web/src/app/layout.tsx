@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=STIX+Two+Text:ital@0;1&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=STIX+Two+Text:ital@0;1&display=swap"
         />
       </head>
       <body className="min-h-screen bg-bg text-ink">

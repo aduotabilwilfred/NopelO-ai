@@ -111,7 +111,7 @@ export function QuizExercise({
       border = checked.correct ? "var(--success)" : "var(--danger)";
       bg = checked.correct ? "var(--success-soft)" : "var(--danger-soft)";
     }
-    return { display: "flex", alignItems: "center", gap: 14, width: "100%", minHeight: 56, padding: "10px 16px", borderRadius: 16, border: `2.5px solid ${border}`, background: bg, color: "var(--ink)", font: "500 16px 'Space Grotesk', sans-serif", textAlign: "left", cursor: checked ? "default" : "pointer" };
+    return { display: "flex", alignItems: "center", gap: 14, width: "100%", minHeight: 56, padding: "10px 16px", borderRadius: 16, border: `2.5px solid ${border}`, background: bg, color: "var(--ink)", font: "500 16px 'Raleway', sans-serif", textAlign: "left", cursor: checked ? "default" : "pointer" };
   };
 
   return (

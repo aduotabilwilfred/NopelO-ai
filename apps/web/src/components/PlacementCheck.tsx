@@ -49,7 +49,7 @@ export function PlacementCheck({ questions }: { questions: Q[] }) {
                     aria-pressed={on}
                     onClick={() => set(i)}
                     className="lift"
-                    style={{ display: "flex", alignItems: "center", gap: 14, width: "100%", minHeight: 56, padding: "10px 16px", borderRadius: 16, border: `2.5px solid ${on ? "var(--outline)" : "var(--line)"}`, background: on ? "var(--sunk)" : "var(--panel)", color: "var(--ink)", font: "500 16px 'Space Grotesk', sans-serif", textAlign: "left", cursor: "pointer", boxShadow: on ? "var(--hard-sm)" : undefined }}
+                    style={{ display: "flex", alignItems: "center", gap: 14, width: "100%", minHeight: 56, padding: "10px 16px", borderRadius: 16, border: `2.5px solid ${on ? "var(--outline)" : "var(--line)"}`, background: on ? "var(--sunk)" : "var(--panel)", color: "var(--ink)", font: "500 16px 'Raleway', sans-serif", textAlign: "left", cursor: "pointer", boxShadow: on ? "var(--hard-sm)" : undefined }}
                   >
                     <span className="mono" style={{ width: 28, height: 28, borderRadius: 99, border: "2px solid currentColor", display: "grid", placeItems: "center", fontSize: 13 }}>{KEYS[i]}</span>
                     <span className="mono">{o}</span>
