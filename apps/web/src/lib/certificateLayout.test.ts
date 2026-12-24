@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { certificateDate, fitFontSize, pdfFileName, wrapLines } from "./certificateLayout";
+import { certificateDate, certificateWording, fitFontSize, pdfFileName, wrapLines } from "./certificateLayout";
 
 describe("fitFontSize", () => {
   const width = (size: number) => size * 10;
@@ -26,4 +26,13 @@ describe("pdfFileName", () => {
 
 describe("certificateDate", () => {
   it("is the UTC day, in words", () => expect(certificateDate(new Date("2026-03-01T23:30:00Z"))).toBe("1 March 2026"));
+});
+
+describe("certificateWording", () => {
+  it("names only the parts every concept has", () => {
+    expect(certificateWording("track", [["explainer", "by_hand", "code", "quiz"], ["explainer", "code", "quiz"]], 2).detail).toBe("2 concepts, each with its explainer, graded code exercise and quiz, finished on NopelO.");
+    expect(certificateWording("track", [["explainer", "by_hand", "code", "quiz"]], 24).detail).toContain("by-hand practice");
+  });
+  it("still reads well when the track is gone", () => expect(certificateWording("track", [], 5).detail).toBe("5 concepts, finished on NopelO."));
+  it("calls a capstone a project", () => expect(certificateWording("capstone", [["code"]], 12).line).toBe("completed the capstone project"));
 });

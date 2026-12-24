@@ -7,6 +7,7 @@ import { getDb } from "@/db";
 import { submissions } from "@/db/schema";
 import { GraderUnavailableError, gradeSubmission } from "@/lib/grader";
 import { isLocked } from "@/lib/gate";
+import { blockedBy } from "@/lib/capstone";
 import { fasterThan } from "@/lib/rank";
 import { momentSince, takeSnapshot } from "@/lib/moments";
 import { loadGradingTests } from "@/lib/gradingContent";
@@ -16,7 +17,7 @@ import { inAssistedWindow } from "@/lib/assisted";
 const bodySchema = z.object({
   track: slugSchema,
   concept: slugSchema,
-  code: z.string().min(1).max(20_000),
+  code: z.string().min(1).max(40_000),
 });
 
 const MAX_SUBMISSIONS_PER_MINUTE = 10;
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: "invalid_request" }, { status: 400 });
   const { track, concept, code } = parsed.data;
   if (await isLocked(track, session.user.id)) return NextResponse.json({ error: "pro_required" }, { status: 402 });
+  if (await blockedBy(session.user.id, track, concept)) return NextResponse.json({ error: "earlier_step_first" }, { status: 409 });
 
   const db = getDb();
   const [{ recent }] = await db

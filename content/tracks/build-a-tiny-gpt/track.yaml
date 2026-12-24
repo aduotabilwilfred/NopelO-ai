@@ -1,0 +1,12 @@
+id: build-a-tiny-gpt
+title: "Capstone: build a tiny GPT"
+summary: "Write a working GPT in one NumPy file: tokenizer, attention, a backward pass by hand, AdamW and a sampler. Each step continues from your own code."
+order: 15
+kind: capstone
+modules:
+  - id: the-forward-pass
+    title: "The forward pass"
+    concepts: ["turn-text-into-numbers", "cut-training-batches", "parameters-and-embeddings", "causal-self-attention", "layer-norm-and-mlp", "the-full-forward-pass"]
+  - id: training-and-talking
+    title: "Training and talking"
+    concepts: ["the-loss-and-its-gradient", "backward-norm-and-mlp", "backward-through-attention", "backprop-the-whole-model", "train-your-gpt", "make-it-talk"]

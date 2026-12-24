@@ -1,0 +1,15 @@
+id: causal-self-attention
+title: "Step 4: Causal self-attention"
+track: build-a-tiny-gpt
+module: the-forward-pass
+summary: "Multi-head attention that can only look back, written so that you can run it backwards later."
+prerequisites: ["parameters-and-embeddings"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: softmax
+    difficulty: hard
+  - type: quiz
+    path: quiz

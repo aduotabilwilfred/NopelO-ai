@@ -1,0 +1,6 @@
+title: "Step 10: Backprop the whole model"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "Everything, in reverse", "paragraphs": ["The backward pass visits the model from the loss to the embeddings: head, final norm, last block down to first, then the token and position tables.", "At a residual add, x + f(x), the gradient takes both roads: straight through, plus back through f. That is why the code adds the two."]}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Residual adds", "detail": "din = dout + backward_of_f(dout). Dropping the first term is the classic bug."}, {"title": "Repeated tokens", "detail": "a token that appears three times collects three gradients. np.add.at adds them; plain indexing keeps only the last."}, {"title": "Same keys", "detail": "give grads exactly the names of params, and the optimiser becomes one loop."}]}
+  - {"type": "code", "heading": "Repeated indices", "code": "g = np.zeros(3)\ng[[0, 0]] += 1          # [1, 0, 0]  wrong\nnp.add.at(g, [0, 0], 1)  # [2, 0, 0]  right"}

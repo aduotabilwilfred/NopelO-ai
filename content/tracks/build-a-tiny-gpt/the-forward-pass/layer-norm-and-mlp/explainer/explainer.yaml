@@ -1,0 +1,6 @@
+title: "Step 5: Layer norm and the MLP"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "Thinking in place", "paragraphs": ["Attention moves information between tokens. The MLP then works on each token alone: widen to 4 × dim, apply a non-linearity, narrow again.", "Layer norm sits in front of both. It gives every vector mean 0 and variance 1 over its own features, then applies a learned gain and bias. We use ReLU, as the original Transformer did, because its backward pass is one comparison."]}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Over features", "detail": "normalise along the last axis. The batch and the other tokens play no part."}, {"title": "Epsilon inside the root", "detail": "std = √(variance + eps), so a constant vector does not divide by zero."}, {"title": "Cache", "detail": "think about what you need to go backwards: the normalised input, the std, the hidden values."}]}
+  - {"type": "code", "heading": "The two formulas", "code": "ln(x)  = g * (x - mean) / sqrt(var + eps) + b\nmlp(x) = relu(x @ w1 + b1) @ w2 + b2"}

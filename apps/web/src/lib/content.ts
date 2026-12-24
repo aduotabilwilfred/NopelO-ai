@@ -121,6 +121,7 @@ export type CatalogTrack = {
   title: string;
   summary: string;
   order: number;
+  kind: "track" | "capstone";
   modules: CatalogModule[];
 };
 
@@ -152,7 +153,7 @@ export async function loadCatalog(): Promise<CatalogTrack[]> {
       }
       modules.push({ id: mod.id, title: mod.title, concepts });
     }
-    tracks.push({ id: track.id, title: track.title, summary: track.summary, order: track.order, modules });
+    tracks.push({ id: track.id, title: track.title, summary: track.summary, order: track.order, kind: track.kind, modules });
   }
   return tracks.sort((a, b) => a.order - b.order);
 }

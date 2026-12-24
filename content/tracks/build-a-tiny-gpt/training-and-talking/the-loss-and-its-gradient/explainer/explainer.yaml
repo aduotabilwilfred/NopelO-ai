@@ -1,0 +1,6 @@
+title: "Step 7: The loss and its gradient"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "Where learning starts", "paragraphs": ["Cross-entropy is minus the log of the probability given to the right token, averaged over every position in the batch.", "Its gradient with respect to the logits is famously simple: predicted probabilities minus the one-hot target. Too much belief in a wrong token pushes its score down; too little in the right one pushes it up."], "formula": "dloss / dlogits = (softmax(logits) − one_hot) / N"}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "N counts positions", "detail": "divide by batch × time, because the loss is a mean over all of them."}, {"title": "Rows sum to zero", "detail": "probabilities and the one-hot row both sum to 1, so each gradient row sums to 0."}, {"title": "Log space", "detail": "take the log-softmax directly. log(0) would be minus infinity."}]}
+  - {"type": "code", "heading": "Test any gradient", "code": "f = lambda z: cross_entropy(z, y)[0]\n(f(z + step) - f(z - step)) / (2 * eps)   # compare with your gradient"}

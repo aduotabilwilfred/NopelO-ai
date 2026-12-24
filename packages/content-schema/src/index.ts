@@ -50,6 +50,8 @@ export const trackSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
   order: z.number().int().positive(),
+  /** capstone: steps open in order, and each one starts from the learner's accepted code of the step before. */
+  kind: z.enum(["track", "capstone"]).default("track"),
   modules: z
     .array(z.object({ id: slug, title: z.string().min(1), concepts: z.array(slug).min(1) }))
     .default([]),

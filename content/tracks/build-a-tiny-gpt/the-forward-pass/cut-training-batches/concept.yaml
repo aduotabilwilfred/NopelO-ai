@@ -1,0 +1,15 @@
+id: cut-training-batches
+title: "Step 2: Cut training batches"
+track: build-a-tiny-gpt
+module: the-forward-pass
+summary: "Sample random windows of tokens and their next-token targets."
+prerequisites: ["turn-text-into-numbers"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: get_batch
+    difficulty: easy
+  - type: quiz
+    path: quiz

@@ -42,7 +42,7 @@ Set `TUTOR_API_URL`, `TUTOR_API_KEY`, `TUTOR_MODEL` to switch the AI tutor on.
 After this, work through `docs/LAUNCH-CHECKLIST.md` and the **/admin/health** page, which test each service for real.
 
 ## How Pro works today
-- Tracks 4 to 13 are Pro. Their explainers are free; by-hand, shapes, derivation, code and quiz need Pro.
+- Tracks 4 to 14 and the capstone are Pro. Their explainers are free; by-hand, shapes, derivation, code and quiz need Pro.
 - Each payment buys a fixed period: monthly 31 days, annual 366 days, lifetime forever. It does not renew by
   itself (no Paystack subscription plans yet). Paying early adds time.
 - Certificates: each has a Download PDF button (A4, names with accents print correctly) and a share image that shows when a public link is posted. Private certificates never produce a named share image. The visual redesign is still to come. Issued when every concept in a Pro track is mastered while you have Pro; private until the learner makes the link public.

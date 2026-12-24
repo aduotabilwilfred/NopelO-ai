@@ -1,0 +1,6 @@
+title: "Step 1: Turn text into numbers"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "What you are building", "paragraphs": ["Over twelve steps you will write a working GPT in one NumPy file: tokenizer, attention, a full backward pass, an optimiser and a sampler. No framework. Each step opens with the code you got accepted in the step before.", "A model only sees integers, so the first job is a tokenizer. Yours works on characters: collect the distinct ones, sort them, and use each position as its id."]}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Sorted, always", "detail": "a set has no fixed order. Sorting makes ids the same on every run, so saved weights still mean the same thing."}, {"title": "Round trip", "detail": "decode(encode(text)) must give back exactly the same text."}, {"title": "Unknown characters", "detail": "raise an error. A silent guess would corrupt the training data."}]}
+  - {"type": "code", "heading": "The idea", "code": "vocab = [\"a\", \"b\", \"c\"]\nencode(\"cab\", vocab)     # [2, 0, 1]\ndecode([2, 0, 1], vocab) # \"cab\""}

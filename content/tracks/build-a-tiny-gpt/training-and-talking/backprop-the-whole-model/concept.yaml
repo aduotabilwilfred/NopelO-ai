@@ -1,0 +1,15 @@
+id: backprop-the-whole-model
+title: "Step 10: Backprop the whole model"
+track: build-a-tiny-gpt
+module: training-and-talking
+summary: "Chain your backward functions into one call that returns the loss and a gradient for every weight."
+prerequisites: ["backward-through-attention"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: block_backward
+    difficulty: hard
+  - type: quiz
+    path: quiz

@@ -2,9 +2,9 @@ import "server-only";
 import { PDFDocument, rgb, type PDFFont } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { certificateFonts } from "./certificateFonts";
-import { certificateDate, fitFontSize, wrapLines } from "./certificateLayout";
+import { certificateDate, fitFontSize, wrapLines, type CertificateWording } from "./certificateLayout";
 
-export type CertificateData = { name: string; trackTitle: string; concepts: number; issuedAt: Date; verifyUrl: string | null };
+export type CertificateData = { name: string; trackTitle: string; wording: CertificateWording; issuedAt: Date; verifyUrl: string | null };
 
 /** One A4 landscape page with the same wording as the on-screen certificate. */
 export async function makeCertificatePdf(c: CertificateData): Promise<Uint8Array> {
@@ -37,7 +37,7 @@ export async function makeCertificatePdf(c: CertificateData): Promise<Uint8Array
   center("This certifies that", H - 175, regular, 14);
   const nameSize = fitFontSize((s) => bold.widthOfTextAtSize(c.name, s), maxW, 44, 18);
   center(c.name, H - 225, bold, nameSize);
-  center("completed every concept in the track", H - 262, regular, 14);
+  center(c.wording.line, H - 262, regular, 14);
 
   const titleSize = 28;
   const titleLines = wrapLines(c.trackTitle, (s) => bold.widthOfTextAtSize(s, titleSize), maxW);
@@ -46,7 +46,7 @@ export async function makeCertificatePdf(c: CertificateData): Promise<Uint8Array
     center(line, y, bold, titleSize);
     y -= 34;
   }
-  const detail = `${c.concepts} concepts, each with its explainer, by-hand practice, graded code exercise and quiz, finished on NopelO.`;
+  const detail = c.wording.detail;
   const detailSize = fitFontSize((s) => regular.widthOfTextAtSize(detail, s), maxW, 12, 8);
   center(detail, y - 6, regular, detailSize, muted);
   center(certificateDate(c.issuedAt), 118, regular, 13);

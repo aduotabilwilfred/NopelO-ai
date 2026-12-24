@@ -1,0 +1,5 @@
+title: "Step 9: Backward through attention quiz"
+questions:
+  - {"type": "numeric", "prompt": "Softmax output p = [0.5, 0.5] and incoming gradient dp = [1, 0]. What is dz for the first entry?", "answer": 0.25, "tolerance": 0.001, "explain_right": "Σ dp·p = 0.5, so 0.5 × (1 − 0.5) = 0.25.", "explain_wrong": "First Σ dp·p = 0.5. Then p × (dp − 0.5) = 0.5 × 0.5 = 0.25."}
+  - {"type": "mc", "prompt": "C = A Bᵀ. The gradient at C is dC. What is the gradient of A?", "options": ["dC B", "dC Bᵀ", "Bᵀ dC", "dCᵀ B"], "answer": 0, "explain_right": "For C = A M, dA = dC Mᵀ. Here M = Bᵀ, so Mᵀ = B.", "explain_wrong": "Use dA = dC Mᵀ with M = Bᵀ."}
+  - {"type": "mc", "prompt": "Why does the mask need no line of its own in the backward pass?", "options": ["Blocked weights are 0, and the softmax rule multiplies by them", "The mask is learned", "It only matters when generating text", "The optimiser removes it"], "answer": 0, "explain_right": "The factor att is 0 there, so the gradient is too.", "explain_wrong": "Look at the leading factor in att · (datt − …)."}

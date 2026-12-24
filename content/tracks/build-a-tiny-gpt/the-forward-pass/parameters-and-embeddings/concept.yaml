@@ -1,0 +1,15 @@
+id: parameters-and-embeddings
+title: "Step 3: Parameters and embeddings"
+track: build-a-tiny-gpt
+module: the-forward-pass
+summary: "Create every weight of the model in one dictionary, then turn token ids into vectors."
+prerequisites: ["cut-training-batches"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: init_params
+    difficulty: medium
+  - type: quiz
+    path: quiz

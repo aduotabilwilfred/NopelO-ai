@@ -1,0 +1,15 @@
+id: turn-text-into-numbers
+title: "Step 1: Turn text into numbers"
+track: build-a-tiny-gpt
+module: the-forward-pass
+summary: "A character tokenizer: a sorted vocabulary, encode and decode. The first piece of your GPT."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: build_vocab
+    difficulty: easy
+  - type: quiz
+    path: quiz

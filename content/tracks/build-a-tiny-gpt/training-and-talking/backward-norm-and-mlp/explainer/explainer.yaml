@@ -1,0 +1,6 @@
+title: "Step 8: Backward through norm and MLP"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "Running a layer in reverse", "paragraphs": ["A backward function takes the gradient of the loss with respect to a layer's output and returns the gradient for its input and its weights. That is all a framework's autograd does, one layer at a time.", "For a linear layer y = x W, the rules are dx = dy Wᵀ and dW = xᵀ dy. For ReLU, the gradient passes where the unit was on and stops where it was off."], "formula": "dx = (d − mean(d) − x̂ · mean(d · x̂)) / std,  with d = dout · g"}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Shapes check themselves", "detail": "the gradient of an array always has the shape of that array."}, {"title": "Sum over what was shared", "detail": "g, b and the weights are used at every position, so their gradients add over batch and time."}, {"title": "Two extra terms", "detail": "moving one input moves the mean and the std too. That is where the subtractions in the formula come from."}]}
+  - {"type": "code", "heading": "Linear layer, shared over positions", "code": "flat = lambda m: m.reshape(-1, m.shape[-1])\ndW = flat(x).T @ flat(dout)\ndx = dout @ W.T"}

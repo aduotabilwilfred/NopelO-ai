@@ -1,0 +1,15 @@
+id: layer-norm-and-mlp
+title: "Step 5: Layer norm and the MLP"
+track: build-a-tiny-gpt
+module: the-forward-pass
+summary: "The two other parts of a block: keep each vector at a steady scale, then process it on its own."
+prerequisites: ["causal-self-attention"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: layer_norm_forward
+    difficulty: medium
+  - type: quiz
+    path: quiz

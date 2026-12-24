@@ -28,6 +28,20 @@ export function pdfFileName(trackTitle: string): string {
   return `nopelo-certificate-${slug || "track"}.pdf`;
 }
 
+export type CertificateWording = { line: string; detail: string };
+
+const PART_NAMES = [["explainer", "explainer"], ["derivation", "derivation"], ["by_hand", "by-hand practice"], ["shape", "shape puzzle"], ["code", "graded code exercise"], ["quiz", "quiz"]] as const;
+
+/** What the certificate says was done. It only names the parts that every concept in the track has. */
+export function certificateWording(kind: "track" | "capstone", conceptSteps: string[][], concepts: number): CertificateWording {
+  if (kind === "capstone") {
+    return { line: "completed the capstone project", detail: `${concepts} graded steps, each built on their own code from the step before, finished on NopelO.` };
+  }
+  const parts = PART_NAMES.filter(([id]) => conceptSteps.length > 0 && conceptSteps.every((s) => s.includes(id))).map(([, name]) => name);
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : (parts[0] ?? "");
+  return { line: "completed every concept in the track", detail: `${concepts} concepts${list ? `, each with its ${list}` : ""}, finished on NopelO.` };
+}
+
 export function certificateDate(d: Date): string {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }

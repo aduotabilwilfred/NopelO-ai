@@ -3,6 +3,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { certificates, users } from "@/db/schema";
 import { getAccess } from "./billing";
+import { certificateWording } from "./certificateLayout";
 import { loadCatalog } from "./content";
 import { isProTrackOrder } from "./plans";
 
@@ -35,7 +36,9 @@ export async function certificateForViewer(id: string, viewerId: string | null) 
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   const [c] = await getDb().select().from(certificates).where(eq(certificates.id, id));
   if (!c || (!c.isPublic && c.userId !== viewerId)) return null;
-  return { ...c, mine: c.userId === viewerId };
+  const t = (await loadCatalog()).find((x) => x.id === c.track);
+  const wording = certificateWording(t?.kind ?? "track", t?.modules.flatMap((m) => m.concepts.map((k) => k.steps)) ?? [], c.concepts);
+  return { ...c, wording, mine: c.userId === viewerId };
 }
 
 export function cleanDisplayName(raw: string): string | null {

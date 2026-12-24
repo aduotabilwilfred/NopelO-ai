@@ -1,0 +1,5 @@
+title: "Step 8: Backward through norm and MLP quiz"
+questions:
+  - {"type": "numeric", "prompt": "y = 3x + 1 and the gradient of the loss at y is 2. What is it at x?", "answer": 6, "tolerance": 0, "explain_right": "2 × 3 = 6.", "explain_wrong": "Multiply by the local slope: 2 × 3 = 6."}
+  - {"type": "mc", "prompt": "A ReLU unit had hidden value −0.4 for this token. What gradient reaches the weights feeding it?", "options": ["0", "−0.4", "1", "The full gradient"], "answer": 0, "explain_right": "The unit was off, so small changes to its input change nothing.", "explain_wrong": "ReLU is flat below zero, so its slope there is 0."}
+  - {"type": "mc", "prompt": "Why do weight gradients add over all positions?", "options": ["The same weights are used at every position", "To make them larger", "Because the loss is a sum of squares", "To save memory"], "answer": 0, "explain_right": "One change to a weight affects every position, and the effects add.", "explain_wrong": "A shared weight collects a gradient from every place it is used."}

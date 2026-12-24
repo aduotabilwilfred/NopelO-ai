@@ -1,0 +1,5 @@
+title: "Step 2: Cut training batches quiz"
+questions:
+  - {"type": "numeric", "prompt": "Data has 100 tokens and block is 16. How many different start positions are valid?", "answer": 84, "tolerance": 0, "explain_right": "Starts 0 to 83: 100 - 16 = 84.", "explain_wrong": "The last target sits at s + 16, which must be at most 99, so s runs from 0 to 83: 84 starts."}
+  - {"type": "numeric", "prompt": "A batch is 8 windows of 16 tokens. How many next-token predictions does it train on?", "answer": 128, "tolerance": 0, "explain_right": "Every position predicts: 8 × 16 = 128.", "explain_wrong": "Each of the 8 × 16 positions has its own target."}
+  - {"type": "bug", "prompt": "Click the line that breaks training.", "lines": ["starts = rng.integers(0, len(data) - block, size=n)", "x = np.stack([data[s:s + block] for s in starts])", "y = np.stack([data[s:s + block] for s in starts])", "return x, y"], "answer": 2, "explain_right": "With y equal to x the model only learns to copy its input.", "explain_wrong": "Compare the slices for x and y."}

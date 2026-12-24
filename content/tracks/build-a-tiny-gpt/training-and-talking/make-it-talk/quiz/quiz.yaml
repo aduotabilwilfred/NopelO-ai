@@ -1,0 +1,5 @@
+title: "Step 12: Make it talk quiz"
+questions:
+  - {"type": "numeric", "prompt": "The loss on held-out text is 0. What is the perplexity?", "answer": 1, "tolerance": 0.001, "explain_right": "e⁰ = 1: no doubt at all.", "explain_wrong": "Perplexity is e to the loss: e⁰ = 1."}
+  - {"type": "numeric", "prompt": "Two tokens have logits 2 and 1. At temperature 0.5, what is the gap between them after scaling?", "answer": 2, "tolerance": 0.001, "explain_right": "4 − 2 = 2, so the better token becomes more likely.", "explain_wrong": "Divide both by 0.5: 4 and 2. The gap doubles to 2."}
+  - {"type": "mc", "prompt": "Your model writes well for 16 characters, then crashes. The block size is 16. What is missing?", "options": ["Feeding only the last 16 tokens", "A lower temperature", "More training", "A larger vocabulary"], "answer": 0, "explain_right": "There is no position embedding past the block, so the window has to be cropped.", "explain_wrong": "It fails exactly at the block size, so look at what is fed to the model."}

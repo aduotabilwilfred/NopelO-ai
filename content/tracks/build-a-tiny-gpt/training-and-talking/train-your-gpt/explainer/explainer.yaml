@@ -1,0 +1,6 @@
+title: "Step 11: Train your GPT"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "The loop that does the work", "paragraphs": ["Training is four lines repeated: get a batch, get the gradients, update, record the loss.", "The update is AdamW. It keeps a running mean of each gradient and of its square, corrects both for starting at zero, and steps by their ratio. Weight decay is applied to the weights directly, not mixed into the gradient."], "formula": "p ← p − lr · ( m̂ / (√v̂ + ε) + λ p )"}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Bias correction", "detail": "m starts at 0, so early values are too small. Dividing by 1 − βᵗ fixes that."}, {"title": "Decay matrices only", "detail": "gains and biases are 1-D and are left out, as in GPT-2."}, {"title": "The first loss is a test", "detail": "it should be close to ln(vocab). Much higher means the initial weights are too large."}]}
+  - {"type": "code", "heading": "The first step is about lr", "code": "m̂ = g and v̂ = g² at t = 1\nso the step is lr · g / |g| = ± lr"}

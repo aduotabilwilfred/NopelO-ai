@@ -1,0 +1,15 @@
+id: the-full-forward-pass
+title: "Step 6: The full forward pass"
+track: build-a-tiny-gpt
+module: the-forward-pass
+summary: "Stack your pieces into blocks and get a score for every possible next token."
+prerequisites: ["layer-norm-and-mlp"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: block_forward
+    difficulty: medium
+  - type: quiz
+    path: quiz

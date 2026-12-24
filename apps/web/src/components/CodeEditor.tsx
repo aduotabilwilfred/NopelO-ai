@@ -37,13 +37,15 @@ type Props = {
   value: string;
   onChange: (value: string) => void;
   label: string;
+  /** Scroll to the first line holding this text and put the cursor there. Used once, when it is set. */
+  reveal?: string;
 };
 
 /**
  * Python editor. Tab indents, because that is what people writing Python expect.
  * So keyboard users are never trapped: press Escape, then Tab, to move on to the next control.
  */
-export function CodeEditor({ value, onChange, label }: Props) {
+export function CodeEditor({ value, onChange, label, reveal }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const leaveOnNextTab = useRef(false);
@@ -119,6 +121,16 @@ export function CodeEditor({ value, onChange, label }: Props) {
       editor.dispatch({ changes: { from: 0, to: editor.state.doc.length, insert: value } });
     }
   }, [value]);
+
+  useEffect(() => {
+    const editor = view.current;
+    if (!editor || !reveal) return;
+    const at = editor.state.doc.toString().indexOf(reveal);
+    if (at < 0) return;
+    // After the next paint, so the editor has been measured and knows its line heights.
+    const frame = requestAnimationFrame(() => editor.dispatch({ selection: { anchor: at }, effects: EditorView.scrollIntoView(at, { y: "start", yMargin: 24 }) }));
+    return () => cancelAnimationFrame(frame);
+  }, [reveal]);
 
   return <div ref={host} data-testid="code-editor" className="overflow-hidden rounded-xl border border-line" />;
 }
