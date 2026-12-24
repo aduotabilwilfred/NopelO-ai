@@ -4,7 +4,7 @@ The code for the grader, email and checkout is in the repo and tested against fa
 These steps connect it to the real services. Do them in order.
 
 ## 1. Database (Render)
-Run `pnpm --filter ./apps/web db:migrate` against the production database. Run every migration up to 0019 (study lists, mock credit,
+Run `pnpm --filter ./apps/web db:migrate` against the production database. Run every migration up to 0020 (study lists, mock credit,
 discuss, issue reports, payments, trial and promo codes, editorial peeks, hint charges, renewal notices, student
 verifications, saved tutor chats).
 
@@ -53,5 +53,5 @@ After this, work through `docs/LAUNCH-CHECKLIST.md` and the **/admin/health** pa
 - A free trial is never offered to anyone who has paid (including lifetime owners) or has had one.
 - Run migrations 0015 (hint charges), 0016 (renewal notices), 0017 (student verifications) and 0018 (saved tutor chats) as well.
 - Tutor chats are saved per learner per concept (newest 60 kept), shown again when the tutor drawer opens, included in Settings > Your data, deleted with the account, and cleared by the learner with Clear chat.
-- Run migration 0019 (spaced review state) as well. Review: a solved concept comes back for a one-question review after 1, 3, 7, 21 then 60 days (a wrong answer restarts it); the dashboard shows how many are due and `/review` runs a session of up to 8. It gives no XP and has no timer. Pro-track concepts are skipped while Pro is lapsed.
+- Run migration 0020 (spaced review state) as well. Review: a solved concept comes back for a one-question review after 1, 3, 7, 21 then 60 days (a wrong answer restarts it); the dashboard shows how many are due and `/review` runs a session of up to 8. It gives no XP and has no timer. Pro-track concepts are skipped while Pro is lapsed.
 - Run migrations 0013 (trial and promo codes) and 0014 (editorial peeks) as well.

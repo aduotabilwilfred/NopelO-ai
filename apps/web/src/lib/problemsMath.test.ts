@@ -31,6 +31,13 @@ describe("paginate", () => {
   });
 });
 
+describe("dailyPick and capstones", () => {
+  it("never suggests a capstone step", () => {
+    const items = [{ id: 1, capstone: true }, { id: 2, capstone: false }, { id: 3, capstone: true }];
+    for (let d = 1; d < 9; d++) expect(dailyPick(items, new Date(Date.UTC(2026, 0, d)))?.id).toBe(2);
+  });
+});
+
 describe("dailyPick", () => {
   it("is stable within a day and moves on the next", () => {
     const list = ["a", "b", "c"];

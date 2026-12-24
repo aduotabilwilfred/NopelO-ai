@@ -1,4 +1,4 @@
-import { and, eq, gt, ne, sql } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { slugSchema } from "@nopelo/content-schema";
@@ -11,16 +11,13 @@ import { blockedBy } from "@/lib/capstone";
 import { fasterThan } from "@/lib/rank";
 import { momentSince, takeSnapshot } from "@/lib/moments";
 import { loadGradingTests } from "@/lib/gradingContent";
-import { getPeek } from "@/lib/editorial";
-import { inAssistedWindow } from "@/lib/assisted";
+import { recordSubmission, submittingTooFast } from "@/lib/submissions";
 
 const bodySchema = z.object({
   track: slugSchema,
   concept: slugSchema,
   code: z.string().min(1).max(40_000),
 });
-
-const MAX_SUBMISSIONS_PER_MINUTE = 10;
 
 export async function POST(request: Request) {
   const session = await auth();
@@ -33,11 +30,7 @@ export async function POST(request: Request) {
   if (await blockedBy(session.user.id, track, concept)) return NextResponse.json({ error: "earlier_step_first" }, { status: 409 });
 
   const db = getDb();
-  const [{ recent }] = await db
-    .select({ recent: sql<number>`count(*)::int` })
-    .from(submissions)
-    .where(and(eq(submissions.userId, session.user.id), gt(submissions.createdAt, new Date(Date.now() - 60_000))));
-  if (recent >= MAX_SUBMISSIONS_PER_MINUTE) {
+  if (await submittingTooFast(session.user.id)) {
     return NextResponse.json({ error: "too_many_submissions" }, { status: 429 });
   }
 
@@ -56,23 +49,7 @@ export async function POST(request: Request) {
     throw error;
   }
 
-  const passed = graded.results.filter((r) => r.passed).length;
-  // Opening the editorial early means a pass in the next 24 hours is recorded but does not count toward progress.
-  const peek = graded.status === "accepted" ? await getPeek(session.user.id, track, concept) : null;
-  const assisted = peek !== null && inAssistedWindow(peek, new Date());
-  const [row] = await db
-    .insert(submissions)
-    .values({
-      userId: session.user.id,
-      track,
-      concept,
-      code,
-      status: assisted ? "accepted_assisted" : graded.status,
-      passed,
-      total: graded.results.length,
-      runtimeMs: graded.runtime_ms,
-    })
-    .returning({ id: submissions.id });
+  const { id, passed, assisted } = await recordSubmission(session.user.id, track, concept, code, graded);
 
   const moment = await momentSince(session.user.id, before, track, concept);
   const [{ attempt }] = await db
@@ -88,5 +65,5 @@ export async function POST(request: Request) {
       .groupBy(submissions.userId);
     faster = fasterThan(graded.runtime_ms, peers.map((p) => p.best));
   }
-  return NextResponse.json({ id: row.id, ...graded, passed, total: graded.results.length, moment, attempt, faster, assisted });
+  return NextResponse.json({ id, ...graded, passed, total: graded.results.length, moment, attempt, faster, assisted });
 }

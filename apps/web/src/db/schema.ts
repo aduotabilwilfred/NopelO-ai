@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
-import { boolean, index, integer, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { boolean, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import type { InterviewItem } from "../lib/interviewMath";
 
 /**
  * Learners. Email is stored lower-cased and is unique.
@@ -390,4 +391,47 @@ export const reviewState = pgTable(
     lastReviewedAt: timestamp("last_reviewed_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex("review_state_one_idx").on(t.userId, t.track, t.concept)],
+);
+
+/**
+ * One interview: a fixed list of items made when it starts, answered once each and in order. A learner has at most one open.
+ * `items` holds { kind, track, concept, question? } and never an answer.
+ */
+export const interviews = pgTable(
+  "interviews",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** "started", "all" or a track id. */
+    focus: text("focus").notNull(),
+    level: text("level").notNull(),
+    items: jsonb("items").$type<InterviewItem[]>().notNull(),
+    status: text("status").notNull().default("open"), // "open" | "done"
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [index("interviews_user_idx").on(t.userId, t.startedAt), uniqueIndex("interviews_one_open_idx").on(t.userId).where(sql`${t.status} = 'open'`)],
+);
+
+/** The one answer to each item. No row means it was never reached. */
+export const interviewAnswers = pgTable(
+  "interview_answers",
+  {
+    interviewId: uuid("interview_id")
+      .notNull()
+      .references(() => interviews.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    /** The option, line or number typed, or the code. Null when skipped. */
+    answer: text("answer"),
+    correct: boolean("correct").notNull(),
+    /** Tests passed and run, for code. */
+    passed: integer("passed"),
+    total: integer("total"),
+    /** Names and messages of the tests that failed, for the report. */
+    failed: jsonb("failed").$type<{ name: string; message: string | null }[]>(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.interviewId, t.position] })],
 );

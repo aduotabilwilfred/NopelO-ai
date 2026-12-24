@@ -326,3 +326,13 @@ New Pro track `build-a-tiny-gpt` (order 15, `kind: capstone`): twelve graded ste
 - The track page shows the build so far and downloads it as `my_gpt.py`. Once finished, the file also gets a command line: `python my_gpt.py your_text.txt`.
 - Certificates now name only the parts every concept in the track has, and call the capstone a project.
 - The code size limit is 40,000 characters (web, `grade.py` and `modal_app.py`), so the grader must be redeployed if it is already live. No migration.
+
+## Sprint 98: interview practice
+
+`/interview` builds an interview for one learner: three coding problems and five quick questions from the tracks open to them. No hints, no tutor, no timer, one final answer each, and a report at the end.
+
+- `src/lib/interviewMath.ts` holds the rules: problems the learner has never met come first, then the closest difficulty, then a different track. When debugging drills are open and the focus is wider than one track, the middle problem is a drill. Later interviews avoid what earlier ones showed. Capstone steps are never used.
+- Migration `0020_interviews.sql` adds `interviews` (one open per learner) and `interview_answers` (one row per item, so an answer cannot be changed). The API takes items in order and never says whether an answer was right before the report.
+- Code answers are also stored as normal submissions, so they count toward progress and certificates. A missed question on a concept the learner had solved goes back to the start of spaced review.
+- Free learners can use it on the free tracks. The data export includes interviews.
+- Fix: the daily problem no longer picks a capstone step.

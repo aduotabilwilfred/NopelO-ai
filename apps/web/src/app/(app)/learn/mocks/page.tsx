@@ -11,7 +11,7 @@ export default async function MocksPage() {
     <main style={{ maxWidth: 860, margin: "0 auto", padding: "32px 28px 64px" }}>
       <p style={{ margin: 0, fontSize: 14 }}><Link href="/learn">Roadmap</Link></p>
       <h1 style={{ margin: "6px 0 0", fontSize: 32, lineHeight: "38px", fontWeight: 800 }}>Mock assessments</h1>
-      <p className="muted" style={{ margin: "6px 0 0", fontSize: 16 }}>Mixed question sets that test what you remember across concepts. They are not timed, and every answer comes with an explanation.</p>
+      <p className="muted" style={{ margin: "6px 0 0", fontSize: 16 }}>Mixed question sets that test what you remember across concepts. They are not timed, and every answer comes with an explanation. Want coding too? Try <Link href="/interview">interview practice</Link>.</p>
       <ul style={{ listStyle: "none", margin: "24px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: 16 }}>
         {mocks.map((m) => (
           <li key={m.id}>

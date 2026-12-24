@@ -185,6 +185,16 @@ export default async function DashboardPage() {
           </section>
         </div>
 
+        {progress.solved.size >= 5 && (
+          <section className="card" aria-labelledby="int-h" style={{ padding: 20, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
+            <div style={{ flex: "1 1 320px" }}>
+              <h2 id="int-h" style={{ margin: 0, fontSize: 18 }}>Interview practice</h2>
+              <p className="muted" style={{ margin: "4px 0 0" }}>Three coding problems and five questions with no hints, then a report on what to work on. No clock.</p>
+            </div>
+            <Link href="/interview" className="btn btn-secondary">Try one {arrow}</Link>
+          </section>
+        )}
+
         <section className="box" aria-labelledby="sub-h" style={{ overflow: "hidden" }}>
           <div style={{ padding: "16px 20px", display: "flex", justifyContent: "space-between" }}>
             <h2 id="sub-h" style={{ margin: 0, fontSize: 16 }}>Recent submissions</h2>
