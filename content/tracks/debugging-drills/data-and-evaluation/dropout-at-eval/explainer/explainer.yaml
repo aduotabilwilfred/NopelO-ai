@@ -1,0 +1,6 @@
+title: "Fix it: dropout that never switches off"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["Your model gives different predictions for the same input each time you evaluate it, and the outputs are systematically smaller than in training.", "Dropout randomly zeroes activations only while training. To keep the expected value the same, the surviving activations are scaled up by 1 / (1 - p) (inverted dropout). At evaluation time it must do nothing."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Evaluate twice", "detail": "the same input at evaluation time must give identical outputs."}, {"title": "Preserve the mean", "detail": "with inverted dropout the average activation is unchanged in expectation."}, {"title": "The flag", "detail": "check that a training/evaluation switch is actually read."}]}
+  - {"type": "code", "heading": "A quick check", "code": "a = dropout(x, 0.5, False, 0); b = dropout(x, 0.5, False, 1)\nnp.array_equal(a, b)      # True: eval is deterministic"}

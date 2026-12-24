@@ -15,6 +15,8 @@ export type Problem = {
   acceptance: number | null;
   /** Null for visitors who are not signed in. */
   status: Status | null;
+  /** Capstone steps only make sense in order, so they are never suggested on their own. */
+  capstone?: boolean;
 };
 
 export const LEVEL_LABEL: Record<Level, string> = { easy: "Beginner", medium: "Intermediate", hard: "Advanced" };
@@ -57,7 +59,8 @@ export function paginate<T>(items: T[], page: number, size = PAGE_SIZE): { rows:
 }
 
 /** Same problem all day for everyone: the day number picks from the list. */
-export function dailyPick<T>(items: T[], date: Date): T | null {
+export function dailyPick<T>(all: T[], date: Date): T | null {
+  const items = all.filter((p) => !(p as { capstone?: boolean }).capstone);
   if (items.length === 0) return null;
   const day = Math.floor(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) / 86_400_000);
   return items[((day % items.length) + items.length) % items.length];

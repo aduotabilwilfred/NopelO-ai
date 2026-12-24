@@ -10,6 +10,7 @@ import { dailyPick, LEVEL_LABEL } from "@/lib/problemsMath";
 import { conceptKey, getMastery, getProgress, getStepsDone, totalXp } from "@/lib/progress";
 import { xpFor } from "@/lib/progressMath";
 import { getProfile } from "@/lib/profile";
+import { reviewDueCount } from "@/lib/review";
 import { monthCells } from "@/lib/streakMath";
 
 export const metadata: Metadata = { title: "Dashboard | NopelO" };
@@ -43,12 +44,13 @@ export default async function DashboardPage() {
   const now = new Date();
 
   const catalog = await loadCatalog();
-  const [progress, mastery, profile, activity, problems] = await Promise.all([
+  const [progress, mastery, profile, activity, problems, reviewDue] = await Promise.all([
     getProgress(session.user.id),
     getMastery(session.user.id, catalog),
     getProfile(session.user.id),
     getActivity(session.user.id, now),
     loadProblems(session.user.id),
+    reviewDueCount(session.user.id, now),
   ]);
   const all = catalog.flatMap((t) => t.modules.flatMap((m) => m.concepts.map((c) => ({ track: t, module: m, concept: c }))));
   const nextIndex = all.findIndex(({ track, concept }) => !progress.solved.has(conceptKey(track.id, concept.id)));
@@ -129,6 +131,16 @@ export default async function DashboardPage() {
           </div>
         </section>
 
+        {reviewDue > 0 && (
+          <section className="card" aria-labelledby="review-h" style={{ padding: 20, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
+            <div style={{ flex: "1 1 320px" }}>
+              <h2 id="review-h" style={{ margin: 0, fontSize: 18 }}>{reviewDue} {reviewDue === 1 ? "concept" : "concepts"} to review</h2>
+              <p className="muted" style={{ margin: "4px 0 0" }}>A five-minute refresher on what you solved before, so it sticks. No clock.</p>
+            </div>
+            <Link href="/review" className="btn btn-primary">Start review {arrow}</Link>
+          </section>
+        )}
+
         <div className="dash-two">
           <section className="card tilt" aria-labelledby="daily-h" style={{ padding: 22, display: "flex", flexDirection: "column", gap: 12, background: "var(--accent-soft)" }}>
             {daily ? (
@@ -172,6 +184,16 @@ export default async function DashboardPage() {
             )}
           </section>
         </div>
+
+        {progress.solved.size >= 5 && (
+          <section className="card" aria-labelledby="int-h" style={{ padding: 20, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
+            <div style={{ flex: "1 1 320px" }}>
+              <h2 id="int-h" style={{ margin: 0, fontSize: 18 }}>Interview practice</h2>
+              <p className="muted" style={{ margin: "4px 0 0" }}>Three coding problems and five questions with no hints, then a report on what to work on. No clock.</p>
+            </div>
+            <Link href="/interview" className="btn btn-secondary">Try one {arrow}</Link>
+          </section>
+        )}
 
         <section className="box" aria-labelledby="sub-h" style={{ overflow: "hidden" }}>
           <div style={{ padding: "16px 20px", display: "flex", justifyContent: "space-between" }}>

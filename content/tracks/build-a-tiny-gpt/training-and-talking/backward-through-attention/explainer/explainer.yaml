@@ -1,0 +1,6 @@
+title: "Step 9: Backward through attention"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "The hardest twenty lines", "paragraphs": ["Attention looks frightening in reverse, but it is a chain of steps you already know: a linear layer, a matrix product, a softmax, another matrix product and one more linear layer.", "For a product C = A B, the rules are dA = dC Bᵀ and dB = Aᵀ dC. For softmax with output p, the rule is dz = p · (dp − Σ dp · p), taken along each row."], "formula": "dscores = att · (datt − Σ datt · att)"}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Reverse order", "detail": "undo proj, un-join the heads, the att @ v product, the softmax, the scale, the q @ kᵀ product, then qkv."}, {"title": "Keep the scale", "detail": "dividing the scores by √head_dim divides their gradient by the same number."}, {"title": "The mask is free", "detail": "blocked weights are 0 in att, so the softmax rule already gives them a gradient of 0."}]}
+  - {"type": "code", "heading": "Heads, undone and redone", "code": "split = m.reshape(B, T, heads, hd).transpose(0, 2, 1, 3)\njoin  = m.transpose(0, 2, 1, 3).reshape(B, T, d)"}

@@ -1,0 +1,54 @@
+import numpy as np
+
+
+def build_vocab(text):
+    return sorted(set(text))
+
+
+def encode(text, vocab):
+    index = {ch: i for i, ch in enumerate(vocab)}
+    for ch in text:
+        if ch not in index:
+            raise ValueError(f"character {ch!r} is not in the vocabulary")
+    return np.array([index[ch] for ch in text], dtype=int)
+
+
+def decode(ids, vocab):
+    return "".join(vocab[int(i)] for i in ids)
+
+
+def get_batch(data, block, batch_size, rng):
+    data = np.asarray(data)
+    if len(data) < block + 1:
+        raise ValueError("need at least block + 1 tokens")
+    starts = rng.integers(0, len(data) - block, size=batch_size)
+    x = np.stack([data[s:s + block] for s in starts])
+    y = np.stack([data[s + 1:s + block + 1] for s in starts])
+    return x, y
+
+
+def init_params(cfg, rng):
+    V, T, d, L = cfg["vocab"], cfg["block"], cfg["dim"], cfg["layers"]
+    if d % cfg["heads"] != 0:
+        raise ValueError("dim must be divisible by heads")
+    normal = lambda *shape: rng.normal(0.0, 0.02, size=shape)
+    residual = 1.0 / np.sqrt(2 * L)
+    p = {"tok": normal(V, d), "pos": normal(T, d)}
+    for i in range(L):
+        p[f"h{i}.ln1.g"], p[f"h{i}.ln1.b"] = np.ones(d), np.zeros(d)
+        p[f"h{i}.qkv"] = normal(d, 3 * d)
+        p[f"h{i}.proj"] = normal(d, d) * residual
+        p[f"h{i}.ln2.g"], p[f"h{i}.ln2.b"] = np.ones(d), np.zeros(d)
+        p[f"h{i}.fc1"], p[f"h{i}.fc1.b"] = normal(d, 4 * d), np.zeros(4 * d)
+        p[f"h{i}.fc2"], p[f"h{i}.fc2.b"] = normal(4 * d, d) * residual, np.zeros(d)
+    p["ln_f.g"], p["ln_f.b"] = np.ones(d), np.zeros(d)
+    p["head"] = normal(d, V)
+    return p
+
+
+def embed(params, idx):
+    idx = np.asarray(idx)
+    T = idx.shape[1]
+    if T > params["pos"].shape[0]:
+        raise ValueError("sequence is longer than the block size")
+    return params["tok"][idx] + params["pos"][:T]

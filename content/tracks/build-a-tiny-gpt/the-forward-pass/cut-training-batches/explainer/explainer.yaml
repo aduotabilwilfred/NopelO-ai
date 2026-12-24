@@ -1,0 +1,6 @@
+title: "Step 2: Cut training batches"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "The target is the text itself", "paragraphs": ["A language model predicts the next token, so the labels are free: the target of every position is simply the token that comes after it.", "A window of T tokens therefore holds T training examples, one for each length of context from 1 to T."]}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Shift by one", "detail": "y is x moved one place to the left, so y[i] is the answer for x[:i + 1]."}, {"title": "Mind the end", "detail": "the last window needs one more token after it for its final target."}, {"title": "Reproducible", "detail": "draw starts from the rng you are given, never from the global one."}]}
+  - {"type": "code", "heading": "One window", "code": "data = [5, 6, 7, 8, 9]\nx = data[0:3]   # [5, 6, 7]\ny = data[1:4]   # [6, 7, 8]"}

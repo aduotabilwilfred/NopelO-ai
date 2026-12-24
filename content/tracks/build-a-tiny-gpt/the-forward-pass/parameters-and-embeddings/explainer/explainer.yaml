@@ -1,0 +1,6 @@
+title: "Step 3: Parameters and embeddings"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "Every weight, in one place", "paragraphs": ["Your whole model is a dictionary from a name to an array. Keeping it flat makes the optimiser a single loop later.", "Weights start small and random so that the first predictions are close to uniform. The two matrices that write into the residual stream start smaller still: with L blocks there are 2L such writes, so GPT-2 scales them by 1 / √(2L) to keep the sum steady."]}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Token embedding", "detail": "one learned row for each vocabulary entry."}, {"title": "Position embedding", "detail": "attention has no sense of order, so each position adds its own row."}, {"title": "Gains start at 1", "detail": "layer norm gains are ones and all biases are zeros, so normalising starts as the plain version."}]}
+  - {"type": "code", "heading": "Embedding is indexing", "code": "tok = params[\"tok\"][idx]      # (B, T, dim)\npos = params[\"pos\"][:T]       # (T, dim), broadcast over the batch\nx = tok + pos"}

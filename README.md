@@ -308,3 +308,40 @@ Module `retrieval-and-ranking` added to `ml-system-design`: top-k retrieval, app
 ## Sprint 93: ML system design, module 3
 
 Module `data-and-evaluation-in-production` added, which completes the track at 18 concepts: train-serve skew, drift score with PSI, A/B test sample size, calibration error (ECE), feature hashing (FNV-1a), and online metric monitoring with an EWMA alert. Content only, no migration.
+
+## Sprint 95: spaced review
+
+Solved concepts come back for a one-question review after 1, 3, 7, 21 and 60 days. A wrong answer restarts the schedule at one day. The dashboard shows how many are due and `/review` runs a session of up to 8, using each concept's existing quiz (a different question on different days). Graded on the server. Migration 0019 adds `review_state`; it is included in the data export and deleted with the account.
+
+## Sprint 96: debugging drills
+
+New Pro track `debugging-drills` (track 14) with two modules of six drills: `training-loops` (a gradient that never resets, a flipped bias gradient, cross-entropy that returns nan, shuffled inputs with unshuffled labels, a summed instead of averaged gradient, a warmup and cosine schedule with off-by-ones) and `data-and-evaluation` (a scaler fit on test data, swapped precision and recall, a feature built from the future, softmax over the wrong axis, dropout at evaluation time, batch norm over the wrong axis). Each drill is an ordinary concept: a symptom explainer, a runnable but buggy starter, behaviour-based hidden tests, and a quiz. Content only, no migration.
+
+## Sprint 97: capstone, build a tiny GPT
+
+New Pro track `build-a-tiny-gpt` (order 15, `kind: capstone`): twelve graded steps that end in one NumPy file with a tokenizer, attention, a hand-written backward pass, AdamW and a sampler. The hidden tests of the last step train the learner's model and check its perplexity and the words it writes.
+
+- `kind: capstone` in `track.yaml` turns on two rules (`src/lib/capstone.ts`, `capstoneMath.ts`). Steps open in order, enforced in the page, `/api/submit` and `/api/editorial`. Each step's starter is the learner's latest accepted code from the step before, plus the new stubs from `starter.py`. An assisted pass opens the next step but does not count as solved.
+- In the content, `solution.py` and every file in `wrong/` hold the whole file up to that step. `starter.py` holds only the new functions.
+- The track page shows the build so far and downloads it as `my_gpt.py`. Once finished, the file also gets a command line: `python my_gpt.py your_text.txt`.
+- Certificates now name only the parts every concept in the track has, and call the capstone a project.
+- The code size limit is 40,000 characters (web, `grade.py` and `modal_app.py`), so the grader must be redeployed if it is already live. No migration.
+
+## Sprint 98: interview practice
+
+`/interview` builds an interview for one learner: three coding problems and five quick questions from the tracks open to them. No hints, no tutor, no timer, one final answer each, and a report at the end.
+
+- `src/lib/interviewMath.ts` holds the rules: problems the learner has never met come first, then the closest difficulty, then a different track. When debugging drills are open and the focus is wider than one track, the middle problem is a drill. Later interviews avoid what earlier ones showed. Capstone steps are never used.
+- Migration `0020_interviews.sql` adds `interviews` (one open per learner) and `interview_answers` (one row per item, so an answer cannot be changed). The API takes items in order and never says whether an answer was right before the report.
+- Code answers are also stored as normal submissions, so they count toward progress and certificates. A missed question on a concept the learner had solved goes back to the start of spaced review.
+- Free learners can use it on the free tracks. The data export includes interviews.
+- Fix: the daily problem no longer picks a capstone step.
+
+## Sprint 99: paper to code
+
+New Pro track `paper-to-code` (track 15, two modules of six): knowledge distillation, focal loss, mixup, SimCLR's loss, SAM, Lion, ALiBi, linear attention, speculative decoding, VQ-VAE, flow matching and GRPO. The capstone moves to order 16, so it stays last.
+
+- `concept.yaml` can name a `paper` (title, authors, year, https url). The explainer and the code page then show a card that credits and links it. All lesson text is ours: never paste text or figures from a paper.
+- New explainer block `notation`: a paper's symbols and what each one means.
+- Each lesson has the idea, the method in the paper's notation, the notation table and an "Easy to miss" section. The hidden tests aim at those easy-to-miss details.
+- Content and UI only, no migration.

@@ -18,6 +18,7 @@ import {
   type ByHand,
   type Concept,
   type Explainer,
+  type Paper,
   type ShapePuzzle,
   type Quiz,
 } from "@nopelo/content-schema";
@@ -121,6 +122,7 @@ export type CatalogTrack = {
   title: string;
   summary: string;
   order: number;
+  kind: "track" | "capstone";
   modules: CatalogModule[];
 };
 
@@ -152,7 +154,7 @@ export async function loadCatalog(): Promise<CatalogTrack[]> {
       }
       modules.push({ id: mod.id, title: mod.title, concepts });
     }
-    tracks.push({ id: track.id, title: track.title, summary: track.summary, order: track.order, modules });
+    tracks.push({ id: track.id, title: track.title, summary: track.summary, order: track.order, kind: track.kind, modules });
   }
   return tracks.sort((a, b) => a.order - b.order);
 }
@@ -185,6 +187,13 @@ export async function loadDerivation(track: string, conceptId: string): Promise<
 }
 
 /** The explainer carries no answers, so it can go to the browser as it is. */
+/** The paper a concept is based on, if it has one. */
+export async function loadPaper(track: string, conceptId: string): Promise<Paper | null> {
+  const dir = await findConceptDir(track, conceptId);
+  if (!dir) return null;
+  return conceptSchema.parse(parse(await readFile(path.join(/*turbopackIgnore: true*/ dir, "concept.yaml"), "utf8"))).paper ?? null;
+}
+
 export async function loadExplainer(track: string, conceptId: string): Promise<Explainer | null> {
   const raw = await readItemYaml(track, conceptId, "explainer", "explainer.yaml");
   return raw ? explainerSchema.parse(raw) : null;

@@ -1,0 +1,5 @@
+title: "Step 3: Parameters and embeddings quiz"
+questions:
+  - {"type": "numeric", "prompt": "vocab 50, block 16, dim 32. How many numbers are in the token and position tables together?", "answer": 2112, "tolerance": 0, "explain_right": "(50 + 16) × 32 = 2112.", "explain_wrong": "50 × 32 = 1600 and 16 × 32 = 512, so 2112."}
+  - {"type": "numeric", "prompt": "With 8 layers, the residual matrices are scaled by what factor?", "answer": 0.25, "tolerance": 0.001, "explain_right": "1 / √16 = 0.25.", "explain_wrong": "Two writes for each layer: 1 / √(2 × 8) = 0.25."}
+  - {"type": "mc", "prompt": "What would the model lose without position embeddings?", "options": ["Which place in the window a token holds", "The vocabulary", "The ability to use several heads", "Its loss function"], "answer": 0, "explain_right": "Attention treats its inputs as a set, so order must be added in.", "explain_wrong": "Attention scores depend only on the vectors. Without positions, the order has to be guessed from the mask alone."}

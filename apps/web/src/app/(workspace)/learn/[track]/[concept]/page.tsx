@@ -10,6 +10,8 @@ import { countThreads } from "@/lib/discuss";
 import { getPeek, hasPassed, loadEditorial } from "@/lib/editorial";
 import { getHintKeys } from "@/lib/hints";
 import { inAssistedWindow } from "@/lib/assisted";
+import { blockedBy, starterFor } from "@/lib/capstone";
+import { CapstoneLocked } from "@/components/CapstoneLocked";
 import { conceptKey, getConceptSubmissions, getProgress, getStepsDone, totalXp } from "@/lib/progress";
 
 type Params = Promise<{ track: string; concept: string }>;
@@ -34,6 +36,8 @@ export default async function ConceptPage({ params }: { params: Params }) {
       </main>
     );
   }
+  const needs = session ? await blockedBy(session.user.id, track, concept) : null;
+  if (needs) return <CapstoneLocked title={item.concept.title} track={track} concept={concept} needs={needs} />;
   const [catalog, progress, history] = session
     ? await Promise.all([loadCatalog(), getProgress(session.user.id), getConceptSubmissions(session.user.id, track, concept)])
     : [await loadCatalog(), null, []];
@@ -55,6 +59,7 @@ export default async function ConceptPage({ params }: { params: Params }) {
   const hrefOf = (c: (typeof flat)[number] | undefined) => (c ? `/learn/${track}/${c.id}${STEP_PATH[c.firstStep]}` : null);
   const prevHref = hrefOf(flat[at - 1]);
   const nextHref = hrefOf(flat[at + 1]);
+  const starter = await starterFor(session?.user.id ?? null, catalog.find((t) => t.id === track), concept, item.starter);
   const trackTitle = catalog.find((t) => t.id === track)?.title ?? track;
   const name = session?.user.name ?? "";
   const initials = session
@@ -88,7 +93,9 @@ export default async function ConceptPage({ params }: { params: Params }) {
       title={item.concept.title}
       summary={item.concept.summary}
       statement={item.statement}
-      starter={item.starter}
+      paper={item.concept.paper ?? null}
+      starter={starter}
+      openAt={starter === item.starter ? undefined : item.entry}
       sampleTests={item.sampleTests}
       constraints={item.constraints}
       pitfalls={item.pitfalls}

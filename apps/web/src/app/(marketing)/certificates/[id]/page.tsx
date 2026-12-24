@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { id } = await params;
   const c = await certificateForViewer(id, null);
-  return c ? { title: `${c.displayName}: ${c.trackTitle} | NopelO`, description: `${c.displayName} completed the ${c.trackTitle} track on NopelO.`, twitter: { card: "summary_large_image" } } : { title: "Certificate | NopelO", robots: { index: false } };
+  return c ? { title: `${c.displayName}: ${c.trackTitle} | NopelO`, description: `${c.displayName} ${c.wording.line}: ${c.trackTitle}.`, twitter: { card: "summary_large_image" } } : { title: "Certificate | NopelO", robots: { index: false } };
 }
 
 export default async function CertificatePage({ params }: { params: Params }) {
@@ -22,7 +22,7 @@ export default async function CertificatePage({ params }: { params: Params }) {
   if (!c) notFound();
   return (
     <main style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18, padding: "40px 20px 80px" }}>
-      <CertificateSheet name={c.displayName} trackTitle={c.trackTitle} concepts={c.concepts} issuedAt={c.issuedAt} />
+      <CertificateSheet name={c.displayName} trackTitle={c.trackTitle} wording={c.wording} issuedAt={c.issuedAt} />
       <p className="muted no-print" style={{ margin: 0, fontSize: 13, maxWidth: 560, textAlign: "center" }}>
         Issued by NopelO for finishing this track. It is a record of completed practice, not an accredited qualification.
       </p>

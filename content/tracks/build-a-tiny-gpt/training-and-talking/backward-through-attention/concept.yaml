@@ -1,0 +1,15 @@
+id: backward-through-attention
+title: "Step 9: Backward through attention"
+track: build-a-tiny-gpt
+module: training-and-talking
+summary: "Send the gradient back through softmax, scores, queries, keys and values."
+prerequisites: ["backward-norm-and-mlp"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: attention_backward
+    difficulty: hard
+  - type: quiz
+    path: quiz

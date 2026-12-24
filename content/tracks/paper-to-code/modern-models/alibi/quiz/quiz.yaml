@@ -1,0 +1,5 @@
+title: "ALiBi: attention with linear biases quiz"
+questions:
+  - {"type": "numeric", "prompt": "A head has slope 1/4. What is added to the score of a key 8 positions back?", "answer": -2, "tolerance": 0.001, "explain_right": "−8 × 1/4 = −2.", "explain_wrong": "The bias is −m × distance = −2."}
+  - {"type": "numeric", "prompt": "With 4 heads, what is the first slope?", "answer": 0.25, "tolerance": 0.0001, "explain_right": "2^(−8/4) = 2^(−2) = 0.25.", "explain_wrong": "The sequence starts at 2^(−8/n) = 2^(−2)."}
+  - {"type": "mc", "prompt": "Which head can look furthest back?", "options": ["The one with the smallest slope", "The one with the largest slope", "All heads equally", "The first head"], "answer": 0, "explain_right": "A small slope means a small penalty for each step back.", "explain_wrong": "The penalty is slope × distance, so a small slope tolerates distance."}

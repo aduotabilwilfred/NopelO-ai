@@ -1,0 +1,6 @@
+title: "Step 4: Causal self-attention"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "Tokens reading other tokens", "paragraphs": ["Each position makes a query, a key and a value. Its query is compared with every key, softmax turns the scores into weights, and the output is the weighted mix of values.", "The causal mask blocks every later position. Without it, the model would read the answer it is meant to predict."], "formula": "att = softmax(q kᵀ / √head_dim + mask),  out = (att v) · proj"}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Heads are a reshape", "detail": "split dim into heads × head_dim, attend in each, then join them again."}, {"title": "Scale by head_dim", "detail": "divide by √(dim / heads), not √dim."}, {"title": "Keep a cache", "detail": "return whatever your backward pass will need. In step 9 you read it back, and you can come back and add to it."}]}
+  - {"type": "code", "heading": "Shapes to aim for", "code": "x        (B, T, dim)\nq, k, v  (B, heads, T, head_dim)\natt      (B, heads, T, T)\nout      (B, T, dim)"}

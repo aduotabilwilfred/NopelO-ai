@@ -1,0 +1,15 @@
+id: bias-gradient-sign
+title: "Fix it: logistic regression that ignores the offset"
+track: debugging-drills
+module: training-loops
+summary: "A logistic regression learns the weights but the bias drifts the wrong way, so classes that need an offset are misclassified."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: train_logistic
+    difficulty: medium
+  - type: quiz
+    path: quiz

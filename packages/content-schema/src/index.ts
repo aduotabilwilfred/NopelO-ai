@@ -30,6 +30,15 @@ export const conceptItemSchema = z
     path: ["entry"],
   });
 
+/** The paper a concept is based on. The excerpt in the lesson is written by us; this credits and links the original. */
+export const paperSchema = z.object({
+  title: z.string().min(1),
+  authors: z.string().min(1),
+  year: z.number().int().min(1900).max(2100),
+  url: z.url({ protocol: /^https$/ }),
+});
+export type Paper = z.infer<typeof paperSchema>;
+
 export const conceptSchema = z.object({
   id: slug,
   title: z.string().min(1),
@@ -37,6 +46,7 @@ export const conceptSchema = z.object({
   module: slug,
   summary: z.string().min(1),
   prerequisites: z.array(slug).default([]),
+  paper: paperSchema.optional(),
   items: z.array(conceptItemSchema).min(1),
 });
 
@@ -50,6 +60,8 @@ export const trackSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
   order: z.number().int().positive(),
+  /** capstone: steps open in order, and each one starts from the learner's accepted code of the step before. */
+  kind: z.enum(["track", "capstone"]).default("track"),
   modules: z
     .array(z.object({ id: slug, title: z.string().min(1), concepts: z.array(slug).min(1) }))
     .default([]),
@@ -305,6 +317,12 @@ export const explainerBlockSchema = z.discriminatedUnion("type", [
     items: z.array(z.object({ title: z.string().min(1), detail: z.string().min(1) })).min(2).max(4),
   }),
   z.object({ type: z.literal("code"), heading: z.string().min(1), code: z.string().min(1) }),
+  z.object({
+    type: z.literal("notation"),
+    /** A paper's symbols and what each one means. */
+    heading: z.string().min(1),
+    items: z.array(z.object({ symbol: z.string().min(1), meaning: z.string().min(1) })).min(2).max(10),
+  }),
 ]);
 
 export const explainerSchema = z

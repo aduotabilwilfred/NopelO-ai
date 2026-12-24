@@ -1,0 +1,15 @@
+id: train-your-gpt
+title: "Step 11: Train your GPT"
+track: build-a-tiny-gpt
+module: training-and-talking
+summary: "Write AdamW and the training loop, then watch the loss fall below what guessing can reach."
+prerequisites: ["backprop-the-whole-model"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: adamw_step
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -1,0 +1,5 @@
+title: "Step 10: Backprop the whole model quiz"
+questions:
+  - {"type": "numeric", "prompt": "y = x + f(x), the gradient at y is 1 and f has slope 0.2. What is the gradient at x?", "answer": 1.2, "tolerance": 0.001, "explain_right": "1 + 0.2 = 1.2: both roads count.", "explain_wrong": "The straight road gives 1, the branch gives 0.2: 1.2."}
+  - {"type": "numeric", "prompt": "A token appears 3 times in a batch, with gradients 1, 2 and 3 on one feature. What is that feature's gradient in the token table?", "answer": 6, "tolerance": 0, "explain_right": "They add up: 6.", "explain_wrong": "One row was used three times, so its gradients add: 1 + 2 + 3 = 6."}
+  - {"type": "mc", "prompt": "Why do residual connections help deep models train?", "options": ["The gradient has a direct path to early layers", "They reduce the number of weights", "They remove the need for a loss", "They make attention faster"], "answer": 0, "explain_right": "The straight road carries the gradient down unchanged, however many blocks there are.", "explain_wrong": "Look at din = dout + …: the first term never shrinks."}

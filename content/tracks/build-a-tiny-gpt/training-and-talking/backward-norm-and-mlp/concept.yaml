@@ -1,0 +1,15 @@
+id: backward-norm-and-mlp
+title: "Step 8: Backward through norm and MLP"
+track: build-a-tiny-gpt
+module: training-and-talking
+summary: "Your first hand-written backward passes, checked against finite differences."
+prerequisites: ["the-loss-and-its-gradient"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: layer_norm_backward
+    difficulty: hard
+  - type: quiz
+    path: quiz

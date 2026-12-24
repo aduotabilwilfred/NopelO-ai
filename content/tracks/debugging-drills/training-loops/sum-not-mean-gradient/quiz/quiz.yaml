@@ -1,0 +1,5 @@
+title: "Fix it: a step size that depends on the batch size quiz"
+questions:
+  - {"type": "mc", "prompt": "You double the batch size and the update doubles. What does that tell you?", "options": ["The gradient is a sum, not a mean", "The data is shuffled", "The learning rate decays", "The model is too small"], "answer": 0, "explain_right": "A mean gradient does not change when the same samples are repeated.", "explain_wrong": "Only a summed gradient grows with the number of samples."}
+  - {"type": "numeric", "prompt": "The per-sample gradients are all 3.0. What is the mean gradient for a batch of 100?", "answer": 3, "tolerance": 0.001, "explain_right": "The mean of 100 threes is 3. The sum would be 300.", "explain_wrong": "A mean of identical values is that value: 3."}
+  - {"type": "bug", "prompt": "Click the faulty line.", "lines": ["err = X @ w - y", "grad = 2 * X.T @ err", "return w - lr * grad"], "answer": 1, "explain_right": "Divide by the number of samples: grad = 2 * X.T @ err / len(y).", "explain_wrong": "The error and the update are fine. The gradient is not averaged."}

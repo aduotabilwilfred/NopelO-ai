@@ -3,7 +3,7 @@
 import { announce } from "./MomentHost";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import type { Explainer } from "@nopelo/content-schema";
+import type { Explainer, Paper } from "@nopelo/content-schema";
 import { BayesDots } from "./BayesDots";
 import { Contour2D } from "./Contour2D";
 import { Curve2D } from "./Curve2D";
@@ -11,6 +11,7 @@ import { Attention } from "./Attention";
 import { KMeans } from "./KMeans";
 import { Sampler } from "./Sampler";
 import { Descent } from "./Descent";
+import { PaperCard } from "./PaperCard";
 import { Optimisers } from "./Optimisers";
 import { Distribution } from "./Distribution";
 import { Matrix2D } from "./Matrix2D";
@@ -22,6 +23,7 @@ export function ExplainerView({
   track,
   concept,
   explainer,
+  paper,
   signedIn,
   nextHref,
   nextLabel,
@@ -29,6 +31,7 @@ export function ExplainerView({
   track: string;
   concept: string;
   explainer: Explainer;
+  paper: Paper | null;
   signedIn: boolean;
   nextHref: string;
   nextLabel: string;
@@ -53,6 +56,7 @@ export function ExplainerView({
       <span className="fill f-mint" style={{ justifySelf: "start" }}>
         See it · about {explainer.minutes} minutes, no score
       </span>
+      {paper && <PaperCard paper={paper} />}
       {explainer.blocks.map((b, i) => {
         switch (b.type) {
           case "text":
@@ -106,6 +110,20 @@ export function ExplainerView({
                     </div>
                   ))}
                 </div>
+              </section>
+            );
+          case "notation":
+            return (
+              <section key={i} style={{ display: "grid", gap: 12 }}>
+                <h2 style={{ margin: 0, fontSize: 24 }}>{b.heading}</h2>
+                <dl className="box" style={{ margin: 0, padding: "4px 18px" }}>
+                  {b.items.map((it, k) => (
+                    <div key={it.symbol} style={{ display: "flex", flexWrap: "wrap", gap: "4px 20px", padding: "10px 0", borderTop: k ? "1px solid var(--line)" : undefined }}>
+                      <dt style={{ flex: "0 0 130px", fontFamily: "var(--font-math, Georgia), serif", fontSize: 18, fontWeight: 600 }}>{it.symbol}</dt>
+                      <dd style={{ margin: 0, flex: "1 1 220px", lineHeight: "24px" }}>{it.meaning}</dd>
+                    </div>
+                  ))}
+                </dl>
               </section>
             );
           case "code":

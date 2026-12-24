@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ConceptFrame } from "@/components/ConceptFrame";
 import { ExplainerView } from "@/components/ExplainerView";
-import { loadExplainer, loadSteps } from "@/lib/content";
+import { loadExplainer, loadPaper, loadSteps } from "@/lib/content";
 
 type Params = Promise<{ track: string; concept: string }>;
 
@@ -15,7 +15,7 @@ const LABEL = { derivation: "Work the derivation", by_hand: "Try it by hand", co
 
 export default async function ExplainPage({ params }: { params: Params }) {
   const { track, concept } = await params;
-  const [explainer, steps] = await Promise.all([loadExplainer(track, concept), loadSteps(track, concept)]);
+  const [explainer, steps, paper] = await Promise.all([loadExplainer(track, concept), loadSteps(track, concept), loadPaper(track, concept)]);
   if (!explainer) notFound();
   const next = steps.find((s): s is "derivation" | "by_hand" | "code" | "quiz" => s !== "explainer") ?? "code";
   return (
@@ -25,6 +25,7 @@ export default async function ExplainPage({ params }: { params: Params }) {
           track={track}
           concept={concept}
           explainer={explainer}
+          paper={paper}
           signedIn={signedIn}
           nextHref={`/learn/${track}/${concept}${PATH[next]}`}
           nextLabel={LABEL[next]}

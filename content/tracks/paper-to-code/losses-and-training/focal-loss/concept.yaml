@@ -1,0 +1,20 @@
+id: focal-loss
+title: "Focal loss"
+track: paper-to-code
+module: losses-and-training
+summary: "Stop thousands of easy examples from drowning out the few hard ones. From Lin et al., 2017."
+prerequisites: []
+paper:
+  title: "Focal Loss for Dense Object Detection"
+  authors: "Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, Piotr Dollár"
+  year: 2017
+  url: https://arxiv.org/abs/1708.02002
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: focal_loss
+    difficulty: medium
+  - type: quiz
+    path: quiz

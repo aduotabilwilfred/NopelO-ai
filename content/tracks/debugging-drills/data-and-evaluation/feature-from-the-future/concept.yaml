@@ -1,0 +1,15 @@
+id: feature-from-the-future
+title: "Fix it: a feature built from the future"
+track: debugging-drills
+module: data-and-evaluation
+summary: "A rolling-average feature for forecasting includes the value it is meant to predict, so offline accuracy is perfect and live accuracy is not."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: trailing_mean
+    difficulty: medium
+  - type: quiz
+    path: quiz

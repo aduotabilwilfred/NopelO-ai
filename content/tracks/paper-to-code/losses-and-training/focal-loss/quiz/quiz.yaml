@@ -1,0 +1,5 @@
+title: "Focal loss quiz"
+questions:
+  - {"type": "numeric", "prompt": "p_t = 0.9 and γ = 2. By what factor is the ordinary loss multiplied (ignore α)?", "answer": 0.01, "tolerance": 0.0001, "explain_right": "(1 − 0.9)² = 0.01, so 100 times smaller.", "explain_wrong": "(1 − p_t)^γ = 0.1² = 0.01."}
+  - {"type": "numeric", "prompt": "y = 0 and p = 0.2. What is p_t?", "answer": 0.8, "tolerance": 0.001, "explain_right": "The true class is 0, which gets 1 − 0.2 = 0.8.", "explain_wrong": "For a negative, p_t = 1 − p = 0.8."}
+  - {"type": "mc", "prompt": "What does γ = 0 give?", "options": ["Cross-entropy weighted by α", "Zero loss", "Mean squared error", "A loss on positives only"], "answer": 0, "explain_right": "Anything to the power 0 is 1, so the focusing factor vanishes.", "explain_wrong": "Set γ = 0 in the formula: only −α_t log p_t is left."}

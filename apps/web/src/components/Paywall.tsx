@@ -21,7 +21,7 @@ export async function Paywall({ title, trackTitle, signedIn, freeHref }: { title
         <h2 style={{ margin: 0, fontSize: 28 }}>{title} is part of Pro</h2>
         <p className="muted" style={{ margin: 0, lineHeight: "24px" }}>You can read the explainer free. The by-hand grid, code exercise and quiz need Pro.</p>
         <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", fontSize: 15 }}>
-          {[`${trackTitle} track`, "All thirteen tracks", "AI tutor on every exercise"].map((t) => (
+          {[`${trackTitle} track`, "All fifteen tracks", "AI tutor on every exercise"].map((t) => (
             <li key={t} style={{ display: "flex", gap: 8, alignItems: "center" }}>{tick}{t}</li>
           ))}
         </ul>

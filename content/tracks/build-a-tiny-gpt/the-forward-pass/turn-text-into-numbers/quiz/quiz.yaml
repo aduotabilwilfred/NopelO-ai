@@ -1,0 +1,5 @@
+title: "Step 1: Turn text into numbers quiz"
+questions:
+  - {"type": "numeric", "prompt": "How many ids does \"banana\" become with a character tokenizer?", "answer": 6, "tolerance": 0, "explain_right": "One id per character, repeats included.", "explain_wrong": "Every character gets an id, so count characters: 6."}
+  - {"type": "mc", "prompt": "Why sort the vocabulary?", "options": ["So ids are the same on every run", "So common letters get small ids", "To make decoding faster", "Because attention needs it"], "answer": 0, "explain_right": "Weights are tied to ids, so the mapping must never change.", "explain_wrong": "Python sets have no guaranteed order. Sorting fixes the mapping."}
+  - {"type": "mc", "prompt": "What does a character tokenizer give up compared with BPE?", "options": ["Longer sequences for the same text", "It cannot decode", "It needs a larger vocabulary", "It loses punctuation"], "answer": 0, "explain_right": "The vocabulary is tiny, but each token carries very little text.", "explain_wrong": "Characters keep everything; the price is many more tokens per sentence."}

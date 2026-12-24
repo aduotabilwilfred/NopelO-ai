@@ -1,0 +1,15 @@
+id: batchnorm-wrong-axis
+title: "Fix it: normalising over the wrong axis"
+track: debugging-drills
+module: data-and-evaluation
+summary: "Batch normalisation computes its statistics per example instead of per feature, and blows up on a constant feature."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: batch_norm
+    difficulty: medium
+  - type: quiz
+    path: quiz

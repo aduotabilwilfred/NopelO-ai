@@ -1,0 +1,5 @@
+title: "Vector quantisation (VQ-VAE) quiz"
+questions:
+  - {"type": "mc", "prompt": "‖sg[zₑ] − e‖² is minimised. What moves?", "options": ["Only the codebook entry e", "Only the encoder output zₑ", "Both", "Neither"], "answer": 0, "explain_right": "zₑ is inside the stop-gradient, so it acts as a constant.", "explain_wrong": "Whatever is inside sg[·] gets no gradient."}
+  - {"type": "numeric", "prompt": "A codebook has 512 entries. How many bits does one code index need?", "answer": 9, "tolerance": 0, "explain_right": "2⁹ = 512.", "explain_wrong": "log₂(512) = 9."}
+  - {"type": "mc", "prompt": "Why is a straight-through gradient needed?", "options": ["Picking the nearest code is a jump with zero slope almost everywhere", "The codebook is too large", "The decoder is not differentiable", "To save memory"], "answer": 0, "explain_right": "A small change in zₑ usually leaves the chosen code unchanged, so its true gradient is 0.", "explain_wrong": "Think of what happens to z_q when zₑ moves by a tiny amount."}

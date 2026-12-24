@@ -1,0 +1,5 @@
+title: "Fix it: a feature built from the future quiz"
+questions:
+  - {"type": "mc", "prompt": "Which window leaks when predicting the value at time t?", "options": ["Values t-2, t-1, t, t+1", "Values t-3, t-2, t-1", "Values t-5 to t-1", "Only value t-1"], "answer": 0, "explain_right": "Including t, or anything after, uses the target or the future.", "explain_wrong": "Only windows that end before t are safe."}
+  - {"type": "numeric", "prompt": "Series is [4, 6, 8, 10]. The trailing mean of the 2 values before index 3 is...", "answer": 7, "tolerance": 0.001, "explain_right": "Values at indices 1 and 2: (6 + 8) / 2 = 7.", "explain_wrong": "Use the two values before index 3: 6 and 8, mean 7."}
+  - {"type": "bug", "prompt": "Click the faulty line.", "lines": ["for t in range(1, n):", "    lo = max(0, t - window + 1)", "    out[t] = x[lo:t + 1].mean()"], "answer": 2, "explain_right": "The slice ends at t + 1, so it includes x[t]. It should end at t: x[max(0, t - window):t].", "explain_wrong": "The loop bounds are fine. Look at which values the slice includes."}

@@ -1,0 +1,20 @@
+id: simclr-contrastive-loss
+title: "SimCLR's contrastive loss"
+track: paper-to-code
+module: losses-and-training
+summary: "Learn representations without labels by matching two views of the same image. From Chen et al., 2020."
+prerequisites: []
+paper:
+  title: "A Simple Framework for Contrastive Learning of Visual Representations"
+  authors: "Ting Chen, Simon Kornblith, Mohammad Norouzi, Geoffrey Hinton"
+  year: 2020
+  url: https://arxiv.org/abs/2002.05709
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: nt_xent
+    difficulty: hard
+  - type: quiz
+    path: quiz

@@ -1,0 +1,6 @@
+title: "Fix it: probabilities that do not sum to one"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["Your model's predictions change when you change the other examples in the batch. A single example gives probability 1 for every class, and the rows of the output do not add up to 1.", "Softmax normalises over the classes of one example. For a batch shaped (examples, classes) that is axis 1."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Row sums", "detail": "each example's probabilities should add to 1; check probs.sum(axis=1)."}, {"title": "Batch of one", "detail": "if every probability is 1.0, you normalised over a single-element axis."}, {"title": "Argmax too", "detail": "take the argmax across classes (axis 1), not across examples."}]}
+  - {"type": "code", "heading": "A quick check", "code": "probs.sum(axis=1)        # should be all ones\npredict(logits[:1])[0].sum()   # one example, still 1.0"}

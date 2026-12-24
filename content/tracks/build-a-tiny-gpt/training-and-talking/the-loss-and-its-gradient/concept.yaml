@@ -1,0 +1,15 @@
+id: the-loss-and-its-gradient
+title: "Step 7: The loss and its gradient"
+track: build-a-tiny-gpt
+module: training-and-talking
+summary: "Score the predictions with cross-entropy and get the gradient that starts the backward pass."
+prerequisites: ["the-full-forward-pass"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: cross_entropy
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -1,0 +1,15 @@
+id: make-it-talk
+title: "Step 12: Make it talk"
+track: build-a-tiny-gpt
+module: training-and-talking
+summary: "Sample text from your trained model, measure it on text it has not seen, and finish your GPT."
+prerequisites: ["train-your-gpt"]
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: generate
+    difficulty: hard
+  - type: quiz
+    path: quiz

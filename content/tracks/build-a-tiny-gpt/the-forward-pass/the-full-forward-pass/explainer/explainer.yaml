@@ -1,0 +1,6 @@
+title: "Step 6: The full forward pass"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "The residual stream", "paragraphs": ["Each block reads from the stream and adds its result back: x + attention(norm(x)), then x + mlp(norm(x)). Because the block only ever adds, the gradient has a direct road from the loss to the first layer.", "After the last block comes one final layer norm, then the head matrix turns each vector into a score for every vocabulary entry. These scores are the logits."], "formula": "x ← x + attn(ln1(x)),  x ← x + mlp(ln2(x)),  logits = ln_f(x) · head"}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Norm first", "detail": "this is the pre-norm layout of GPT-2: normalise the input of each part, not the sum."}, {"title": "Second read", "detail": "the MLP reads the stream after attention has written to it."}, {"title": "Nest the caches", "detail": "keep each part's cache so that the backward pass can visit them in reverse."}]}
+  - {"type": "code", "heading": "The names from step 3", "code": "params[\"h0.qkv\"], params[\"h0.proj\"]   # block 0 attention\nparams[\"h1.fc1\"], params[\"h1.fc1.b\"]   # block 1 MLP"}

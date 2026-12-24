@@ -1,0 +1,5 @@
+title: "Speculative decoding quiz"
+questions:
+  - {"type": "numeric", "prompt": "p(x) = 0.3 and q(x) = 0.6. With what probability is x accepted?", "answer": 0.5, "tolerance": 0.001, "explain_right": "0.3 / 0.6 = 0.5.", "explain_wrong": "min(1, p / q) = 0.5."}
+  - {"type": "numeric", "prompt": "p = (0.7, 0.3) and q = (0.4, 0.6). What is the overall chance of accepting a drafted token?", "answer": 0.7, "tolerance": 0.001, "explain_right": "min(0.7, 0.4) + min(0.3, 0.6) = 0.7.", "explain_wrong": "It is the overlap Σ min(p, q) = 0.4 + 0.3."}
+  - {"type": "mc", "prompt": "The draft model is terrible. What happens to the output?", "options": ["Same distribution, only slower", "Worse text", "More repetition", "The large model has to be retrained"], "answer": 0, "explain_right": "The rule corrects every mismatch, so only the speed suffers.", "explain_wrong": "The result follows p for any q. That is the point of the paper."}

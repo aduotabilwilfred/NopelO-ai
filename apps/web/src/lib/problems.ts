@@ -59,6 +59,7 @@ export async function loadProblems(userId: string | null): Promise<Problem[]> {
           difficulty: c.difficulty ?? "medium",
           signature: signatureOf(starter),
           acceptance: rate.get(key) ?? null,
+          capstone: track.kind === "capstone",
           status: userId ? (status.get(key) ?? "todo") : null,
         });
       }

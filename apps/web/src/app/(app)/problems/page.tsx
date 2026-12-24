@@ -207,6 +207,7 @@ export default async function ProblemsPage({ searchParams }: { searchParams: Sea
           <a href="/problems/random" className="btn btn-secondary">
             <Icon size={16}><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></Icon>Pick one for me
           </a>
+          <Link href="/interview" className="btn btn-secondary">Interview practice</Link>
         </div>
 
         <div style={{ background: "var(--panel)", border: "2.5px solid var(--outline)", borderRadius: 24, overflow: "hidden" }}>

@@ -1,0 +1,15 @@
+id: scaler-leaks-test-data
+title: "Fix it: the scaler that peeked at the test set"
+track: debugging-drills
+module: data-and-evaluation
+summary: "Features are standardised using statistics from train and test together, so the test set quietly influences training."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: standardise_split
+    difficulty: easy
+  - type: quiz
+    path: quiz

@@ -31,12 +31,12 @@ export default async function CertificatesPage() {
     <main style={{ maxWidth: 820, margin: "0 auto", padding: "32px 20px 80px", display: "flex", flexDirection: "column", gap: 18 }}>
       <h1 style={{ margin: 0, fontSize: 30 }}>Your certificates</h1>
       <p className="muted" style={{ margin: 0, lineHeight: "24px" }}>
-        Finish every concept in a Pro track and you earn a certificate for it. It starts private. Switch it to public to share the link, for example on LinkedIn.
+        Finish every concept in a Pro track, or the capstone, and you earn a certificate for it. It starts private. Switch it to public to share the link, for example on LinkedIn.
       </p>
       {list.length === 0 && (
         <div className="well" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 10 }}>
           <span>No certificates yet.</span>
-          <span className="muted" style={{ fontSize: 14 }}>{access.pro ? "Complete a track to earn your first." : "Certificates come with Pro, for tracks 4 to 12."}</span>
+          <span className="muted" style={{ fontSize: 14 }}>{access.pro ? "Complete a track to earn your first." : "Certificates come with Pro, for every Pro track and the capstone."}</span>
           <Link href={access.pro ? "/learn" : "/pricing"} className="btn btn-secondary btn-sm" style={{ alignSelf: "flex-start" }}>{access.pro ? "Open the roadmap" : "See Pro"}</Link>
         </div>
       )}

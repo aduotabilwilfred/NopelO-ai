@@ -1,0 +1,15 @@
+id: sum-not-mean-gradient
+title: "Fix it: a step size that depends on the batch size"
+track: debugging-drills
+module: training-loops
+summary: "The same learning rate is fine for a batch of 8 and explodes for a batch of 512, because the gradient is summed rather than averaged."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: sgd_step
+    difficulty: easy
+  - type: quiz
+    path: quiz

@@ -1,0 +1,20 @@
+id: grpo
+title: "GRPO: group relative policy optimisation"
+track: paper-to-code
+module: modern-models
+summary: "Train a language model on rewards without a value network. From DeepSeekMath, Shao et al., 2024."
+prerequisites: []
+paper:
+  title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+  authors: "Zhihong Shao et al."
+  year: 2024
+  url: https://arxiv.org/abs/2402.03300
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: group_advantages
+    difficulty: hard
+  - type: quiz
+    path: quiz

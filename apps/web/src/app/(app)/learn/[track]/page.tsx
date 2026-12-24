@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
+import { CapstonePanel } from "@/components/CapstonePanel";
 import { ConceptRow } from "@/components/ConceptRow";
+import { capstoneSteps, latestPassedCode, passedSteps } from "@/lib/capstone";
+import { downloadableFile } from "@/lib/capstoneMath";
 import { conceptCount, loadCatalog, STEP_PATH } from "@/lib/content";
 import { MasteryBar } from "@/components/MasteryBar";
 import { conceptKey, getMastery, getProgress } from "@/lib/progress";
@@ -24,6 +27,22 @@ export default async function TrackPage({ params }: { params: Params }) {
     : [null, null];
   const titles = new Map(track.modules.flatMap((m) => m.concepts).map((c) => [c.id, c.title]));
 
+  let capstone: React.ComponentProps<typeof CapstonePanel> | null = null;
+  if (track.kind === "capstone") {
+    const steps = capstoneSteps(track);
+    const passed = session ? await passedSteps(session.user.id, track.id) : new Set<string>();
+    const nextStep = steps.find((s) => !passed.has(s.id)) ?? null;
+    const done = nextStep ? steps.indexOf(nextStep) : steps.length;
+    const code = session && done > 0 ? await latestPassedCode(session.user.id, track.id, steps[done - 1].id) : null;
+    capstone = {
+      done,
+      total: steps.length,
+      next: nextStep && { href: `/learn/${track.id}/${nextStep.id}/explain`, title: nextStep.title },
+      file: code && downloadableFile(code, nextStep === null),
+      signedIn: Boolean(session),
+    };
+  }
+
   return (
     <main style={{ maxWidth: 860, margin: "0 auto", padding: "32px 28px 64px" }}>
       <p style={{ margin: 0, fontSize: 14 }}>
@@ -36,6 +55,7 @@ export default async function TrackPage({ params }: { params: Params }) {
           <MasteryBar percent={mastery.tracks.get(track.id) ?? 0} label={`${track.title} mastery`} width={200} />
         </p>
       )}
+      {capstone && <CapstonePanel {...capstone} />}
       {track.modules.map((mod) => (
         <section key={mod.id} aria-labelledby={`module-${mod.id}`} style={{ marginTop: 36 }}>
           <h2 id={`module-${mod.id}`} className="mono muted" style={{ margin: 0, fontSize: 14 }}>

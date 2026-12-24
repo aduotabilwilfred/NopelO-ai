@@ -1,0 +1,6 @@
+title: "Step 12: Make it talk"
+minutes: 3
+blocks:
+  - {"type": "text", "heading": "The last step", "paragraphs": ["To generate, run the model on the tokens so far, take the scores at the last position, pick one token, append it and repeat. The model only knows `block` positions, so feed it the most recent `block` tokens.", "Perplexity is e to the power of the loss. It reads as \"the model is as unsure as if it were choosing between this many tokens\". The hidden tests train your model from scratch and check both."]}
+  - {"type": "facts", "heading": "What to watch", "intro": "Three things decide this step:", "items": [{"title": "Temperature", "detail": "divide the logits by it before softmax. Below 1 is safer, above 1 is wilder, and 0 means always take the best token."}, {"title": "Top-k", "detail": "drop everything outside the k best scores, then sample from what is left."}, {"title": "Crop the window", "detail": "without it, generation fails as soon as the text is longer than the block."}]}
+  - {"type": "code", "heading": "One step of generation", "code": "window = out[-block:]\nlogits = gpt_forward(params, cfg, window)[0][0, -1]\nnext_id = sample(logits / temperature)"}

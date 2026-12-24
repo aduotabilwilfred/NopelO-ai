@@ -1,0 +1,6 @@
+title: "Fix it: a feature built from the future"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["Your forecasting model scores almost perfectly on history and then fails the day it goes live. One of its features, a trailing average, is computed with a window that includes the current value, which is the very thing being predicted.", "For a feature at time t, only information that existed before t may be used. A window that includes t or later leaks the answer."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Perturb the future", "detail": "change every value from t onward; the feature at t must not change."}, {"title": "Check the window", "detail": "the slice for time t should end at t, not t + 1 and not centred on t."}, {"title": "Early rows", "detail": "the first rows have fewer past values; use what exists, and a defined value when there is none."}]}
+  - {"type": "code", "heading": "A quick check", "code": "a = trailing_mean(x, 3)\nx2 = x.copy(); x2[10:] += 1000\nb = trailing_mean(x2, 3)\nnp.allclose(a[:11], b[:11])     # feature at t=10 must not change"}

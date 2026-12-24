@@ -1,0 +1,6 @@
+title: "Fix it: cross-entropy that returns nan"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["The loss was smooth at first. Then one batch gave inf, the next nan, and every weight turned nan after that. Nothing about the data changed.", "Large logits mean the model is confident. In floating point, exp of a large number overflows and a tiny probability underflows to exactly zero, and the log of zero is minus infinity."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Look at the logits", "detail": "print the largest logit before the loss; values above about 700 overflow exp."}, {"title": "Do not form probabilities", "detail": "work with log-probabilities directly using log-sum-exp."}, {"title": "Subtract the max", "detail": "softmax and log-sum-exp are unchanged by subtracting a constant from each row."}]}
+  - {"type": "code", "heading": "A quick check", "code": "z = np.array([[1000.0, 0.0]])\nnp.exp(z)                 # inf\nz - z.max(1, keepdims=True)   # [[0, -1000]] is safe"}

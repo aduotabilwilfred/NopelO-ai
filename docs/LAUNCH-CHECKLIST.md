@@ -47,7 +47,7 @@ If "network closed" is Broken, learner code can reach the internet: stop and fix
 - [ ] Pay with a test card in the phone's browser and return to the site.
 
 ## 6. Before you tell anyone
-- [ ] `AUTH_URL` is `https://nopelo.ai`. Migrations 0001 to 0018 have run on the production database.
+- [ ] `AUTH_URL` is `https://nopelo.ai`. Migrations 0001 to 0020 have run on the production database.
 - [ ] Landing page images: licensing confirmed.
 - [ ] The daily renewals Cron Job exists on Render and `CRON_SECRET` is set.
 - [ ] Back up the database once, then restore the backup somewhere to prove it works.

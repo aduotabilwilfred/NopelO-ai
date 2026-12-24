@@ -1,0 +1,7 @@
+title: "Sharpness-aware minimisation"
+minutes: 4
+blocks:
+  - {"type": "text", "heading": "The idea", "paragraphs": ["Two solutions can have the same training loss and generalise very differently. A flat valley is the safer one: move a little and the loss barely changes.", "SAM looks for weights whose whole neighbourhood has a low loss. It first climbs a short way to the worst nearby point, measures the gradient there, then uses it to step from where it started."]}
+  - {"type": "text", "heading": "The method", "paragraphs": ["The goal is min over w of max over ‖ε‖₂ ≤ ρ of L(w + ε). To first order, the inner maximum lies in the direction of the gradient, at distance ρ.", "The paper then takes the gradient at the shifted point, ignores how ε̂ itself depends on w, and applies it to the original weights."], "formula": "ε̂ = ρ · ∇L(w) / ‖∇L(w)‖₂,   w ← w − η · ∇L(w + ε̂)"}
+  - {"type": "notation", "heading": "Reading the notation", "items": [{"symbol": "w", "meaning": "all the weights of the model"}, {"symbol": "ρ", "meaning": "radius of the neighbourhood"}, {"symbol": "ε̂", "meaning": "the climb to the worst nearby point"}, {"symbol": "η", "meaning": "learning rate"}]}
+  - {"type": "facts", "heading": "Easy to miss", "items": [{"title": "One norm for the whole model", "detail": "‖∇L(w)‖₂ covers every parameter together, not one array at a time."}, {"title": "Step from w", "detail": "The climb is undone first. Stepping from w + ε̂ is a different algorithm."}, {"title": "Zero gradient", "detail": "At a flat point the formula divides by zero. Use ε̂ = 0."}]}

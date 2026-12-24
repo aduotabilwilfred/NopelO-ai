@@ -1,0 +1,6 @@
+title: "Fix it: a schedule that starts at zero and never finishes"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["Your learning-rate curve looks right on a plot, but the first training step does nothing and the last learning rate is not zero, so a run that should end calm ends with a jolt.", "Schedules are full of off-by-one choices: does step 0 count as the first step of warmup, and does the decay reach its end at the last step or one past it?"]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Print the endpoints", "detail": "check step 0, the last warmup step, the first decay step and the final step."}, {"title": "Count from zero", "detail": "with steps numbered 0 to total - 1, warmup step i should give lr_max x (i + 1) / warmup."}, {"title": "Where decay ends", "detail": "progress should reach exactly 1 on the last step, not total."}]}
+  - {"type": "code", "heading": "A quick check", "code": "[lr(s) for s in (0, warmup - 1, warmup, total - 1)]\n# expected: small positive, lr_max, lr_max, 0"}

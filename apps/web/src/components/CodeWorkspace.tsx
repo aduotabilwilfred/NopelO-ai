@@ -15,6 +15,8 @@ import { HeaderSearch } from "./HeaderSearch";
 import type { SearchItem } from "@/lib/searchIndex";
 import { ReportIssue } from "./ReportIssue";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { Paper } from "@nopelo/content-schema";
+import { PaperCard } from "./PaperCard";
 import { CodeEditor } from "@/components/CodeEditor";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -83,13 +85,16 @@ type Props = {
   title: string;
   summary: string;
   statement: string;
+  paper: Paper | null;
   starter: string;
+  /** The function the editor should open at, when the file starts with earlier code. */
+  openAt?: string;
   sampleTests: string;
   constraints: string[];
   pitfalls: string[];
 };
 
-export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, hintsUsed, searchItems, discussCount, trace, history, editorial, assistedActive, title, summary, statement, starter, sampleTests, constraints, pitfalls }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, hintsUsed, searchItems, discussCount, trace, history, editorial, assistedActive, title, summary, statement, paper, starter, openAt, sampleTests, constraints, pitfalls }: Props) {
   const router = useRouter();
   const [opened, setOpened] = useState<Set<string>>(() => new Set(hintsUsed));
   const hintFree = solved || !signedIn;
@@ -153,13 +158,15 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
     if (!draftReady) return;
     const timer = setTimeout(() => {
       try {
-        localStorage.setItem(draftKey(track, concept), code);
+        // An untouched starter is not a draft. In a capstone the starter changes when an earlier step improves.
+        if (code === starter) localStorage.removeItem(draftKey(track, concept));
+        else localStorage.setItem(draftKey(track, concept), code);
       } catch {
         /* ignore */
       }
     }, 400);
     return () => clearTimeout(timer);
-  }, [code, draftReady, track, concept]);
+  }, [code, draftReady, track, concept, starter]);
 
   const resetToStarter = useCallback(() => {
     if (code !== starter && !window.confirm("Replace your code with the starter code?")) return;
@@ -192,6 +199,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
         body: JSON.stringify({ track, concept, code }),
       });
       if (response.status === 401) throw new Error("Sign in to submit your answer.");
+      if (response.status === 409) throw new Error("Pass the earlier steps first. This one builds on them.");
       if (response.status === 429) throw new Error("Slow down a little. Try again in a minute.");
       if (!response.ok) throw new Error("We could not grade that just now. Please try again.");
       const out = (await response.json()) as SubmitOutcome & { moment?: Parameters<typeof announce>[0] };
@@ -304,6 +312,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
                 </h1>
                 <p className="muted" style={{ margin: 0, fontSize: 15, lineHeight: "24px" }}>{summary}</p>
                 <pre className="code box" style={{ margin: 0, padding: "14px 16px", fontSize: 13, lineHeight: "22px", whiteSpace: "pre-wrap" }}>{statement}</pre>
+                {paper && <PaperCard paper={paper} />}
               </article>
             ) : tab === "hints" ? (
               <div data-testid="hints" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -373,7 +382,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
             <button type="button" onClick={resetToStarter} className="btn btn-ghost btn-sm">Reset to starter</button>
           </div>
           <div style={{ flex: 1, overflowY: "auto", padding: 12, display: "flex", flexDirection: "column", gap: 12 }}>
-            <CodeEditor value={code} onChange={setCode} label="Python code" />
+            <CodeEditor value={code} onChange={setCode} label="Python code" reveal={draftReady && openAt ? `def ${openAt}(` : undefined} />
             <p className="muted" style={{ margin: 0, fontSize: 12 }}>Tab indents. Press Esc, then Tab, to leave the editor. Your draft is saved in this browser.</p>
             {status === "loading" && (
               <div className="well" data-testid="python-loading" style={{ padding: "14px 16px", display: "flex", gap: 12, alignItems: "flex-start" }}>

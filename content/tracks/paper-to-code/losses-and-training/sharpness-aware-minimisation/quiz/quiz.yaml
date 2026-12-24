@@ -1,0 +1,5 @@
+title: "Sharpness-aware minimisation quiz"
+questions:
+  - {"type": "numeric", "prompt": "L(w) = w², w = 1, ρ = 0.5. At which point is the second gradient taken?", "answer": 1.5, "tolerance": 0.001, "explain_right": "The gradient points up, so ε̂ = +0.5 and the point is 1.5.", "explain_wrong": "Climb by ρ in the direction of the gradient: 1 + 0.5."}
+  - {"type": "numeric", "prompt": "The gradient over all weights is (3, 4) and ρ = 1. What is the first entry of ε̂?", "answer": 0.6, "tolerance": 0.001, "explain_right": "3 / 5 = 0.6.", "explain_wrong": "‖g‖ = 5, so ε̂ = (0.6, 0.8)."}
+  - {"type": "mc", "prompt": "What is SAM's main cost?", "options": ["Two gradient computations for each step", "Twice as many parameters", "A second-order derivative", "A larger dataset"], "answer": 0, "explain_right": "One gradient to find ε̂ and one at the shifted point.", "explain_wrong": "Count the calls to grad_fn."}

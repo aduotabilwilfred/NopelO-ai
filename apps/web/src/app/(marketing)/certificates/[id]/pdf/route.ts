@@ -12,6 +12,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const c = await certificateForViewer(id, session?.user?.id ?? null);
   if (!c) return new Response("Not found", { status: 404 });
   const base = (process.env.AUTH_URL ?? "https://nopelo.ai").replace(/\/$/, "");
-  const bytes = await makeCertificatePdf({ name: c.displayName, trackTitle: c.trackTitle, concepts: c.concepts, issuedAt: c.issuedAt, verifyUrl: c.isPublic ? `${base}/certificates/${c.id}` : null });
+  const bytes = await makeCertificatePdf({ name: c.displayName, trackTitle: c.trackTitle, wording: c.wording, issuedAt: c.issuedAt, verifyUrl: c.isPublic ? `${base}/certificates/${c.id}` : null });
   return new Response(Buffer.from(bytes), { headers: { "content-type": "application/pdf", "content-disposition": `attachment; filename="${pdfFileName(c.trackTitle)}"`, "cache-control": "private, no-store" } });
 }

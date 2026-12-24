@@ -1,0 +1,20 @@
+id: sharpness-aware-minimisation
+title: "Sharpness-aware minimisation"
+track: paper-to-code
+module: losses-and-training
+summary: "Step downhill using the gradient from the worst nearby point. From Foret et al., 2020."
+prerequisites: []
+paper:
+  title: "Sharpness-Aware Minimization for Efficiently Improving Generalization"
+  authors: "Pierre Foret, Ariel Kleiner, Hossein Mobahi, Behnam Neyshabur"
+  year: 2020
+  url: https://arxiv.org/abs/2010.01412
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: sam_step
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -42,7 +42,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           <div style={{ fontSize: 22, letterSpacing: 5, color: "#5b5b73", marginTop: 6 }}>CERTIFICATE OF COMPLETION</div>
           <div style={{ fontSize: 28, marginTop: 36 }}>This certifies that</div>
           <div style={{ fontSize: nameSize, fontWeight: 700, lineHeight: 1.1, marginTop: 8, maxWidth: 1040 }}>{c.displayName}</div>
-          <div style={{ fontSize: 28, marginTop: 22 }}>completed every concept in the track</div>
+          <div style={{ fontSize: 28, marginTop: 22 }}>{c.wording.line}</div>
           <div style={{ fontSize: 46, fontWeight: 700, marginTop: 8, maxWidth: 1040 }}>{c.trackTitle}</div>
           <div style={{ fontSize: 26, color: "#5b5b73", marginTop: 26 }}>{certificateDate(c.issuedAt)}</div>
         </div>

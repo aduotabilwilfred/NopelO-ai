@@ -1,0 +1,20 @@
+id: knowledge-distillation
+title: "Knowledge distillation"
+track: paper-to-code
+module: losses-and-training
+summary: "Train a small model on the soft predictions of a big one. From Hinton, Vinyals and Dean, 2015."
+prerequisites: []
+paper:
+  title: "Distilling the Knowledge in a Neural Network"
+  authors: "Geoffrey Hinton, Oriol Vinyals, Jeff Dean"
+  year: 2015
+  url: https://arxiv.org/abs/1503.02531
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: distillation_loss
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -1,0 +1,15 @@
+id: cross-entropy-nan
+title: "Fix it: cross-entropy that returns nan"
+track: debugging-drills
+module: training-loops
+summary: "Training works for a while, then the loss becomes nan or inf when the logits get large."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: cross_entropy_from_logits
+    difficulty: medium
+  - type: quiz
+    path: quiz

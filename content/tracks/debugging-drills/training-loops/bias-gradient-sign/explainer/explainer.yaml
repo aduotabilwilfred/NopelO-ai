@@ -1,0 +1,6 @@
+title: "Fix it: logistic regression that ignores the offset"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["Your logistic regression works on data centred at zero but fails when the boundary is far from the origin. The weights look reasonable, yet accuracy sits near 50%, and the bias keeps growing in magnitude.", "Both parameters descend the same loss, so they must use the same error signal. If only one of them misbehaves, compare their update lines."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Check the sign", "detail": "print the bias before and after one step on a batch that is mostly class 1; it should rise."}, {"title": "Same error term", "detail": "weights and bias both use (prediction - label); only the multiplier differs."}, {"title": "Gradient check", "detail": "compare against a finite-difference estimate for each parameter separately."}]}
+  - {"type": "code", "heading": "A quick check", "code": "eps = 1e-5\nnumeric = (loss(w, b + eps) - loss(w, b - eps)) / (2 * eps)\nnumeric, analytic_gb      # these should agree in sign"}

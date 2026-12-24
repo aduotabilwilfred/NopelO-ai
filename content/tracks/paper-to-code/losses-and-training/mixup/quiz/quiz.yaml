@@ -1,0 +1,5 @@
+title: "mixup quiz"
+questions:
+  - {"type": "numeric", "prompt": "λ = 0.8, xᵢ = 10 and xⱼ = 0. What is the mixed input?", "answer": 8, "tolerance": 0.001, "explain_right": "0.8 × 10 + 0.2 × 0 = 8.", "explain_wrong": "λxᵢ + (1 − λ)xⱼ = 8."}
+  - {"type": "mc", "prompt": "With α = 0.2, what does a typical λ look like?", "options": ["Close to 0 or 1", "Close to 0.5", "Exactly 0.2", "Uniform between 0 and 1"], "answer": 0, "explain_right": "A Beta(α, α) with α below 1 piles up at the two ends.", "explain_wrong": "α = 1 is uniform. Below 1, most of the mass sits near 0 and 1."}
+  - {"type": "bug", "prompt": "Click the line that breaks the method.", "lines": ["lam = rng.beta(a, a)", "perm = rng.permutation(N)", "X_mix = lam * X + (1 - lam) * X[perm]", "loss = lam * ce(z, y[perm]) + (1 - lam) * ce(z, y)"], "answer": 3, "explain_right": "The weights are the wrong way round: λ belongs to the original labels.", "explain_wrong": "Match each weight to the example it was used on in X_mix."}

@@ -63,7 +63,7 @@ def _grade(body: dict, authorization: str | None, fastapi) -> dict:
     if not authorization or not hmac.compare_digest(authorization, expected):
         raise fastapi.HTTPException(status_code=401)
     code, tests = body.get("solution_code"), body.get("tests_source")
-    if not isinstance(code, str) or not isinstance(tests, str) or len(code) > 20_000:
+    if not isinstance(code, str) or not isinstance(tests, str) or len(code) > 40_000:
         raise fastapi.HTTPException(status_code=422)
 
     sandbox = modal.Sandbox.create(

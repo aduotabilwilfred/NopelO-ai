@@ -1,0 +1,9 @@
+import numpy as np
+
+
+def predict(logits):
+    z = np.asarray(logits, dtype=float)
+    z = z - z.max(axis=1, keepdims=True)
+    e = np.exp(z)
+    probs = e / e.sum(axis=1, keepdims=True)
+    return probs, probs.argmax(axis=0)

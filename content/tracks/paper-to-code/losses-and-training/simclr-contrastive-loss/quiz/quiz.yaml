@@ -1,0 +1,5 @@
+title: "SimCLR's contrastive loss quiz"
+questions:
+  - {"type": "numeric", "prompt": "A batch has 256 images. How many terms are in each denominator?", "answer": 511, "tolerance": 0, "explain_right": "2 × 256 − 1 = 511.", "explain_wrong": "512 views, minus the view itself: 511."}
+  - {"type": "mc", "prompt": "Why does this loss like large batches?", "options": ["More images give more negatives to tell apart", "The loss needs an even number", "Cosine similarity needs large vectors", "It removes the temperature"], "answer": 0, "explain_right": "The negatives come from the batch, so a larger batch is a harder and more useful test.", "explain_wrong": "Ask where the negatives come from."}
+  - {"type": "numeric", "prompt": "All embeddings collapse to one point and N = 2. What is the loss? (2 decimals)", "answer": 1.1, "tolerance": 0.01, "explain_right": "Three equal terms, so ln 3 ≈ 1.10.", "explain_wrong": "With equal similarities it is a uniform guess among 2N − 1 = 3: ln 3."}

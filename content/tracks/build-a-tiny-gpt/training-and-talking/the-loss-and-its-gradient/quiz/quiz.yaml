@@ -1,0 +1,5 @@
+title: "Step 7: The loss and its gradient quiz"
+questions:
+  - {"type": "numeric", "prompt": "One position gives the right token probability 0.7. What is the gradient on that token's logit, before dividing by N?", "answer": -0.3, "tolerance": 0.001, "explain_right": "0.7 − 1 = −0.3, so descent raises the score.", "explain_wrong": "Probability minus one-hot: 0.7 − 1 = −0.3."}
+  - {"type": "numeric", "prompt": "A model gives the right token probability 0.5 everywhere. What is its loss? (2 decimals)", "answer": 0.69, "tolerance": 0.01, "explain_right": "−ln 0.5 ≈ 0.69.", "explain_wrong": "−ln(0.5) ≈ 0.69."}
+  - {"type": "mc", "prompt": "Your gradient is exactly T times too large. What did you do?", "options": ["Divided by the batch size instead of batch × time", "Forgot the softmax", "Used the wrong targets", "Used the log twice"], "answer": 0, "explain_right": "The mean runs over B × T positions, so the gradient has to as well.", "explain_wrong": "A clean factor of T points to the averaging."}

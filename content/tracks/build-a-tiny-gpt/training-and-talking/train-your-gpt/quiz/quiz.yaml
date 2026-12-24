@@ -1,0 +1,5 @@
+title: "Step 11: Train your GPT quiz"
+questions:
+  - {"type": "numeric", "prompt": "Adam, first step, lr = 0.01, gradient = 50, no decay. How far does the weight move (absolute value)?", "answer": 0.01, "tolerance": 0.0005, "explain_right": "m̂ / √v̂ = 50 / 50 = 1, so the step is lr.", "explain_wrong": "At t = 1 the ratio is the sign of the gradient, so the step is lr = 0.01."}
+  - {"type": "numeric", "prompt": "beta1 = 0.9. By what number is m divided at t = 1?", "answer": 0.1, "tolerance": 0.001, "explain_right": "1 − 0.9¹ = 0.1.", "explain_wrong": "1 − β₁ᵗ = 1 − 0.9 = 0.1."}
+  - {"type": "mc", "prompt": "Your first loss is 40 and the vocabulary has 27 characters. What should you check first?", "options": ["The scale of the initial weights", "The learning rate", "The batch size", "The sampler"], "answer": 0, "explain_right": "A fresh model should sit near ln 27 ≈ 3.3. A huge first loss means confident nonsense.", "explain_wrong": "No update has happened yet, so nothing about the optimiser can matter."}

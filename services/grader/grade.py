@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 WORKER = HERE / "worker.py"
 DEFAULT_HARNESS_DIR = HERE.parent.parent / "packages" / "runner" / "python"
 
-MAX_CODE_CHARS = 20_000
+MAX_CODE_CHARS = 40_000
 
 
 def _public_result(raw: dict[str, Any]) -> dict[str, Any]:
