@@ -1,0 +1,7 @@
+title: "Linear attention"
+minutes: 4
+blocks:
+  - {"type": "text", "heading": "The idea", "paragraphs": ["Softmax attention compares every token with every earlier one, so its cost grows with the square of the length.", "If the similarity is a dot product of positive features, φ(q) · φ(k), the sum over keys can be taken once and reused. Generating a token then costs the same however long the text already is, just like a recurrent network."]}
+  - {"type": "text", "heading": "The method", "paragraphs": ["Use the feature map φ(x) = elu(x) + 1, which is always positive. The output for query i is a ratio of two sums over j ≤ i, and φ(Qᵢ) can be moved outside both.", "What remains are two running totals: a matrix S = Σ φ(Kⱼ) Vⱼᵀ and a vector Z = Σ φ(Kⱼ)."], "formula": "Vᵢ′ = φ(Qᵢ)ᵀ [ Σ_{j ≤ i} φ(Kⱼ) Vⱼᵀ ] / ( φ(Qᵢ)ᵀ Σ_{j ≤ i} φ(Kⱼ) )"}
+  - {"type": "notation", "heading": "Reading the notation", "items": [{"symbol": "φ(x)", "meaning": "elu(x) + 1: x + 1 for x > 0, and exp(x) otherwise"}, {"symbol": "Qᵢ, Kⱼ", "meaning": "query and key vectors of size d"}, {"symbol": "Vⱼ", "meaning": "value vector of size m"}, {"symbol": "S, Z", "meaning": "the running matrix (d, m) and vector (d,)"}]}
+  - {"type": "facts", "heading": "Easy to miss", "items": [{"title": "φ is applied entry by entry", "detail": "To queries and keys, never to values."}, {"title": "Where the saving comes from", "detail": "The order of multiplication. φ(Q)(φ(K)ᵀV) never builds a T × T matrix."}, {"title": "No √d", "detail": "There is no softmax to calm down, so nothing needs dividing by it."}]}

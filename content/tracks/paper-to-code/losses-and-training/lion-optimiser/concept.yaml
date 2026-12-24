@@ -1,0 +1,20 @@
+id: lion-optimiser
+title: "The Lion optimiser"
+track: paper-to-code
+module: losses-and-training
+summary: "An optimiser found by program search that keeps only the sign of its update. From Chen et al., 2023."
+prerequisites: []
+paper:
+  title: "Symbolic Discovery of Optimization Algorithms"
+  authors: "Xiangning Chen et al."
+  year: 2023
+  url: https://arxiv.org/abs/2302.06675
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: lion_step
+    difficulty: easy
+  - type: quiz
+    path: quiz

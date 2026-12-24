@@ -1,0 +1,20 @@
+id: mixup
+title: "mixup"
+track: paper-to-code
+module: losses-and-training
+summary: "Train on blends of two examples and of their labels. From Zhang et al., 2017."
+prerequisites: []
+paper:
+  title: "mixup: Beyond Empirical Risk Minimization"
+  authors: "Hongyi Zhang, Moustapha Cisse, Yann N. Dauphin, David Lopez-Paz"
+  year: 2017
+  url: https://arxiv.org/abs/1710.09412
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: mixup_batch
+    difficulty: easy
+  - type: quiz
+    path: quiz

@@ -1,0 +1,5 @@
+title: "Flow matching quiz"
+questions:
+  - {"type": "numeric", "prompt": "σ_min = 0, x₀ = 1, x₁ = 5. What velocity should the network predict at t = 0.9?", "answer": 4, "tolerance": 0.001, "explain_right": "x₁ − x₀ = 4 at every t.", "explain_wrong": "The path is a straight line, so the velocity is x₁ − x₀ = 4 whatever t is."}
+  - {"type": "numeric", "prompt": "Sampling uses 10 Euler steps. At what time is the velocity evaluated in the last step?", "answer": 0.9, "tolerance": 0.001, "explain_right": "The steps start at 0, 0.1, …, 0.9.", "explain_wrong": "Step i starts at i / 10, and the last i is 9."}
+  - {"type": "mc", "prompt": "What does training need, compared with solving the ODE?", "options": ["Only random points on the path, with no simulation", "A full simulation for each example", "A second network", "The exact density of the data"], "answer": 0, "explain_right": "x_t and its target come from a formula, so training is plain regression.", "explain_wrong": "Look at flow_matching_pair: nothing in it is iterated."}

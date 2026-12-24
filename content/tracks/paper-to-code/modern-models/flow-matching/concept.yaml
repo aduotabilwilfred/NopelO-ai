@@ -1,0 +1,20 @@
+id: flow-matching
+title: "Flow matching"
+track: paper-to-code
+module: modern-models
+summary: "Train a network to point from noise to data, then follow the arrows. From Lipman et al., 2022."
+prerequisites: []
+paper:
+  title: "Flow Matching for Generative Modeling"
+  authors: "Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, Matt Le"
+  year: 2022
+  url: https://arxiv.org/abs/2210.02747
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: flow_matching_pair
+    difficulty: medium
+  - type: quiz
+    path: quiz

@@ -1,0 +1,5 @@
+title: "Linear attention quiz"
+questions:
+  - {"type": "numeric", "prompt": "φ(x) = elu(x) + 1. What is φ(2)?", "answer": 3, "tolerance": 0.001, "explain_right": "For x > 0 it is x + 1 = 3.", "explain_wrong": "elu(2) = 2, plus 1 gives 3."}
+  - {"type": "numeric", "prompt": "d = 64 and m = 64. How many numbers are in S and Z together?", "answer": 4160, "tolerance": 0, "explain_right": "64 × 64 + 64 = 4160, at any length.", "explain_wrong": "S is 64 × 64 = 4096 and Z has 64 entries: 4160."}
+  - {"type": "mc", "prompt": "Why must φ be positive?", "options": ["The normaliser must not reach zero or change sign", "To make the values positive", "To keep the state small", "Because elu is always positive"], "answer": 0, "explain_right": "The weights are divided by their sum, so they need to act like weights.", "explain_wrong": "Look at the denominator φ(q) · Z."}

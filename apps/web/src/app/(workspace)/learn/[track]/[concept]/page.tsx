@@ -93,6 +93,7 @@ export default async function ConceptPage({ params }: { params: Params }) {
       title={item.concept.title}
       summary={item.concept.summary}
       statement={item.statement}
+      paper={item.concept.paper ?? null}
       starter={starter}
       openAt={starter === item.starter ? undefined : item.entry}
       sampleTests={item.sampleTests}

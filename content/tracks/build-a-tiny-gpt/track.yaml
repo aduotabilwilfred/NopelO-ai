@@ -1,7 +1,7 @@
 id: build-a-tiny-gpt
 title: "Capstone: build a tiny GPT"
 summary: "Write a working GPT in one NumPy file: tokenizer, attention, a backward pass by hand, AdamW and a sampler. Each step continues from your own code."
-order: 15
+order: 16
 kind: capstone
 modules:
   - id: the-forward-pass

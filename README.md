@@ -336,3 +336,12 @@ New Pro track `build-a-tiny-gpt` (order 15, `kind: capstone`): twelve graded ste
 - Code answers are also stored as normal submissions, so they count toward progress and certificates. A missed question on a concept the learner had solved goes back to the start of spaced review.
 - Free learners can use it on the free tracks. The data export includes interviews.
 - Fix: the daily problem no longer picks a capstone step.
+
+## Sprint 99: paper to code
+
+New Pro track `paper-to-code` (track 15, two modules of six): knowledge distillation, focal loss, mixup, SimCLR's loss, SAM, Lion, ALiBi, linear attention, speculative decoding, VQ-VAE, flow matching and GRPO. The capstone moves to order 16, so it stays last.
+
+- `concept.yaml` can name a `paper` (title, authors, year, https url). The explainer and the code page then show a card that credits and links it. All lesson text is ours: never paste text or figures from a paper.
+- New explainer block `notation`: a paper's symbols and what each one means.
+- Each lesson has the idea, the method in the paper's notation, the notation table and an "Easy to miss" section. The hidden tests aim at those easy-to-miss details.
+- Content and UI only, no migration.

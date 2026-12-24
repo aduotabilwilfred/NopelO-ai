@@ -18,6 +18,7 @@ import {
   type ByHand,
   type Concept,
   type Explainer,
+  type Paper,
   type ShapePuzzle,
   type Quiz,
 } from "@nopelo/content-schema";
@@ -186,6 +187,13 @@ export async function loadDerivation(track: string, conceptId: string): Promise<
 }
 
 /** The explainer carries no answers, so it can go to the browser as it is. */
+/** The paper a concept is based on, if it has one. */
+export async function loadPaper(track: string, conceptId: string): Promise<Paper | null> {
+  const dir = await findConceptDir(track, conceptId);
+  if (!dir) return null;
+  return conceptSchema.parse(parse(await readFile(path.join(/*turbopackIgnore: true*/ dir, "concept.yaml"), "utf8"))).paper ?? null;
+}
+
 export async function loadExplainer(track: string, conceptId: string): Promise<Explainer | null> {
   const raw = await readItemYaml(track, conceptId, "explainer", "explainer.yaml");
   return raw ? explainerSchema.parse(raw) : null;

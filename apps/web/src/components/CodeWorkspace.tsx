@@ -15,6 +15,8 @@ import { HeaderSearch } from "./HeaderSearch";
 import type { SearchItem } from "@/lib/searchIndex";
 import { ReportIssue } from "./ReportIssue";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { Paper } from "@nopelo/content-schema";
+import { PaperCard } from "./PaperCard";
 import { CodeEditor } from "@/components/CodeEditor";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -83,6 +85,7 @@ type Props = {
   title: string;
   summary: string;
   statement: string;
+  paper: Paper | null;
   starter: string;
   /** The function the editor should open at, when the file starts with earlier code. */
   openAt?: string;
@@ -91,7 +94,7 @@ type Props = {
   pitfalls: string[];
 };
 
-export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, hintsUsed, searchItems, discussCount, trace, history, editorial, assistedActive, title, summary, statement, starter, openAt, sampleTests, constraints, pitfalls }: Props) {
+export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty, initials, xp, concept, prevHref, nextHref, hasQuiz, quizDone, signedIn, solved, hintsUsed, searchItems, discussCount, trace, history, editorial, assistedActive, title, summary, statement, paper, starter, openAt, sampleTests, constraints, pitfalls }: Props) {
   const router = useRouter();
   const [opened, setOpened] = useState<Set<string>>(() => new Set(hintsUsed));
   const hintFree = solved || !signedIn;
@@ -309,6 +312,7 @@ export function CodeWorkspace({ track, trackTitle, steps, stepsDone, difficulty,
                 </h1>
                 <p className="muted" style={{ margin: 0, fontSize: 15, lineHeight: "24px" }}>{summary}</p>
                 <pre className="code box" style={{ margin: 0, padding: "14px 16px", fontSize: 13, lineHeight: "22px", whiteSpace: "pre-wrap" }}>{statement}</pre>
+                {paper && <PaperCard paper={paper} />}
               </article>
             ) : tab === "hints" ? (
               <div data-testid="hints" style={{ display: "flex", flexDirection: "column", gap: 14 }}>

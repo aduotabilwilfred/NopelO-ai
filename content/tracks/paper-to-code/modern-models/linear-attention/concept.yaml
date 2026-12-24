@@ -1,0 +1,20 @@
+id: linear-attention
+title: "Linear attention"
+track: paper-to-code
+module: modern-models
+summary: "Swap softmax for a feature map, and attention becomes a small running state. From Katharopoulos et al., 2020."
+prerequisites: []
+paper:
+  title: "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention"
+  authors: "Angelos Katharopoulos, Apoorv Vyas, Nikolaos Pappas, François Fleuret"
+  year: 2020
+  url: https://arxiv.org/abs/2006.16236
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: linear_attention
+    difficulty: hard
+  - type: quiz
+    path: quiz

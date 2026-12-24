@@ -1,0 +1,7 @@
+title: "The Lion optimiser"
+minutes: 4
+blocks:
+  - {"type": "text", "heading": "The idea", "paragraphs": ["Instead of deriving an optimiser by hand, the authors searched over small programs and simplified the best one. What came out is shorter than Adam and keeps one running average instead of two.", "Every weight moves by the same amount, up or down. Only the direction depends on the gradients."]}
+  - {"type": "text", "heading": "The method", "paragraphs": ["A blend of the momentum and the new gradient, weighted by β₁, decides the direction through its sign. Then the momentum is updated with a different weight, β₂, which gives it a longer memory.", "Weight decay is decoupled: λw is added after the sign is taken, and both are scaled by the learning rate."], "formula": "u = sign(β₁ m + (1 − β₁) g),   m ← β₂ m + (1 − β₂) g,   w ← w − η (u + λ w)"}
+  - {"type": "notation", "heading": "Reading the notation", "items": [{"symbol": "g", "meaning": "gradient at this step"}, {"symbol": "m", "meaning": "momentum, zero at the start"}, {"symbol": "β₁, β₂", "meaning": "0.9 and 0.99 by default"}, {"symbol": "λ, η", "meaning": "weight decay and learning rate"}]}
+  - {"type": "facts", "heading": "Easy to miss", "items": [{"title": "Two betas, two jobs", "detail": "β₁ is for the direction, β₂ is for the stored momentum."}, {"title": "Order matters", "detail": "The direction uses the old momentum."}, {"title": "Decay after the sign", "detail": "Put λw inside sign() and its size is lost."}]}

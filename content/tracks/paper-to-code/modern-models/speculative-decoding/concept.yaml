@@ -1,0 +1,20 @@
+id: speculative-decoding
+title: "Speculative decoding"
+track: paper-to-code
+module: modern-models
+summary: "Let a small model guess ahead and a large one check, without changing the output distribution. From Leviathan et al., 2022."
+prerequisites: []
+paper:
+  title: "Fast Inference from Transformers via Speculative Decoding"
+  authors: "Yaniv Leviathan, Matan Kalman, Yossi Matias"
+  year: 2022
+  url: https://arxiv.org/abs/2211.17192
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: verify_draft
+    difficulty: hard
+  - type: quiz
+    path: quiz

@@ -49,7 +49,7 @@ export function PricingPlans({ signedIn }: { signedIn: boolean }) {
             </div>
             <p className="muted" style={{ margin: "10px 0 0", fontSize: 15 }}>The foundations, fully. No card.</p>
           </div>
-          <List items={["Tracks 1 to 3 in full: Vectors, Linear algebra, Calculus", "Every visual explainer, in all fourteen tracks", "By-hand grids, quizzes and code exercises in the free tracks", "Daily problem and streaks"]} />
+          <List items={["Tracks 1 to 3 in full: Vectors, Linear algebra, Calculus", "Every visual explainer, in all fifteen tracks", "By-hand grids, quizzes and code exercises in the free tracks", "Daily problem and streaks"]} />
           <span style={{ flex: 1 }} />
           <Link href={signedIn ? "/dashboard" : "/sign-up"} className="btn btn-secondary btn-lg">{signedIn ? "Go to dashboard" : "Start free"}</Link>
         </div>
@@ -62,7 +62,7 @@ export function PricingPlans({ signedIn }: { signedIn: boolean }) {
             </div>
             <p style={{ margin: "10px 0 0", fontSize: 15, color: "var(--muted)" }}>{p.note}</p>
           </div>
-          <List items={["Everything in Free", "All fourteen tracks, including Transformers and LLMs", "The capstone: build your own GPT, step by step", "Interview practice across every track", "AI tutor on every exercise", "Editorials and community solutions (coming soon)", "A shareable certificate for every Pro track you finish"]} />
+          <List items={["Everything in Free", "All fifteen tracks, including Transformers and LLMs", "Paper to code: twelve methods from well-known papers", "The capstone: build your own GPT, step by step", "Interview practice across every track", "AI tutor on every exercise", "Editorials and community solutions (coming soon)", "A shareable certificate for every Pro track you finish"]} />
           <span style={{ flex: 1 }} />
           <Link href={`/checkout?plan=${b === "annual" ? "yearly" : b}`} className="btn btn-primary btn-lg">Get Pro</Link>
           <span className="muted" style={{ fontSize: 13, textAlign: "center", marginTop: -8 }}>Secure checkout by Paystack. Charged in US dollars.</span>

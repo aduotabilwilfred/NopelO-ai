@@ -1,0 +1,11 @@
+id: paper-to-code
+title: "Paper to code"
+summary: "Twelve methods from well-known papers. Read the idea in the paper's own notation, spot what the text leaves out, and write it in NumPy."
+order: 15
+modules:
+  - id: losses-and-training
+    title: "Losses and training"
+    concepts: ["knowledge-distillation", "focal-loss", "mixup", "simclr-contrastive-loss", "sharpness-aware-minimisation", "lion-optimiser"]
+  - id: modern-models
+    title: "Modern models"
+    concepts: ["alibi", "linear-attention", "speculative-decoding", "vector-quantisation", "flow-matching", "grpo"]

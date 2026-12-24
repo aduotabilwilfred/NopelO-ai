@@ -1,0 +1,7 @@
+title: "mixup"
+minutes: 4
+blocks:
+  - {"type": "text", "heading": "The idea", "paragraphs": ["A network trained only on real examples can behave wildly between them. mixup asks for something simple in the gaps: halfway between two inputs, predict halfway between their labels.", "It costs almost nothing. The second example of each pair comes from the same batch, in shuffled order."]}
+  - {"type": "text", "heading": "The method", "paragraphs": ["Take two examples at random and a mixing weight λ drawn from a Beta(α, α) distribution. Blend the inputs and the labels with the same λ, then train on the blend as usual.", "Small α gives λ close to 0 or 1, so most blends look nearly real. Large α gives λ near one half."], "formula": "x̃ = λ xᵢ + (1 − λ) xⱼ,   ỹ = λ yᵢ + (1 − λ) yⱼ,   λ ~ Beta(α, α)"}
+  - {"type": "notation", "heading": "Reading the notation", "items": [{"symbol": "xᵢ, xⱼ", "meaning": "two inputs; j comes from a random permutation of the batch"}, {"symbol": "yᵢ, yⱼ", "meaning": "their one-hot labels"}, {"symbol": "λ", "meaning": "one mixing weight for the whole batch"}, {"symbol": "α", "meaning": "shape of the Beta distribution"}]}
+  - {"type": "facts", "heading": "Easy to miss", "items": [{"title": "The same λ twice", "detail": "Inputs and labels must share both λ and the partner."}, {"title": "Integer labels", "detail": "Class indices cannot be blended. Blend the losses instead, which is equal for cross-entropy."}, {"title": "α = 0", "detail": "The Beta distribution is not defined there. By convention it means no mixing, λ = 1."}]}

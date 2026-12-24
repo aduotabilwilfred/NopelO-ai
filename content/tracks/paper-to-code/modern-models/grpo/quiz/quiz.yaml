@@ -1,0 +1,5 @@
+title: "GRPO: group relative policy optimisation quiz"
+questions:
+  - {"type": "mc", "prompt": "What does GRPO remove compared with PPO?", "options": ["The value network", "The clipping", "The reward", "The old policy"], "answer": 0, "explain_right": "The group's own average replaces the learned baseline.", "explain_wrong": "The baseline now comes from the other answers in the group."}
+  - {"type": "numeric", "prompt": "Rewards in a group are 1, 1, 0, 0. What is the advantage of a right answer?", "answer": 1, "tolerance": 0.001, "explain_right": "Mean 0.5, std 0.5, so (1 − 0.5) / 0.5 = 1.", "explain_wrong": "(r − mean) / std = 0.5 / 0.5 = 1."}
+  - {"type": "mc", "prompt": "All sampled answers to a question are wrong. What does the model learn from them?", "options": ["Nothing from the reward, since every advantage is 0", "To avoid all of them", "To repeat the longest", "To raise the KL term"], "answer": 0, "explain_right": "With no difference inside the group there is no signal. Questions need a mix of outcomes.", "explain_wrong": "Work out r − mean(r) when all rewards are equal."}

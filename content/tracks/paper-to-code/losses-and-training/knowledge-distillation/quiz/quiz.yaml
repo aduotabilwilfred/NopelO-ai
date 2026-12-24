@@ -1,0 +1,5 @@
+title: "Knowledge distillation quiz"
+questions:
+  - {"type": "mc", "prompt": "What does a higher temperature do to the teacher's distribution?", "options": ["Flattens it, so small probabilities count for more", "Sharpens it towards the top class", "Removes wrong classes", "Nothing, only the student changes"], "answer": 0, "explain_right": "Dividing the logits by a large T shrinks the gaps between them.", "explain_wrong": "Large T means smaller gaps between logits, so a flatter distribution."}
+  - {"type": "numeric", "prompt": "T = 3. By what number is the soft cross-entropy multiplied, before α?", "answer": 9, "tolerance": 0, "explain_right": "T² = 9.", "explain_wrong": "The factor is T², so 9."}
+  - {"type": "mc", "prompt": "A colleague raises T from 2 to 8 but forgets the T² factor. What happens?", "options": ["The soft targets almost stop mattering", "The loss becomes nan", "The hard labels stop mattering", "Nothing changes"], "answer": 0, "explain_right": "The soft gradients shrink by about 16, so the hard term takes over.", "explain_wrong": "Soft gradients scale like 1 / T². Going from 2 to 8 makes them 16 times smaller."}
