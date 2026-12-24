@@ -312,3 +312,7 @@ Module `data-and-evaluation-in-production` added, which completes the track at 1
 ## Sprint 95: spaced review
 
 Solved concepts come back for a one-question review after 1, 3, 7, 21 and 60 days. A wrong answer restarts the schedule at one day. The dashboard shows how many are due and `/review` runs a session of up to 8, using each concept's existing quiz (a different question on different days). Graded on the server. Migration 0019 adds `review_state`; it is included in the data export and deleted with the account.
+
+## Sprint 96: debugging drills
+
+New Pro track `debugging-drills` (track 14) with two modules of six drills: `training-loops` (a gradient that never resets, a flipped bias gradient, cross-entropy that returns nan, shuffled inputs with unshuffled labels, a summed instead of averaged gradient, a warmup and cosine schedule with off-by-ones) and `data-and-evaluation` (a scaler fit on test data, swapped precision and recall, a feature built from the future, softmax over the wrong axis, dropout at evaluation time, batch norm over the wrong axis). Each drill is an ordinary concept: a symptom explainer, a runnable but buggy starter, behaviour-based hidden tests, and a quiz. Content only, no migration.

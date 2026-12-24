@@ -1,0 +1,15 @@
+id: precision-recall-swapped
+title: "Fix it: precision and recall swapped"
+track: debugging-drills
+module: data-and-evaluation
+summary: "A classifier report shows high recall and low precision, the opposite of what the confusion matrix says."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: precision_recall
+    difficulty: easy
+  - type: quiz
+    path: quiz

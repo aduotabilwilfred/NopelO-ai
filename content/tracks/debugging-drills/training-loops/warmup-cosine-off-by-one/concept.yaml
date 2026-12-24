@@ -1,0 +1,15 @@
+id: warmup-cosine-off-by-one
+title: "Fix it: a schedule that starts at zero and never finishes"
+track: debugging-drills
+module: training-loops
+summary: "A warmup plus cosine-decay schedule wastes its first step at learning rate 0 and ends above the floor."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: warmup_cosine_lr
+    difficulty: medium
+  - type: quiz
+    path: quiz

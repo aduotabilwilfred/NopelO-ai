@@ -1,0 +1,6 @@
+title: "Fix it: the gradient that never resets"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["Your loop trains a linear model with gradient descent. The loss falls for a few steps, then the weights overshoot, bounce and finally blow up, even with a learning rate that worked in a notebook.", "The first update is right and every later one is too big. Something from the previous step is still there when the next step starts."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Print step 1 and step 2", "detail": "compare the gradient at the second step with one computed from scratch."}, {"title": "Where is it created?", "detail": "a value that must be fresh each step but is created before the loop is carried over."}, {"title": "The PyTorch version", "detail": "forgetting optimizer.zero_grad() is exactly this bug."}]}
+  - {"type": "code", "heading": "A quick check", "code": "# the gradient at step k should depend only on the weights at step k\ng1 = grad(w); w = w - lr * g1\ng2 = grad(w)          # compare with what your loop used"}

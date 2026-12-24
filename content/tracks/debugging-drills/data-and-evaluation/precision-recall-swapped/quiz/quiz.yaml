@@ -1,0 +1,5 @@
+title: "Fix it: precision and recall swapped quiz"
+questions:
+  - {"type": "numeric", "prompt": "A model flags 10 cases and 4 are real fraud. There are 20 real fraud cases in total. What is the recall?", "answer": 0.2, "tolerance": 0.001, "explain_right": "4 found out of 20 real cases = 0.2.", "explain_wrong": "Recall = TP / actual positives = 4 / 20 = 0.2."}
+  - {"type": "numeric", "prompt": "Same model. What is the precision?", "answer": 0.4, "tolerance": 0.001, "explain_right": "4 right out of 10 flagged = 0.4.", "explain_wrong": "Precision = TP / predicted positives = 4 / 10 = 0.4."}
+  - {"type": "bug", "prompt": "Click the faulty line.", "lines": ["tp = np.sum((y_true == 1) & (y_pred == 1))", "precision = tp / np.sum(y_true == 1)", "recall = tp / np.sum(y_pred == 1)"], "answer": 1, "explain_right": "Precision divides by predicted positives. (Recall is also swapped on the next line.)", "explain_wrong": "Both denominators are mixed up; start with the precision line."}

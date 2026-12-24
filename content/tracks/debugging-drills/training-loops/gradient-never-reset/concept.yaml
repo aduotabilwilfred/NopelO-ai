@@ -1,0 +1,15 @@
+id: gradient-never-reset
+title: "Fix it: the gradient that never resets"
+track: debugging-drills
+module: training-loops
+summary: "A linear regression loop drifts away from the answer: the gradient is carried over from one step to the next."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: train_linear
+    difficulty: easy
+  - type: quiz
+    path: quiz

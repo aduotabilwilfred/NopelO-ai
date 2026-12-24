@@ -1,0 +1,5 @@
+title: "Fix it: shuffled inputs, unshuffled labels quiz"
+questions:
+  - {"type": "mc", "prompt": "After adding shuffling the model is at chance. What is the quickest check?", "options": ["Verify that a batch row still matches its label", "Lower the learning rate", "Add more layers", "Train for longer"], "answer": 0, "explain_right": "If pairs are broken, no model can learn, so check the pairing first.", "explain_wrong": "Optimisation settings cannot fix inputs paired with the wrong labels."}
+  - {"type": "numeric", "prompt": "10 samples, batch size 4. How many batches are produced if the last partial batch is kept?", "answer": 3, "tolerance": 0, "explain_right": "4 + 4 + 2 = 10 samples in 3 batches.", "explain_wrong": "ceil(10 / 4) = 3 batches; the last holds 2 samples."}
+  - {"type": "bug", "prompt": "Click the faulty line.", "lines": ["idx = rng.permutation(len(X))", "Xs = X[idx]", "ys = y", "batches = [(Xs[i:i+bs], ys[i:i+bs]) for i in range(0, len(X), bs)]"], "answer": 2, "explain_right": "Labels must be reordered with the same index: ys = y[idx].", "explain_wrong": "The permutation and batching are fine. One array was not reordered."}

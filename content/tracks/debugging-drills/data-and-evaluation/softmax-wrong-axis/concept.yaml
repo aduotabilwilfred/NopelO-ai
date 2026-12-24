@@ -1,0 +1,15 @@
+id: softmax-wrong-axis
+title: "Fix it: probabilities that do not sum to one"
+track: debugging-drills
+module: data-and-evaluation
+summary: "Softmax is applied down the batch instead of across the classes, so the predicted class depends on the other examples."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: predict
+    difficulty: easy
+  - type: quiz
+    path: quiz

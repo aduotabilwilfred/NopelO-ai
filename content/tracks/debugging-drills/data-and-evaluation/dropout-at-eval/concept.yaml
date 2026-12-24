@@ -1,0 +1,15 @@
+id: dropout-at-eval
+title: "Fix it: dropout that never switches off"
+track: debugging-drills
+module: data-and-evaluation
+summary: "Dropout keeps zeroing activations at evaluation time and shrinks their scale, so predictions are noisy and too small."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: dropout
+    difficulty: medium
+  - type: quiz
+    path: quiz

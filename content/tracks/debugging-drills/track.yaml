@@ -1,0 +1,11 @@
+id: debugging-drills
+title: "Debugging drills"
+summary: "Broken training and evaluation code with a symptom to explain. Find the bug, fix it, and pass the tests that prove the behaviour is right."
+order: 14
+modules:
+  - id: training-loops
+    title: "Training loops"
+    concepts: ["gradient-never-reset", "bias-gradient-sign", "cross-entropy-nan", "shuffle-misaligned", "sum-not-mean-gradient", "warmup-cosine-off-by-one"]
+  - id: data-and-evaluation
+    title: "Data and evaluation"
+    concepts: ["scaler-leaks-test-data", "precision-recall-swapped", "feature-from-the-future", "softmax-wrong-axis", "dropout-at-eval", "batchnorm-wrong-axis"]

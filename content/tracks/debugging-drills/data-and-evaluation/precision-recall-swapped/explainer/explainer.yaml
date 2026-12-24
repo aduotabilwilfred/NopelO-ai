@@ -1,0 +1,6 @@
+title: "Fix it: precision and recall swapped"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["Your fraud model flags almost everything. The report says precision is high and recall is low, but you can see most flags are false alarms.", "Precision asks what share of the flagged cases were right. Recall asks what share of the real cases were found. They share a numerator and differ in the denominator."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Write the denominators", "detail": "precision divides by predicted positives (TP + FP); recall divides by actual positives (TP + FN)."}, {"title": "Flag everything", "detail": "a model that flags everything has recall 1 and low precision; use it as a test."}, {"title": "No predictions", "detail": "if nothing is predicted positive, precision has no denominator; report 0.0, never nan."}]}
+  - {"type": "code", "heading": "A quick check", "code": "y_true = [1, 0, 0, 0]; y_pred = [1, 1, 1, 1]\n# flag everything: recall should be 1.0, precision 0.25"}

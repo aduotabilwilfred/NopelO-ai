@@ -1,0 +1,6 @@
+title: "Fix it: a step size that depends on the batch size"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["Training is stable with batch size 32. You raise it to 256 for speed, keep the same learning rate, and the loss shoots to infinity in the first few steps.", "A mean loss has a gradient whose size does not depend on the batch size. A sum has a gradient that grows with it, so the effective step grows too."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Duplicate the batch", "detail": "feeding the same batch twice should give exactly the same update. If it doubles, you are summing."}, {"title": "Mean loss", "detail": "the loss you report and the loss you differentiate should be the same quantity."}, {"title": "Scaling rule", "detail": "if you really sum, the learning rate must shrink with the batch size."}]}
+  - {"type": "code", "heading": "A quick check", "code": "step_small = sgd_step(w, X, y, lr)\nstep_double = sgd_step(w, np.vstack([X, X]), np.hstack([y, y]), lr)\nstep_small, step_double   # equal for a mean gradient"}

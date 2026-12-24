@@ -1,0 +1,6 @@
+title: "Fix it: normalising over the wrong axis"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["After adding your own batch normalisation the model trains worse than without it. Printing the output shows each row, not each feature, has mean 0. A feature that happens to be constant in a batch turns into nan.", "Batch norm standardises each feature using the mean and variance over the batch. For an array shaped (batch, features) the statistics run over axis 0, and epsilon keeps the division safe when the variance is 0."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Check the columns", "detail": "after normalising, each column should have mean about 0 and variance about 1."}, {"title": "A constant column", "detail": "variance is 0; without epsilon you divide by zero."}, {"title": "Scale and shift", "detail": "gamma and beta are per-feature and applied after normalising."}]}
+  - {"type": "code", "heading": "A quick check", "code": "y = batch_norm(x, np.ones(d), np.zeros(d))\ny.mean(axis=0), y.var(axis=0)      # about 0 and about 1 per feature"}

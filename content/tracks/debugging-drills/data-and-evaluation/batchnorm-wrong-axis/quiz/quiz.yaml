@@ -1,0 +1,5 @@
+title: "Fix it: normalising over the wrong axis quiz"
+questions:
+  - {"type": "mc", "prompt": "For a (batch, features) array, which axis does batch norm take its mean over?", "options": ["0, the batch", "1, the features", "Both", "Neither"], "answer": 0, "explain_right": "Each feature is standardised across the examples in the batch.", "explain_wrong": "Batch norm standardises each feature over the batch, axis 0."}
+  - {"type": "numeric", "prompt": "A feature has values [2, 4, 6] in a batch. What is its variance (divide by n)?", "answer": 2.6667, "tolerance": 0.01, "explain_right": "Mean 4, squared deviations 4, 0, 4, so 8/3 = 2.667.", "explain_wrong": "Mean 4; (4 + 0 + 4) / 3 = 2.667."}
+  - {"type": "bug", "prompt": "Click the faulty line.", "lines": ["mu = x.mean(axis=1, keepdims=True)", "var = x.var(axis=1, keepdims=True)", "xhat = (x - mu) / np.sqrt(var + eps)", "return gamma * xhat + beta"], "answer": 0, "explain_right": "The statistics must be per feature, over the batch: axis=0 (also on the next line).", "explain_wrong": "The last two lines are right. Look at the axis of the statistics."}

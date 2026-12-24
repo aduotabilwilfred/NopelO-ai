@@ -60,7 +60,7 @@ const tracksRoot = fileURLToPath(new URL("../../../content/tracks", import.meta.
 describe("content tracks", () => {
   const trackDirs = readdirSync(tracksRoot, { withFileTypes: true }).filter((d) => d.isDirectory());
 
-  it("has the thirteen tracks, in order", () => {
+  it("has the fourteen tracks, in order", () => {
     const tracks = trackDirs
       .map((d) => trackSchema.parse(parse(readFileSync(`${tracksRoot}/${d.name}/track.yaml`, "utf8"))))
       .sort((a, b) => a.order - b.order);
@@ -78,6 +78,7 @@ describe("content tracks", () => {
       "computer-vision",
       "numpy-for-data",
       "ml-system-design",
+      "debugging-drills",
     ]);
   });
 

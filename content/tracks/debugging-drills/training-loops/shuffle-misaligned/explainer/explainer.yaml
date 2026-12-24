@@ -1,0 +1,6 @@
+title: "Fix it: shuffled inputs, unshuffled labels"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["You added shuffling to your data loader and now the model cannot beat chance, though it learned fine before. Loss does not fall and nothing crashes.", "Shuffling must apply the same permutation to everything that belongs together. If the inputs move and the labels stay, every example is paired with the wrong label."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Check one batch by hand", "detail": "pick a row, find its label in the original arrays, and compare."}, {"title": "One permutation, indexed twice", "detail": "create the index array once and apply it to both arrays."}, {"title": "A sanity dataset", "detail": "make y a simple function of X (for example 2 x X[:, 0]) so misalignment is obvious."}]}
+  - {"type": "code", "heading": "A quick check", "code": "idx = rng.permutation(n)\nX[idx], y[idx]        # the same idx for both"}

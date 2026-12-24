@@ -1,0 +1,5 @@
+title: "Fix it: probabilities that do not sum to one quiz"
+questions:
+  - {"type": "mc", "prompt": "A batch of one example gives probabilities [[1.0, 1.0, 1.0]]. What went wrong?", "options": ["Softmax was applied over the batch axis", "The logits are too small", "The model is untrained", "The labels are wrong"], "answer": 0, "explain_right": "Normalising over a single example gives 1 for every class.", "explain_wrong": "Each column was normalised on its own, so a single row always becomes 1."}
+  - {"type": "numeric", "prompt": "Logits for one example are [0, 0, 0, 0]. What is each class probability?", "answer": 0.25, "tolerance": 0.001, "explain_right": "Equal logits give 1/4 each.", "explain_wrong": "Equal logits mean equal probabilities: 1/4 = 0.25."}
+  - {"type": "bug", "prompt": "Click the faulty line.", "lines": ["z = logits - logits.max(axis=0, keepdims=True)", "e = np.exp(z)", "probs = e / e.sum(axis=0, keepdims=True)", "return probs, probs.argmax(axis=1)"], "answer": 2, "explain_right": "Normalise across classes: axis=1 (and subtract the max over axis=1 too).", "explain_wrong": "Check the axis used when normalising."}

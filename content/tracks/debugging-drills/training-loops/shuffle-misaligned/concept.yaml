@@ -1,0 +1,15 @@
+id: shuffle-misaligned
+title: "Fix it: shuffled inputs, unshuffled labels"
+track: debugging-drills
+module: training-loops
+summary: "Shuffling the batches silently breaks the pairing between inputs and labels, and accuracy collapses to chance."
+prerequisites: []
+items:
+  - type: explainer
+    path: explainer
+  - type: code
+    path: code
+    entry: make_batches
+    difficulty: easy
+  - type: quiz
+    path: quiz

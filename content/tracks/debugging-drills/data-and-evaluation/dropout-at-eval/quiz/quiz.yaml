@@ -1,0 +1,5 @@
+title: "Fix it: dropout that never switches off quiz"
+questions:
+  - {"type": "mc", "prompt": "Why divide the kept activations by (1 - p) during training?", "options": ["So the expected activation matches evaluation", "To make the mask random", "To save memory", "To speed up evaluation"], "answer": 0, "explain_right": "Zeroing a share p lowers the mean by (1 - p), so you scale the rest up.", "explain_wrong": "The scaling keeps the expectation equal between training and evaluation."}
+  - {"type": "numeric", "prompt": "Dropout rate p = 0.2. By what factor are the kept activations scaled in training?", "answer": 1.25, "tolerance": 0.001, "explain_right": "1 / (1 - 0.2) = 1.25.", "explain_wrong": "1 / 0.8 = 1.25."}
+  - {"type": "bug", "prompt": "Click the faulty line.", "lines": ["def dropout(x, p, training, seed):", "    rng = np.random.default_rng(seed)", "    mask = rng.random(x.shape) >= p", "    return x * mask"], "answer": 3, "explain_right": "Rescale by 1 / (1 - p), and return x unchanged when training is False (the check belongs before the mask).", "explain_wrong": "The mask is fine. Look at what is returned and when."}

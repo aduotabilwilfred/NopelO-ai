@@ -31,7 +31,7 @@ export default async function CheckoutSuccess({ searchParams }: { searchParams: 
         <>
           <h1 style={{ margin: 0, fontSize: 34 }}>You&apos;re on Pro, {name}</h1>
           <p className="muted" style={{ margin: 0 }}>
-            {access.lifetime ? "Pro is yours for life." : access.until ? `Pro runs until ${access.until.toISOString().slice(0, 10)}.` : "Pro is on."} All thirteen tracks and the tutor are open.
+            {access.lifetime ? "Pro is yours for life." : access.until ? `Pro runs until ${access.until.toISOString().slice(0, 10)}.` : "Pro is on."} All fourteen tracks and the tutor are open.
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <Link href="/learn" className="btn btn-primary">Continue learning</Link>

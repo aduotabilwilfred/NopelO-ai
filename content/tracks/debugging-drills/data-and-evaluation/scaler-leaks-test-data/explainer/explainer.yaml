@@ -1,0 +1,6 @@
+title: "Fix it: the scaler that peeked at the test set"
+minutes: 2
+blocks:
+  - {"type": "text", "heading": "The symptom", "paragraphs": ["Your validation score is great, and then drops in production. The preprocessing was fit once on the whole dataset before splitting, so the test rows helped decide the mean and spread that the training rows were scaled by.", "Anything learned from data (means, standard deviations, vocabularies, encoders) must be learned from the training rows only, then applied to the rest."]}
+  - {"type": "facts", "heading": "How to track it down", "intro": "Check these first:", "items": [{"title": "Fit, then transform", "detail": "compute statistics on train, then apply the same numbers to test."}, {"title": "Test must not move train", "detail": "changing the test rows must not change the scaled training rows."}, {"title": "Same rule everywhere", "detail": "imputers, encoders, PCA and feature selection leak in exactly the same way."}]}
+  - {"type": "code", "heading": "A quick check", "code": "a = scale(train, test)[0]\nb = scale(train, test * 100)[0]\nnp.allclose(a, b)      # must be True: train must not depend on test"}
