@@ -308,3 +308,7 @@ Module `retrieval-and-ranking` added to `ml-system-design`: top-k retrieval, app
 ## Sprint 93: ML system design, module 3
 
 Module `data-and-evaluation-in-production` added, which completes the track at 18 concepts: train-serve skew, drift score with PSI, A/B test sample size, calibration error (ECE), feature hashing (FNV-1a), and online metric monitoring with an EWMA alert. Content only, no migration.
+
+## Sprint 95: spaced review
+
+Solved concepts come back for a one-question review after 1, 3, 7, 21 and 60 days. A wrong answer restarts the schedule at one day. The dashboard shows how many are due and `/review` runs a session of up to 8, using each concept's existing quiz (a different question on different days). Graded on the server. Migration 0019 adds `review_state`; it is included in the data export and deleted with the account.

@@ -370,3 +370,24 @@ export const tutorMessages = pgTable(
   },
   (t) => [index("tutor_messages_user_concept_idx").on(t.userId, t.track, t.concept, t.createdAt)],
 );
+
+/**
+ * Where a learner is in spaced review of a concept they solved: `step` correct answers in a row, and when it is next due.
+ * A solved concept with no row yet is due one day after it was first solved.
+ */
+export const reviewState = pgTable(
+  "review_state",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    track: text("track").notNull(),
+    concept: text("concept").notNull(),
+    step: integer("step").notNull().default(0),
+    nextDue: timestamp("next_due", { withTimezone: true }).notNull(),
+    reviews: integer("reviews").notNull().default(0),
+    correct: integer("correct").notNull().default(0),
+    lastReviewedAt: timestamp("last_reviewed_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("review_state_one_idx").on(t.userId, t.track, t.concept)],
+);
